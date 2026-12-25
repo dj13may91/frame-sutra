@@ -7,11 +7,14 @@ import {
   ChevronDown,
   ChevronUp,
   Clock,
+  Download,
+  Eye,
   FileText,
   ShieldCheck,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { PdfViewerDialog, getDriveDownloadUrl } from '../components/PdfViewerDialog';
 import { DeskAvatar } from '../components/avatars/AvatarRegistry';
 import {
   CHAPTERS,
@@ -22,6 +25,7 @@ import {
   getLessonsForChapter,
 } from '../data/seed';
 import { useStudy } from '../state/StudyContext';
+import type { Resource } from '../types/schema';
 
 export function LessonPlayerPage() {
   const { lessonSlug } = useParams();
@@ -33,8 +37,10 @@ export function LessonPlayerPage() {
 
   const initialSec = Number(searchParams.get('t') ?? 0) || 0;
   const [seekSec, setSeekSec] = useState<number>(initialSec);
+  const [shouldAutoplay, setShouldAutoplay] = useState(false);
   const [activeTab, setActiveTab] = useState<'bookmarks' | 'pdfs' | 'verification'>('bookmarks');
   const [queueOpen, setQueueOpen] = useState(true);
+  const [viewerResource, setViewerResource] = useState<Resource | null>(null);
 
   const { completedLessonIds, toggleLessonComplete, setLastStudied } = useStudy();
   const isDone = completedLessonIds.includes(lesson.id);
@@ -44,6 +50,11 @@ export function LessonPlayerPage() {
   const prevLesson = currentIdx > 0 ? chapterLessons[currentIdx - 1] : null;
   const nextLesson =
     currentIdx >= 0 && currentIdx < chapterLessons.length - 1 ? chapterLessons[currentIdx + 1] : null;
+
+  // Reset autoplay whenever navigating to a different lesson
+  useEffect(() => {
+    setShouldAutoplay(false);
+  }, [lessonSlug]);
 
   useEffect(() => {
     const t = Number(searchParams.get('t') ?? 0) || 0;
@@ -57,6 +68,7 @@ export function LessonPlayerPage() {
   }, [lesson.slug, chapter.slug, lesson.code, searchParams]);
 
   const jumpToTimestamp = (sec: number) => {
+    setShouldAutoplay(true);
     setSeekSec(sec);
     setSearchParams({ t: String(sec) }, { replace: true });
     setLastStudied({
@@ -121,8 +133,8 @@ export function LessonPlayerPage() {
             <div className="video-frame">
               {lesson.youtube_video_id ? (
                 <iframe
-                  key={`${lesson.youtube_video_id}-${seekSec}`}
-                  src={`https://www.youtube.com/embed/${lesson.youtube_video_id}?start=${seekSec}&rel=0&modestbranding=1`}
+                  key={`${lesson.youtube_video_id}-${seekSec}-${shouldAutoplay}`}
+                  src={`https://www.youtube.com/embed/${lesson.youtube_video_id}?start=${seekSec}&autoplay=${shouldAutoplay ? 1 : 0}&rel=0&modestbranding=1`}
                   title={`${lesson.code} — ${lesson.title}`}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
@@ -277,11 +289,8 @@ export function LessonPlayerPage() {
                   <div style={{ display: 'grid', gap: 10 }}>
                     {freeResources.length > 0 ? (
                       freeResources.map((res) => (
-                        <a
+                        <div
                           key={res.id}
-                          href={res.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
                           className="surface-paper"
                           style={{
                             padding: 12,
@@ -291,15 +300,49 @@ export function LessonPlayerPage() {
                             gap: 10,
                           }}
                         >
-                          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                            <FileText size={16} color="var(--track-emerald)" />
-                            <div>
+                          <button
+                            type="button"
+                            onClick={() => setViewerResource(res)}
+                            style={{
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: 10,
+                              border: 'none',
+                              background: 'transparent',
+                              padding: 0,
+                              textAlign: 'left',
+                              flex: 1,
+                              minWidth: 0,
+                            }}
+                          >
+                            <FileText size={16} color="var(--track-emerald)" style={{ flexShrink: 0 }} />
+                            <div style={{ minWidth: 0 }}>
                               <div style={{ fontWeight: 600, fontSize: '0.9rem' }}>{res.title}</div>
                               <div className="small muted">{res.subtitle}</div>
                             </div>
+                          </button>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
+                            <button
+                              type="button"
+                              className="btn btn-sm"
+                              onClick={() => setViewerResource(res)}
+                            >
+                              <Eye size={14} />
+                              <span>Preview</span>
+                            </button>
+                            <a
+                              href={getDriveDownloadUrl(res.url)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="btn btn-sm btn-ghost"
+                              aria-label={`Download ${res.title}`}
+                              title="Download PDF"
+                              style={{ padding: 6 }}
+                            >
+                              <Download size={14} />
+                            </a>
                           </div>
-                          <ArrowUpRight size={15} color="var(--ink-muted)" />
-                        </a>
+                        </div>
                       ))
                     ) : (
                       <div className="small muted">Chapter PDFs are being prepared for this chapter.</div>
@@ -417,6 +460,11 @@ export function LessonPlayerPage() {
             )}
           </aside>
         </div>
+
+        <PdfViewerDialog
+          resource={viewerResource}
+          onClose={() => setViewerResource(null)}
+        />
       </div>
     </main>
   );

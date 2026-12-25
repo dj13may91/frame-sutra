@@ -62,6 +62,7 @@ function AppShell() {
           <Route path="/tests/:packSlug/attempt" element={<TestRunnerPage />} />
           <Route path="/attempts/:attemptId" element={<AttemptReportPage />} />
           <Route path="/account" element={<AccountPage />} />
+          <Route path="/profile" element={<AccountPage />} />
           <Route path="/about" element={<TrustPage />} />
           <Route path="/methodology" element={<TrustPage />} />
           <Route path="/legal/:doc" element={<TrustPage />} />

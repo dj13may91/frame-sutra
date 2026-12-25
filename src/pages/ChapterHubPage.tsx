@@ -1,6 +1,8 @@
-import { ArrowUpRight, FileText, Lock, Play, ShieldCheck } from 'lucide-react';
+import { Download, Eye, FileText, Lock, Play, ShieldCheck } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { FoldedMindMap } from '../components/FoldedMindMap';
+import { PdfViewerDialog, getDriveDownloadUrl } from '../components/PdfViewerDialog';
 import { SpecimenPaywall } from '../components/SpecimenPaywall';
 import { SubwaySpine, type PacingLens } from '../components/SubwaySpine';
 import { VerificationDrawer } from '../components/VerificationDrawer';
@@ -13,6 +15,7 @@ import {
   getLessonsForChapter,
 } from '../data/seed';
 import { useStudy } from '../state/StudyContext';
+import type { Resource } from '../types/schema';
 
 export function ChapterHubPage() {
   const { slug } = useParams();
@@ -24,6 +27,7 @@ export function ChapterHubPage() {
 
   const [lens, setLens] = useState<PacingLens>('learn');
   const [receiptOpen, setReceiptOpen] = useState(false);
+  const [viewerResource, setViewerResource] = useState<Resource | null>(null);
 
   const { completedLessonIds, lastStudied, isPackUnlocked } = useStudy();
 
@@ -40,7 +44,7 @@ export function ChapterHubPage() {
       <div className="container">
         {/* Chapter Header */}
         <section
-          className="surface-card"
+          className="surface-card paper-notebook"
           style={{
             padding: 24,
             display: 'flex',
@@ -149,51 +153,67 @@ export function ChapterHubPage() {
 
         <div className="coord-rule" />
 
+        {/* Interactive Folded Mind Map for Chapter 1 */}
+        {chapter.id === 'ch-01' && <FoldedMindMap onOpenPdf={setViewerResource} />}
+
         {/* Free Study Kit PDF Shelf */}
         <section style={{ marginBottom: 28 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 14 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: 8, marginBottom: 14 }}>
             <div>
               <div className="eyebrow">Terminal Station L08 · Open Shelf</div>
               <h2 className="section-title" style={{ marginTop: 4 }}>
                 Free Study Kit PDFs
               </h2>
             </div>
-            <span className="small muted">Direct Google Drive links · No login required</span>
+            <span className="small muted">In-page PDF preview &amp; direct download · No login required</span>
           </div>
 
           {freeResources.length > 0 ? (
             <div className="grid-3">
               {freeResources.map((res) => (
-                <a
+                <div
                   key={res.id}
-                  href={res.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="surface-card"
-                  style={{
-                    padding: 18,
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                    gap: 12,
-                  }}
+                  className="surface-card pdf-resource-card"
                 >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <div className="pdf-resource-card-top">
                     <span className="pill pill-emerald mono" style={{ fontSize: '0.68rem' }}>
                       FREE PDF
                     </span>
-                    <ArrowUpRight size={16} color="var(--ink-muted)" />
+                    <a
+                      href={getDriveDownloadUrl(res.url)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-ghost btn-sm"
+                      aria-label={`Download ${res.title}`}
+                      title="Direct PDF download"
+                      style={{ padding: 6 }}
+                    >
+                      <Download size={14} />
+                    </a>
                   </div>
-                  <div>
-                    <div style={{ fontWeight: 700, fontSize: '0.98rem' }}>{res.title}</div>
-                    <div className="small muted" style={{ marginTop: 4 }}>
-                      {res.subtitle}
+
+                  <button
+                    type="button"
+                    className="pdf-resource-card-trigger"
+                    onClick={() => setViewerResource(res)}
+                  >
+                    <div>
+                      <div style={{ fontWeight: 700, fontSize: '0.98rem' }}>{res.title}</div>
+                      <div className="small muted" style={{ marginTop: 4 }}>
+                        {res.subtitle}
+                      </div>
                     </div>
-                  </div>
-                  <div className="mono" style={{ fontSize: '0.74rem', color: 'var(--ink-muted)' }}>
-                    {res.pages_label}
-                  </div>
-                </a>
+                    <div className="pdf-resource-card-foot">
+                      <span className="mono" style={{ fontSize: '0.74rem', color: 'var(--ink-muted)' }}>
+                        {res.pages_label}
+                      </span>
+                      <span className="mono" style={{ fontSize: '0.72rem', color: 'var(--accent-primary)', display: 'inline-flex', alignItems: 'center', gap: 4, fontWeight: 600 }}>
+                        <Eye size={13} />
+                        <span>Preview</span>
+                      </span>
+                    </div>
+                  </button>
+                </div>
               ))}
             </div>
           ) : (
@@ -231,15 +251,26 @@ export function ChapterHubPage() {
                       </div>
                     </div>
                     {unlocked ? (
-                      <a
-                        href={res.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn-sm btn-emerald"
-                      >
-                        Download PDF
-                        <ArrowUpRight size={14} />
-                      </a>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                        <button
+                          type="button"
+                          className="btn btn-sm btn-emerald"
+                          onClick={() => setViewerResource(res)}
+                        >
+                          <Eye size={14} />
+                          <span>Preview PDF</span>
+                        </button>
+                        <a
+                          href={getDriveDownloadUrl(res.url)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn btn-sm"
+                          aria-label={`Download ${res.title}`}
+                          title="Direct PDF download"
+                        >
+                          <Download size={14} />
+                        </a>
+                      </div>
                     ) : (
                       <span className="pill pill-amber mono" style={{ fontSize: '0.72rem' }}>
                         INCLUDED IN TEST PACK
@@ -259,6 +290,11 @@ export function ChapterHubPage() {
           open={receiptOpen}
           onClose={() => setReceiptOpen(false)}
           chapter={chapter}
+        />
+
+        <PdfViewerDialog
+          resource={viewerResource}
+          onClose={() => setViewerResource(null)}
         />
       </div>
     </main>

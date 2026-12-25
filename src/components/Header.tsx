@@ -8,6 +8,15 @@ interface HeaderProps {
   onOpenJump: () => void;
 }
 
+function getUserInitials(displayName?: string | null, email?: string | null): string {
+  const source = (displayName || email || 'FS').trim();
+  const parts = source.split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) {
+    return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
+  }
+  return source.slice(0, 2).toUpperCase();
+}
+
 export function Header({ onOpenJump }: HeaderProps) {
   const {
     user,
@@ -23,10 +32,16 @@ export function Header({ onOpenJump }: HeaderProps) {
 
   const { pathname } = useLocation();
   const [openForPath, setOpenForPath] = useState<string | null>(null);
+  const [avatarFailed, setAvatarFailed] = useState(false);
   const chaptersOpen = openForPath === pathname;
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const isChapterRoute = pathname.startsWith('/chapter/') || pathname.startsWith('/watch/');
+  const isProfileRoute = pathname === '/account' || pathname === '/profile';
+
+  useEffect(() => {
+    setAvatarFailed(false);
+  }, [user?.photoURL]);
 
   // Close dropdown on outside click or Escape
   useEffect(() => {
@@ -51,6 +66,8 @@ export function Header({ onOpenJump }: HeaderProps) {
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, [chaptersOpen]);
+
+  const initials = getUserInitials(user?.displayName, user?.email);
 
   return (
     <>
@@ -140,6 +157,12 @@ export function Header({ onOpenJump }: HeaderProps) {
               <NavLink to="/tests" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
                 Tests
               </NavLink>
+              <NavLink
+                to="/account"
+                className={() => `nav-link ${isProfileRoute ? 'active' : ''}`}
+              >
+                Profile
+              </NavLink>
               <NavLink to="/methodology" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
                 Trust
               </NavLink>
@@ -187,7 +210,26 @@ export function Header({ onOpenJump }: HeaderProps) {
               </span>
             </Link>
 
-            {!user && (
+            {user ? (
+              <Link
+                to="/account"
+                className="header-avatar-link"
+                aria-label="Open Student Profile & Personal Library"
+                title={user.displayName ? `${user.displayName} · Profile & Library` : 'Profile & Library'}
+              >
+                {user.photoURL && !avatarFailed ? (
+                  <img
+                    src={user.photoURL}
+                    alt={user.displayName || 'Student profile'}
+                    className="header-avatar-img"
+                    referrerPolicy="no-referrer"
+                    onError={() => setAvatarFailed(true)}
+                  />
+                ) : (
+                  <span className="header-avatar-initials mono">{initials}</span>
+                )}
+              </Link>
+            ) : (
               <button type="button" className="btn btn-sm btn-primary" onClick={() => void signIn()}>
                 Sign in with Google
               </button>
@@ -259,9 +301,9 @@ export function Header({ onOpenJump }: HeaderProps) {
           <Layers size={18} />
           <span>Tests</span>
         </NavLink>
-        <NavLink to="/account" className={({ isActive }) => (isActive ? 'active' : '')}>
+        <NavLink to="/account" className={() => (isProfileRoute ? 'active' : '')}>
           <User size={18} />
-          <span>Account</span>
+          <span>Profile</span>
         </NavLink>
       </nav>
     </>

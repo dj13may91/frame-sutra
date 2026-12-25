@@ -91,6 +91,15 @@
     0 24px 60px -16px rgba(0, 0, 0, 0.72)
   );
 
+  /* Tactile Paper & Blueprint */
+  --paper-margin-rule: light-dark(rgba(198, 79, 64, 0.34), rgba(243, 155, 98, 0.28));
+  --paper-noise-opacity: light-dark(0.035, 0.042);
+  --blueprint-grid-color: light-dark(transparent, rgba(93, 121, 236, 0.045));
+  --shadow-paper-layered: light-dark(
+    0 1px 2px rgba(24, 24, 34, 0.05), 0 6px 14px -8px rgba(24, 24, 34, 0.12), 0 16px 32px -20px rgba(24, 24, 34, 0.14),
+    0 2px 4px rgba(0, 0, 0, 0.4), 0 14px 30px -14px rgba(0, 0, 0, 0.62)
+  );
+
   /* Layout */
   --max-width: 1140px;
   --header-height: 64px;

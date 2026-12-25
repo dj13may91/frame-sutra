@@ -16,10 +16,29 @@ body {
   margin: 0;
   min-height: 100vh;
   background-color: var(--bg-canvas);
-  background-image: var(--bg-skylight);
-  background-repeat: no-repeat;
+  background-image:
+    var(--bg-skylight),
+    linear-gradient(to right, var(--blueprint-grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--blueprint-grid-color) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px, 28px 28px;
+  background-repeat: no-repeat, repeat, repeat;
   color: var(--ink-primary);
   line-height: 1.55;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--paper-noise-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='paper-grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paper-grain)'/%3E%3C/svg%3E");
+}
+
+#root {
+  position: relative;
+  z-index: 1;
 }
 
 a {
@@ -661,13 +680,468 @@ dialog.fs-dialog::backdrop {
   right: 0;
 }
 
-/* Subway Spine Transit Diagram */
+/* Tactile Notebook Paper Sheet */
+.paper-notebook {
+  position: relative;
+  padding-left: 30px !important;
+  box-shadow: inset 0 1px 0 var(--surface-highlight), var(--shadow-paper-layered);
+}
+
+.paper-notebook::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 14px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--paper-margin-rule);
+  pointer-events: none;
+}
+
+/* Header & Profile Avatars */
+.header-avatar-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.header-avatar-link:hover {
+  transform: scale(1.06);
+}
+
+.header-avatar-img,
+.header-avatar-initials {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  object-fit: cover;
+  display: grid;
+  place-items: center;
+}
+
+.header-avatar-initials {
+  background: var(--accent-primary-soft);
+  color: var(--accent-primary-ink);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.profile-avatar-frame {
+  width: 68px;
+  height: 68px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid var(--border-strong);
+  background: var(--accent-primary-soft);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-card);
+}
+
+.profile-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.profile-avatar-monogram {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--accent-primary-ink);
+}
+
+.library-tabs {
+  flex-wrap: wrap;
+}
+
+/* Wide In-Page PDF Viewer Modal */
+dialog.fs-dialog.fs-pdf-dialog {
+  max-width: min(960px, calc(100vw - 24px));
+  width: 100%;
+  height: min(84vh, 880px);
+  max-height: 84vh;
+  overflow: hidden;
+}
+
+dialog.fs-dialog.fs-pdf-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.fs-pdf-dialog-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.fs-pdf-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-hairline);
+  background: var(--bg-paper);
+  flex-shrink: 0;
+}
+
+.fs-pdf-dialog-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.fs-pdf-dialog-body {
+  flex: 1;
+  min-height: 0;
+  background: var(--bg-inset);
+}
+
+.fs-pdf-dialog-body iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* PDF Resource Card (In-page preview + direct download button) */
+.pdf-resource-card {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pdf-resource-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: inset 0 1px 0 var(--surface-highlight), var(--shadow-card-hover);
+}
+
+.pdf-resource-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.pdf-resource-card-trigger {
+  border: none;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  flex: 1;
+}
+
+.pdf-resource-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+/* Interactive Folded Mind Map (<details> / <summary> — Modern Web Guidance) */
+.mindmap-sheet {
+  padding: 22px 24px 24px;
+}
+
+.mindmap-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.mindmap-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mindmap-recall-switch {
+  gap: 8px;
+}
+
+.mindmap-recall-switch.active {
+  background: var(--express-amber-soft);
+  border-color: var(--express-amber);
+  color: var(--express-amber);
+}
+
+.mindmap-switch-track {
+  position: relative;
+  width: 28px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  transition: background-color 160ms ease;
+}
+
+.mindmap-recall-switch.active .mindmap-switch-track {
+  background: var(--express-amber);
+}
+
+.mindmap-switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 160ms ease;
+}
+
+.mindmap-recall-switch.active .mindmap-switch-thumb {
+  transform: translateX(12px);
+}
+
+.mindmap-recall-banner {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--express-amber);
+  background: var(--express-amber-soft);
+  color: var(--ink-primary);
+}
+
+.mindmap-branches {
+  display: grid;
+  gap: 10px;
+}
+
+.mindmap-branch {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--branch-accent, var(--accent-primary));
+  background: var(--bg-paper);
+  overflow: hidden;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.mindmap-branch[open] {
+  background: var(--bg-card);
+  border-color: var(--border-strong);
+  border-left-color: var(--branch-accent, var(--accent-primary));
+}
+
+.mindmap-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6ch;
+  padding: 13px 16px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.96rem;
+  user-select: none;
+}
+
+.mindmap-summary::-webkit-details-marker {
+  display: none;
+}
+
+.mindmap-summary:hover {
+  background: var(--bg-subtle);
+}
+
+.mindmap-summary::before {
+  content: '';
+  inline-size: 1em;
+  block-size: 1em;
+  flex-shrink: 0;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+  rotate: -90deg;
+}
+
+.mindmap-branch[open] > .mindmap-summary::before {
+  rotate: 0deg;
+}
+
+.mindmap-summary-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mindmap-branch-title {
+  line-height: 1.3;
+}
+
+.mindmap-pill-count {
+  margin-left: auto;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.mindmap-branch::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.mindmap-branch:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mindmap-summary::before {
+    transition: rotate 0.2s ease;
+  }
+
+  .mindmap-branch::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.28s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+.mindmap-branch-body {
+  padding: 4px 16px 16px;
+  border-top: 1px solid var(--border-hairline);
+  display: grid;
+  gap: 12px;
+}
+
+.mindmap-pill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.mindmap-formula-card {
+  padding: 10px 12px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-paper);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mindmap-formula-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.mindmap-formula-value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.mindmap-reveal-btn {
+  align-self: flex-start;
+  border-style: dashed;
+}
+
+.mindmap-quickcheck {
+  padding: 11px 14px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mindmap-quickcheck-content {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Subway Spine Transit Diagram — Station Board Upgrade */
 .spine-shell {
-  padding: 24px;
+  padding: 22px 24px 24px;
   border-radius: var(--radius-lg);
   background: var(--bg-card);
   border: 1px solid var(--border-hairline);
-  box-shadow: inset 0 1px 0 var(--surface-highlight), var(--shadow-card);
+  box-shadow: inset 0 1px 0 var(--surface-highlight), var(--shadow-paper-layered);
+}
+
+.spine-transit-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.spine-transit-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.spine-line-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-strong);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink-primary);
+}
+
+.spine-transit-banner-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+}
+
+.spine-banner-meter {
+  width: 68px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  overflow: hidden;
+  display: inline-block;
+}
+
+.spine-banner-meter-fill {
+  display: block;
+  height: 100%;
+  background: var(--track-emerald);
+  border-radius: inherit;
+  transition: width 240ms ease;
 }
 
 .spine-desktop-rail {
@@ -678,16 +1152,24 @@ dialog.fs-dialog::backdrop {
   padding-top: 12px;
 }
 
-.spine-desktop-rail::before {
-  content: '';
+.spine-rail-track {
   position: absolute;
-  top: 29px;
+  top: 35px;
   left: 28px;
   right: 28px;
-  height: 3px;
+  height: 4px;
   background: var(--border-strong);
-  border-radius: 2px;
+  border-radius: 999px;
   z-index: 0;
+  overflow: hidden;
+}
+
+.spine-rail-fill {
+  height: 100%;
+  width: calc(100% * var(--rail-progress, 0));
+  background: var(--track-emerald);
+  border-radius: inherit;
+  transition: width 260ms ease;
 }
 
 .spine-station {
@@ -717,6 +1199,33 @@ dialog.fs-dialog::backdrop {
   opacity: 0.42;
 }
 
+.spine-station-node-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.spine-connector-tick {
+  margin-left: auto;
+  color: var(--border-strong);
+  flex-shrink: 0;
+}
+
+.spine-connector-tick.cleared {
+  color: var(--track-emerald);
+}
+
+.station-code-plaque {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  color: var(--ink-secondary);
+}
+
 .station-node {
   position: relative;
   width: 34px;
@@ -732,6 +1241,7 @@ dialog.fs-dialog::backdrop {
   font-weight: 600;
   color: var(--ink-primary);
   transition: transform 160ms ease;
+  flex-shrink: 0;
 }
 
 .spine-station:hover .station-node {
@@ -775,11 +1285,13 @@ dialog.fs-dialog::backdrop {
 }
 
 .spine-express-branch {
+  position: relative;
   margin-top: 14px;
   padding: 14px 16px;
   border-radius: var(--radius-sm);
-  border: 1px dashed var(--express-amber);
+  border: 1.5px dashed var(--express-amber);
   background: var(--express-amber-soft);
+  box-shadow: inset 0 1px 0 var(--surface-highlight);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -792,6 +1304,19 @@ dialog.fs-dialog::backdrop {
   transform: translateY(-1px);
 }
 
+.express-rail-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px dashed var(--express-amber);
+  background: var(--bg-card);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--express-amber);
+}
+
 @media (max-width: 960px) {
   .spine-desktop-rail {
     grid-template-columns: 1fr;
@@ -799,13 +1324,23 @@ dialog.fs-dialog::backdrop {
     padding-top: 0;
   }
 
-  .spine-desktop-rail::before {
+  .spine-rail-track {
     top: 24px;
     bottom: 24px;
     left: 26px;
     right: auto;
-    width: 3px;
+    width: 4px;
     height: auto;
+  }
+
+  .spine-rail-fill {
+    width: 100%;
+    height: calc(100% * var(--rail-progress, 0));
+    transition: height 260ms ease;
+  }
+
+  .spine-connector-tick {
+    display: none;
   }
 
   .spine-station {
@@ -827,6 +1362,8 @@ dialog.fs-dialog::backdrop {
   .btn,
   .spine-station,
   .station-node,
+  .spine-rail-fill,
+  .spine-banner-meter-fill,
   .stamp {
     transition: none;
   }
