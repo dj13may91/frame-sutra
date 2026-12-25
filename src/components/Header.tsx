@@ -7,7 +7,17 @@ interface HeaderProps {
 }
 
 export function Header({ onOpenJump }: HeaderProps) {
-  const { streakDays, ch1CompletedCount, ch1TotalCount, resolvedTheme, toggleTheme } = useStudy();
+  const {
+    user,
+    signIn,
+    authFallbackUrl,
+    clearAuthFallback,
+    streakDays,
+    ch1CompletedCount,
+    ch1TotalCount,
+    resolvedTheme,
+    toggleTheme,
+  } = useStudy();
 
   return (
     <>
@@ -79,6 +89,12 @@ export function Header({ onOpenJump }: HeaderProps) {
               </span>
             </Link>
 
+            {!user && (
+              <button type="button" className="btn btn-sm btn-primary" onClick={() => void signIn()}>
+                Sign in with Google
+              </button>
+            )}
+
             <button
               type="button"
               className="btn btn-sm"
@@ -100,6 +116,37 @@ export function Header({ onOpenJump }: HeaderProps) {
           </div>
         </div>
       </header>
+
+      {authFallbackUrl && (
+        <div
+          role="alert"
+          style={{
+            background: 'var(--accent-primary-soft)',
+            borderBottom: '1px solid var(--border-hairline)',
+            padding: '10px 16px',
+            textAlign: 'center',
+            fontSize: '0.85rem',
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            gap: 12,
+            flexWrap: 'wrap',
+          }}
+        >
+          <span>Pop-up sign-in was blocked in this embedded view.</span>
+          <a
+            href={authFallbackUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-sm btn-primary"
+          >
+            Open in Browser to Sign In
+          </a>
+          <button type="button" className="btn btn-sm btn-ghost" onClick={clearAuthFallback}>
+            Dismiss
+          </button>
+        </div>
+      )}
 
       <nav className="mobile-nav" aria-label="Mobile navigation">
         <NavLink to="/" end className={({ isActive }) => (isActive ? 'active' : '')}>

@@ -1,0 +1,186 @@
+rules_version = '2';
+
+// Assumed Data Model:
+// - Collection study_progress (ID: {ownerId}):
+//   ownerId: string (required, immutable, == ownerId, size <= 128)
+//   completedLessonIds: list (required, size <= 200)
+//   lastStudiedLessonSlug: string (optional, size <= 120)
+//   lastStudiedChapterSlug: string (optional, size <= 120)
+//   lastStudiedCode: string (optional, size <= 16)
+//   lastStudiedTimeSec: number (optional, >= 0 && <= 86400)
+//   streakDays: number (required, >= 0 && <= 3650)
+//   graceDaysLeft: number (required, >= 0 && <= 7)
+//   updatedAt: string (required, size <= 64)
+// - Collection entitlements (ID: {ownerId}_{testPackId}):
+//   ownerId: string (required, immutable, == request.auth.uid, size <= 128)
+//   testPackId: string (required, immutable, size <= 80)
+//   grantedAt: string (required, immutable, size <= 64)
+//   sourceOrderId: string (required, immutable, size <= 64)
+// - Collection attempts (ID: {attemptId}):
+//   ownerId: string (required, immutable, == request.auth.uid, size <= 128)
+//   testPackId: string (required, immutable, size <= 80)
+//   packSlug: string (required, immutable, size <= 80)
+//   packTitle: string (required, immutable, size <= 160)
+//   chapterSlug: string (required, immutable, size <= 120)
+//   submittedAt: string (required, immutable, size <= 64)
+//   score: number (required, >= 0 && <= 100)
+//   total: number (required, >= 1 && <= 100)
+//   answers: list (required, size <= 100)
+//
+// Access Matrix:
+// - study_progress/{ownerId}: get/list/create/update/delete -> owner only (isOwner(ownerId))
+// - entitlements/{entitlementId}: get/list -> owner only (resource.data.ownerId == request.auth.uid);
+//   create -> owner only (request.resource.data.ownerId == request.auth.uid);
+//   update -> denied (entitlements are immutable); delete -> owner only
+// - attempts/{attemptId}: get/list -> owner only (resource.data.ownerId == request.auth.uid);
+//   create -> owner only (request.resource.data.ownerId == request.auth.uid);
+//   update/delete -> denied (submitted test attempts are immutable audit records)
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidStudyProgress(data, userId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'completedLessonIds',
+          'streakDays',
+          'graceDaysLeft',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'completedLessonIds',
+          'lastStudiedLessonSlug',
+          'lastStudiedChapterSlug',
+          'lastStudiedCode',
+          'lastStudiedTimeSec',
+          'streakDays',
+          'graceDaysLeft',
+          'updatedAt'
+        ])
+        && data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId.size() <= 128
+        && data.completedLessonIds is list
+        && data.completedLessonIds.size() <= 200
+        && data.streakDays is number
+        && data.streakDays >= 0
+        && data.streakDays <= 3650
+        && data.graceDaysLeft is number
+        && data.graceDaysLeft >= 0
+        && data.graceDaysLeft <= 7
+        && data.updatedAt is string
+        && data.updatedAt.size() <= 64
+        && (!('lastStudiedLessonSlug' in data) || (data.lastStudiedLessonSlug is string && data.lastStudiedLessonSlug.size() <= 120))
+        && (!('lastStudiedChapterSlug' in data) || (data.lastStudiedChapterSlug is string && data.lastStudiedChapterSlug.size() <= 120))
+        && (!('lastStudiedCode' in data) || (data.lastStudiedCode is string && data.lastStudiedCode.size() <= 16))
+        && (!('lastStudiedTimeSec' in data) || (data.lastStudiedTimeSec is number && data.lastStudiedTimeSec >= 0 && data.lastStudiedTimeSec <= 86400));
+    }
+
+    function isValidEntitlement(data) {
+      return data.keys().hasAll(['ownerId', 'testPackId', 'grantedAt', 'sourceOrderId'])
+        && data.keys().hasOnly(['ownerId', 'testPackId', 'grantedAt', 'sourceOrderId'])
+        && data.ownerId is string
+        && data.ownerId.size() <= 128
+        && data.testPackId is string
+        && data.testPackId.size() >= 1
+        && data.testPackId.size() <= 80
+        && data.grantedAt is string
+        && data.grantedAt.size() <= 64
+        && data.sourceOrderId is string
+        && data.sourceOrderId.size() >= 1
+        && data.sourceOrderId.size() <= 64;
+    }
+
+    function isValidAttemptRecord(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'testPackId',
+          'packSlug',
+          'packTitle',
+          'chapterSlug',
+          'submittedAt',
+          'score',
+          'total',
+          'answers'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'testPackId',
+          'packSlug',
+          'packTitle',
+          'chapterSlug',
+          'submittedAt',
+          'score',
+          'total',
+          'answers'
+        ])
+        && data.ownerId is string
+        && data.ownerId.size() <= 128
+        && data.testPackId is string
+        && data.testPackId.size() >= 1
+        && data.testPackId.size() <= 80
+        && data.packSlug is string
+        && data.packSlug.size() >= 1
+        && data.packSlug.size() <= 80
+        && data.packTitle is string
+        && data.packTitle.size() >= 1
+        && data.packTitle.size() <= 160
+        && data.chapterSlug is string
+        && data.chapterSlug.size() >= 1
+        && data.chapterSlug.size() <= 120
+        && data.submittedAt is string
+        && data.submittedAt.size() <= 64
+        && data.score is number
+        && data.score >= 0
+        && data.score <= 100
+        && data.total is number
+        && data.total >= 1
+        && data.total <= 100
+        && data.score <= data.total
+        && data.answers is list
+        && data.answers.size() <= 100;
+    }
+
+    match /study_progress/{ownerId} {
+      allow get, list, delete: if isOwner(ownerId);
+      allow create: if isOwner(ownerId)
+        && isValidStudyProgress(request.resource.data, ownerId);
+      allow update: if isOwner(ownerId)
+        && isValidStudyProgress(request.resource.data, ownerId)
+        && areImmutableFieldsUnchanged(['ownerId']);
+    }
+
+    match /entitlements/{entitlementId} {
+      allow get, list: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+      allow create: if isAuthenticated()
+        && request.resource.data.ownerId == request.auth.uid
+        && isValidEntitlement(request.resource.data);
+      allow update: if false;
+      allow delete: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+    }
+
+    match /attempts/{attemptId} {
+      allow get, list: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+      allow create: if isAuthenticated()
+        && request.resource.data.ownerId == request.auth.uid
+        && isValidAttemptRecord(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

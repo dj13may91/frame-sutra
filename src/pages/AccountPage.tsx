@@ -13,6 +13,9 @@ import { useStudy, type ColorSchemePref } from '../state/StudyContext';
 
 export function AccountPage() {
   const {
+    user,
+    signIn,
+    signOutUser,
     completedLessonIds,
     lastStudied,
     streakDays,
@@ -46,11 +49,22 @@ export function AccountPage() {
           <div>
             <div className="eyebrow">Account &amp; Study-Pass Ledger</div>
             <h1 className="page-title" style={{ marginTop: 6 }}>
-              Your Study Desk
+              {user?.displayName ? `${user.displayName}'s Study Desk` : 'Your Study Desk'}
             </h1>
-            <p className="small muted" style={{ margin: '6px 0 0' }}>
-              Calm personal telemetry—no public leaderboards, no expiry pressure.
+            <p className="small muted" style={{ margin: '6px 0 12px' }}>
+              {user?.email
+                ? `Signed in as ${user.email} · Progress and Study Passes sync automatically.`
+                : 'Sign in with Google to save your lesson progress, streaks, badges, and Study Passes.'}
             </p>
+            {user ? (
+              <button type="button" className="btn btn-sm" onClick={() => void signOutUser()}>
+                Sign out
+              </button>
+            ) : (
+              <button type="button" className="btn btn-sm btn-primary" onClick={() => void signIn()}>
+                Sign in with Google
+              </button>
+            )}
           </div>
 
           <DeskAvatar

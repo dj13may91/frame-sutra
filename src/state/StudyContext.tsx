@@ -1,5 +1,24 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { onAuthStateChanged, type User } from 'firebase/auth';
+import {
+  collection,
+  deleteDoc,
+  doc,
+  onSnapshot,
+  query,
+  setDoc,
+  where,
+  type Unsubscribe,
+} from 'firebase/firestore';
 import { getLessonsForChapter } from '../data/seed';
+import {
+  OperationType,
+  auth,
+  db,
+  handleFirestoreError,
+  signInWithGoogle,
+  signOutFromApp,
+} from '../lib/firebase';
 import type { AttemptRecord, BadgeId, Entitlement } from '../types/schema';
 
 export interface LastStudied {
@@ -10,36 +29,25 @@ export interface LastStudied {
   updated_at: string;
 }
 
-interface PersistedState {
-  completedLessonIds: string[];
-  lastStudied: LastStudied;
-  streakDays: number;
-  graceDaysLeft: number;
-  entitlements: Entitlement[];
-  attempts: AttemptRecord[];
-}
-
-const STORAGE_KEY = 'framesutra_v1_state';
 const THEME_KEY = 'fs-color-scheme';
 
-const INITIAL_STATE: PersistedState = {
-  completedLessonIds: ['ch01-l01', 'ch01-l02', 'ch01-l03'],
-  lastStudied: {
-    lesson_slug: 'ch01-l04-distance-between-points',
-    chapter_slug: 'orienting-yourself-coordinates',
-    code: 'L04',
-    time_sec: 313,
-    updated_at: '2026-12-25T10:00:00Z',
-  },
-  streakDays: 4,
-  graceDaysLeft: 2,
-  entitlements: [],
-  attempts: [],
+const DEFAULT_LAST_STUDIED: LastStudied = {
+  lesson_slug: 'ch01-l04-distance-between-points',
+  chapter_slug: 'orienting-yourself-coordinates',
+  code: 'L04',
+  time_sec: 313,
+  updated_at: '2026-12-25T10:00:00Z',
 };
 
 export type ColorSchemePref = 'light dark' | 'light' | 'dark';
 
 interface StudyContextValue {
+  user: User | null;
+  authLoading: boolean;
+  authFallbackUrl: string | null;
+  clearAuthFallback: () => void;
+  signIn: () => Promise<User | null>;
+  signOutUser: () => Promise<void>;
   completedLessonIds: string[];
   lastStudied: LastStudied;
   streakDays: number;
@@ -49,13 +57,13 @@ interface StudyContextValue {
   earnedBadges: BadgeId[];
   ch1CompletedCount: number;
   ch1TotalCount: number;
-  toggleLessonComplete: (lessonId: string) => void;
+  toggleLessonComplete: (lessonId: string) => Promise<void>;
   setLastStudied: (entry: Omit<LastStudied, 'updated_at'>) => void;
   isPackUnlocked: (packId: string) => boolean;
-  unlockPack: (packId: string) => void;
-  togglePackDemo: (packId: string) => void;
-  recordAttempt: (attempt: AttemptRecord) => void;
-  resetDemoState: () => void;
+  unlockPack: (packId: string) => Promise<void>;
+  togglePackDemo: (packId: string) => Promise<void>;
+  recordAttempt: (attempt: AttemptRecord) => Promise<void>;
+  resetDemoState: () => Promise<void>;
   colorScheme: ColorSchemePref;
   resolvedTheme: 'light' | 'dark';
   toggleTheme: () => void;
@@ -94,29 +102,124 @@ function applySchemeMeta(pref: ColorSchemePref) {
 }
 
 export function StudyProvider({ children }: { children: React.ReactNode }) {
-  const [state, setState] = useState<PersistedState>(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as Partial<PersistedState>;
-        return { ...INITIAL_STATE, ...parsed };
-      }
-    } catch {
-      // ignore
-    }
-    return INITIAL_STATE;
-  });
+  const [user, setUser] = useState<User | null>(null);
+  const [authLoading, setAuthLoading] = useState(true);
+  const [authFallbackUrl, setAuthFallbackUrl] = useState<string | null>(null);
+
+  const [completedLessonIds, setCompletedLessonIds] = useState<string[]>([]);
+  const [lastStudied, setLastStudiedState] = useState<LastStudied>(DEFAULT_LAST_STUDIED);
+  const [streakDays, setStreakDays] = useState<number>(0);
+  const [graceDaysLeft, setGraceDaysLeft] = useState<number>(2);
+  const [entitlements, setEntitlements] = useState<Entitlement[]>([]);
+  const [attempts, setAttempts] = useState<AttemptRecord[]>([]);
 
   const [colorScheme, setColorScheme] = useState<ColorSchemePref>(readStoredScheme);
   const [systemTheme, setSystemTheme] = useState<'light' | 'dark'>(getSystemTheme);
 
+  // Auth & scoped Firestore listeners (never run unauthenticated Firestore queries)
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch {
-      // ignore
-    }
-  }, [state]);
+    let unsubProgress: Unsubscribe | null = null;
+    let unsubEntitlements: Unsubscribe | null = null;
+    let unsubAttempts: Unsubscribe | null = null;
+
+    const cleanupListeners = () => {
+      unsubProgress?.();
+      unsubEntitlements?.();
+      unsubAttempts?.();
+      unsubProgress = null;
+      unsubEntitlements = null;
+      unsubAttempts = null;
+    };
+
+    const unsubAuth = onAuthStateChanged(auth, (currentUser) => {
+      cleanupListeners();
+      setUser(currentUser);
+      setAuthLoading(false);
+
+      if (!currentUser) {
+        setCompletedLessonIds([]);
+        setLastStudiedState(DEFAULT_LAST_STUDIED);
+        setStreakDays(0);
+        setGraceDaysLeft(2);
+        setEntitlements([]);
+        setAttempts([]);
+        return;
+      }
+
+      const progressPath = `study_progress/${currentUser.uid}`;
+      unsubProgress = onSnapshot(
+        doc(db, 'study_progress', currentUser.uid),
+        (snap) => {
+          if (snap.exists()) {
+            const data = snap.data();
+            setCompletedLessonIds(Array.isArray(data.completedLessonIds) ? data.completedLessonIds : []);
+            setStreakDays(typeof data.streakDays === 'number' ? data.streakDays : 0);
+            setGraceDaysLeft(typeof data.graceDaysLeft === 'number' ? data.graceDaysLeft : 2);
+            if (typeof data.lastStudiedLessonSlug === 'string') {
+              setLastStudiedState({
+                lesson_slug: data.lastStudiedLessonSlug,
+                chapter_slug: data.lastStudiedChapterSlug || 'orienting-yourself-coordinates',
+                code: data.lastStudiedCode || 'L01',
+                time_sec: typeof data.lastStudiedTimeSec === 'number' ? data.lastStudiedTimeSec : 0,
+                updated_at: data.updatedAt || new Date().toISOString(),
+              });
+            }
+          } else {
+            setCompletedLessonIds([]);
+            setStreakDays(0);
+            setGraceDaysLeft(2);
+          }
+        },
+        (err) => handleFirestoreError(err, OperationType.GET, progressPath)
+      );
+
+      unsubEntitlements = onSnapshot(
+        query(collection(db, 'entitlements'), where('ownerId', '==', currentUser.uid)),
+        (snap) => {
+          const items: Entitlement[] = snap.docs.map((d) => {
+            const data = d.data();
+            return {
+              user_id: data.ownerId,
+              test_pack_id: data.testPackId,
+              granted_at: data.grantedAt,
+              source_order_id: data.sourceOrderId,
+            };
+          });
+          setEntitlements(items);
+        },
+        (err) => handleFirestoreError(err, OperationType.LIST, 'entitlements')
+      );
+
+      unsubAttempts = onSnapshot(
+        query(collection(db, 'attempts'), where('ownerId', '==', currentUser.uid)),
+        (snap) => {
+          const items: AttemptRecord[] = snap.docs
+            .map((d) => {
+              const data = d.data();
+              return {
+                id: d.id,
+                test_pack_id: data.testPackId,
+                pack_slug: data.packSlug,
+                pack_title: data.packTitle,
+                chapter_slug: data.chapterSlug,
+                submitted_at: data.submittedAt,
+                score: data.score,
+                total: data.total,
+                answers: Array.isArray(data.answers) ? data.answers : [],
+              };
+            })
+            .sort((a, b) => b.submitted_at.localeCompare(a.submitted_at));
+          setAttempts(items);
+        },
+        (err) => handleFirestoreError(err, OperationType.LIST, 'attempts')
+      );
+    });
+
+    return () => {
+      cleanupListeners();
+      unsubAuth();
+    };
+  }, []);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
@@ -139,7 +242,6 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
   const resolvedTheme: 'light' | 'dark' =
     colorScheme === 'light dark' ? systemTheme : colorScheme;
 
-  // Modern Web Guidance two-state toggle: flips rendered theme, clears override if matching system
   const toggleTheme = () => {
     const target: 'light' | 'dark' = resolvedTheme === 'dark' ? 'light' : 'dark';
     const nextPref: ColorSchemePref = target === systemTheme ? 'light dark' : target;
@@ -152,103 +254,184 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
     applySchemeMeta(pref);
   };
 
-  const toggleLessonComplete = (lessonId: string) => {
-    setState((prev) => {
-      const exists = prev.completedLessonIds.includes(lessonId);
-      const completedLessonIds = exists
-        ? prev.completedLessonIds.filter((id) => id !== lessonId)
-        : [...prev.completedLessonIds, lessonId];
-      const streakDays = exists ? prev.streakDays : Math.max(prev.streakDays, 5);
-      return { ...prev, completedLessonIds, streakDays };
-    });
+  const signIn = async (): Promise<User | null> => {
+    setAuthFallbackUrl(null);
+    const res = await signInWithGoogle();
+    if (res.needsStandaloneUrl) {
+      setAuthFallbackUrl(res.needsStandaloneUrl);
+    }
+    return res.user;
+  };
+
+  const ensureSignedIn = async (): Promise<User | null> => {
+    if (auth.currentUser) return auth.currentUser;
+    return signIn();
+  };
+
+  const signOutUser = async () => {
+    await signOutFromApp();
+  };
+
+  const saveProgressDoc = async (
+    uid: string,
+    nextCompleted: string[],
+    nextLast: LastStudied,
+    nextStreak: number,
+    nextGrace: number
+  ) => {
+    const path = `study_progress/${uid}`;
+    try {
+      await setDoc(doc(db, 'study_progress', uid), {
+        ownerId: uid,
+        completedLessonIds: nextCompleted,
+        lastStudiedLessonSlug: nextLast.lesson_slug,
+        lastStudiedChapterSlug: nextLast.chapter_slug,
+        lastStudiedCode: nextLast.code,
+        lastStudiedTimeSec: nextLast.time_sec,
+        streakDays: nextStreak,
+        graceDaysLeft: nextGrace,
+        updatedAt: new Date().toISOString(),
+      });
+    } catch (err) {
+      handleFirestoreError(err, OperationType.WRITE, path);
+    }
+  };
+
+  const toggleLessonComplete = async (lessonId: string) => {
+    const activeUser = await ensureSignedIn();
+    if (!activeUser) return;
+
+    const exists = completedLessonIds.includes(lessonId);
+    const nextCompleted = exists
+      ? completedLessonIds.filter((id) => id !== lessonId)
+      : [...completedLessonIds, lessonId];
+    const nextStreak = exists ? streakDays : Math.max(streakDays, 1);
+
+    await saveProgressDoc(activeUser.uid, nextCompleted, lastStudied, nextStreak, graceDaysLeft);
   };
 
   const setLastStudied = (entry: Omit<LastStudied, 'updated_at'>) => {
-    setState((prev) => ({
-      ...prev,
-      lastStudied: { ...entry, updated_at: new Date().toISOString() },
-    }));
+    const nextLast: LastStudied = { ...entry, updated_at: new Date().toISOString() };
+    setLastStudiedState(nextLast);
+
+    if (auth.currentUser) {
+      void saveProgressDoc(
+        auth.currentUser.uid,
+        completedLessonIds,
+        nextLast,
+        streakDays,
+        graceDaysLeft
+      );
+    }
   };
 
   const isPackUnlocked = (packId: string) =>
-    state.entitlements.some((e) => e.test_pack_id === packId);
+    entitlements.some((e) => e.test_pack_id === packId);
 
-  const unlockPack = (packId: string) => {
-    setState((prev) => {
-      if (prev.entitlements.some((e) => e.test_pack_id === packId)) return prev;
-      const ent: Entitlement = {
-        user_id: 'demo-student-01',
-        test_pack_id: packId,
-        granted_at: new Date().toISOString(),
-        source_order_id: `FS-PASS-${Math.floor(1000 + Math.random() * 9000)}`,
-      };
-      return { ...prev, entitlements: [ent, ...prev.entitlements] };
-    });
+  const unlockPack = async (packId: string) => {
+    const activeUser = await ensureSignedIn();
+    if (!activeUser) return;
+    if (entitlements.some((e) => e.test_pack_id === packId)) return;
+
+    const entId = `${activeUser.uid}_${packId}`;
+    const path = `entitlements/${entId}`;
+    try {
+      await setDoc(doc(db, 'entitlements', entId), {
+        ownerId: activeUser.uid,
+        testPackId: packId,
+        grantedAt: new Date().toISOString(),
+        sourceOrderId: `FS-PASS-${Math.floor(1000 + Math.random() * 9000)}`,
+      });
+    } catch (err) {
+      handleFirestoreError(err, OperationType.CREATE, path);
+    }
   };
 
-  const togglePackDemo = (packId: string) => {
-    setState((prev) => {
-      const has = prev.entitlements.some((e) => e.test_pack_id === packId);
-      if (has) {
-        return {
-          ...prev,
-          entitlements: prev.entitlements.filter((e) => e.test_pack_id !== packId),
-        };
+  const togglePackDemo = async (packId: string) => {
+    const activeUser = await ensureSignedIn();
+    if (!activeUser) return;
+
+    const entId = `${activeUser.uid}_${packId}`;
+    const path = `entitlements/${entId}`;
+    if (entitlements.some((e) => e.test_pack_id === packId)) {
+      try {
+        await deleteDoc(doc(db, 'entitlements', entId));
+      } catch (err) {
+        handleFirestoreError(err, OperationType.DELETE, path);
       }
-      return {
-        ...prev,
-        entitlements: [
-          {
-            user_id: 'demo-student-01',
-            test_pack_id: packId,
-            granted_at: new Date().toISOString(),
-            source_order_id: 'FS-DEMO-PASS',
-          },
-          ...prev.entitlements,
-        ],
-      };
-    });
+    } else {
+      await unlockPack(packId);
+    }
   };
 
-  const recordAttempt = (attempt: AttemptRecord) => {
-    setState((prev) => ({
-      ...prev,
-      attempts: [attempt, ...prev.attempts],
-      streakDays: Math.max(prev.streakDays, 5),
-    }));
+  const recordAttempt = async (attempt: AttemptRecord) => {
+    const activeUser = await ensureSignedIn();
+    if (!activeUser) return;
+
+    const path = `attempts/${attempt.id}`;
+    try {
+      await setDoc(doc(db, 'attempts', attempt.id), {
+        ownerId: activeUser.uid,
+        testPackId: attempt.test_pack_id,
+        packSlug: attempt.pack_slug,
+        packTitle: attempt.pack_title,
+        chapterSlug: attempt.chapter_slug,
+        submittedAt: attempt.submitted_at,
+        score: attempt.score,
+        total: attempt.total,
+        answers: attempt.answers,
+      });
+      await saveProgressDoc(
+        activeUser.uid,
+        completedLessonIds,
+        lastStudied,
+        Math.max(streakDays, 1),
+        graceDaysLeft
+      );
+    } catch (err) {
+      handleFirestoreError(err, OperationType.CREATE, path);
+    }
   };
 
-  const resetDemoState = () => {
-    setState(INITIAL_STATE);
+  const resetDemoState = async () => {
+    const activeUser = await ensureSignedIn();
+    if (!activeUser) return;
+    await saveProgressDoc(activeUser.uid, [], DEFAULT_LAST_STUDIED, 0, 2);
   };
 
   const ch1Lessons = useMemo(() => getLessonsForChapter('ch-01'), []);
-  const ch1CompletedCount = ch1Lessons.filter((l) =>
-    state.completedLessonIds.includes(l.id)
-  ).length;
+  const ch1CompletedCount = ch1Lessons.filter((l) => completedLessonIds.includes(l.id)).length;
 
   const earnedBadges = useMemo<BadgeId[]>(() => {
-    const done = new Set(state.completedLessonIds);
+    const done = new Set(completedLessonIds);
     const list: BadgeId[] = [];
-    if (['ch01-l01', 'ch01-l02', 'ch01-l03', 'ch01-l04', 'ch01-l05'].every((id) => done.has(id))) {
+    if (
+      ['ch01-l01', 'ch01-l02', 'ch01-l03', 'ch01-l04', 'ch01-l05'].every((id) => done.has(id))
+    ) {
       list.push('spine_complete');
     }
     if (done.has('ch01-l06')) list.push('oneshot_ready');
     if (done.has('ch01-l07')) list.push('exercise_clear');
-    if (state.attempts.length > 0) list.push('paper_finisher');
+    if (attempts.length > 0) list.push('paper_finisher');
     if (ch1Lessons.every((l) => done.has(l.id))) list.push('syllabus_anchor');
     return list;
-  }, [state.completedLessonIds, state.attempts.length, ch1Lessons]);
+  }, [completedLessonIds, attempts.length, ch1Lessons]);
 
   return (
     <StudyContext.Provider
       value={{
-        completedLessonIds: state.completedLessonIds,
-        lastStudied: state.lastStudied,
-        streakDays: state.streakDays,
-        graceDaysLeft: state.graceDaysLeft,
-        entitlements: state.entitlements,
-        attempts: state.attempts,
+        user,
+        authLoading,
+        authFallbackUrl,
+        clearAuthFallback: () => setAuthFallbackUrl(null),
+        signIn,
+        signOutUser,
+        completedLessonIds,
+        lastStudied,
+        streakDays,
+        graceDaysLeft,
+        entitlements,
+        attempts,
         earnedBadges,
         ch1CompletedCount,
         ch1TotalCount: ch1Lessons.length,

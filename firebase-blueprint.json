@@ -1,0 +1,141 @@
+{
+  "entities": {
+    "StudyProgress": {
+      "title": "Study Progress",
+      "description": "Per-student lesson completion list, last-studied timestamp pointer, and forgiving daily streak.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the student",
+          "maxLength": 128
+        },
+        "completedLessonIds": {
+          "type": "array",
+          "description": "Lesson IDs marked complete by the student"
+        },
+        "lastStudiedLessonSlug": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "lastStudiedChapterSlug": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "lastStudiedCode": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "lastStudiedTimeSec": {
+          "type": "number"
+        },
+        "streakDays": {
+          "type": "number"
+        },
+        "graceDaysLeft": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "ownerId",
+        "completedLessonIds",
+        "streakDays",
+        "graceDaysLeft",
+        "updatedAt"
+      ]
+    },
+    "Entitlement": {
+      "title": "Test Pack Entitlement",
+      "description": "Unlocked Chapter Test Pack record for a student.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "testPackId": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "grantedAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "sourceOrderId": {
+          "type": "string",
+          "maxLength": 64
+        }
+      },
+      "required": ["ownerId", "testPackId", "grantedAt", "sourceOrderId"]
+    },
+    "AttemptRecord": {
+      "title": "Test Attempt Record",
+      "description": "Submitted auto-scored chapter test attempt and answer breakdown.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "testPackId": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "packSlug": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "packTitle": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "chapterSlug": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "submittedAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "score": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "answers": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "ownerId",
+        "testPackId",
+        "packSlug",
+        "packTitle",
+        "chapterSlug",
+        "submittedAt",
+        "score",
+        "total",
+        "answers"
+      ]
+    }
+  },
+  "firestore": {
+    "/study_progress/{ownerId}": {
+      "schema": "StudyProgress",
+      "description": "Student's lesson progress, last-studied pointer, and forgiving streak"
+    },
+    "/entitlements/{entitlementId}": {
+      "schema": "Entitlement",
+      "description": "Student's unlocked test packs"
+    },
+    "/attempts/{attemptId}": {
+      "schema": "AttemptRecord",
+      "description": "Student's auto-scored test attempt history"
+    }
+  }
+}
