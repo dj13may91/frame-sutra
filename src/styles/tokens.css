@@ -1,0 +1,88 @@
+/* ==========================================================================
+   Frame Sutra — Design Tokens
+   Dual Theme: "Chalk-Paper & Transit Glass" (Light) / "Blueprint Slate" (Dark)
+   Single file to swap or evolve the entire visual system.
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* Surfaces */
+  --bg-canvas: light-dark(#f7f6f2, #0e141b);
+  --bg-paper: light-dark(#faf9f6, #131b24);
+  --bg-card: light-dark(#ffffff, #16202b);
+  --bg-glass: light-dark(rgba(255, 255, 255, 0.78), rgba(22, 32, 43, 0.78));
+  --bg-subtle: light-dark(#efede6, #1c2836);
+  --bg-inset: light-dark(#f2f0e9, #0b1016);
+
+  /* Ink */
+  --ink-primary: light-dark(#181822, #e4e8ee);
+  --ink-secondary: light-dark(#4b5563, #9aa6b8);
+  --ink-muted: light-dark(#6b7280, #8a99ae);
+  --ink-inverse: light-dark(#ffffff, #0e141b);
+
+  /* Hairlines & Coordinate Rules */
+  --border-hairline: light-dark(#e5e3dc, rgba(226, 232, 240, 0.11));
+  --border-strong: light-dark(#cfcbb9, rgba(226, 232, 240, 0.22));
+  --rule-tick: light-dark(rgba(24, 24, 34, 0.14), rgba(228, 232, 238, 0.16));
+
+  /* Accents */
+  --accent-primary: light-dark(#506ce2, #536ee3);
+  --accent-primary-soft: light-dark(rgba(80, 108, 226, 0.1), rgba(120, 146, 245, 0.16));
+  --accent-primary-ink: light-dark(#3b54c4, #a9bcff);
+
+  /* Transit Track / Completion */
+  --track-emerald: light-dark(#178757, #4ade9f);
+  --track-emerald-soft: light-dark(rgba(23, 135, 87, 0.11), rgba(74, 222, 159, 0.14));
+
+  /* Express Route (L06) & Paywall Specimen */
+  --express-amber: light-dark(#c95e20, #f39b62);
+  --express-amber-soft: light-dark(rgba(201, 94, 32, 0.11), rgba(243, 155, 98, 0.15));
+
+  /* Feedback */
+  --danger: light-dark(#c53030, #f87171);
+  --danger-soft: light-dark(rgba(197, 48, 48, 0.1), rgba(248, 113, 113, 0.14));
+
+  /* Per-lesson Faculty color rhythm (L01-L08) */
+  --station-1: light-dark(#506ce2, #7892f5);
+  --station-2: light-dark(#2b7a78, #5eead4);
+  --station-3: light-dark(#6d597a, #c4b5fd);
+  --station-4: light-dark(#35605a, #6ee7b7);
+  --station-5: light-dark(#4a5d82, #93c5fd);
+  --station-6: light-dark(#c95e20, #f39b62);
+  --station-7: light-dark(#178757, #4ade9f);
+  --station-8: light-dark(#4b5563, #cbd5e1);
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Geometry */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-card: light-dark(
+    0 1px 2px rgba(24, 24, 34, 0.04), 0 6px 20px -12px rgba(24, 24, 34, 0.08),
+    0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 28px -14px rgba(0, 0, 0, 0.5)
+  );
+  --shadow-modal: light-dark(
+    0 24px 60px -16px rgba(24, 24, 34, 0.24),
+    0 24px 60px -16px rgba(0, 0, 0, 0.72)
+  );
+
+  /* Layout */
+  --max-width: 1140px;
+  --header-height: 64px;
+}
