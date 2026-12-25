@@ -1,5 +1,7 @@
-import { BookOpen, Compass, Flame, Layers, Moon, Search, Sun, User } from 'lucide-react';
-import { Link, NavLink } from 'react-router-dom';
+import { ArrowRight, BookOpen, ChevronDown, Compass, Flame, Layers, Moon, Search, Sun, User } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { CHAPTERS } from '../data/seed';
 import { useStudy } from '../state/StudyContext';
 
 interface HeaderProps {
@@ -19,13 +21,48 @@ export function Header({ onOpenJump }: HeaderProps) {
     toggleTheme,
   } = useStudy();
 
+  const { pathname } = useLocation();
+  const [openForPath, setOpenForPath] = useState<string | null>(null);
+  const chaptersOpen = openForPath === pathname;
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  const isChapterRoute = pathname.startsWith('/chapter/') || pathname.startsWith('/watch/');
+
+  // Close dropdown on outside click or Escape
+  useEffect(() => {
+    if (!chaptersOpen) return;
+
+    const handlePointerDown = (e: PointerEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setOpenForPath(null);
+      }
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpenForPath(null);
+      }
+    };
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [chaptersOpen]);
+
   return (
     <>
       <header className="site-header">
         <div className="container header-inner">
           <div style={{ display: 'flex', alignItems: 'center', gap: 22 }}>
             <Link to="/" className="brand-link" aria-label="Frame Sutra Home">
-              <span className="brand-mark">FS</span>
+              <img
+                src="/brand/frame-sutra-icon.jpg"
+                alt="Frame Sutra logo"
+                className="brand-logo-img"
+              />
               <span>Frame Sutra</span>
             </Link>
 
@@ -33,12 +70,73 @@ export function Header({ onOpenJump }: HeaderProps) {
               <NavLink to="/classes" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
                 Classes
               </NavLink>
-              <NavLink
-                to="/chapter/orienting-yourself-coordinates"
-                className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-              >
-                Chapter 1
-              </NavLink>
+
+              <div className="nav-dropdown" ref={dropdownRef}>
+                <button
+                  type="button"
+                  className={`nav-link nav-dropdown-trigger ${isChapterRoute || chaptersOpen ? 'active' : ''}`}
+                  aria-expanded={chaptersOpen}
+                  aria-controls="chapters-dropdown-menu"
+                  onClick={() => setOpenForPath((prev) => (prev === pathname ? null : pathname))}
+                >
+                  <span>Chapters</span>
+                  <ChevronDown
+                    size={14}
+                    aria-hidden="true"
+                    style={{
+                      transition: 'transform 160ms ease',
+                      transform: chaptersOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                    }}
+                  />
+                </button>
+
+                {chaptersOpen && (
+                  <div
+                    id="chapters-dropdown-menu"
+                    className="nav-dropdown-panel surface-card"
+                  >
+                    <div className="nav-dropdown-header">
+                      <span className="eyebrow">Class 9 Maths · NCERT Index</span>
+                    </div>
+                    <div className="nav-dropdown-list">
+                      {CHAPTERS.map((ch) => {
+                        const code = `CH0${ch.number}`;
+                        const activeChapter = pathname === `/chapter/${ch.slug}`;
+                        return (
+                          <Link
+                            key={ch.id}
+                            to={`/chapter/${ch.slug}`}
+                            aria-current={activeChapter ? 'page' : undefined}
+                            onClick={() => setOpenForPath(null)}
+                            className={`nav-dropdown-item ${activeChapter ? 'active' : ''}`}
+                          >
+                            <span className="mono pill pill-accent nav-dropdown-code">{code}</span>
+                            <span className="nav-dropdown-title">{ch.title}</span>
+                            <span
+                              className={`pill mono nav-dropdown-status ${
+                                ch.is_published ? 'pill-emerald' : ''
+                              }`}
+                            >
+                              {ch.is_published ? 'LIVE' : 'SOON'}
+                            </span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                    <div className="nav-dropdown-footer">
+                      <Link
+                        to="/classes"
+                        onClick={() => setOpenForPath(null)}
+                        className="nav-dropdown-all"
+                      >
+                        <span>All classes &amp; subjects</span>
+                        <ArrowRight size={13} aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </div>
+                )}
+              </div>
+
               <NavLink to="/tests" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
                 Tests
               </NavLink>

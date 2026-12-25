@@ -122,7 +122,7 @@ export function LessonPlayerPage() {
               {lesson.youtube_video_id ? (
                 <iframe
                   key={`${lesson.youtube_video_id}-${seekSec}`}
-                  src={`https://www.youtube-nocookie.com/embed/${lesson.youtube_video_id}?start=${seekSec}&rel=0&modestbranding=1`}
+                  src={`https://www.youtube.com/embed/${lesson.youtube_video_id}?start=${seekSec}&rel=0&modestbranding=1`}
                   title={`${lesson.code} — ${lesson.title}`}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
@@ -146,7 +146,7 @@ export function LessonPlayerPage() {
               )}
             </div>
 
-            {/* Lesson Title & Mark Complete */}
+            {/* Lesson Title & Actions */}
             <div
               style={{
                 marginTop: 18,
@@ -175,14 +175,28 @@ export function LessonPlayerPage() {
                 </p>
               </div>
 
-              <button
-                type="button"
-                className={`btn ${isDone ? 'btn-emerald' : ''}`}
-                onClick={() => toggleLessonComplete(lesson.id)}
-              >
-                <CheckCircle2 size={16} />
-                <span>{isDone ? 'Station Completed' : 'Mark Complete'}</span>
-              </button>
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
+                {lesson.youtube_video_id && (
+                  <a
+                    href={`https://www.youtube.com/watch?v=${lesson.youtube_video_id}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn"
+                  >
+                    <span>Ask a doubt / Watch on YouTube</span>
+                    <ArrowUpRight size={15} />
+                  </a>
+                )}
+
+                <button
+                  type="button"
+                  className={`btn ${isDone ? 'btn-emerald' : ''}`}
+                  onClick={() => toggleLessonComplete(lesson.id)}
+                >
+                  <CheckCircle2 size={16} />
+                  <span>{isDone ? 'Station Completed' : 'Mark Complete'}</span>
+                </button>
+              </div>
             </div>
 
             {/* Tabs: Timestamps | Notes & PDFs | Verification */}

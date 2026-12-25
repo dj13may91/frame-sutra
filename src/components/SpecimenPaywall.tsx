@@ -231,7 +231,7 @@ export function SpecimenPaywall({ pack }: SpecimenPaywallProps) {
               background: 'var(--bg-paper)',
             }}
           >
-            <DeskAvatar role="bursar" size={40} showLabel note="Calm receipt · No auto-renewal" />
+            <DeskAvatar role="bursar" variant="bust" size={42} showLabel note="Calm receipt · No auto-renewal" />
             {unlocked ? (
               <Link to={`/tests/${pack.slug}/attempt`} className="btn btn-emerald">
                 <Play size={14} />
@@ -280,7 +280,7 @@ export function SpecimenPaywall({ pack }: SpecimenPaywallProps) {
           </div>
 
           <div style={{ marginTop: 20, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-            <DeskAvatar role="bursar" size={38} showLabel note="Simulated receipt issued immediately" />
+            <DeskAvatar role="bursar" variant="bust" size={40} showLabel note="Simulated receipt issued immediately" />
             <div style={{ display: 'flex', gap: 8 }}>
               <button type="button" className="btn" onClick={() => setModalOpen(false)}>
                 Cancel

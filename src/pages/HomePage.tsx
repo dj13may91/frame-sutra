@@ -16,22 +16,14 @@ export function HomePage() {
     <main className="page">
       <div className="container">
         {/* Editorial Hero Band */}
-        <section
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'minmax(0, 1.3fr) minmax(0, 0.7fr)',
-            gap: 28,
-            alignItems: 'end',
-            marginBottom: 28,
-          }}
-        >
+        <section className="hero-grid">
           <div>
             <div className="eyebrow">
               <span>Frame Sutra · @motionpadhai</span>
               <span>·</span>
               <span>CBSE Class 9–10</span>
             </div>
-            <h1 className="page-title">
+            <h1 className="hero-display">
               A calm study desk for NCERT Maths &amp; Science.
             </h1>
             <p className="muted" style={{ margin: '12px 0 0', maxWidth: 580, fontSize: '1.02rem' }}>
@@ -52,19 +44,10 @@ export function HomePage() {
             </div>
           </div>
 
-          <div
-            className="surface-paper"
-            style={{
-              padding: 16,
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 12,
-            }}
-          >
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             <DeskAvatar
               role="faculty"
-              size={44}
-              showLabel
+              variant="vignette"
               note="Avatar-taught visuals · Human-verified solutions"
             />
             <div
@@ -72,8 +55,7 @@ export function HomePage() {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                paddingTop: 10,
-                borderTop: '1px solid var(--border-hairline)',
+                padding: '0 4px',
                 fontSize: '0.8rem',
               }}
             >

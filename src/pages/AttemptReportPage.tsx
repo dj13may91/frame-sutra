@@ -56,33 +56,32 @@ export function AttemptReportPage() {
             justifyContent: 'space-between',
             alignItems: 'center',
             flexWrap: 'wrap',
-            gap: 20,
+            gap: 24,
           }}
         >
-          <div>
+          <div style={{ flex: '1 1 300px' }}>
             <div className="eyebrow">Examiner Report · Deterministic Key</div>
-            <h1 style={{ margin: '6px 0 4px', fontSize: '1.5rem' }}>{attempt.pack_title}</h1>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginTop: 10 }}>
+            <h1 className="page-title" style={{ margin: '6px 0 4px', fontSize: '1.65rem' }}>{attempt.pack_title}</h1>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginTop: 12, flexWrap: 'wrap' }}>
               <span className="mono" style={{ fontSize: '2rem', fontWeight: 700, color: 'var(--track-emerald)' }}>
                 {attempt.score}/{attempt.total}
               </span>
               <span className="pill pill-emerald mono" style={{ fontSize: '0.82rem' }}>
                 {pct}% ACCURACY
               </span>
+              <Link to={`/tests/${pack.slug}/attempt`} className="btn btn-sm">
+                <RotateCcw size={13} />
+                <span>Retake Test</span>
+              </Link>
             </div>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 12 }}>
+          <div style={{ width: 'min(260px, 100%)', flexShrink: 0 }}>
             <DeskAvatar
               role="examiner"
-              size={44}
-              showLabel
+              variant="vignette"
               note={`Checked · ${new Date(attempt.submitted_at).toLocaleDateString()}`}
             />
-            <Link to={`/tests/${pack.slug}/attempt`} className="btn btn-sm">
-              <RotateCcw size={13} />
-              <span>Retake Test</span>
-            </Link>
           </div>
         </section>
 

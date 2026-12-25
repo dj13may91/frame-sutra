@@ -15,28 +15,33 @@
   }
 
   /* Surfaces */
-  --bg-canvas: light-dark(#f7f6f2, #0e141b);
-  --bg-paper: light-dark(#faf9f6, #131b24);
-  --bg-card: light-dark(#ffffff, #16202b);
-  --bg-glass: light-dark(rgba(255, 255, 255, 0.78), rgba(22, 32, 43, 0.78));
-  --bg-subtle: light-dark(#efede6, #1c2836);
-  --bg-inset: light-dark(#f2f0e9, #0b1016);
+  --bg-canvas: light-dark(#f7f5f0, #0d131a);
+  --bg-paper: light-dark(#faf8f3, #121b24);
+  --bg-card: light-dark(#ffffff, #16212d);
+  --bg-glass: light-dark(rgba(252, 250, 246, 0.82), rgba(18, 27, 36, 0.84));
+  --bg-subtle: light-dark(#eeebe2, #1c2836);
+  --bg-inset: light-dark(#f1eee6, #0a1016);
+  --bg-skylight: light-dark(
+    radial-gradient(ellipse 88% 46% at 50% -6%, rgba(232, 224, 203, 0.72), transparent 72%),
+    radial-gradient(ellipse 88% 46% at 50% -6%, rgba(32, 54, 79, 0.42), transparent 72%)
+  );
+  --surface-highlight: light-dark(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.04));
 
   /* Ink */
-  --ink-primary: light-dark(#181822, #e4e8ee);
-  --ink-secondary: light-dark(#4b5563, #9aa6b8);
-  --ink-muted: light-dark(#6b7280, #8a99ae);
-  --ink-inverse: light-dark(#ffffff, #0e141b);
+  --ink-primary: light-dark(#181822, #e6ebf1);
+  --ink-secondary: light-dark(#4b5563, #9ca8ba);
+  --ink-muted: light-dark(#6b7280, #8897ac);
+  --ink-inverse: light-dark(#ffffff, #0d131a);
 
   /* Hairlines & Coordinate Rules */
-  --border-hairline: light-dark(#e5e3dc, rgba(226, 232, 240, 0.11));
-  --border-strong: light-dark(#cfcbb9, rgba(226, 232, 240, 0.22));
-  --rule-tick: light-dark(rgba(24, 24, 34, 0.14), rgba(228, 232, 238, 0.16));
+  --border-hairline: light-dark(#e3dfd5, rgba(226, 232, 240, 0.11));
+  --border-strong: light-dark(#cbc5b4, rgba(226, 232, 240, 0.22));
+  --rule-tick: light-dark(rgba(24, 24, 34, 0.16), rgba(228, 232, 238, 0.18));
 
   /* Accents */
-  --accent-primary: light-dark(#506ce2, #536ee3);
-  --accent-primary-soft: light-dark(rgba(80, 108, 226, 0.1), rgba(120, 146, 245, 0.16));
-  --accent-primary-ink: light-dark(#3b54c4, #a9bcff);
+  --accent-primary: light-dark(#4662db, #5d79ec);
+  --accent-primary-soft: light-dark(rgba(70, 98, 219, 0.1), rgba(120, 146, 245, 0.16));
+  --accent-primary-ink: light-dark(#354db8, #adc0ff);
 
   /* Transit Track / Completion */
   --track-emerald: light-dark(#178757, #4ade9f);
@@ -74,8 +79,12 @@
 
   /* Elevation */
   --shadow-card: light-dark(
-    0 1px 2px rgba(24, 24, 34, 0.04), 0 6px 20px -12px rgba(24, 24, 34, 0.08),
-    0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 28px -14px rgba(0, 0, 0, 0.5)
+    0 1px 2px rgba(24, 24, 34, 0.05), 0 8px 22px -14px rgba(24, 24, 34, 0.1),
+    0 1px 3px rgba(0, 0, 0, 0.36), 0 14px 30px -16px rgba(0, 0, 0, 0.56)
+  );
+  --shadow-card-hover: light-dark(
+    0 4px 10px rgba(24, 24, 34, 0.07), 0 14px 30px -16px rgba(24, 24, 34, 0.15),
+    0 4px 12px rgba(0, 0, 0, 0.42), 0 18px 36px -16px rgba(0, 0, 0, 0.65)
   );
   --shadow-modal: light-dark(
     0 24px 60px -16px rgba(24, 24, 34, 0.24),

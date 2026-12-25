@@ -42,16 +42,16 @@ export function AccountPage() {
             justifyContent: 'space-between',
             alignItems: 'center',
             flexWrap: 'wrap',
-            gap: 20,
+            gap: 24,
             marginBottom: 24,
           }}
         >
-          <div>
+          <div style={{ flex: '1 1 320px' }}>
             <div className="eyebrow">Account &amp; Study-Pass Ledger</div>
             <h1 className="page-title" style={{ marginTop: 6 }}>
               {user?.displayName ? `${user.displayName}'s Study Desk` : 'Your Study Desk'}
             </h1>
-            <p className="small muted" style={{ margin: '6px 0 12px' }}>
+            <p className="small muted" style={{ margin: '6px 0 12px', maxWidth: 520 }}>
               {user?.email
                 ? `Signed in as ${user.email} · Progress and Study Passes sync automatically.`
                 : 'Sign in with Google to save your lesson progress, streaks, badges, and Study Passes.'}
@@ -67,12 +67,13 @@ export function AccountPage() {
             )}
           </div>
 
-          <DeskAvatar
-            role="librarian"
-            size={48}
-            showLabel
-            note="Manages unlocked packs, PDFs & bookmarks"
-          />
+          <div style={{ width: 'min(260px, 100%)', flexShrink: 0 }}>
+            <DeskAvatar
+              role="librarian"
+              variant="vignette"
+              note="Manages unlocked packs, PDFs & bookmarks"
+            />
+          </div>
         </section>
 
         {/* Progress & Forgiving Streak Row */}
@@ -153,7 +154,7 @@ export function AccountPage() {
                 Milestone Stamp Shelf
               </h2>
             </div>
-            <DeskAvatar role="quartermaster" size={40} showLabel note="Stamps utility milestones" />
+            <DeskAvatar role="quartermaster" variant="bust" size={46} showLabel note="Stamps utility milestones" />
           </div>
 
           <div className="grid-3">

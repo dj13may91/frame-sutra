@@ -118,15 +118,17 @@ export function TestRunnerPage() {
         {/* Briefing Stage — Proctor appears briefly here */}
         {phase === 'briefing' && (
           <div className="surface-card" style={{ padding: 28 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 16 }}>
-              <div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 20 }}>
+              <div style={{ flex: '1 1 280px' }}>
                 <div className="eyebrow">Test Desk · Instrument Mode</div>
-                <h1 style={{ margin: '6px 0 6px', fontSize: '1.5rem' }}>{pack.title}</h1>
+                <h1 className="page-title" style={{ margin: '6px 0 6px', fontSize: '1.65rem' }}>{pack.title}</h1>
                 <p className="small muted" style={{ margin: 0 }}>
                   Deterministic auto-scoring. No distractions once you begin.
                 </p>
               </div>
-              <DeskAvatar role="proctor" size={46} showLabel note="Quiet desk · Keyboard shortcuts enabled" />
+              <div style={{ width: 'min(250px, 100%)', flexShrink: 0 }}>
+                <DeskAvatar role="proctor" variant="vignette" note="Quiet desk · Keyboard shortcuts enabled" />
+              </div>
             </div>
 
             <div className="coord-rule" />

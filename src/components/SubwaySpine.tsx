@@ -75,7 +75,7 @@ export function SubwaySpine({ lessons, lens, compact = false }: SubwaySpineProps
               onClick={(e) => {
                 if (isUpcoming) e.preventDefault();
               }}
-              className={`spine-station ${active ? '' : 'dimmed'}`}
+              className={`spine-station ${active ? '' : 'dimmed'} ${isCurrent ? 'active-station' : ''}`.trim()}
               style={{
                 ['--station-color' as string]: lesson.station_color_var,
                 cursor: isUpcoming ? 'default' : 'pointer',
@@ -83,7 +83,7 @@ export function SubwaySpine({ lessons, lens, compact = false }: SubwaySpineProps
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <span
-                  className={`station-node ${done ? 'completed' : ''} ${isTerminal ? 'terminal' : ''}`}
+                  className={`station-node ${done ? 'completed' : ''} ${isTerminal ? 'terminal' : ''} ${isCurrent ? 'active-ring' : ''}`.trim()}
                 >
                   {done ? <Check size={14} strokeWidth={2.8} /> : isTerminal ? <FileText size={14} /> : lesson.code}
                 </span>
