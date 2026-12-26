@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { FoldedMindMap } from '../components/FoldedMindMap';
 import { PdfViewerDialog, getDriveDownloadUrl } from '../components/PdfViewerDialog';
+import { PracticeDesk } from '../components/PracticeDesk';
 import { SpecimenPaywall } from '../components/SpecimenPaywall';
 import { SubwaySpine, type PacingLens } from '../components/SubwaySpine';
 import { VerificationDrawer } from '../components/VerificationDrawer';
@@ -212,6 +213,8 @@ export function ChapterHubPage() {
           </div>
         </section>
 
+        {pack && <PracticeDesk pack={pack} />}
+
         {/* Chapter Path */}
         {lessons.length > 0 ? (
           <SubwaySpine lessons={lessons} lens={lens} />
@@ -247,17 +250,7 @@ export function ChapterHubPage() {
                 Free notes &amp; worksheets
               </h2>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-              <span className="small muted">Preview in-page or download directly · No login required</span>
-              <button
-                type="button"
-                className="btn btn-sm no-print"
-                onClick={() => window.print()}
-              >
-                <Printer size={14} aria-hidden="true" />
-                <span>Print chapter kit</span>
-              </button>
-            </div>
+            <span className="small muted">Preview in-page or download directly · No login required</span>
           </div>
 
           {freeResources.length > 0 ? (

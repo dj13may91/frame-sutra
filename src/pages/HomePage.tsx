@@ -2,9 +2,7 @@ import {
   ArrowRight,
   Bell,
   BellRing,
-  BookOpen,
   Calendar,
-  CheckCircle2,
   FileText,
   Flame,
   FlaskConical,
@@ -16,12 +14,14 @@ import {
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MathText } from '../components/MathText';
+import { PdfViewerDialog } from '../components/PdfViewerDialog';
 import { DeskAvatar } from '../components/avatars/AvatarRegistry';
 import { SubwaySpine, type PacingLens } from '../components/SubwaySpine';
 import {
   CHAPTERS,
   COURSES,
   LESSONS,
+  RESOURCES,
   TEST_PACKS,
   formatDuration,
   getLessonBySlug,
@@ -36,6 +36,10 @@ import {
 } from '../utils/learning';
 
 const FAQ_ITEMS = [
+  {
+    q: 'Can Frame Sutra replace monthly tuition?',
+    a: 'Not on its own for every student. It has videos and chapter tests for live chapters, with notes and worksheets for some, but there is no live teacher for doubts. Use it for self-study or alongside tuition.',
+  },
   {
     q: 'Are all lesson videos and notes really free?',
     a: 'Yes. Every concept video, one-shot revision, NCERT practice video, and chapter Mind Map / Worksheet PDF is free with no sign-up wall. Optional auto-scored chapter test packs cost ₹79 one-time.',
@@ -78,6 +82,9 @@ export function HomePage() {
   );
   const [browseGrade, setBrowseGrade] = useState<9 | 10>(studyPlan?.classGrade ?? 9);
 
+  const [audience, setAudience] = useState<'student' | 'parent'>('student');
+  const [sampleOpen, setSampleOpen] = useState(false);
+
   // Live 10-second inline demo question state (for new/logged-out visitors)
   const demoQuestion = TEST_PACKS[0].specimen_question;
   const [demoSelected, setDemoSelected] = useState<number | null>(null);
@@ -102,6 +109,12 @@ export function HomePage() {
   const featuredLessons = featuredChapter ? getLessonsForChapter(featuredChapter.id) : [];
   const firstLiveLesson = featuredLessons.find((l) => Boolean(l.youtube_video_id)) ?? null;
   const liveVideoCount = LESSONS.filter((l) => Boolean(l.youtube_video_id)).length;
+
+  const sampleWorksheet = featuredChapter
+    ? RESOURCES.find(
+        (r) => r.chapter_id === featuredChapter.id && r.type === 'worksheet' && r.access_tier === 'free'
+      ) ?? null
+    : null;
 
   // Strictly show ONLY the selected class's subjects (never a cluttered multi-class wall)
   const visibleCourses = COURSES.filter((c) => c.class_grade === activeGrade);
@@ -691,23 +704,37 @@ export function HomePage() {
         {/* 1. Outcome-First Hero */}
         <section className="hero-grid">
           <div>
+            <div style={{ marginBottom: 14 }}>
+              <div className="segmented" role="group" aria-label="I am a">
+                {(['student', 'parent'] as const).map((who) => (
+                  <button key={who} type="button" aria-pressed={audience === who} onClick={() => setAudience(who)}>
+                    {who === 'student' ? 'Student' : 'Parent'}
+                  </button>
+                ))}
+              </div>
+            </div>
             <div className="eyebrow">
-              <span>CBSE Class 9–10</span>
+              <span>
+                CBSE Class {activeGrade} {activeSubject}
+              </span>
               <span>·</span>
-              <span>Videos in {studyPlan?.language ?? 'Hinglish'}</span>
+              <span>Videos in Hinglish</span>
             </div>
             <h1 className="hero-display">
-              Class {activeGrade} {activeSubject}, chapter by chapter.
+              {audience === 'student'
+                ? 'Understand the chapter. Fix the exact mistake.'
+                : 'See what your child needs to revise.'}
             </h1>
             <p className="muted" style={{ margin: '12px 0 0', maxWidth: 560, fontSize: '1.05rem' }}>
-              Free animated videos, printable notes, and chapter tests that show you the exact second to rewatch when
-              you get a question wrong.
+              {audience === 'student'
+                ? 'Learn in clear Hinglish, practise step by step, and find where you got stuck.'
+                : 'Free lessons and worksheets, with chapter tests that link each wrong answer to the moment in the video that explains it.'}
             </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 22 }}>
+            <div className="hero-actions">
               {firstLiveLesson ? (
                 <Link to={`/watch/${firstLiveLesson.slug}`} className="btn btn-primary">
-                  <Play size={15} aria-hidden="true" />
-                  <span>Start Chapter 1 free</span>
+                  <span>Try free chapter</span>
+                  <ArrowRight size={15} aria-hidden="true" />
                 </Link>
               ) : (
                 <Link to="/classes" className="btn btn-primary">
@@ -715,10 +742,17 @@ export function HomePage() {
                   <ArrowRight size={15} aria-hidden="true" />
                 </Link>
               )}
-              <a href="#try-it-now" className="btn">
-                <span>Try a sample question</span>
-                <ArrowRight size={15} aria-hidden="true" />
-              </a>
+              {sampleWorksheet && (
+                <button type="button" className="btn" onClick={() => setSampleOpen(true)}>
+                  <FileText size={15} aria-hidden="true" />
+                  <span>See sample worksheet</span>
+                </button>
+              )}
+              {audience === 'parent' && (
+                <a href="#for-parents" className="btn">
+                  <span>Pricing for parents</span>
+                </a>
+              )}
               <button type="button" className="btn btn-ghost" onClick={() => setOnboardingOpen(true)}>
                 <SlidersHorizontal size={14} aria-hidden="true" />
                 <span>{studyPlan ? `Class ${studyPlan.classGrade} (Change)` : 'Pick your class'}</span>
@@ -726,7 +760,7 @@ export function HomePage() {
             </div>
             <p className="small muted" style={{ margin: '14px 0 0' }}>
               {liveVideoCount} free videos live on <strong>@motionpadhai</strong> · Matched to NCERT 2025–26{' '}
-              <em>Ganita Manjari</em> · No sign-up wall
+              <em>Ganita Manjari</em> · No sign-up needed
             </p>
           </div>
 
@@ -825,6 +859,22 @@ export function HomePage() {
           </div>
         </section>
 
+        <ol className="study-loop" aria-label="How Frame Sutra works">
+          {[
+            ['01', 'Watch in Hinglish', 'Short concept walkthroughs tied to NCERT sections.'],
+            ['02', 'Practise on paper or app', 'Use a worksheet where one is available, or take the chapter test in the app.'],
+            ['03', 'Fix the exact second', 'A wrong test answer links to the moment that explains it.'],
+          ].map(([num, title, text]) => (
+            <li key={num}>
+              <span className="study-loop-num" aria-hidden="true">{num}</span>
+              <div>
+                <h2>{title}</h2>
+                <p className="small muted">{text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+
         <div className="coord-rule" />
 
         {/* 2. Try It Now — 10-Second Interactive Demo */}
@@ -873,8 +923,8 @@ export function HomePage() {
                       borderColor = 'var(--danger)';
                       bg = 'var(--danger-soft)';
                     } else if (chosen) {
-                      borderColor = 'var(--accent-primary)';
-                      bg = 'var(--accent-primary-soft)';
+                      borderColor = 'var(--ink-primary)';
+                      bg = 'var(--bg-subtle)';
                     }
 
                     return (
@@ -1066,47 +1116,6 @@ export function HomePage() {
 
         <div className="coord-rule" />
 
-        {/* 4. How It Works */}
-        <section>
-          <div className="eyebrow" style={{ marginBottom: 12 }}>How Frame Sutra works</div>
-          <div className="grid-3">
-            <div className="surface-paper" style={{ padding: 20 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
-                <span className="pill pill-accent mono">01</span>
-                <BookOpen size={16} color="var(--accent-primary)" aria-hidden="true" />
-              </div>
-              <h3 style={{ margin: 0, fontSize: '1rem' }}>Watch free lessons</h3>
-              <p className="small muted" style={{ margin: '6px 0 0' }}>
-                Concept videos, one-shot revision, and NCERT practice sessions in Hinglish with exact timestamps.
-              </p>
-            </div>
-
-            <div className="surface-paper" style={{ padding: 20 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
-                <span className="pill pill-emerald mono">02</span>
-                <FileText size={16} color="var(--track-emerald)" aria-hidden="true" />
-              </div>
-              <h3 style={{ margin: 0, fontSize: '1rem' }}>Download free notes</h3>
-              <p className="small muted" style={{ margin: '6px 0 0' }}>
-                Printable Mind Maps, Worksheets, and Chapter Test PDFs open right in the browser—no sign-up wall.
-              </p>
-            </div>
-
-            <div className="surface-paper" style={{ padding: 20 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
-                <span className="pill pill-amber mono">03</span>
-                <CheckCircle2 size={16} color="var(--express-amber)" aria-hidden="true" />
-              </div>
-              <h3 style={{ margin: 0, fontSize: '1rem' }}>Fix weak spots fast</h3>
-              <p className="small muted" style={{ margin: '6px 0 0' }}>
-                Optional ₹79 chapter test packs auto-score your answers and link every mistake straight to the video.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <div className="coord-rule" />
-
         {/* 5. Why Frame Sutra Is Different (Verifiable Proof Rows) */}
         <section aria-label="Why Frame Sutra is different">
           <div className="eyebrow">Why Frame Sutra is different</div>
@@ -1152,7 +1161,7 @@ export function HomePage() {
         <div className="coord-rule" />
 
         {/* 6. For Parents — Transparent Pricing, Weekly Report Preview & Trust */}
-        <section aria-label="For parents">
+        <section id="for-parents" aria-label="For parents">
           <div className="surface-card paper-notebook parent-band">
             <div style={{ marginBottom: 18 }}>
               <div className="eyebrow">
@@ -1272,6 +1281,8 @@ export function HomePage() {
             ))}
           </div>
         </section>
+
+        <PdfViewerDialog resource={sampleOpen ? sampleWorksheet : null} onClose={() => setSampleOpen(false)} />
       </div>
     </main>
   );

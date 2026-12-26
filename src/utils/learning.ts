@@ -10,6 +10,7 @@ import type {
   AttemptRecord,
   ChapterProgressState,
   LastStudied,
+  TestPack,
   TodayPlanItem,
   WeakTopic,
 } from '../types/schema';
@@ -112,6 +113,36 @@ export function computeWeakTopics(attempts: AttemptRecord[]): WeakTopic[] {
 
 export function computeAttemptFixList(attempt: AttemptRecord): WeakTopic[] {
   return computeWeakTopics([attempt]);
+}
+
+/**
+ * Concept mastery for one test pack, judged on the latest answer to each question.
+ * A concept is mastered only when every question tagged with it was last answered correctly.
+ */
+export function computeConceptMastery(
+  pack: TestPack,
+  attempts: AttemptRecord[]
+): { total: number; mastered: number; tested: boolean; toFix: WeakTopic[] } {
+  const own = attempts
+    .filter((a) => a.test_pack_id === pack.id || a.pack_slug === pack.slug)
+    .sort((a, b) => compareIsoDatesDesc(b.submitted_at, a.submitted_at)); // oldest first
+
+  const latest = new Map<string, AttemptRecord['answers'][number]>();
+  for (const attempt of own) {
+    for (const ans of attempt.answers) latest.set(ans.question_id, ans);
+  }
+
+  const concepts = Array.from(new Set(pack.questions.map((q) => q.concept_tag)));
+  const mastered = concepts.filter((tag) =>
+    pack.questions.filter((q) => q.concept_tag === tag).every((q) => latest.get(q.id)?.is_correct)
+  ).length;
+
+  const newest = own[own.length - 1];
+  const toFix = newest
+    ? computeWeakTopics([{ ...newest, answers: Array.from(latest.values()) }])
+    : [];
+
+  return { total: concepts.length, mastered, tested: own.length > 0, toFix };
 }
 
 export function computeChapterProgress(

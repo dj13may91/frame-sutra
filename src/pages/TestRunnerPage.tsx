@@ -208,13 +208,13 @@ export function TestRunnerPage() {
                       borderRadius: 8,
                       border: `1.5px solid ${
                         isCurrent
-                          ? 'var(--accent-primary)'
+                          ? 'var(--ink-primary)'
                           : isAnswered
                           ? 'var(--track-emerald)'
                           : 'var(--border-hairline)'
                       }`,
                       background: isCurrent
-                        ? 'var(--accent-primary-soft)'
+                        ? 'var(--bg-subtle)'
                         : isAnswered
                         ? 'var(--track-emerald-soft)'
                         : 'var(--bg-card)',
@@ -248,8 +248,8 @@ export function TestRunnerPage() {
                         gap: 12,
                         padding: '13px 15px',
                         borderRadius: 11,
-                        border: `1.5px solid ${chosen ? 'var(--accent-primary)' : 'var(--border-hairline)'}`,
-                        background: chosen ? 'var(--accent-primary-soft)' : 'var(--bg-paper)',
+                        border: `1.5px solid ${chosen ? 'var(--ink-primary)' : 'var(--border-hairline)'}`,
+                        background: chosen ? 'var(--bg-subtle)' : 'var(--bg-paper)',
                         textAlign: 'left',
                         fontSize: '0.96rem',
                       }}
@@ -264,8 +264,8 @@ export function TestRunnerPage() {
                           placeItems: 'center',
                           fontSize: '0.76rem',
                           fontWeight: 700,
-                          background: chosen ? 'var(--accent-primary)' : 'var(--bg-card)',
-                          color: chosen ? '#fff' : 'var(--ink-muted)',
+                          background: chosen ? 'var(--ink-primary)' : 'var(--bg-card)',
+                          color: chosen ? 'var(--ink-inverse)' : 'var(--ink-muted)',
                           border: '1px solid var(--border-hairline)',
                           flexShrink: 0,
                         }}
