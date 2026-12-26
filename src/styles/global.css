@@ -239,14 +239,14 @@ a.surface-paper:hover {
 }
 
 .btn-primary {
-  background: var(--accent-primary);
-  border-color: var(--accent-primary);
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
   color: #ffffff;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: light-dark(#23483a, #34725a);
-  border-color: light-dark(#23483a, #34725a);
+  background: light-dark(#23483a, #285f46);
+  border-color: light-dark(#23483a, #285f46);
   color: #ffffff;
   box-shadow: 0 4px 12px -4px rgba(47, 93, 71, 0.45);
 }
@@ -2065,7 +2065,7 @@ dialog.fs-dialog.fs-pdf-dialog[open] {
 }
 
 .player-lesson-badge.is-active {
-  background: var(--accent-primary);
+  background: var(--accent-fill);
   color: #ffffff;
 }
 
@@ -2373,7 +2373,7 @@ dialog.fs-dialog.fs-pdf-dialog[open] {
 
 .yt-facade:hover .yt-facade-play {
   transform: scale(1.06);
-  background: var(--accent-primary);
+  background: var(--accent-fill);
 }
 
 .yt-facade-badge {
@@ -2580,8 +2580,8 @@ dialog.fs-dialog.fs-pdf-dialog[open] {
 .desk-fix { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px; }
 @media (max-width: 820px) {
   .study-loop, .desk-grid { grid-template-columns: 1fr; }
-  .desk-grid.has-fixes .desk-fixes { order: -1; }
 }
 @media (max-width: 480px) {
   .desk-options { grid-template-columns: 1fr; }
 }
+#for-parents { scroll-margin-top: calc(var(--header-height) + 16px); }

@@ -107,8 +107,8 @@ export function SpecimenPaywall({ pack }: SpecimenPaywallProps) {
                 borderColor = 'var(--danger)';
                 bg = 'var(--danger-soft)';
               } else if (chosen) {
-                borderColor = 'var(--accent-primary)';
-                bg = 'var(--accent-primary-soft)';
+                borderColor = 'var(--ink-primary)';
+                bg = 'var(--bg-subtle)';
               }
 
               return (

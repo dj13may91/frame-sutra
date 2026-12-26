@@ -38,7 +38,7 @@ import {
 const FAQ_ITEMS = [
   {
     q: 'Can Frame Sutra replace monthly tuition?',
-    a: 'Not on its own for every student. It covers videos, notes and chapter tests for the chapters that are live, but there is no live teacher for doubts. Use it for self-study or alongside tuition.',
+    a: 'Not on its own for every student. It has videos and chapter tests for live chapters, with notes and worksheets for some, but there is no live teacher for doubts. Use it for self-study or alongside tuition.',
   },
   {
     q: 'Are all lesson videos and notes really free?',
@@ -718,7 +718,7 @@ export function HomePage() {
                 CBSE Class {activeGrade} {activeSubject}
               </span>
               <span>·</span>
-              <span>Videos in {studyPlan?.language ?? 'Hinglish'}</span>
+              <span>Videos in Hinglish</span>
             </div>
             <h1 className="hero-display">
               {audience === 'student'
@@ -862,7 +862,7 @@ export function HomePage() {
         <ol className="study-loop" aria-label="How Frame Sutra works">
           {[
             ['01', 'Watch in Hinglish', 'Short concept walkthroughs tied to NCERT sections.'],
-            ['02', 'Practise on paper or app', 'Print the free worksheet, or take the chapter test in the app.'],
+            ['02', 'Practise on paper or app', 'Use a worksheet where one is available, or take the chapter test in the app.'],
             ['03', 'Fix the exact second', 'A wrong test answer links to the moment that explains it.'],
           ].map(([num, title, text]) => (
             <li key={num}>
@@ -923,8 +923,8 @@ export function HomePage() {
                       borderColor = 'var(--danger)';
                       bg = 'var(--danger-soft)';
                     } else if (chosen) {
-                      borderColor = 'var(--accent-primary)';
-                      bg = 'var(--accent-primary-soft)';
+                      borderColor = 'var(--ink-primary)';
+                      bg = 'var(--bg-subtle)';
                     }
 
                     return (

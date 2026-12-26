@@ -44,7 +44,8 @@
   --rule-tick: light-dark(rgba(24, 24, 34, 0.16), rgba(228, 232, 238, 0.18));
 
   /* Accents */
-  --accent-primary: light-dark(#2f5d47, #3d8464);
+  --accent-primary: light-dark(#2f5d47, #6fbf95);
+  --accent-fill: light-dark(#2f5d47, #2f6f52); /* behind white text */
   --accent-primary-soft: light-dark(rgba(47, 93, 71, 0.1), rgba(110, 190, 148, 0.16));
   --accent-primary-ink: light-dark(#23483a, #9fd8bc);
 
