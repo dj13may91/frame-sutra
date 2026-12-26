@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, ChevronDown, Flame, Globe, Home, Layers, Moon, Search, Sun, User } from 'lucide-react';
+import { ArrowRight, BookOpen, ChevronDown, Globe, Home, Layers, Search, User } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { CHAPTERS, COURSES, pad2 } from '../data/seed';
@@ -26,11 +26,6 @@ export function Header({ onOpenJump }: HeaderProps) {
     studyPlan,
     saveStudyPlan,
     setOnboardingOpen,
-    streakDays,
-    ch1CompletedCount,
-    ch1TotalCount,
-    resolvedTheme,
-    toggleTheme,
   } = useStudy();
 
   const { pathname } = useLocation();
@@ -313,17 +308,6 @@ export function Header({ onOpenJump }: HeaderProps) {
           <div className="header-actions">
             <button
               type="button"
-              className="btn btn-sm header-context-pill"
-              onClick={() => setOnboardingOpen(true)}
-              title="Change class, subjects, or language"
-            >
-              <span>Class {studyPlan?.classGrade ?? 9}</span>
-              <span style={{ color: 'var(--border-strong)' }}>·</span>
-              <span style={{ color: 'var(--ink-secondary)' }}>{studyPlan?.language ?? 'Hinglish'}</span>
-            </button>
-
-            <button
-              type="button"
               className="btn btn-sm header-jump-btn"
               onClick={onOpenJump}
               aria-label="Search lessons, exercises, and PDFs"
@@ -347,23 +331,6 @@ export function Header({ onOpenJump }: HeaderProps) {
               </kbd>
             </button>
 
-            <Link
-              to="/account"
-              className="pill tabular header-streak-pill"
-              title="View streak, progress & badges"
-              style={{
-                color: 'var(--ink-primary)',
-                fontWeight: 600,
-              }}
-            >
-              <Flame size={14} color="var(--express-amber)" aria-hidden="true" />
-              <span>{streakDays}d</span>
-              <span style={{ color: 'var(--border-strong)' }}>·</span>
-              <span className="mono" style={{ fontSize: '0.76rem' }}>
-                {ch1CompletedCount}/{ch1TotalCount}
-              </span>
-            </Link>
-
             {user ? (
               <Link
                 to="/account"
@@ -386,42 +353,14 @@ export function Header({ onOpenJump }: HeaderProps) {
                 )}
               </Link>
             ) : (
-              <>
-                <button type="button" className="btn btn-sm btn-primary" onClick={() => void signIn()}>
-                  <span className="header-signin-full">Sign in with Google</span>
-                  <span className="header-signin-short">Sign in</span>
-                </button>
-                <Link
-                  to="/account"
-                  className={`header-avatar-link header-guest-profile ${isProfileRoute ? 'active' : ''}`}
-                  aria-label="Open your study profile"
-                  title="Your study profile"
-                >
-                  <span className="header-avatar-initials">
-                    <User size={18} aria-hidden="true" />
-                  </span>
-                </Link>
-              </>
+              <button
+                type="button"
+                className="btn btn-sm btn-primary header-signin-btn"
+                onClick={() => void signIn()}
+              >
+                Sign in
+              </button>
             )}
-
-            <button
-              type="button"
-              className="btn btn-sm header-theme-toggle"
-              onClick={toggleTheme}
-              aria-label={
-                resolvedTheme === 'dark'
-                  ? 'Switch to light theme'
-                  : 'Switch to dark theme'
-              }
-              title={
-                resolvedTheme === 'dark'
-                  ? 'Switch to light theme'
-                  : 'Switch to dark theme'
-              }
-              style={{ padding: '7px 9px' }}
-            >
-              {resolvedTheme === 'dark' ? <Sun size={15} aria-hidden="true" /> : <Moon size={15} aria-hidden="true" />}
-            </button>
           </div>
         </div>
       </header>
