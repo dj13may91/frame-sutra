@@ -44,9 +44,9 @@
   --rule-tick: light-dark(rgba(24, 24, 34, 0.16), rgba(228, 232, 238, 0.18));
 
   /* Accents */
-  --accent-primary: light-dark(#4662db, #5d79ec);
-  --accent-primary-soft: light-dark(rgba(70, 98, 219, 0.1), rgba(120, 146, 245, 0.16));
-  --accent-primary-ink: light-dark(#354db8, #adc0ff);
+  --accent-primary: light-dark(#2f5d47, #3d8464);
+  --accent-primary-soft: light-dark(rgba(47, 93, 71, 0.1), rgba(110, 190, 148, 0.16));
+  --accent-primary-ink: light-dark(#23483a, #9fd8bc);
 
   /* Track / Completion */
   --track-emerald: light-dark(#178757, #4ade9f);
