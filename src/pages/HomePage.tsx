@@ -704,12 +704,14 @@ export function HomePage() {
         {/* 1. Outcome-First Hero */}
         <section className="hero-grid">
           <div>
-            <div className="segmented" role="group" aria-label="I am a" style={{ marginBottom: 14 }}>
-              {(['student', 'parent'] as const).map((who) => (
-                <button key={who} type="button" aria-pressed={audience === who} onClick={() => setAudience(who)}>
-                  {who === 'student' ? 'Student' : 'Parent'}
-                </button>
-              ))}
+            <div style={{ marginBottom: 14 }}>
+              <div className="segmented" role="group" aria-label="I am a">
+                {(['student', 'parent'] as const).map((who) => (
+                  <button key={who} type="button" aria-pressed={audience === who} onClick={() => setAudience(who)}>
+                    {who === 'student' ? 'Student' : 'Parent'}
+                  </button>
+                ))}
+              </div>
             </div>
             <div className="eyebrow">
               <span>
