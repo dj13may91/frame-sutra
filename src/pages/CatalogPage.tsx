@@ -1,5 +1,5 @@
 import { ArrowRight, Bell, CheckCircle2, Filter, Lock, Search } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { CHAPTERS, COURSES, TEST_PACKS, getLessonsForChapter, pad2 } from '../data/seed';
 import { useStudy } from '../state/StudyContext';
@@ -10,15 +10,32 @@ interface CatalogPageProps {
 
 export function CatalogPage({ onOpenJump }: CatalogPageProps) {
   const { classSlug, subjectSlug } = useParams();
-  const { completedLessonIds, isPackUnlocked } = useStudy();
+  const { completedLessonIds, isPackUnlocked, studyPlan } = useStudy();
 
-  const initialGrade = classSlug === 'class-9' ? 9 : classSlug === 'class-10' ? 10 : 'all';
-  const initialSubject =
-    subjectSlug === 'maths' ? 'Maths' : subjectSlug === 'science' ? 'Science' : 'all';
+  const urlGrade = classSlug === 'class-9' ? 9 : classSlug === 'class-10' ? 10 : null;
+  const urlSubject =
+    subjectSlug === 'maths' ? 'Maths' : subjectSlug === 'science' ? 'Science' : null;
 
-  const [gradeFilter, setGradeFilter] = useState<'all' | 9 | 10>(initialGrade);
-  const [subjectFilter, setSubjectFilter] = useState<'all' | 'Maths' | 'Science'>(initialSubject);
+  const [gradeFilter, setGradeFilter] = useState<'all' | 9 | 10>(
+    urlGrade ?? studyPlan?.classGrade ?? 'all'
+  );
+  const [subjectFilter, setSubjectFilter] = useState<'all' | 'Maths' | 'Science'>(
+    urlSubject ?? (studyPlan?.subjects.length === 1 ? studyPlan.subjects[0] : 'all')
+  );
   const [availability, setAvailability] = useState<'all' | 'free' | 'pack'>('all');
+
+  useEffect(() => {
+    if (urlGrade) {
+      setGradeFilter(urlGrade);
+    } else if (studyPlan) {
+      setGradeFilter(studyPlan.classGrade);
+    }
+    if (urlSubject) {
+      setSubjectFilter(urlSubject);
+    } else if (studyPlan) {
+      setSubjectFilter(studyPlan.subjects.length === 1 ? studyPlan.subjects[0] : 'all');
+    }
+  }, [urlGrade, urlSubject, studyPlan]);
   const [notifiedIds, setNotifiedIds] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem('fs-chapter-notify');

@@ -365,18 +365,26 @@ export function AccountPage() {
                   />
                 </div>
 
-                <div className="grid-3">
+                <div className="badge-grid">
                   {BADGE_DEFINITIONS.map((badge) => {
                     const earned = earnedBadges.includes(badge.id);
                     return (
-                      <div key={badge.id} className={`stamp ${earned ? 'earned' : 'locked'}`}>
-                        <div>
-                          <div className="mono" style={{ fontSize: '0.74rem', color: 'var(--ink-muted)' }}>
+                      <div
+                        key={badge.id}
+                        className={`badge-chip ${earned ? 'earned' : 'locked'}`}
+                        title={badge.criteria}
+                      >
+                        <span className="badge-chip-icon" aria-hidden="true">
+                          {earned ? <CheckCircle2 size={16} /> : <Award size={15} />}
+                        </span>
+                        <div style={{ minWidth: 0 }}>
+                          <div style={{ fontWeight: 600, fontSize: '0.88rem', lineHeight: 1.25 }}>
+                            {badge.title}
+                          </div>
+                          <div className="mono" style={{ fontSize: '0.72rem', color: 'var(--ink-muted)', marginTop: 2 }}>
                             {badge.requirement_label}
                           </div>
-                          <div style={{ fontWeight: 700, fontSize: '1rem', marginTop: 4 }}>{badge.title}</div>
                         </div>
-                        <div className="small muted">{badge.criteria}</div>
                       </div>
                     );
                   })}

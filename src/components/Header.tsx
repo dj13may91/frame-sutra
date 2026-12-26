@@ -1,7 +1,7 @@
-import { ArrowRight, BookOpen, ChevronDown, Flame, Home, Layers, Moon, Search, Sun, User } from 'lucide-react';
+import { ArrowRight, BookOpen, ChevronDown, Flame, Globe, Home, Layers, Moon, Search, Sun, User } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { CHAPTERS, pad2 } from '../data/seed';
+import { CHAPTERS, COURSES, pad2 } from '../data/seed';
 import { useStudy } from '../state/StudyContext';
 
 interface HeaderProps {
@@ -23,6 +23,9 @@ export function Header({ onOpenJump }: HeaderProps) {
     signIn,
     authFallbackUrl,
     clearAuthFallback,
+    studyPlan,
+    saveStudyPlan,
+    setOnboardingOpen,
     streakDays,
     ch1CompletedCount,
     ch1TotalCount,
@@ -33,16 +36,31 @@ export function Header({ onOpenJump }: HeaderProps) {
   const { pathname } = useLocation();
   const [openForPath, setOpenForPath] = useState<string | null>(null);
   const [avatarFailed, setAvatarFailed] = useState(false);
+  const [menuGrade, setMenuGrade] = useState<9 | 10>(studyPlan?.classGrade ?? 9);
+  const [menuSubject, setMenuSubject] = useState<'Maths' | 'Science'>(
+    studyPlan?.subjects[0] ?? 'Maths'
+  );
   const chaptersOpen = openForPath === pathname;
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  const isChapterRoute = pathname.startsWith('/chapter/') || pathname.startsWith('/watch/');
+  const isCurriculumRoute =
+    pathname.startsWith('/chapter/') ||
+    pathname.startsWith('/watch/') ||
+    pathname === '/classes' ||
+    pathname.startsWith('/class-');
   const isProfileRoute = pathname === '/account' || pathname === '/profile';
   const isAboutRoute = pathname === '/about' || pathname === '/methodology' || pathname.startsWith('/legal');
 
   useEffect(() => {
     setAvatarFailed(false);
   }, [user?.photoURL]);
+
+  useEffect(() => {
+    if (studyPlan) {
+      setMenuGrade(studyPlan.classGrade);
+      setMenuSubject(studyPlan.subjects[0] ?? 'Maths');
+    }
+  }, [studyPlan]);
 
   // Close dropdown on outside click or Escape
   useEffect(() => {
@@ -69,6 +87,24 @@ export function Header({ onOpenJump }: HeaderProps) {
   }, [chaptersOpen]);
 
   const initials = getUserInitials(user?.displayName, user?.email);
+  const activeCourse = COURSES.find(
+    (c) => c.class_grade === menuGrade && c.subject === menuSubject
+  );
+  const menuChapters = activeCourse
+    ? CHAPTERS.filter((ch) => ch.course_id === activeCourse.id)
+    : [];
+
+  const handleQuickGradeSwitch = (grade: 9 | 10) => {
+    setMenuGrade(grade);
+    saveStudyPlan({
+      classGrade: grade,
+      board: studyPlan?.board ?? 'CBSE',
+      subjects: studyPlan?.subjects ?? ['Maths'],
+      examGoal: studyPlan?.examGoal ?? 'Annual / Board',
+      examMonth: studyPlan?.examMonth ?? 'Mar 2027',
+      language: studyPlan?.language ?? 'Hinglish',
+    });
+  };
 
   return (
     <>
@@ -87,19 +123,15 @@ export function Header({ onOpenJump }: HeaderProps) {
             </Link>
 
             <nav className="nav-links" aria-label="Primary">
-              <NavLink to="/classes" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-                Classes
-              </NavLink>
-
               <div className="nav-dropdown" ref={dropdownRef}>
                 <button
                   type="button"
-                  className={`nav-link nav-dropdown-trigger ${isChapterRoute || chaptersOpen ? 'active' : ''}`}
+                  className={`nav-link nav-dropdown-trigger ${isCurriculumRoute || chaptersOpen ? 'active' : ''}`}
                   aria-expanded={chaptersOpen}
-                  aria-controls="chapters-dropdown-menu"
+                  aria-controls="curriculum-dropdown-menu"
                   onClick={() => setOpenForPath((prev) => (prev === pathname ? null : pathname))}
                 >
-                  <span>Chapters</span>
+                  <span>Curriculum</span>
                   <ChevronDown
                     size={14}
                     aria-hidden="true"
@@ -112,46 +144,124 @@ export function Header({ onOpenJump }: HeaderProps) {
 
                 {chaptersOpen && (
                   <div
-                    id="chapters-dropdown-menu"
-                    className="nav-dropdown-panel surface-card"
+                    id="curriculum-dropdown-menu"
+                    className="nav-dropdown-panel curriculum-popover surface-card"
                   >
-                    <div className="nav-dropdown-header">
-                      <span className="eyebrow">Class 9 Maths · NCERT chapters</span>
+                    {/* Scalable Class + Language scope bar */}
+                    <div className="curriculum-popover-top">
+                      <div className="segmented" role="group" aria-label="Switch class">
+                        <button
+                          type="button"
+                          aria-pressed={menuGrade === 9}
+                          onClick={() => handleQuickGradeSwitch(9)}
+                        >
+                          Class 9
+                        </button>
+                        <button
+                          type="button"
+                          aria-pressed={menuGrade === 10}
+                          onClick={() => handleQuickGradeSwitch(10)}
+                        >
+                          Class 10
+                        </button>
+                      </div>
+
+                      <button
+                        type="button"
+                        className="btn btn-sm btn-ghost"
+                        onClick={() => {
+                          setOpenForPath(null);
+                          setOnboardingOpen(true);
+                        }}
+                        title="Change board, subjects, or language"
+                      >
+                        <Globe size={13} aria-hidden="true" />
+                        <span>{studyPlan?.language ?? 'Hinglish'}</span>
+                      </button>
                     </div>
-                    <div className="nav-dropdown-list">
-                      {CHAPTERS.map((ch) => {
-                        const code = `CH${pad2(ch.number)}`;
-                        const activeChapter = pathname === `/chapter/${ch.slug}`;
+
+                    {/* Subject tabs */}
+                    <div className="curriculum-subject-row" role="tablist" aria-label="Subjects">
+                      {(['Maths', 'Science'] as const).map((sub) => {
+                        const course = COURSES.find(
+                          (c) => c.class_grade === menuGrade && c.subject === sub
+                        );
                         return (
-                          <Link
-                            key={ch.id}
-                            to={`/chapter/${ch.slug}`}
-                            aria-current={activeChapter ? 'page' : undefined}
-                            onClick={() => setOpenForPath(null)}
-                            className={`nav-dropdown-item ${activeChapter ? 'active' : ''}`}
+                          <button
+                            key={sub}
+                            type="button"
+                            role="tab"
+                            aria-selected={menuSubject === sub}
+                            className={`curriculum-subject-tab ${menuSubject === sub ? 'active' : ''}`}
+                            onClick={() => setMenuSubject(sub)}
                           >
-                            <span className="mono pill pill-accent nav-dropdown-code">{code}</span>
-                            <span className="nav-dropdown-title">{ch.title}</span>
-                            <span
-                              className={`pill mono nav-dropdown-status ${
-                                ch.is_published ? 'pill-emerald' : ''
-                              }`}
-                            >
-                              {ch.is_published ? 'Live' : 'Soon'}
+                            <span>{sub}</span>
+                            <span className="curriculum-subject-dot">
+                              {course?.status === 'active' ? 'Live' : 'Soon'}
                             </span>
-                          </Link>
+                          </button>
                         );
                       })}
                     </div>
-                    <div className="nav-dropdown-footer">
+
+                    {/* Scrollable chapter list for active Class + Subject */}
+                    <div className="nav-dropdown-list curriculum-chapter-scroll">
+                      {menuChapters.length > 0 ? (
+                        menuChapters.map((ch) => {
+                          const code = `CH${pad2(ch.number)}`;
+                          const activeChapter = pathname === `/chapter/${ch.slug}`;
+                          return ch.is_published ? (
+                            <Link
+                              key={ch.id}
+                              to={`/chapter/${ch.slug}`}
+                              aria-current={activeChapter ? 'page' : undefined}
+                              onClick={() => setOpenForPath(null)}
+                              className={`nav-dropdown-item ${activeChapter ? 'active' : ''}`}
+                            >
+                              <span className="mono pill pill-accent nav-dropdown-code">{code}</span>
+                              <span className="nav-dropdown-title">{ch.title}</span>
+                              <span className="pill pill-emerald mono nav-dropdown-status">Live</span>
+                            </Link>
+                          ) : (
+                            <div
+                              key={ch.id}
+                              className="nav-dropdown-item"
+                              style={{ opacity: 0.6, cursor: 'default' }}
+                            >
+                              <span className="mono pill nav-dropdown-code">{code}</span>
+                              <span className="nav-dropdown-title">{ch.title}</span>
+                              <span className="pill mono nav-dropdown-status">Soon</span>
+                            </div>
+                          );
+                        })
+                      ) : (
+                        <div className="small muted" style={{ padding: '14px 10px' }}>
+                          Class {menuGrade} {menuSubject} chapters are coming soon.
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="nav-dropdown-footer" style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
                       <Link
-                        to="/classes"
+                        to={`/class-${menuGrade}/${menuSubject.toLowerCase()}`}
                         onClick={() => setOpenForPath(null)}
                         className="nav-dropdown-all"
+                        style={{ flex: 1 }}
                       >
-                        <span>All classes &amp; subjects</span>
+                        <span>Browse Class {menuGrade} {menuSubject}</span>
                         <ArrowRight size={13} aria-hidden="true" />
                       </Link>
+                      <button
+                        type="button"
+                        className="btn btn-sm btn-ghost"
+                        onClick={() => {
+                          setOpenForPath(null);
+                          onOpenJump();
+                        }}
+                      >
+                        <Search size={13} aria-hidden="true" />
+                        <span>⌘K</span>
+                      </button>
                     </div>
                   </div>
                 )}
@@ -167,6 +277,17 @@ export function Header({ onOpenJump }: HeaderProps) {
           </div>
 
           <div className="header-actions">
+            <button
+              type="button"
+              className="btn btn-sm header-context-pill"
+              onClick={() => setOnboardingOpen(true)}
+              title="Change class, subjects, or language"
+            >
+              <span>Class {studyPlan?.classGrade ?? 9}</span>
+              <span style={{ color: 'var(--border-strong)' }}>·</span>
+              <span style={{ color: 'var(--ink-secondary)' }}>{studyPlan?.language ?? 'Hinglish'}</span>
+            </button>
+
             <button
               type="button"
               className="btn btn-sm header-jump-btn"
