@@ -1,4 +1,4 @@
-import { Check, ChevronRight, FileText, Play, TrainFront, Zap } from 'lucide-react';
+import { BookOpen, Check, ChevronRight, FileText, Play, Zap } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { formatDuration } from '../data/seed';
 import { useStudy } from '../state/StudyContext';
@@ -12,58 +12,56 @@ interface SubwaySpineProps {
   compact?: boolean;
 }
 
-function getTransitLineBanner(chapterId?: string): string {
-  if (chapterId === 'ch-01') return 'METRO LINE 01 · COORDINATES CORRIDOR';
-  if (chapterId === 'ch-02') return 'METRO LINE 02 · LINEAR POLYNOMIALS CORRIDOR';
-  return 'METRO LINE · SYLLABUS CORRIDOR';
+function getChapterPathTitle(chapterId?: string): string {
+  if (chapterId === 'ch-01') return 'Chapter 1 path · Coordinates';
+  if (chapterId === 'ch-02') return 'Chapter 2 path · Linear polynomials';
+  return 'Chapter path';
 }
 
 export function SubwaySpine({ lessons, lens, compact = false }: SubwaySpineProps) {
   const { completedLessonIds, lastStudied } = useStudy();
 
-  // Core transit line: L01-L05, L07 (Practice), L08 (PDF terminal)
-  // Express branch: L06 (One-Shot Revision)
-  const coreStations = lessons.filter((l) => l.kind !== 'revision');
-  const expressStation = lessons.find((l) => l.kind === 'revision');
+  // Core lessons: L01-L05, L07 (Practice), L08 (Free PDFs)
+  // One-shot revision branch: L06
+  const coreLessons = lessons.filter((l) => l.kind !== 'revision');
+  const oneShotLesson = lessons.find((l) => l.kind === 'revision');
 
-  const clearedCoreCount = coreStations.filter((s) => completedLessonIds.includes(s.id)).length;
+  const clearedCoreCount = coreLessons.filter((s) => completedLessonIds.includes(s.id)).length;
   const totalCleared =
-    clearedCoreCount + (expressStation && completedLessonIds.includes(expressStation.id) ? 1 : 0);
+    clearedCoreCount + (oneShotLesson && completedLessonIds.includes(oneShotLesson.id) ? 1 : 0);
 
-  // Live emerald rail progress along the core corridor (0..1)
   const coreProgressRatio =
-    coreStations.length > 1
-      ? Math.min(1, clearedCoreCount / coreStations.length)
-      : coreStations.length === 1 && clearedCoreCount === 1
+    coreLessons.length > 1
+      ? Math.min(1, clearedCoreCount / coreLessons.length)
+      : coreLessons.length === 1 && clearedCoreCount === 1
       ? 1
       : 0;
 
-  const lineBanner = getTransitLineBanner(lessons[0]?.chapter_id);
+  const pathTitle = getChapterPathTitle(lessons[0]?.chapter_id);
 
   const isHighlighted = (l: Lesson) => {
     if (lens === 'learn') {
       return l.kind === 'lesson' || l.kind === 'practice';
     }
-    // Revise lens emphasizes L06 Express + L08 PDF dock
     return l.kind === 'revision' || l.kind === 'short';
   };
 
   return (
     <div className="spine-shell">
-      {/* Transit Line Banner */}
+      {/* Chapter path banner */}
       <div className="spine-transit-banner">
         <div className="spine-transit-banner-left">
-          <span className="spine-line-badge mono">
-            <TrainFront size={13} aria-hidden="true" />
-            <span>{lineBanner}</span>
+          <span className="spine-line-badge">
+            <BookOpen size={14} aria-hidden="true" />
+            <span>{pathTitle}</span>
           </span>
-          <span className="pill pill-accent mono" style={{ fontSize: '0.7rem' }}>
-            {lens === 'learn' ? 'LEARN: L01–L05 → L07' : 'REVISE: L06 → L08 → TEST'}
+          <span className="pill pill-accent mono" style={{ fontSize: '0.72rem' }}>
+            {lens === 'learn' ? 'Learn: L01–L05 → L07' : 'Revise: L06 → L08 → Test'}
           </span>
         </div>
         <div className="spine-transit-banner-right mono">
           <span>
-            {totalCleared}/{lessons.length} stations cleared
+            {totalCleared}/{lessons.length} lessons done
           </span>
           <span className="spine-banner-meter" aria-hidden="true">
             <span
@@ -74,12 +72,11 @@ export function SubwaySpine({ lessons, lens, compact = false }: SubwaySpineProps
         </div>
       </div>
 
-      {/* Main Transit Rail */}
+      {/* Main Lesson Path */}
       <div
         className="spine-desktop-rail"
         style={{
-          gridTemplateColumns:
-            coreStations.length > 0 ? `repeat(${Math.min(coreStations.length, 7)}, minmax(0, 1fr))` : undefined,
+          ['--spine-cols' as string]: String(Math.max(1, Math.min(coreLessons.length, 7))),
           ['--rail-progress' as string]: String(coreProgressRatio),
         }}
       >
@@ -87,13 +84,13 @@ export function SubwaySpine({ lessons, lens, compact = false }: SubwaySpineProps
           <div className="spine-rail-fill" />
         </div>
 
-        {coreStations.map((lesson, idx) => {
+        {coreLessons.map((lesson, idx) => {
           const done = completedLessonIds.includes(lesson.id);
-          const isCurrent = lastStudied.lesson_slug === lesson.slug;
+          const isCurrent = lastStudied?.lesson_slug === lesson.slug;
           const active = isHighlighted(lesson);
           const isTerminal = lesson.kind === 'short';
           const isUpcoming = !lesson.youtube_video_id;
-          const hasNext = idx < coreStations.length - 1;
+          const hasNext = idx < coreLessons.length - 1;
 
           return (
             <Link
@@ -116,8 +113,8 @@ export function SubwaySpine({ lessons, lens, compact = false }: SubwaySpineProps
                 </span>
 
                 {isCurrent && !compact && (
-                  <span className="pill pill-accent mono" style={{ fontSize: '0.64rem', padding: '2px 6px' }}>
-                    NEXT
+                  <span className="pill pill-accent mono" style={{ fontSize: '0.68rem', padding: '2px 6px' }}>
+                    Next
                   </span>
                 )}
 
@@ -130,30 +127,30 @@ export function SubwaySpine({ lessons, lens, compact = false }: SubwaySpineProps
                 )}
               </div>
 
-              <div style={{ minWidth: 0 }}>
+              <div style={{ minWidth: 0, flex: 1 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4, flexWrap: 'wrap' }}>
-                  <span className="station-code-plaque mono">STN {lesson.code}</span>
-                  <span className="mono" style={{ fontSize: '0.68rem', color: 'var(--ink-muted)' }}>
-                    {isUpcoming ? 'SOON' : formatDuration(lesson.duration_sec)}
+                  <span className="station-code-plaque mono">{lesson.code}</span>
+                  <span className="mono" style={{ fontSize: '0.76rem', color: 'var(--ink-muted)' }}>
+                    {isUpcoming ? 'Soon' : formatDuration(lesson.duration_sec)}
                   </span>
                 </div>
                 <div
                   style={{
-                    fontSize: '0.84rem',
+                    fontSize: '0.9rem',
                     fontWeight: 600,
-                    lineHeight: 1.3,
+                    lineHeight: 1.32,
                     color: 'var(--ink-primary)',
                   }}
                 >
                   {lesson.title}
                 </div>
                 {!compact && (
-                  <div style={{ fontSize: '0.74rem', color: 'var(--ink-muted)', marginTop: 4 }}>
+                  <div style={{ fontSize: '0.78rem', color: 'var(--ink-muted)', marginTop: 4 }}>
                     {lesson.kind === 'practice'
-                      ? 'Practice station'
+                      ? 'Practice lesson'
                       : lesson.kind === 'short'
-                      ? 'PDF terminal dock'
-                      : 'Core station'}
+                      ? 'Free PDFs'
+                      : 'Core lesson'}
                   </div>
                 )}
               </div>
@@ -162,21 +159,21 @@ export function SubwaySpine({ lessons, lens, compact = false }: SubwaySpineProps
         })}
       </div>
 
-      {/* Express Interchange Ticket / Branch (L06 One-Shot) */}
-      {expressStation && (
+      {/* One-Shot Revision Branch (L06) */}
+      {oneShotLesson && (
         <div
           className="spine-express-branch"
           style={{
-            opacity: lens === 'revise' ? 1 : 0.9,
+            opacity: lens === 'revise' ? 1 : 0.92,
             borderWidth: lens === 'revise' ? '1.5px' : '1px',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
             <span
-              className={`station-node ${completedLessonIds.includes(expressStation.id) ? 'completed' : ''}`}
+              className={`station-node ${completedLessonIds.includes(oneShotLesson.id) ? 'completed' : ''}`}
               style={{ ['--station-color' as string]: 'var(--express-amber)', flexShrink: 0 }}
             >
-              {completedLessonIds.includes(expressStation.id) ? (
+              {completedLessonIds.includes(oneShotLesson.id) ? (
                 <Check size={14} strokeWidth={2.8} />
               ) : (
                 <Zap size={14} color="var(--express-amber)" />
@@ -184,30 +181,29 @@ export function SubwaySpine({ lessons, lens, compact = false }: SubwaySpineProps
             </span>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                <span className="express-rail-badge mono">
-                  EXPRESS BYPASS · {expressStation.code}
+                <span className="express-rail-badge">
+                  One-shot revision · {oneShotLesson.code}
                 </span>
-                <span className="station-code-plaque mono">STN {expressStation.code}</span>
-                <span className="mono" style={{ fontSize: '0.72rem', color: 'var(--ink-secondary)' }}>
-                  {expressStation.youtube_video_id ? formatDuration(expressStation.duration_sec) : 'Scheduled'}
+                <span className="mono" style={{ fontSize: '0.78rem', color: 'var(--ink-secondary)' }}>
+                  {oneShotLesson.youtube_video_id ? formatDuration(oneShotLesson.duration_sec) : 'Coming soon'}
                 </span>
               </div>
-              <div style={{ fontWeight: 600, fontSize: '0.94rem', marginTop: 4 }}>
-                {expressStation.title}
+              <div style={{ fontWeight: 600, fontSize: '0.96rem', marginTop: 4 }}>
+                {oneShotLesson.title}
               </div>
-              <div style={{ fontSize: '0.8rem', color: 'var(--ink-secondary)' }}>
-                Interchange ticket · Bypasses L01–L05 for rapid pre-exam review.
+              <div style={{ fontSize: '0.84rem', color: 'var(--ink-secondary)' }}>
+                Covers L01–L05 in one pass for quick pre-exam revision.
               </div>
             </div>
           </div>
 
-          {expressStation.youtube_video_id ? (
-            <Link to={`/watch/${expressStation.slug}`} className="btn btn-sm">
-              <Play size={13} />
-              <span>Board Express</span>
+          {oneShotLesson.youtube_video_id ? (
+            <Link to={`/watch/${oneShotLesson.slug}`} className="btn btn-sm">
+              <Play size={13} aria-hidden="true" />
+              <span>Watch one-shot</span>
             </Link>
           ) : (
-            <span className="pill mono" style={{ fontSize: '0.72rem' }}>
+            <span className="pill" style={{ fontSize: '0.78rem' }}>
               Publishing soon
             </span>
           )}

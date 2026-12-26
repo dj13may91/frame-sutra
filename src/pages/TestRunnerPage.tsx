@@ -1,7 +1,6 @@
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock, Lock, LogOut } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { DeskAvatar } from '../components/avatars/AvatarRegistry';
 import { MathText } from '../components/MathText';
 import { CHAPTERS, TEST_PACKS, getPackBySlug } from '../data/seed';
 import { useStudy } from '../state/StudyContext';
@@ -82,24 +81,24 @@ export function TestRunnerPage() {
         <div className="container" style={{ maxWidth: 620 }}>
           <div className="surface-card" style={{ padding: 28 }}>
             <div className="eyebrow">
-              <Lock size={13} color="var(--express-amber)" />
-              <span>Study Pass Required</span>
+              <Lock size={13} color="var(--express-amber)" aria-hidden="true" />
+              <span>Chapter test pack</span>
             </div>
             <h1 style={{ margin: '8px 0 6px', fontSize: '1.4rem' }}>{pack.title}</h1>
             <p className="small muted">
-              Unlock this pack to enter the distraction-free auto-scored test desk and receive an Examiner report with
-              timestamped concept links.
+              Unlock this pack to take the timed auto-scored test and get a full test report with direct links to the
+              exact lesson timestamps for any missed questions.
             </p>
             <div style={{ display: 'flex', gap: 10, marginTop: 18, flexWrap: 'wrap' }}>
               <button
                 type="button"
                 className="btn btn-primary"
-                onClick={() => unlockPack(pack.id)}
+                onClick={() => void unlockPack(pack.id)}
               >
-                Simulate Unlock · ₹{pack.price_inr}
+                Unlock pack · ₹{pack.price_inr}
               </button>
               <Link to={`/tests/${pack.slug}`} className="btn">
-                View Specimen First
+                Try free sample first
               </Link>
             </div>
           </div>
@@ -115,28 +114,23 @@ export function TestRunnerPage() {
   return (
     <main className="page" style={{ paddingTop: 24 }}>
       <div className="container" style={{ maxWidth: 760 }}>
-        {/* Briefing Stage — Proctor appears briefly here */}
+        {/* Briefing Stage */}
         {phase === 'briefing' && (
           <div className="surface-card" style={{ padding: 28 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 20 }}>
-              <div style={{ flex: '1 1 280px' }}>
-                <div className="eyebrow">Test Desk · Instrument Mode</div>
-                <h1 className="page-title" style={{ margin: '6px 0 6px', fontSize: '1.65rem' }}>{pack.title}</h1>
-                <p className="small muted" style={{ margin: 0 }}>
-                  Deterministic auto-scoring. No distractions once you begin.
-                </p>
-              </div>
-              <div style={{ width: 'min(250px, 100%)', flexShrink: 0 }}>
-                <DeskAvatar role="proctor" variant="vignette" note="Quiet desk · Keyboard shortcuts enabled" />
-              </div>
+            <div>
+              <div className="eyebrow">Chapter test · Ready to begin</div>
+              <h1 className="page-title" style={{ margin: '6px 0 6px', fontSize: '1.65rem' }}>{pack.title}</h1>
+              <p className="small muted" style={{ margin: 0 }}>
+                Auto-scored test with instant feedback and timestamp links for any wrong answers.
+              </p>
             </div>
 
             <div className="coord-rule" />
 
             <div className="grid-3" style={{ marginBottom: 22 }}>
               <div className="surface-paper" style={{ padding: 14 }}>
-                <div className="mono" style={{ fontWeight: 700, fontSize: '1.1rem' }}>{pack.question_count} Questions</div>
-                <div className="small muted">Single-choice verified keys</div>
+                <div className="mono" style={{ fontWeight: 700, fontSize: '1.1rem' }}>{pack.question_count} questions</div>
+                <div className="small muted">Checked answer keys</div>
               </div>
               <div className="surface-paper" style={{ padding: 14 }}>
                 <div className="mono" style={{ fontWeight: 700, fontSize: '1.1rem' }}>{pack.duration_min}:00 min</div>
@@ -144,18 +138,18 @@ export function TestRunnerPage() {
               </div>
               <div className="surface-paper" style={{ padding: 14 }}>
                 <div className="mono" style={{ fontWeight: 700, fontSize: '1.1rem' }}>Keys 1–4 / N / P</div>
-                <div className="small muted">Fast keyboard navigation</div>
+                <div className="small muted">Keyboard shortcuts</div>
               </div>
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
               <Link to={`/chapter/${chapter.slug}`} className="btn">
-                <ArrowLeft size={14} />
-                <span>Back to Chapter</span>
+                <ArrowLeft size={14} aria-hidden="true" />
+                <span>Back to chapter</span>
               </Link>
               <button type="button" className="btn btn-primary" onClick={() => setPhase('active')}>
-                Begin Auto-Scored Test
-                <ArrowRight size={14} />
+                Start test
+                <ArrowRight size={14} aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -318,28 +312,25 @@ export function TestRunnerPage() {
           </div>
         )}
 
-        {/* Submit Confirmation — Proctor returns briefly */}
+        {/* Submit Confirmation */}
         {phase === 'confirm' && (
           <div className="surface-card" style={{ padding: 28 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 14 }}>
-              <div>
-                <div className="eyebrow">Submit Paper</div>
-                <h1 style={{ margin: '6px 0 4px', fontSize: '1.4rem' }}>Ready for auto-scoring?</h1>
-                <p className="small muted" style={{ margin: 0 }}>
-                  You have answered <strong className="mono">{answeredCount}/{pack.questions.length}</strong> questions.
-                </p>
-              </div>
-              <DeskAvatar role="proctor" size={44} showLabel note="Handing sheet to Examiner desk" />
+            <div>
+              <div className="eyebrow">Submit test</div>
+              <h1 style={{ margin: '6px 0 4px', fontSize: '1.4rem' }}>Ready to see your score?</h1>
+              <p className="small muted" style={{ margin: 0 }}>
+                You have answered <strong className="mono">{answeredCount}/{pack.questions.length}</strong> questions.
+              </p>
             </div>
 
-            <div style={{ marginTop: 22, display: 'flex', justifyContent: 'space-between', gap: 10 }}>
+            <div style={{ marginTop: 22, display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
               <button type="button" className="btn" onClick={() => setPhase('active')}>
-                <ArrowLeft size={14} />
-                <span>Return to Questions</span>
+                <ArrowLeft size={14} aria-hidden="true" />
+                <span>Return to questions</span>
               </button>
               <button type="button" className="btn btn-emerald" onClick={handleSubmit}>
-                <CheckCircle2 size={15} />
-                <span>Submit &amp; Score Now</span>
+                <CheckCircle2 size={15} aria-hidden="true" />
+                <span>Submit &amp; score now</span>
               </button>
             </div>
           </div>

@@ -8,11 +8,13 @@ import { SubwaySpine, type PacingLens } from '../components/SubwaySpine';
 import { VerificationDrawer } from '../components/VerificationDrawer';
 import {
   CHAPTERS,
+  COURSES,
   RESOURCES,
   TEST_PACKS,
   formatDuration,
   getChapterBySlug,
   getLessonsForChapter,
+  pad2,
 } from '../data/seed';
 import { useStudy } from '../state/StudyContext';
 import type { Resource } from '../types/schema';
@@ -20,6 +22,7 @@ import type { Resource } from '../types/schema';
 export function ChapterHubPage() {
   const { slug } = useParams();
   const chapter = getChapterBySlug(slug ?? '') ?? CHAPTERS[0];
+  const course = COURSES.find((c) => c.id === chapter.course_id);
   const lessons = getLessonsForChapter(chapter.id);
   const freeResources = RESOURCES.filter((r) => r.chapter_id === chapter.id && r.access_tier === 'free');
   const paidResources = RESOURCES.filter((r) => r.chapter_id === chapter.id && r.access_tier === 'paid');
@@ -29,15 +32,22 @@ export function ChapterHubPage() {
   const [receiptOpen, setReceiptOpen] = useState(false);
   const [viewerResource, setViewerResource] = useState<Resource | null>(null);
 
-  const { completedLessonIds, lastStudied, isPackUnlocked } = useStudy();
+  const { completedLessonIds, lastStudied, isPackUnlocked, attempts } = useStudy();
+
+  const resumingThisChapter =
+    lastStudied !== null && lessons.some((l) => l.slug === lastStudied.lesson_slug && Boolean(l.youtube_video_id));
 
   const nextLesson =
-    lessons.find((l) => l.slug === lastStudied.lesson_slug && l.youtube_video_id) ??
+    (resumingThisChapter && lastStudied
+      ? lessons.find((l) => l.slug === lastStudied.lesson_slug)
+      : undefined) ??
     lessons.find((l) => !completedLessonIds.includes(l.id) && l.youtube_video_id) ??
     lessons.find((l) => Boolean(l.youtube_video_id));
 
   const doneCount = lessons.filter((l) => completedLessonIds.includes(l.id)).length;
   const pct = lessons.length > 0 ? Math.round((doneCount / lessons.length) * 100) : 0;
+  const chapterAttempts = attempts.filter((a) => a.chapter_slug === chapter.slug);
+  const practiceDone = lessons.some((l) => l.kind === 'practice' && completedLessonIds.includes(l.id));
 
   return (
     <main className="page">
@@ -57,8 +67,8 @@ export function ChapterHubPage() {
         >
           <div style={{ maxWidth: 660 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-              <span className="mono pill pill-accent" style={{ fontSize: '0.72rem' }}>
-                CLASS 09 MATHS · CH0{chapter.number}
+              <span className="pill pill-accent" style={{ fontSize: '0.78rem' }}>
+                Class {course?.class_grade ?? 9} {course?.subject ?? 'Maths'} · Ch {pad2(chapter.number)}
               </span>
               <button
                 type="button"
@@ -66,8 +76,8 @@ export function ChapterHubPage() {
                 onClick={() => setReceiptOpen(true)}
                 style={{ cursor: 'pointer' }}
               >
-                <ShieldCheck size={13} />
-                <span>Human-Verified · Receipt</span>
+                <ShieldCheck size={13} aria-hidden="true" />
+                <span>How this was checked</span>
               </button>
             </div>
 
@@ -78,11 +88,11 @@ export function ChapterHubPage() {
               {chapter.summary}
             </p>
 
-            {/* Chapter progress bar */}
+            {/* Separate Watched / Practised / Tested status */}
             {lessons.length > 0 && (
-              <div style={{ marginTop: 16, maxWidth: 360 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem', marginBottom: 6 }}>
-                  <span className="muted">Chapter progress</span>
+              <div style={{ marginTop: 16, maxWidth: 420 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.84rem', marginBottom: 6 }}>
+                  <span className="muted">Lessons watched</span>
                   <span className="mono" style={{ fontWeight: 600 }}>
                     {doneCount}/{lessons.length} ({pct}%)
                   </span>
@@ -104,6 +114,17 @@ export function ChapterHubPage() {
                     }}
                   />
                 </div>
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 10 }}>
+                  <span className={`pill ${doneCount > 0 ? 'pill-emerald' : ''}`}>
+                    Watched: {doneCount}/{lessons.length}
+                  </span>
+                  <span className={`pill ${practiceDone ? 'pill-emerald' : ''}`}>
+                    Practised: {practiceDone ? 'Done' : 'Not yet'}
+                  </span>
+                  <span className={`pill ${chapterAttempts.length > 0 ? 'pill-emerald' : ''}`}>
+                    Tested: {chapterAttempts.length > 0 ? `${chapterAttempts[0].score}/${chapterAttempts[0].total}` : 'Not yet'}
+                  </span>
+                </div>
               </div>
             )}
           </div>
@@ -112,23 +133,24 @@ export function ChapterHubPage() {
             {nextLesson ? (
               <Link
                 to={`/watch/${nextLesson.slug}${
-                  lastStudied.lesson_slug === nextLesson.slug ? `?t=${lastStudied.time_sec}` : ''
+                  resumingThisChapter && lastStudied && lastStudied.lesson_slug === nextLesson.slug
+                    ? `?t=${lastStudied.time_sec}`
+                    : ''
                 }`}
                 className="btn btn-primary"
               >
-                <Play size={15} />
+                <Play size={15} aria-hidden="true" />
                 <span>
-                  Resume {nextLesson.code}
-                  {lastStudied.lesson_slug === nextLesson.slug
-                    ? ` · ${formatDuration(lastStudied.time_sec)}`
-                    : ''}
+                  {resumingThisChapter && lastStudied && lastStudied.lesson_slug === nextLesson.slug
+                    ? `Resume ${nextLesson.code} · ${formatDuration(lastStudied.time_sec)}`
+                    : `Start ${nextLesson.code}`}
                 </span>
               </Link>
             ) : (
-              <span className="pill mono">Publishing soon</span>
+              <span className="pill">Publishing soon</span>
             )}
 
-            <div className="segmented" role="group" aria-label="Chapter pacing lens">
+            <div className="segmented" role="group" aria-label="Chapter study mode">
               <button type="button" aria-pressed={lens === 'learn'} onClick={() => setLens('learn')}>
                 Learn
               </button>
@@ -139,14 +161,14 @@ export function ChapterHubPage() {
           </div>
         </section>
 
-        {/* Dual-Lens Subway Spine */}
+        {/* Chapter Path */}
         {lessons.length > 0 ? (
           <SubwaySpine lessons={lessons} lens={lens} />
         ) : (
           <div className="surface-paper" style={{ padding: 28, textAlign: 'center' }}>
-            <div style={{ fontWeight: 600 }}>Chapter 3 Spine is in drafting.</div>
+            <div style={{ fontWeight: 600 }}>Chapter {chapter.number} lessons are in progress.</div>
             <p className="small muted" style={{ marginTop: 6 }}>
-              Stations will appear here as soon as diagrams and worked solutions pass human verification.
+              Lessons will appear here as soon as diagrams and worked solutions pass review.
             </p>
           </div>
         )}
@@ -160,12 +182,12 @@ export function ChapterHubPage() {
         <section style={{ marginBottom: 28 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: 8, marginBottom: 14 }}>
             <div>
-              <div className="eyebrow">Terminal Station L08 · Open Shelf</div>
+              <div className="eyebrow">Free chapter PDFs</div>
               <h2 className="section-title" style={{ marginTop: 4 }}>
-                Free Study Kit PDFs
+                Free notes &amp; worksheets
               </h2>
             </div>
-            <span className="small muted">In-page PDF preview &amp; direct download · No login required</span>
+            <span className="small muted">Preview in-page or download directly · No login required</span>
           </div>
 
           {freeResources.length > 0 ? (
@@ -176,8 +198,8 @@ export function ChapterHubPage() {
                   className="surface-card pdf-resource-card"
                 >
                   <div className="pdf-resource-card-top">
-                    <span className="pill pill-emerald mono" style={{ fontSize: '0.68rem' }}>
-                      FREE PDF
+                    <span className="pill pill-emerald" style={{ fontSize: '0.76rem' }}>
+                      Free PDF
                     </span>
                     <a
                       href={getDriveDownloadUrl(res.url)}
@@ -188,7 +210,7 @@ export function ChapterHubPage() {
                       title="Direct PDF download"
                       style={{ padding: 6 }}
                     >
-                      <Download size={14} />
+                      <Download size={14} aria-hidden="true" />
                     </a>
                   </div>
 
@@ -204,11 +226,11 @@ export function ChapterHubPage() {
                       </div>
                     </div>
                     <div className="pdf-resource-card-foot">
-                      <span className="mono" style={{ fontSize: '0.74rem', color: 'var(--ink-muted)' }}>
+                      <span className="mono" style={{ fontSize: '0.78rem', color: 'var(--ink-muted)' }}>
                         {res.pages_label}
                       </span>
-                      <span className="mono" style={{ fontSize: '0.72rem', color: 'var(--accent-primary)', display: 'inline-flex', alignItems: 'center', gap: 4, fontWeight: 600 }}>
-                        <Eye size={13} />
+                      <span style={{ fontSize: '0.82rem', color: 'var(--accent-primary)', display: 'inline-flex', alignItems: 'center', gap: 4, fontWeight: 600 }}>
+                        <Eye size={13} aria-hidden="true" />
                         <span>Preview</span>
                       </span>
                     </div>
@@ -241,12 +263,12 @@ export function ChapterHubPage() {
                   >
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                       {unlocked ? (
-                        <FileText size={16} color="var(--track-emerald)" />
+                        <FileText size={16} color="var(--track-emerald)" aria-hidden="true" />
                       ) : (
-                        <Lock size={16} color="var(--express-amber)" />
+                        <Lock size={16} color="var(--express-amber)" aria-hidden="true" />
                       )}
                       <div>
-                        <div style={{ fontWeight: 600, fontSize: '0.9rem' }}>{res.title}</div>
+                        <div style={{ fontWeight: 600, fontSize: '0.92rem' }}>{res.title}</div>
                         <div className="small muted">{res.subtitle}</div>
                       </div>
                     </div>
@@ -257,7 +279,7 @@ export function ChapterHubPage() {
                           className="btn btn-sm btn-emerald"
                           onClick={() => setViewerResource(res)}
                         >
-                          <Eye size={14} />
+                          <Eye size={14} aria-hidden="true" />
                           <span>Preview PDF</span>
                         </button>
                         <a
@@ -268,12 +290,12 @@ export function ChapterHubPage() {
                           aria-label={`Download ${res.title}`}
                           title="Direct PDF download"
                         >
-                          <Download size={14} />
+                          <Download size={14} aria-hidden="true" />
                         </a>
                       </div>
                     ) : (
-                      <span className="pill pill-amber mono" style={{ fontSize: '0.72rem' }}>
-                        INCLUDED IN TEST PACK
+                      <span className="pill pill-amber" style={{ fontSize: '0.78rem' }}>
+                        Included in test pack
                       </span>
                     )}
                   </div>
@@ -283,7 +305,7 @@ export function ChapterHubPage() {
           )}
         </section>
 
-        {/* Specimen-First Paywall Pack */}
+        {/* Free Sample Question & Test Pack */}
         {pack && <SpecimenPaywall pack={pack} />}
 
         <VerificationDrawer

@@ -1,7 +1,7 @@
 import { ArrowUpRight, FileText, PlayCircle, Search, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { CHAPTERS, COURSES, LESSONS, RESOURCES, formatDuration } from '../data/seed';
+import { CHAPTERS, COURSES, LESSONS, RESOURCES, formatDuration, pad2 } from '../data/seed';
 
 interface CommandJumpProps {
   open: boolean;
@@ -33,7 +33,7 @@ export function CommandJump({ open, onClose }: CommandJumpProps) {
       items.push({
         id: `ch-${ch.id}`,
         kind: 'chapter',
-        badge: `CH0${ch.number}`,
+        badge: `CH${pad2(ch.number)}`,
         title: ch.title,
         subtitle: `${course?.board_edition ?? 'NCERT'} · ${ch.is_published ? 'Published' : 'Upcoming'}`,
         searchText: `${ch.title} ${ch.summary} ${ch.edition_tag} ganita manjari chapter ${ch.number}`.toLowerCase(),
@@ -147,9 +147,9 @@ export function CommandJump({ open, onClose }: CommandJumpProps) {
     >
       <div style={{ padding: '14px 16px', borderBottom: '1px solid var(--border-hairline)', display: 'flex', alignItems: 'center', gap: 10 }}>
         <Search size={17} color="var(--ink-muted)" />
-        <h1 id="jump-dialog-title" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>
-          Syllabus-Native Jump Search
-        </h1>
+        <h2 id="jump-dialog-title" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>
+          Search lessons, exercises, and PDFs
+        </h2>
         <input
           ref={inputRef}
           type="search"

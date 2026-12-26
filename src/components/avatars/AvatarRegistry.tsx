@@ -10,6 +10,7 @@ interface DeskAvatarProps {
   showLabel?: boolean;
   note?: string;
   className?: string;
+  priority?: boolean;
 }
 
 export function DeskAvatar({
@@ -19,6 +20,7 @@ export function DeskAvatar({
   showLabel = false,
   note,
   className = '',
+  priority = false,
 }: DeskAvatarProps) {
   const meta = CAST_CONFIG[role];
   const caption = note ?? meta.defaultNote;
@@ -33,13 +35,17 @@ export function DeskAvatar({
           <img
             src={meta.sceneImage}
             alt={`${meta.name} — ${meta.deskTitle}`}
+            width={800}
+            height={600}
+            loading={priority ? 'eager' : 'lazy'}
+            fetchPriority={priority ? 'high' : 'auto'}
             className="cast-vignette-img"
           />
         </div>
         <figcaption className="cast-vignette-caption">
           <div className="cast-vignette-head">
             <span className="cast-vignette-name">{meta.name}</span>
-            <span className="cast-vignette-role mono">{meta.deskTitle}</span>
+            <span className="cast-vignette-role">{meta.deskTitle}</span>
           </div>
           {caption && <p className="cast-vignette-note">{caption}</p>}
         </figcaption>
@@ -74,6 +80,9 @@ export function DeskAvatar({
           src={meta.sceneImage}
           alt={showLabel ? '' : `${meta.name} — ${meta.deskTitle}`}
           aria-hidden={showLabel ? true : undefined}
+          width={size}
+          height={size}
+          loading="lazy"
           style={{
             width: '100%',
             height: '100%',
@@ -86,14 +95,14 @@ export function DeskAvatar({
       {showLabel && (
         <div style={{ lineHeight: 1.35, minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '0.86rem', fontWeight: 600, color: 'var(--ink-primary)' }}>
+            <span style={{ fontSize: '0.88rem', fontWeight: 600, color: 'var(--ink-primary)' }}>
               {meta.name}
             </span>
-            <span style={{ fontSize: '0.76rem', color: 'var(--ink-muted)', fontWeight: 500 }}>
+            <span style={{ fontSize: '0.78rem', color: 'var(--ink-muted)', fontWeight: 500 }}>
               · {meta.deskTitle}
             </span>
           </div>
-          <div style={{ fontSize: '0.78rem', color: 'var(--ink-secondary)' }}>
+          <div style={{ fontSize: '0.82rem', color: 'var(--ink-secondary)' }}>
             {caption}
           </div>
         </div>

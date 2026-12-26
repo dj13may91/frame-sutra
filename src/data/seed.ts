@@ -86,7 +86,7 @@ export const CHAPTERS: Chapter[] = [
     diagram_note:
       'Pattern-tile sequences, growth/decay tables, and linear machine diagrams verified for sign consistency.',
     worked_solution_note:
-      'Lessons L01, L03, L04, and L05 are live on @motionpadhai; remaining stations are in editorial review.',
+      'Lessons L01, L03, L04, and L05 are live on @motionpadhai; remaining lessons are in review.',
     is_published: true,
   },
   {
@@ -96,8 +96,8 @@ export const CHAPTERS: Chapter[] = [
     number: 3,
     title: 'Geometry of Lines, Angles & Symmetry',
     summary:
-      'Upcoming chapter index covering Euclidean axioms, parallel transversals, and geometric proofs.',
-    edition_tag: 'NCERT Ganita Manjari · Part 1 (Scheduled)',
+      'Upcoming chapter covering Euclidean axioms, parallel transversals, and geometric proofs.',
+    edition_tag: 'NCERT Ganita Manjari · Part 1 (Upcoming)',
     diagram_note: 'Diagrams currently in drafting & verification.',
     worked_solution_note: 'Scheduled for publication after Chapter 2 PDFs ship.',
     is_published: false,
@@ -644,17 +644,17 @@ export const TEST_PACKS: TestPack[] = [
 export const BADGE_DEFINITIONS: BadgeDefinition[] = [
   {
     id: 'spine_complete',
-    title: 'Spine Complete',
+    title: 'Core Lessons Complete',
     serial: 'FS-01',
-    criteria: 'Complete all core stations L01–L05 in Chapter 1',
+    criteria: 'Complete all core lessons L01–L05 in Chapter 1',
     requirement_label: 'L01–L05',
   },
   {
     id: 'oneshot_ready',
     title: 'One-Shot Ready',
     serial: 'FS-02',
-    criteria: 'Complete the Express revision station L06',
-    requirement_label: 'L06 Express',
+    criteria: 'Complete the one-shot revision lesson L06',
+    requirement_label: 'L06 One-Shot',
   },
   {
     id: 'exercise_clear',
@@ -672,12 +672,16 @@ export const BADGE_DEFINITIONS: BadgeDefinition[] = [
   },
   {
     id: 'syllabus_anchor',
-    title: 'Syllabus Anchor',
+    title: 'Chapter Finisher',
     serial: 'FS-05',
-    criteria: 'Complete all 8 stations of Chapter 1 (L01–L08)',
+    criteria: 'Complete all 8 lessons of Chapter 1 (L01–L08)',
     requirement_label: 'Full Chapter',
   },
 ];
+
+export function pad2(n: number): string {
+  return String(n).padStart(2, '0');
+}
 
 export function formatDuration(seconds: number): string {
   const m = Math.floor(seconds / 60);

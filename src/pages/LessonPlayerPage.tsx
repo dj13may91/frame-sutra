@@ -13,7 +13,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { PdfViewerDialog, getDriveDownloadUrl } from '../components/PdfViewerDialog';
 import { DeskAvatar } from '../components/avatars/AvatarRegistry';
 import {
@@ -23,12 +23,14 @@ import {
   formatDuration,
   getLessonBySlug,
   getLessonsForChapter,
+  pad2,
 } from '../data/seed';
 import { useStudy } from '../state/StudyContext';
 import type { Resource } from '../types/schema';
 
 export function LessonPlayerPage() {
   const { lessonSlug } = useParams();
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const lesson = getLessonBySlug(lessonSlug ?? '') ?? LESSONS[0];
   const chapter = CHAPTERS.find((c) => c.id === lesson.chapter_id) ?? CHAPTERS[0];
@@ -50,6 +52,7 @@ export function LessonPlayerPage() {
   const prevLesson = currentIdx > 0 ? chapterLessons[currentIdx - 1] : null;
   const nextLesson =
     currentIdx >= 0 && currentIdx < chapterLessons.length - 1 ? chapterLessons[currentIdx + 1] : null;
+  const hasLiveNext = Boolean(nextLesson && nextLesson.youtube_video_id);
 
   // Reset autoplay whenever navigating to a different lesson
   useEffect(() => {
@@ -79,6 +82,24 @@ export function LessonPlayerPage() {
     });
   };
 
+  const handleCompleteAndNext = async () => {
+    if (!isDone) {
+      await toggleLessonComplete(lesson.id);
+    }
+    if (nextLesson && nextLesson.youtube_video_id) {
+      navigate(`/watch/${nextLesson.slug}`);
+    }
+  };
+
+  const kindLabel =
+    lesson.kind === 'revision'
+      ? 'One-shot revision'
+      : lesson.kind === 'practice'
+      ? 'Practice'
+      : lesson.kind === 'short'
+      ? 'PDF guide'
+      : 'Concept lesson';
+
   return (
     <main className="page" style={{ paddingTop: 24 }}>
       <div className="container">
@@ -94,34 +115,34 @@ export function LessonPlayerPage() {
           }}
         >
           <Link to={`/chapter/${chapter.slug}`} className="btn btn-sm btn-ghost">
-            <ArrowLeft size={14} />
+            <ArrowLeft size={14} aria-hidden="true" />
             <span>
-              Ch 0{chapter.number} · {chapter.title}
+              Ch {pad2(chapter.number)} · {chapter.title}
             </span>
           </Link>
 
           <div style={{ display: 'flex', gap: 8 }}>
             {prevLesson && prevLesson.youtube_video_id ? (
               <Link to={`/watch/${prevLesson.slug}`} className="btn btn-sm">
-                <ArrowLeft size={14} />
+                <ArrowLeft size={14} aria-hidden="true" />
                 <span>Prev {prevLesson.code}</span>
               </Link>
             ) : (
               <button type="button" className="btn btn-sm" disabled style={{ opacity: 0.45 }}>
-                <ArrowLeft size={14} />
+                <ArrowLeft size={14} aria-hidden="true" />
                 <span>Prev</span>
               </button>
             )}
 
-            {nextLesson && nextLesson.youtube_video_id ? (
-              <Link to={`/watch/${nextLesson.slug}`} className="btn btn-sm btn-primary">
+            {hasLiveNext && nextLesson ? (
+              <Link to={`/watch/${nextLesson.slug}`} className="btn btn-sm">
                 <span>Next {nextLesson.code}</span>
-                <ArrowRight size={14} />
+                <ArrowRight size={14} aria-hidden="true" />
               </Link>
             ) : (
               <button type="button" className="btn btn-sm" disabled style={{ opacity: 0.45 }}>
                 <span>Next</span>
-                <ArrowRight size={14} />
+                <ArrowRight size={14} aria-hidden="true" />
               </button>
             )}
           </div>
@@ -134,7 +155,7 @@ export function LessonPlayerPage() {
               {lesson.youtube_video_id ? (
                 <iframe
                   key={`${lesson.youtube_video_id}-${seekSec}-${shouldAutoplay}`}
-                  src={`https://www.youtube.com/embed/${lesson.youtube_video_id}?start=${seekSec}&autoplay=${shouldAutoplay ? 1 : 0}&rel=0&modestbranding=1`}
+                  src={`https://www.youtube-nocookie.com/embed/${lesson.youtube_video_id}?start=${seekSec}&autoplay=${shouldAutoplay ? 1 : 0}&rel=0&modestbranding=1`}
                   title={`${lesson.code} — ${lesson.title}`}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
@@ -151,14 +172,14 @@ export function LessonPlayerPage() {
                   }}
                 >
                   <div>
-                    <div className="mono">STATION {lesson.code} · SCHEDULED</div>
+                    <div className="mono">Lesson {lesson.code} · Coming soon</div>
                     <div style={{ marginTop: 8, fontWeight: 600 }}>{lesson.title}</div>
                   </div>
                 </div>
               )}
             </div>
 
-            {/* Lesson Title & Actions */}
+            {/* Lesson Title & Single Primary Action */}
             <div
               style={{
                 marginTop: 18,
@@ -170,13 +191,13 @@ export function LessonPlayerPage() {
               }}
             >
               <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <span className="pill pill-accent mono" style={{ fontSize: '0.72rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                  <span className="pill pill-accent mono" style={{ fontSize: '0.76rem' }}>
                     {lesson.code}
                   </span>
                   <span className="mono small muted">{formatDuration(lesson.duration_sec)}</span>
-                  <span className="pill mono" style={{ fontSize: '0.7rem' }}>
-                    {lesson.kind.toUpperCase()}
+                  <span className="pill" style={{ fontSize: '0.76rem' }}>
+                    {kindLabel}
                   </span>
                 </div>
                 <h1 style={{ margin: '8px 0 4px', fontSize: '1.45rem', fontWeight: 700, letterSpacing: '-0.02em' }}>
@@ -188,37 +209,58 @@ export function LessonPlayerPage() {
               </div>
 
               <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
+                {hasLiveNext && nextLesson ? (
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={() => void handleCompleteAndNext()}
+                  >
+                    <CheckCircle2 size={16} aria-hidden="true" />
+                    <span>{isDone ? `Next: ${nextLesson.code}` : `Mark complete & next (${nextLesson.code})`}</span>
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className={`btn ${isDone ? 'btn-emerald' : 'btn-primary'}`}
+                    onClick={() => void toggleLessonComplete(lesson.id)}
+                  >
+                    <CheckCircle2 size={16} aria-hidden="true" />
+                    <span>{isDone ? 'Watched' : 'Mark as watched'}</span>
+                  </button>
+                )}
+
+                {isDone && hasLiveNext && (
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-ghost"
+                    onClick={() => void toggleLessonComplete(lesson.id)}
+                  >
+                    Undo watched
+                  </button>
+                )}
+
                 {lesson.youtube_video_id && (
                   <a
                     href={`https://www.youtube.com/watch?v=${lesson.youtube_video_id}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn"
+                    className="btn btn-sm btn-ghost"
                   >
-                    <span>Ask a doubt / Watch on YouTube</span>
-                    <ArrowUpRight size={15} />
+                    <span>Ask a doubt on YouTube</span>
+                    <ArrowUpRight size={14} aria-hidden="true" />
                   </a>
                 )}
-
-                <button
-                  type="button"
-                  className={`btn ${isDone ? 'btn-emerald' : ''}`}
-                  onClick={() => toggleLessonComplete(lesson.id)}
-                >
-                  <CheckCircle2 size={16} />
-                  <span>{isDone ? 'Station Completed' : 'Mark Complete'}</span>
-                </button>
               </div>
             </div>
 
-            {/* Tabs: Timestamps | Notes & PDFs | Verification */}
+            {/* Tabs: Timestamps | Notes & PDFs | How this was checked */}
             <div style={{ marginTop: 22 }}>
               <div className="segmented" role="tablist" aria-label="Lesson details">
                 <button
                   type="button"
                   role="tab"
                   aria-selected={activeTab === 'bookmarks'}
-                  aria-pressed={activeTab === 'bookmarks'}
                   onClick={() => setActiveTab('bookmarks')}
                 >
                   Timestamps ({lesson.chapters_json.length})
@@ -227,7 +269,6 @@ export function LessonPlayerPage() {
                   type="button"
                   role="tab"
                   aria-selected={activeTab === 'pdfs'}
-                  aria-pressed={activeTab === 'pdfs'}
                   onClick={() => setActiveTab('pdfs')}
                 >
                   Notes &amp; PDFs
@@ -236,10 +277,9 @@ export function LessonPlayerPage() {
                   type="button"
                   role="tab"
                   aria-selected={activeTab === 'verification'}
-                  aria-pressed={activeTab === 'verification'}
                   onClick={() => setActiveTab('verification')}
                 >
-                  Verification
+                  How this was checked
                 </button>
               </div>
 
@@ -266,8 +306,8 @@ export function LessonPlayerPage() {
                           }}
                         >
                           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                            <Clock size={14} color="var(--accent-primary)" />
-                            <span className="mono" style={{ fontSize: '0.82rem', fontWeight: 600 }}>
+                            <Clock size={14} color="var(--accent-primary)" aria-hidden="true" />
+                            <span className="mono" style={{ fontSize: '0.84rem', fontWeight: 600 }}>
                               {formatDuration(mark.time_sec)}
                             </span>
                             <span className="small" style={{ fontWeight: 500 }}>
@@ -275,7 +315,7 @@ export function LessonPlayerPage() {
                             </span>
                           </div>
                           {mark.exercise_ref && (
-                            <span className="pill pill-emerald mono" style={{ fontSize: '0.68rem' }}>
+                            <span className="pill pill-emerald mono" style={{ fontSize: '0.72rem' }}>
                               Ex {mark.exercise_ref}
                             </span>
                           )}
@@ -298,6 +338,7 @@ export function LessonPlayerPage() {
                             justifyContent: 'space-between',
                             alignItems: 'center',
                             gap: 10,
+                            flexWrap: 'wrap',
                           }}
                         >
                           <button
@@ -315,9 +356,9 @@ export function LessonPlayerPage() {
                               minWidth: 0,
                             }}
                           >
-                            <FileText size={16} color="var(--track-emerald)" style={{ flexShrink: 0 }} />
+                            <FileText size={16} color="var(--track-emerald)" style={{ flexShrink: 0 }} aria-hidden="true" />
                             <div style={{ minWidth: 0 }}>
-                              <div style={{ fontWeight: 600, fontSize: '0.9rem' }}>{res.title}</div>
+                              <div style={{ fontWeight: 600, fontSize: '0.92rem' }}>{res.title}</div>
                               <div className="small muted">{res.subtitle}</div>
                             </div>
                           </button>
@@ -327,7 +368,7 @@ export function LessonPlayerPage() {
                               className="btn btn-sm"
                               onClick={() => setViewerResource(res)}
                             >
-                              <Eye size={14} />
+                              <Eye size={14} aria-hidden="true" />
                               <span>Preview</span>
                             </button>
                             <a
@@ -339,7 +380,7 @@ export function LessonPlayerPage() {
                               title="Download PDF"
                               style={{ padding: 6 }}
                             >
-                              <Download size={14} />
+                              <Download size={14} aria-hidden="true" />
                             </a>
                           </div>
                         </div>
@@ -353,8 +394,8 @@ export function LessonPlayerPage() {
                 {activeTab === 'verification' && (
                   <div style={{ display: 'grid', gap: 12 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--track-emerald)', fontWeight: 600 }}>
-                      <ShieldCheck size={16} />
-                      <span>Human-Verified Lesson Note</span>
+                      <ShieldCheck size={16} aria-hidden="true" />
+                      <span>Checked against NCERT textbook</span>
                     </div>
                     <p className="small" style={{ margin: 0 }}>
                       {lesson.verified_by_note}
@@ -363,7 +404,7 @@ export function LessonPlayerPage() {
                       Edition: {chapter.edition_tag}. {chapter.diagram_note}
                     </p>
                     <div style={{ paddingTop: 10, borderTop: '1px solid var(--border-hairline)' }}>
-                      <DeskAvatar role="examiner" size={38} showLabel note="Curriculum & key verified" />
+                      <DeskAvatar role="examiner" size={38} showLabel note="Diagrams & answer keys reviewed by our team" />
                     </div>
                   </div>
                 )}
@@ -387,12 +428,12 @@ export function LessonPlayerPage() {
               }}
             >
               <div style={{ textAlign: 'left' }}>
-                <div className="eyebrow">Chapter 0{chapter.number} Queue</div>
-                <div style={{ fontWeight: 700, fontSize: '0.95rem', marginTop: 2 }}>
-                  {chapterLessons.length} Stations
+                <div className="eyebrow">Chapter {pad2(chapter.number)} lessons</div>
+                <div style={{ fontWeight: 700, fontSize: '0.96rem', marginTop: 2 }}>
+                  {chapterLessons.length} lessons
                 </div>
               </div>
-              {queueOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+              {queueOpen ? <ChevronUp size={16} aria-hidden="true" /> : <ChevronDown size={16} aria-hidden="true" />}
             </button>
 
             {queueOpen && (
@@ -423,12 +464,12 @@ export function LessonPlayerPage() {
                       <span
                         className="mono"
                         style={{
-                          width: 26,
-                          height: 26,
+                          width: 28,
+                          height: 28,
                           borderRadius: '50%',
                           display: 'grid',
                           placeItems: 'center',
-                          fontSize: '0.68rem',
+                          fontSize: '0.72rem',
                           fontWeight: 600,
                           flexShrink: 0,
                           background: done ? 'var(--track-emerald)' : 'var(--bg-subtle)',
@@ -440,7 +481,7 @@ export function LessonPlayerPage() {
                       <div style={{ minWidth: 0, flex: 1 }}>
                         <div
                           style={{
-                            fontSize: '0.84rem',
+                            fontSize: '0.88rem',
                             fontWeight: active ? 700 : 500,
                             whiteSpace: 'nowrap',
                             overflow: 'hidden',
@@ -449,8 +490,8 @@ export function LessonPlayerPage() {
                         >
                           {item.title}
                         </div>
-                        <div className="mono" style={{ fontSize: '0.7rem', color: 'var(--ink-muted)' }}>
-                          {upcoming ? 'Scheduled' : formatDuration(item.duration_sec)}
+                        <div className="mono" style={{ fontSize: '0.76rem', color: 'var(--ink-muted)' }}>
+                          {upcoming ? 'Coming soon' : formatDuration(item.duration_sec)}
                         </div>
                       </div>
                     </Link>

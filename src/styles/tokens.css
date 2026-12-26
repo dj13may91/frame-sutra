@@ -29,13 +29,13 @@
 
   /* Ink */
   --ink-primary: light-dark(#181822, #e6ebf1);
-  --ink-secondary: light-dark(#4b5563, #9ca8ba);
-  --ink-muted: light-dark(#6b7280, #8897ac);
+  --ink-secondary: light-dark(#444c59, #a8b4c4);
+  --ink-muted: light-dark(#596270, #98a7bc);
   --ink-inverse: light-dark(#ffffff, #0d131a);
 
   /* Hairlines & Coordinate Rules */
-  --border-hairline: light-dark(#e3dfd5, rgba(226, 232, 240, 0.11));
-  --border-strong: light-dark(#cbc5b4, rgba(226, 232, 240, 0.22));
+  --border-hairline: light-dark(#e3dfd5, rgba(226, 232, 240, 0.12));
+  --border-strong: light-dark(#cbc5b4, rgba(226, 232, 240, 0.24));
   --rule-tick: light-dark(rgba(24, 24, 34, 0.16), rgba(228, 232, 238, 0.18));
 
   /* Accents */
@@ -43,19 +43,19 @@
   --accent-primary-soft: light-dark(rgba(70, 98, 219, 0.1), rgba(120, 146, 245, 0.16));
   --accent-primary-ink: light-dark(#354db8, #adc0ff);
 
-  /* Transit Track / Completion */
+  /* Track / Completion */
   --track-emerald: light-dark(#178757, #4ade9f);
   --track-emerald-soft: light-dark(rgba(23, 135, 87, 0.11), rgba(74, 222, 159, 0.14));
 
-  /* Express Route (L06) & Paywall Specimen */
-  --express-amber: light-dark(#c95e20, #f39b62);
+  /* One-Shot Revision & Highlight */
+  --express-amber: light-dark(#b85216, #f5a36c);
   --express-amber-soft: light-dark(rgba(201, 94, 32, 0.11), rgba(243, 155, 98, 0.15));
 
   /* Feedback */
   --danger: light-dark(#c53030, #f87171);
   --danger-soft: light-dark(rgba(197, 48, 48, 0.1), rgba(248, 113, 113, 0.14));
 
-  /* Per-lesson Faculty color rhythm (L01-L08) */
+  /* Per-lesson color rhythm (L01-L08) */
   --station-1: light-dark(#506ce2, #7892f5);
   --station-2: light-dark(#2b7a78, #5eead4);
   --station-3: light-dark(#6d597a, #c4b5fd);
@@ -93,8 +93,8 @@
 
   /* Tactile Paper & Blueprint */
   --paper-margin-rule: light-dark(rgba(198, 79, 64, 0.34), rgba(243, 155, 98, 0.28));
-  --paper-noise-opacity: light-dark(0.035, 0.042);
-  --blueprint-grid-color: light-dark(transparent, rgba(93, 121, 236, 0.045));
+  --paper-noise-opacity: light-dark(0.014, 0.016);
+  --blueprint-grid-color: light-dark(transparent, rgba(93, 121, 236, 0.035));
   --shadow-paper-layered: light-dark(
     0 1px 2px rgba(24, 24, 34, 0.05), 0 6px 14px -8px rgba(24, 24, 34, 0.12), 0 16px 32px -20px rgba(24, 24, 34, 0.14),
     0 2px 4px rgba(0, 0, 0, 0.4), 0 14px 30px -14px rgba(0, 0, 0, 0.62)
@@ -103,4 +103,12 @@
   /* Layout */
   --max-width: 1140px;
   --header-height: 64px;
+  --mobile-nav-height: 66px;
+  --target-size: 24px;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
 }

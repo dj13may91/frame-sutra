@@ -30,14 +30,47 @@ export interface LastStudied {
 }
 
 const THEME_KEY = 'fs-color-scheme';
+const HISTORY_KEY = 'fs-watch-history';
+const MAX_WATCH_HISTORY = 10;
 
-const DEFAULT_LAST_STUDIED: LastStudied = {
-  lesson_slug: 'ch01-l04-distance-between-points',
-  chapter_slug: 'orienting-yourself-coordinates',
-  code: 'L04',
-  time_sec: 313,
-  updated_at: '2026-12-25T10:00:00Z',
-};
+function readStoredHistory(): LastStudied[] {
+  try {
+    const raw = localStorage.getItem(HISTORY_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter(
+        (item): item is LastStudied =>
+          Boolean(item) &&
+          typeof item.lesson_slug === 'string' &&
+          typeof item.chapter_slug === 'string' &&
+          typeof item.code === 'string' &&
+          typeof item.time_sec === 'number' &&
+          typeof item.updated_at === 'string'
+      )
+      .slice(0, MAX_WATCH_HISTORY);
+  } catch {
+    return [];
+  }
+}
+
+function writeStoredHistory(items: LastStudied[]) {
+  try {
+    if (items.length === 0) {
+      localStorage.removeItem(HISTORY_KEY);
+    } else {
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(items.slice(0, MAX_WATCH_HISTORY)));
+    }
+  } catch {
+    // ignore storage restrictions
+  }
+}
+
+function upsertHistory(prev: LastStudied[], entry: LastStudied): LastStudied[] {
+  const filtered = prev.filter((item) => item.lesson_slug !== entry.lesson_slug);
+  return [entry, ...filtered].slice(0, MAX_WATCH_HISTORY);
+}
 
 export type ColorSchemePref = 'light dark' | 'light' | 'dark';
 
@@ -49,7 +82,8 @@ interface StudyContextValue {
   signIn: () => Promise<User | null>;
   signOutUser: () => Promise<void>;
   completedLessonIds: string[];
-  lastStudied: LastStudied;
+  lastStudied: LastStudied | null;
+  watchHistory: LastStudied[];
   streakDays: number;
   graceDaysLeft: number;
   entitlements: Entitlement[];
@@ -107,7 +141,10 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
   const [authFallbackUrl, setAuthFallbackUrl] = useState<string | null>(null);
 
   const [completedLessonIds, setCompletedLessonIds] = useState<string[]>([]);
-  const [lastStudied, setLastStudiedState] = useState<LastStudied>(DEFAULT_LAST_STUDIED);
+  const [watchHistory, setWatchHistory] = useState<LastStudied[]>(readStoredHistory);
+  const [lastStudied, setLastStudiedState] = useState<LastStudied | null>(
+    () => readStoredHistory()[0] ?? null
+  );
   const [streakDays, setStreakDays] = useState<number>(0);
   const [graceDaysLeft, setGraceDaysLeft] = useState<number>(2);
   const [entitlements, setEntitlements] = useState<Entitlement[]>([]);
@@ -137,8 +174,10 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
       setAuthLoading(false);
 
       if (!currentUser) {
+        const localHistory = readStoredHistory();
         setCompletedLessonIds([]);
-        setLastStudiedState(DEFAULT_LAST_STUDIED);
+        setWatchHistory(localHistory);
+        setLastStudiedState(localHistory[0] ?? null);
         setStreakDays(0);
         setGraceDaysLeft(2);
         setEntitlements([]);
@@ -156,16 +195,27 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
             setStreakDays(typeof data.streakDays === 'number' ? data.streakDays : 0);
             setGraceDaysLeft(typeof data.graceDaysLeft === 'number' ? data.graceDaysLeft : 2);
             if (typeof data.lastStudiedLessonSlug === 'string') {
-              setLastStudiedState({
+              const synced: LastStudied = {
                 lesson_slug: data.lastStudiedLessonSlug,
                 chapter_slug: data.lastStudiedChapterSlug || 'orienting-yourself-coordinates',
                 code: data.lastStudiedCode || 'L01',
                 time_sec: typeof data.lastStudiedTimeSec === 'number' ? data.lastStudiedTimeSec : 0,
                 updated_at: data.updatedAt || new Date().toISOString(),
+              };
+              setLastStudiedState(synced);
+              setWatchHistory((prev) => {
+                const next = upsertHistory(prev, synced);
+                writeStoredHistory(next);
+                return next;
               });
+            } else {
+              const localHistory = readStoredHistory();
+              setLastStudiedState(localHistory[0] ?? null);
             }
           } else {
+            const localHistory = readStoredHistory();
             setCompletedLessonIds([]);
+            setLastStudiedState(localHistory[0] ?? null);
             setStreakDays(0);
             setGraceDaysLeft(2);
           }
@@ -275,23 +325,26 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
   const saveProgressDoc = async (
     uid: string,
     nextCompleted: string[],
-    nextLast: LastStudied,
+    nextLast: LastStudied | null,
     nextStreak: number,
     nextGrace: number
   ) => {
     const path = `study_progress/${uid}`;
+    const payload: Record<string, unknown> = {
+      ownerId: uid,
+      completedLessonIds: nextCompleted,
+      streakDays: nextStreak,
+      graceDaysLeft: nextGrace,
+      updatedAt: new Date().toISOString(),
+    };
+    if (nextLast) {
+      payload.lastStudiedLessonSlug = nextLast.lesson_slug;
+      payload.lastStudiedChapterSlug = nextLast.chapter_slug;
+      payload.lastStudiedCode = nextLast.code;
+      payload.lastStudiedTimeSec = nextLast.time_sec;
+    }
     try {
-      await setDoc(doc(db, 'study_progress', uid), {
-        ownerId: uid,
-        completedLessonIds: nextCompleted,
-        lastStudiedLessonSlug: nextLast.lesson_slug,
-        lastStudiedChapterSlug: nextLast.chapter_slug,
-        lastStudiedCode: nextLast.code,
-        lastStudiedTimeSec: nextLast.time_sec,
-        streakDays: nextStreak,
-        graceDaysLeft: nextGrace,
-        updatedAt: new Date().toISOString(),
-      });
+      await setDoc(doc(db, 'study_progress', uid), payload);
     } catch (err) {
       handleFirestoreError(err, OperationType.WRITE, path);
     }
@@ -313,6 +366,11 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
   const setLastStudied = (entry: Omit<LastStudied, 'updated_at'>) => {
     const nextLast: LastStudied = { ...entry, updated_at: new Date().toISOString() };
     setLastStudiedState(nextLast);
+    setWatchHistory((prev) => {
+      const next = upsertHistory(prev, nextLast);
+      writeStoredHistory(next);
+      return next;
+    });
 
     if (auth.currentUser) {
       void saveProgressDoc(
@@ -394,9 +452,12 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
   };
 
   const resetDemoState = async () => {
+    writeStoredHistory([]);
+    setWatchHistory([]);
+    setLastStudiedState(null);
     const activeUser = await ensureSignedIn();
     if (!activeUser) return;
-    await saveProgressDoc(activeUser.uid, [], DEFAULT_LAST_STUDIED, 0, 2);
+    await saveProgressDoc(activeUser.uid, [], null, 0, 2);
   };
 
   const ch1Lessons = useMemo(() => getLessonsForChapter('ch-01'), []);
@@ -428,6 +489,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         signOutUser,
         completedLessonIds,
         lastStudied,
+        watchHistory,
         streakDays,
         graceDaysLeft,
         entitlements,

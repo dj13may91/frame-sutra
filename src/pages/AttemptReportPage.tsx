@@ -16,12 +16,13 @@ export function AttemptReportPage() {
       <main className="page">
         <div className="container" style={{ maxWidth: 620 }}>
           <div className="surface-card" style={{ padding: 28 }}>
-            <h1 style={{ margin: '0 0 8px', fontSize: '1.35rem' }}>No attempt recorded yet</h1>
+            <h1 style={{ margin: '0 0 8px', fontSize: '1.35rem' }}>No test attempts yet</h1>
             <p className="small muted">
-              Complete any auto-scored test pack to generate an Examiner report with timestamped concept links.
+              Complete any chapter test pack to get your test report with direct timestamp links for questions to
+              rewatch.
             </p>
             <Link to="/tests" className="btn btn-primary" style={{ marginTop: 10 }}>
-              Browse Test Packs
+              Browse test packs
             </Link>
           </div>
         </div>
@@ -42,12 +43,12 @@ export function AttemptReportPage() {
       <div className="container" style={{ maxWidth: 860 }}>
         <div style={{ marginBottom: 16 }}>
           <Link to={`/chapter/${attempt.chapter_slug}`} className="btn btn-sm btn-ghost">
-            <ArrowLeft size={14} />
-            <span>Back to Chapter Hub</span>
+            <ArrowLeft size={14} aria-hidden="true" />
+            <span>Back to chapter</span>
           </Link>
         </div>
 
-        {/* Score Summary + Examiner Stamp */}
+        {/* Score Summary */}
         <section
           className="surface-card"
           style={{
@@ -60,23 +61,23 @@ export function AttemptReportPage() {
           }}
         >
           <div style={{ flex: '1 1 300px' }}>
-            <div className="eyebrow">Examiner Report · Deterministic Key</div>
+            <div className="eyebrow">Test report · Checked answer key</div>
             <h1 className="page-title" style={{ margin: '6px 0 4px', fontSize: '1.65rem' }}>{attempt.pack_title}</h1>
             <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginTop: 12, flexWrap: 'wrap' }}>
               <span className="mono" style={{ fontSize: '2rem', fontWeight: 700, color: 'var(--track-emerald)' }}>
                 {attempt.score}/{attempt.total}
               </span>
               <span className="pill pill-emerald mono" style={{ fontSize: '0.82rem' }}>
-                {pct}% ACCURACY
+                {pct}% accuracy
               </span>
               <Link to={`/tests/${pack.slug}/attempt`} className="btn btn-sm">
-                <RotateCcw size={13} />
-                <span>Retake Test</span>
+                <RotateCcw size={13} aria-hidden="true" />
+                <span>Retake test</span>
               </Link>
             </div>
           </div>
 
-          <div style={{ width: 'min(260px, 100%)', flexShrink: 0 }}>
+          <div style={{ width: 'min(240px, 100%)', flexShrink: 0 }}>
             <DeskAvatar
               role="examiner"
               variant="vignette"
@@ -89,7 +90,7 @@ export function AttemptReportPage() {
         {missedQuestions.length > 0 && (
           <section className="surface-paper" style={{ padding: 18, marginTop: 18 }}>
             <div className="eyebrow" style={{ marginBottom: 10, color: 'var(--express-amber)' }}>
-              Needs Review · Direct Timestamp Links
+              What to rewatch · Direct timestamp links
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
               {missedQuestions.map((q) => (
@@ -99,7 +100,7 @@ export function AttemptReportPage() {
                   className="btn btn-sm"
                   style={{ borderColor: 'var(--express-amber)' }}
                 >
-                  <Play size={13} color="var(--express-amber)" />
+                  <Play size={13} color="var(--express-amber)" aria-hidden="true" />
                   <span>{q.concept_tag}</span>
                   <span className="mono" style={{ color: 'var(--ink-muted)' }}>
                     {formatDuration(q.remediation_time_sec)}

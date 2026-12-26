@@ -1,7 +1,7 @@
-import { ArrowRight, BookOpen, ChevronDown, Compass, Flame, Layers, Moon, Search, Sun, User } from 'lucide-react';
+import { ArrowRight, BookOpen, ChevronDown, Flame, Home, Layers, Moon, Search, Sun, User } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { CHAPTERS } from '../data/seed';
+import { CHAPTERS, pad2 } from '../data/seed';
 import { useStudy } from '../state/StudyContext';
 
 interface HeaderProps {
@@ -38,6 +38,7 @@ export function Header({ onOpenJump }: HeaderProps) {
 
   const isChapterRoute = pathname.startsWith('/chapter/') || pathname.startsWith('/watch/');
   const isProfileRoute = pathname === '/account' || pathname === '/profile';
+  const isAboutRoute = pathname === '/about' || pathname === '/methodology' || pathname.startsWith('/legal');
 
   useEffect(() => {
     setAvatarFailed(false);
@@ -73,11 +74,13 @@ export function Header({ onOpenJump }: HeaderProps) {
     <>
       <header className="site-header">
         <div className="container header-inner">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 22 }}>
+          <div className="header-left">
             <Link to="/" className="brand-link" aria-label="Frame Sutra Home">
               <img
                 src="/brand/frame-sutra-icon.jpg"
                 alt="Frame Sutra logo"
+                width={30}
+                height={30}
                 className="brand-logo-img"
               />
               <span>Frame Sutra</span>
@@ -113,11 +116,11 @@ export function Header({ onOpenJump }: HeaderProps) {
                     className="nav-dropdown-panel surface-card"
                   >
                     <div className="nav-dropdown-header">
-                      <span className="eyebrow">Class 9 Maths · NCERT Index</span>
+                      <span className="eyebrow">Class 9 Maths · NCERT chapters</span>
                     </div>
                     <div className="nav-dropdown-list">
                       {CHAPTERS.map((ch) => {
-                        const code = `CH0${ch.number}`;
+                        const code = `CH${pad2(ch.number)}`;
                         const activeChapter = pathname === `/chapter/${ch.slug}`;
                         return (
                           <Link
@@ -134,7 +137,7 @@ export function Header({ onOpenJump }: HeaderProps) {
                                 ch.is_published ? 'pill-emerald' : ''
                               }`}
                             >
-                              {ch.is_published ? 'LIVE' : 'SOON'}
+                              {ch.is_published ? 'Live' : 'Soon'}
                             </span>
                           </Link>
                         );
@@ -163,8 +166,8 @@ export function Header({ onOpenJump }: HeaderProps) {
               >
                 Profile
               </NavLink>
-              <NavLink to="/methodology" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-                Trust
+              <NavLink to="/about" className={() => `nav-link ${isAboutRoute ? 'active' : ''}`}>
+                About
               </NavLink>
             </nav>
           </div>
@@ -172,15 +175,17 @@ export function Header({ onOpenJump }: HeaderProps) {
           <div className="header-actions">
             <button
               type="button"
-              className="btn btn-sm"
+              className="btn btn-sm header-jump-btn"
               onClick={onOpenJump}
-              aria-label="Open syllabus jump search"
-              style={{ gap: 10 }}
+              aria-label="Search lessons, exercises, and PDFs"
+              style={{ gap: 8 }}
             >
-              <Search size={14} />
-              <span style={{ color: 'var(--ink-secondary)' }}>Jump…</span>
+              <Search size={15} aria-hidden="true" />
+              <span className="header-jump-text" style={{ color: 'var(--ink-secondary)' }}>
+                Search…
+              </span>
               <kbd
-                className="mono"
+                className="mono header-jump-kbd"
                 style={{
                   fontSize: '0.7rem',
                   padding: '1px 5px',
@@ -195,14 +200,14 @@ export function Header({ onOpenJump }: HeaderProps) {
 
             <Link
               to="/account"
-              className="pill tabular"
-              title="View streak, progress & milestone stamps"
+              className="pill tabular header-streak-pill"
+              title="View streak, progress & badges"
               style={{
                 color: 'var(--ink-primary)',
                 fontWeight: 600,
               }}
             >
-              <Flame size={14} color="var(--express-amber)" />
+              <Flame size={14} color="var(--express-amber)" aria-hidden="true" />
               <span>{streakDays}d</span>
               <span style={{ color: 'var(--border-strong)' }}>·</span>
               <span className="mono" style={{ fontSize: '0.76rem' }}>
@@ -214,13 +219,15 @@ export function Header({ onOpenJump }: HeaderProps) {
               <Link
                 to="/account"
                 className="header-avatar-link"
-                aria-label="Open Student Profile & Personal Library"
-                title={user.displayName ? `${user.displayName} · Profile & Library` : 'Profile & Library'}
+                aria-label="Open your study profile"
+                title={user.displayName ? `${user.displayName} · Profile` : 'Profile'}
               >
                 {user.photoURL && !avatarFailed ? (
                   <img
                     src={user.photoURL}
                     alt={user.displayName || 'Student profile'}
+                    width={30}
+                    height={30}
                     className="header-avatar-img"
                     referrerPolicy="no-referrer"
                     onError={() => setAvatarFailed(true)}
@@ -231,27 +238,28 @@ export function Header({ onOpenJump }: HeaderProps) {
               </Link>
             ) : (
               <button type="button" className="btn btn-sm btn-primary" onClick={() => void signIn()}>
-                Sign in with Google
+                <span className="header-signin-full">Sign in with Google</span>
+                <span className="header-signin-short">Sign in</span>
               </button>
             )}
 
             <button
               type="button"
-              className="btn btn-sm"
+              className="btn btn-sm header-theme-toggle"
               onClick={toggleTheme}
               aria-label={
                 resolvedTheme === 'dark'
-                  ? 'Switch to Chalk-Paper light theme'
-                  : 'Switch to Blueprint Slate dark theme'
+                  ? 'Switch to light theme'
+                  : 'Switch to dark theme'
               }
               title={
                 resolvedTheme === 'dark'
-                  ? 'Switch to Chalk-Paper (Light)'
-                  : 'Switch to Blueprint Slate (Dark)'
+                  ? 'Switch to light theme'
+                  : 'Switch to dark theme'
               }
               style={{ padding: '7px 9px' }}
             >
-              {resolvedTheme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+              {resolvedTheme === 'dark' ? <Sun size={15} aria-hidden="true" /> : <Moon size={15} aria-hidden="true" />}
             </button>
           </div>
         </div>
@@ -290,19 +298,19 @@ export function Header({ onOpenJump }: HeaderProps) {
 
       <nav className="mobile-nav" aria-label="Mobile navigation">
         <NavLink to="/" end className={({ isActive }) => (isActive ? 'active' : '')}>
-          <Compass size={18} />
-          <span>Desk</span>
+          <Home size={18} aria-hidden="true" />
+          <span>Home</span>
         </NavLink>
         <NavLink to="/classes" className={({ isActive }) => (isActive ? 'active' : '')}>
-          <BookOpen size={18} />
+          <BookOpen size={18} aria-hidden="true" />
           <span>Classes</span>
         </NavLink>
         <NavLink to="/tests" className={({ isActive }) => (isActive ? 'active' : '')}>
-          <Layers size={18} />
+          <Layers size={18} aria-hidden="true" />
           <span>Tests</span>
         </NavLink>
         <NavLink to="/account" className={() => (isProfileRoute ? 'active' : '')}>
-          <User size={18} />
+          <User size={18} aria-hidden="true" />
           <span>Profile</span>
         </NavLink>
       </nav>

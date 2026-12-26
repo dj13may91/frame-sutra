@@ -2,7 +2,6 @@ import {
   Award,
   CheckCircle2,
   ClipboardList,
-  Compass,
   Download,
   Eye,
   FileText,
@@ -10,13 +9,13 @@ import {
   Package,
   Play,
   RotateCcw,
-  ShieldCheck,
+  Settings,
   Unlock,
+  User,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PdfViewerDialog, getDriveDownloadUrl } from '../components/PdfViewerDialog';
-import { DeskAvatar } from '../components/avatars/AvatarRegistry';
 import {
   BADGE_DEFINITIONS,
   CHAPTERS,
@@ -24,11 +23,12 @@ import {
   TEST_PACKS,
   formatDuration,
   getLessonsForChapter,
+  pad2,
 } from '../data/seed';
 import { useStudy, type ColorSchemePref } from '../state/StudyContext';
 import type { Resource } from '../types/schema';
 
-type LibraryTab = 'packs' | 'attempts' | 'progress' | 'pdfs';
+type LibraryTab = 'progress' | 'attempts' | 'packs' | 'pdfs';
 
 function formatBoughtDate(iso: string): string {
   const date = new Date(iso);
@@ -53,7 +53,8 @@ function formatAttemptDateTime(iso: string): string {
 }
 
 function getProfileMonogram(displayName?: string | null, email?: string | null): string {
-  const raw = (displayName || email || 'Student').trim();
+  const raw = (displayName || email || '').trim();
+  if (!raw) return '';
   const parts = raw.split(/\s+/).filter(Boolean);
   if (parts.length >= 2) {
     return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
@@ -80,7 +81,7 @@ export function AccountPage() {
     setExplicitTheme,
   } = useStudy();
 
-  const [activeTab, setActiveTab] = useState<LibraryTab>('packs');
+  const [activeTab, setActiveTab] = useState<LibraryTab>('progress');
   const [viewerResource, setViewerResource] = useState<Resource | null>(null);
   const [avatarFailed, setAvatarFailed] = useState(false);
 
@@ -89,12 +90,13 @@ export function AccountPage() {
   }, [user?.photoURL]);
 
   const freeResources = RESOURCES.filter((r) => r.access_tier === 'free');
-  const monogram = getProfileMonogram(user?.displayName, user?.email);
+  const monogram = user ? getProfileMonogram(user.displayName, user.email) : '';
+  const firstLesson = getLessonsForChapter(CHAPTERS[0].id).find((l) => Boolean(l.youtube_video_id));
 
   return (
     <main className="page">
       <div className="container">
-        {/* Profile & Personal Library Header */}
+        {/* Profile Header */}
         <section
           className="surface-card paper-notebook"
           style={{
@@ -103,7 +105,7 @@ export function AccountPage() {
             justifyContent: 'space-between',
             alignItems: 'center',
             flexWrap: 'wrap',
-            gap: 24,
+            gap: 20,
             marginBottom: 24,
           }}
         >
@@ -113,60 +115,55 @@ export function AccountPage() {
                 <img
                   src={user.photoURL}
                   alt={user.displayName || 'Student avatar'}
+                  width={68}
+                  height={68}
                   className="profile-avatar-img"
                   referrerPolicy="no-referrer"
                   onError={() => setAvatarFailed(true)}
                 />
-              ) : (
+              ) : user && monogram ? (
                 <span className="profile-avatar-monogram mono">{monogram}</span>
+              ) : (
+                <User size={28} color="var(--accent-primary-ink)" aria-hidden="true" />
               )}
             </div>
 
             <div style={{ flex: '1 1 240px', minWidth: 0 }}>
-              <div className="eyebrow">Student Profile &amp; Personal Library</div>
+              <div className="eyebrow">Your study profile</div>
               <h1 className="page-title" style={{ marginTop: 6 }}>
-                {user?.displayName ? user.displayName : 'Guest Study Desk'}
+                {user?.displayName ? user.displayName : 'Your study profile'}
               </h1>
-              <p className="small muted" style={{ margin: '6px 0 12px', maxWidth: 520 }}>
+              <p className="small muted" style={{ margin: '6px 0 12px', maxWidth: 540 }}>
                 {user?.email
-                  ? `${user.email} · Study Passes, test receipts, and lesson progress sync automatically.`
-                  : 'Sign in with Google to save your Study Passes, exam receipts, streaks, and milestone stamps.'}
+                  ? `${user.email} · Progress, test reports, and unlocked chapter packs sync automatically.`
+                  : 'Sign in with Google to save your progress, test reports, purchases, and badges across devices.'}
               </p>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
                 <span className="pill pill-amber tabular" style={{ fontWeight: 600 }}>
-                  <Flame size={14} color="var(--express-amber)" />
+                  <Flame size={14} color="var(--express-amber)" aria-hidden="true" />
                   <span>{streakDays} day streak</span>
                   <span style={{ opacity: 0.5 }}>·</span>
-                  <span className="mono" style={{ fontSize: '0.74rem' }}>
-                    {graceDaysLeft} grace left
+                  <span className="mono" style={{ fontSize: '0.76rem' }}>
+                    {graceDaysLeft} grace days left
                   </span>
                 </span>
 
-                {user ? (
-                  <button type="button" className="btn btn-sm" onClick={() => void signOutUser()}>
-                    Sign out
-                  </button>
-                ) : (
+                {!user && (
                   <button type="button" className="btn btn-sm btn-primary" onClick={() => void signIn()}>
                     Sign in with Google
                   </button>
                 )}
               </div>
+              <p className="small muted" style={{ margin: '8px 0 0', fontSize: '0.82rem' }}>
+                Grace days let you miss up to 2 days without breaking your streak.
+              </p>
             </div>
-          </div>
-
-          <div style={{ width: 'min(240px, 100%)', flexShrink: 0 }}>
-            <DeskAvatar
-              role="librarian"
-              variant="vignette"
-              note="Manages unlocked packs, PDFs & receipts"
-            />
           </div>
         </section>
 
-        {/* Personal Library Segmented Navigation */}
-        <section aria-label="Personal Library" style={{ marginBottom: 24 }}>
+        {/* Profile Tabs */}
+        <section aria-label="Study profile sections" style={{ marginBottom: 24 }}>
           <div
             style={{
               display: 'flex',
@@ -177,75 +174,256 @@ export function AccountPage() {
               marginBottom: 14,
             }}
           >
-            <div className="segmented library-tabs" role="tablist" aria-label="Library sections">
+            <div className="segmented library-tabs" role="tablist" aria-label="Profile sections">
               <button
                 type="button"
                 role="tab"
-                aria-selected={activeTab === 'packs'}
-                aria-pressed={activeTab === 'packs'}
-                onClick={() => setActiveTab('packs')}
+                aria-selected={activeTab === 'progress'}
+                onClick={() => setActiveTab('progress')}
               >
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                  <Package size={14} />
-                  <span>Bought Packs ({entitlements.length})</span>
+                  <Award size={14} aria-hidden="true" />
+                  <span>Progress &amp; Badges ({earnedBadges.length}/{BADGE_DEFINITIONS.length})</span>
                 </span>
               </button>
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeTab === 'attempts'}
-                aria-pressed={activeTab === 'attempts'}
                 onClick={() => setActiveTab('attempts')}
               >
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                  <ClipboardList size={14} />
-                  <span>Attempt History ({attempts.length})</span>
+                  <ClipboardList size={14} aria-hidden="true" />
+                  <span>My tests ({attempts.length})</span>
                 </span>
               </button>
               <button
                 type="button"
                 role="tab"
-                aria-selected={activeTab === 'progress'}
-                aria-pressed={activeTab === 'progress'}
-                onClick={() => setActiveTab('progress')}
+                aria-selected={activeTab === 'packs'}
+                onClick={() => setActiveTab('packs')}
               >
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                  <Award size={14} />
-                  <span>Progress &amp; Stamps ({earnedBadges.length}/{BADGE_DEFINITIONS.length})</span>
+                  <Package size={14} aria-hidden="true" />
+                  <span>Purchases ({entitlements.length})</span>
                 </span>
               </button>
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeTab === 'pdfs'}
-                aria-pressed={activeTab === 'pdfs'}
                 onClick={() => setActiveTab('pdfs')}
               >
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                  <FileText size={14} />
-                  <span>Free PDF Shelf ({freeResources.length})</span>
+                  <FileText size={14} aria-hidden="true" />
+                  <span>Free PDFs ({freeResources.length})</span>
                 </span>
               </button>
             </div>
           </div>
 
-          {/* Tab 1: Bought Packs */}
+          {/* Tab 1: Progress & Badges */}
+          {activeTab === 'progress' && (
+            <div role="tabpanel" style={{ display: 'grid', gap: 20 }}>
+              <div className="grid-2">
+                <div className="surface-card" style={{ padding: 20 }}>
+                  <div className="eyebrow">Continue watching</div>
+                  {lastStudied ? (
+                    <>
+                      <div className="mono" style={{ fontSize: '1.35rem', fontWeight: 700, marginTop: 10 }}>
+                        {lastStudied.code} · {formatDuration(lastStudied.time_sec)}
+                      </div>
+                      <p className="small muted" style={{ margin: '6px 0 12px' }}>
+                        Pick up right where you stopped.
+                      </p>
+                      <Link
+                        to={`/watch/${lastStudied.lesson_slug}?t=${lastStudied.time_sec}`}
+                        className="btn btn-sm btn-primary"
+                      >
+                        <Play size={13} aria-hidden="true" />
+                        <span>Resume lesson</span>
+                      </Link>
+                    </>
+                  ) : (
+                    <>
+                      <div style={{ fontSize: '1.1rem', fontWeight: 700, marginTop: 10 }}>
+                        No lessons watched yet
+                      </div>
+                      <p className="small muted" style={{ margin: '6px 0 12px' }}>
+                        Start Chapter 1 to track where you stopped across sessions.
+                      </p>
+                      {firstLesson && (
+                        <Link to={`/watch/${firstLesson.slug}`} className="btn btn-sm btn-primary">
+                          <Play size={13} aria-hidden="true" />
+                          <span>Start Chapter 1</span>
+                        </Link>
+                      )}
+                    </>
+                  )}
+                </div>
+
+                <div className="surface-card" style={{ padding: 20 }}>
+                  <div className="eyebrow">Chapter progress</div>
+                  <div style={{ display: 'grid', gap: 12, marginTop: 12 }}>
+                    {CHAPTERS.filter((c) => c.is_published).map((ch) => {
+                      const lessons = getLessonsForChapter(ch.id);
+                      const done = lessons.filter((l) => completedLessonIds.includes(l.id)).length;
+                      const pct = lessons.length ? Math.round((done / lessons.length) * 100) : 0;
+                      return (
+                        <div key={ch.id}>
+                          <div
+                            style={{
+                              display: 'flex',
+                              justifyContent: 'space-between',
+                              fontSize: '0.88rem',
+                              marginBottom: 4,
+                              gap: 10,
+                            }}
+                          >
+                            <Link to={`/chapter/${ch.slug}`} style={{ fontWeight: 600 }}>
+                              Ch {pad2(ch.number)} · {ch.title}
+                            </Link>
+                            <span className="mono muted" style={{ flexShrink: 0 }}>
+                              {done}/{lessons.length} ({pct}%)
+                            </span>
+                          </div>
+                          <div
+                            style={{
+                              height: 6,
+                              borderRadius: 999,
+                              background: 'var(--bg-subtle)',
+                              overflow: 'hidden',
+                            }}
+                          >
+                            <div
+                              style={{
+                                width: `${pct}%`,
+                                height: '100%',
+                                background: 'var(--track-emerald)',
+                              }}
+                            />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+
+              <div className="surface-card" style={{ padding: 24 }}>
+                <div style={{ marginBottom: 18 }}>
+                  <div className="eyebrow">
+                    <span>
+                      Badges · {earnedBadges.length}/{BADGE_DEFINITIONS.length} earned
+                    </span>
+                  </div>
+                  <h2 className="section-title" style={{ marginTop: 4 }}>
+                    Study milestones
+                  </h2>
+                </div>
+
+                <div className="grid-3">
+                  {BADGE_DEFINITIONS.map((badge) => {
+                    const earned = earnedBadges.includes(badge.id);
+                    return (
+                      <div key={badge.id} className={`stamp ${earned ? 'earned' : 'locked'}`}>
+                        <div>
+                          <div className="mono" style={{ fontSize: '0.74rem', color: 'var(--ink-muted)' }}>
+                            {badge.requirement_label}
+                          </div>
+                          <div style={{ fontWeight: 700, fontSize: '1rem', marginTop: 4 }}>{badge.title}</div>
+                        </div>
+                        <div className="small muted">{badge.criteria}</div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Tab 2: My Tests */}
+          {activeTab === 'attempts' && (
+            <div role="tabpanel" className="surface-card" style={{ padding: 22 }}>
+              <div className="eyebrow" style={{ marginBottom: 4 }}>Auto-scored tests</div>
+              <h2 className="section-title" style={{ marginBottom: 16 }}>
+                My test attempts
+              </h2>
+
+              {attempts.length === 0 ? (
+                <div className="surface-paper" style={{ padding: 20 }}>
+                  <div style={{ fontWeight: 600 }}>Abhi koi test attempt nahi hai.</div>
+                  <p className="small muted" style={{ margin: '6px 0 14px', maxWidth: 520 }}>
+                    Once you complete a chapter test pack, your score, accuracy, test report, and rewatch timestamps
+                    appear here.
+                  </p>
+                  <Link to="/tests" className="btn btn-sm btn-primary">
+                    Browse chapter tests
+                  </Link>
+                </div>
+              ) : (
+                <div style={{ display: 'grid', gap: 12 }}>
+                  {attempts.map((att) => {
+                    const accuracy = att.total > 0 ? Math.round((att.score / att.total) * 100) : 0;
+                    return (
+                      <div
+                        key={att.id}
+                        className="surface-paper"
+                        style={{
+                          padding: 16,
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          alignItems: 'center',
+                          flexWrap: 'wrap',
+                          gap: 14,
+                        }}
+                      >
+                        <div>
+                          <div style={{ fontWeight: 700, fontSize: '0.98rem' }}>{att.pack_title}</div>
+                          <div className="small muted" style={{ marginTop: 3 }}>
+                            Attempted {formatAttemptDateTime(att.submitted_at)}
+                          </div>
+                        </div>
+
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                          <span className="pill pill-emerald mono" style={{ fontWeight: 700 }}>
+                            <CheckCircle2 size={13} aria-hidden="true" />
+                            <span>
+                              {att.score}/{att.total} ({accuracy}%)
+                            </span>
+                          </span>
+                          <Link to={`/attempts/${att.id}`} className="btn btn-sm btn-primary">
+                            View test report
+                          </Link>
+                          <Link to={`/tests/${att.pack_slug}/attempt`} className="btn btn-sm">
+                            Retake
+                          </Link>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Tab 3: Purchases */}
           {activeTab === 'packs' && (
             <div role="tabpanel" className="surface-card" style={{ padding: 22 }}>
-              <div className="eyebrow" style={{ marginBottom: 4 }}>Study-Pass Ledger</div>
+              <div className="eyebrow" style={{ marginBottom: 4 }}>Purchases</div>
               <h2 className="section-title" style={{ marginBottom: 16 }}>
-                Bought Packs &amp; Receipts
+                Unlocked chapter packs
               </h2>
 
               {entitlements.length === 0 ? (
                 <div className="surface-paper" style={{ padding: 20 }}>
                   <div style={{ fontWeight: 600 }}>No paid test packs unlocked yet.</div>
                   <p className="small muted" style={{ margin: '6px 0 14px', maxWidth: 520 }}>
-                    Every lesson video and Chapter 1 Study Kit PDF is free. Unlock a ₹79 Chapter Test Pack when you
-                    want auto-scored mock papers, worked solution PDFs, and timestamped remediation.
+                    All lesson videos and Chapter 1 Study Kit PDFs are free. Unlock a ₹79 Chapter Test Pack whenever
+                    you want auto-scored tests, worked solution PDFs, and timestamped revision links.
                   </p>
                   <Link to="/tests" className="btn btn-sm btn-primary">
-                    Explore Test Packs
+                    Explore test packs
                   </Link>
                 </div>
               ) : (
@@ -278,15 +456,9 @@ export function AccountPage() {
                         >
                           <div>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                              <span className="pill pill-emerald mono" style={{ fontSize: '0.68rem' }}>
-                                <Unlock size={12} />
-                                <span>UNLOCKED</span>
-                              </span>
-                              <span className="mono small muted">
-                                Bought {formatBoughtDate(ent.granted_at)}
-                              </span>
-                              <span className="mono small muted">
-                                · Receipt {ent.source_order_id}
+                              <span className="pill pill-emerald" style={{ fontSize: '0.76rem' }}>
+                                <Unlock size={12} aria-hidden="true" />
+                                <span>Unlocked</span>
                               </span>
                             </div>
                             <h3 style={{ margin: '8px 0 2px', fontSize: '1.05rem', fontWeight: 700 }}>
@@ -298,8 +470,8 @@ export function AccountPage() {
                           </div>
 
                           <Link to={`/tests/${pack.slug}/attempt`} className="btn btn-sm btn-emerald">
-                            <Play size={14} />
-                            <span>Start Test</span>
+                            <Play size={14} aria-hidden="true" />
+                            <span>Start test</span>
                           </Link>
                         </div>
 
@@ -311,14 +483,14 @@ export function AccountPage() {
                             gap: 8,
                           }}
                         >
-                          <div className="eyebrow">Included Study PDFs</div>
+                          <div className="eyebrow">Included PDFs</div>
                           <ul
                             style={{
                               margin: 0,
                               paddingLeft: 18,
                               display: 'grid',
                               gap: 4,
-                              fontSize: '0.84rem',
+                              fontSize: '0.88rem',
                               color: 'var(--ink-secondary)',
                             }}
                           >
@@ -336,7 +508,7 @@ export function AccountPage() {
                                     className="btn btn-sm"
                                     onClick={() => setViewerResource(res)}
                                   >
-                                    <Eye size={13} />
+                                    <Eye size={13} aria-hidden="true" />
                                     <span>Preview {res.title}</span>
                                   </button>
                                   <a
@@ -347,12 +519,21 @@ export function AccountPage() {
                                     aria-label={`Download ${res.title}`}
                                     title="Download PDF"
                                   >
-                                    <Download size={13} />
+                                    <Download size={13} aria-hidden="true" />
                                   </a>
                                 </div>
                               ))}
                             </div>
                           )}
+
+                          <details style={{ marginTop: 4 }}>
+                            <summary className="small muted" style={{ cursor: 'pointer' }}>
+                              Purchase details
+                            </summary>
+                            <div className="mono small muted" style={{ marginTop: 6 }}>
+                              Purchased {formatBoughtDate(ent.granted_at)} · Ref {ent.source_order_id}
+                            </div>
+                          </details>
                         </div>
                       </article>
                     );
@@ -362,198 +543,20 @@ export function AccountPage() {
             </div>
           )}
 
-          {/* Tab 2: Attempt History */}
-          {activeTab === 'attempts' && (
-            <div role="tabpanel" className="surface-card" style={{ padding: 22 }}>
-              <div className="eyebrow" style={{ marginBottom: 4 }}>Auto-Scored Records</div>
-              <h2 className="section-title" style={{ marginBottom: 16 }}>
-                Test Attempt History
-              </h2>
-
-              {attempts.length === 0 ? (
-                <div className="surface-paper" style={{ padding: 20 }}>
-                  <div style={{ fontWeight: 600 }}>No attempts submitted yet.</div>
-                  <p className="small muted" style={{ margin: '6px 0 14px', maxWidth: 520 }}>
-                    Once you complete a chapter test pack, your score, accuracy percentage, Examiner report, and
-                    remediation links appear here.
-                  </p>
-                  <Link to="/tests" className="btn btn-sm btn-primary">
-                    Go to Chapter Tests
-                  </Link>
-                </div>
-              ) : (
-                <div style={{ display: 'grid', gap: 12 }}>
-                  {attempts.map((att) => {
-                    const accuracy = att.total > 0 ? Math.round((att.score / att.total) * 100) : 0;
-                    return (
-                      <div
-                        key={att.id}
-                        className="surface-paper"
-                        style={{
-                          padding: 16,
-                          display: 'flex',
-                          justifyContent: 'space-between',
-                          alignItems: 'center',
-                          flexWrap: 'wrap',
-                          gap: 14,
-                        }}
-                      >
-                        <div>
-                          <div style={{ fontWeight: 700, fontSize: '0.96rem' }}>{att.pack_title}</div>
-                          <div className="small muted" style={{ marginTop: 3 }}>
-                            Attempted {formatAttemptDateTime(att.submitted_at)}
-                          </div>
-                        </div>
-
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-                          <span className="pill pill-emerald mono" style={{ fontWeight: 700 }}>
-                            <CheckCircle2 size={13} />
-                            <span>
-                              {att.score}/{att.total} ({accuracy}%)
-                            </span>
-                          </span>
-                          <Link to={`/attempts/${att.id}`} className="btn btn-sm btn-primary">
-                            View Examiner Report
-                          </Link>
-                          <Link to={`/tests/${att.pack_slug}/attempt`} className="btn btn-sm">
-                            Retake
-                          </Link>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* Tab 3: Progress & Stamps */}
-          {activeTab === 'progress' && (
-            <div role="tabpanel" style={{ display: 'grid', gap: 20 }}>
-              <div className="grid-2">
-                <div className="surface-card" style={{ padding: 20 }}>
-                  <div className="eyebrow">Last Studied Pointer</div>
-                  <div className="mono" style={{ fontSize: '1.35rem', fontWeight: 700, marginTop: 10 }}>
-                    {lastStudied.code} · {formatDuration(lastStudied.time_sec)}
-                  </div>
-                  <p className="small muted" style={{ margin: '6px 0 12px' }}>
-                    Pick up right where you paused on the syllabus spine.
-                  </p>
-                  <Link
-                    to={`/watch/${lastStudied.lesson_slug}?t=${lastStudied.time_sec}`}
-                    className="btn btn-sm btn-primary"
-                  >
-                    <Play size={13} />
-                    <span>Resume Station</span>
-                  </Link>
-                </div>
-
-                <div className="surface-card" style={{ padding: 20 }}>
-                  <div className="eyebrow">Chapter Progress</div>
-                  <div style={{ display: 'grid', gap: 12, marginTop: 12 }}>
-                    {CHAPTERS.filter((c) => c.is_published).map((ch) => {
-                      const lessons = getLessonsForChapter(ch.id);
-                      const done = lessons.filter((l) => completedLessonIds.includes(l.id)).length;
-                      const pct = lessons.length ? Math.round((done / lessons.length) * 100) : 0;
-                      return (
-                        <div key={ch.id}>
-                          <div
-                            style={{
-                              display: 'flex',
-                              justifyContent: 'space-between',
-                              fontSize: '0.84rem',
-                              marginBottom: 4,
-                            }}
-                          >
-                            <Link to={`/chapter/${ch.slug}`} style={{ fontWeight: 600 }}>
-                              Ch 0{ch.number} · {ch.title}
-                            </Link>
-                            <span className="mono muted">
-                              {done}/{lessons.length} ({pct}%)
-                            </span>
-                          </div>
-                          <div
-                            style={{
-                              height: 6,
-                              borderRadius: 999,
-                              background: 'var(--bg-subtle)',
-                              overflow: 'hidden',
-                            }}
-                          >
-                            <div
-                              style={{
-                                width: `${pct}%`,
-                                height: '100%',
-                                background: 'var(--track-emerald)',
-                              }}
-                            />
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
-
-              <div className="surface-card" style={{ padding: 24 }}>
-                <div
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    flexWrap: 'wrap',
-                    gap: 14,
-                    marginBottom: 18,
-                  }}
-                >
-                  <div>
-                    <div className="eyebrow">
-                      <Compass size={13} />
-                      <span>
-                        Credential Stamps · {earnedBadges.length}/{BADGE_DEFINITIONS.length} Earned
-                      </span>
-                    </div>
-                    <h2 className="section-title" style={{ marginTop: 4 }}>
-                      Milestone Stamp Shelf
-                    </h2>
-                  </div>
-                  <DeskAvatar role="quartermaster" variant="bust" size={46} showLabel note="Stamps utility milestones" />
-                </div>
-
-                <div className="grid-3">
-                  {BADGE_DEFINITIONS.map((badge) => {
-                    const earned = earnedBadges.includes(badge.id);
-                    return (
-                      <div key={badge.id} className={`stamp ${earned ? 'earned' : 'locked'}`}>
-                        <div>
-                          <div className="mono" style={{ fontSize: '0.7rem', color: 'var(--ink-muted)' }}>
-                            {badge.serial} · {badge.requirement_label}
-                          </div>
-                          <div style={{ fontWeight: 700, fontSize: '1rem', marginTop: 4 }}>{badge.title}</div>
-                        </div>
-                        <div className="small muted">{badge.criteria}</div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Tab 4: Free PDF Shelf */}
+          {/* Tab 4: Free PDFs */}
           {activeTab === 'pdfs' && (
             <div role="tabpanel" className="surface-card" style={{ padding: 22 }}>
-              <div className="eyebrow" style={{ marginBottom: 4 }}>Open Study Shelf</div>
+              <div className="eyebrow" style={{ marginBottom: 4 }}>Open study kit</div>
               <h2 className="section-title" style={{ marginBottom: 16 }}>
-                Free PDF Shelf
+                Free printable PDFs
               </h2>
 
               <div className="grid-3">
                 {freeResources.map((res) => (
                   <div key={res.id} className="surface-paper pdf-resource-card">
                     <div className="pdf-resource-card-top">
-                      <span className="pill pill-emerald mono" style={{ fontSize: '0.68rem' }}>
-                        FREE PDF
+                      <span className="pill pill-emerald" style={{ fontSize: '0.76rem' }}>
+                        Free PDF
                       </span>
                       <a
                         href={getDriveDownloadUrl(res.url)}
@@ -564,7 +567,7 @@ export function AccountPage() {
                         title="Direct PDF download"
                         style={{ padding: 6 }}
                       >
-                        <Download size={14} />
+                        <Download size={14} aria-hidden="true" />
                       </a>
                     </div>
 
@@ -580,13 +583,12 @@ export function AccountPage() {
                         </div>
                       </div>
                       <div className="pdf-resource-card-foot">
-                        <span className="mono" style={{ fontSize: '0.74rem', color: 'var(--ink-muted)' }}>
+                        <span className="mono" style={{ fontSize: '0.78rem', color: 'var(--ink-muted)' }}>
                           {res.pages_label}
                         </span>
                         <span
-                          className="mono"
                           style={{
-                            fontSize: '0.72rem',
+                            fontSize: '0.82rem',
                             color: 'var(--accent-primary)',
                             display: 'inline-flex',
                             alignItems: 'center',
@@ -594,7 +596,7 @@ export function AccountPage() {
                             fontWeight: 600,
                           }}
                         >
-                          <Eye size={13} />
+                          <Eye size={13} aria-hidden="true" />
                           <span>Preview</span>
                         </span>
                       </div>
@@ -606,26 +608,26 @@ export function AccountPage() {
           )}
         </section>
 
-        {/* Appearance & Prototype Demo Controls */}
+        {/* Settings */}
         <section className="surface-paper" style={{ padding: 20 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
             <div>
               <div className="eyebrow">
-                <ShieldCheck size={13} />
-                <span>Theme &amp; v1 Prototype Controls</span>
+                <Settings size={14} aria-hidden="true" />
+                <span>Settings</span>
               </div>
               <div className="small muted" style={{ marginTop: 4 }}>
-                Test locked vs. unlocked pack states or switch between Chalk-Paper, Blueprint Slate, and System theme.
+                Choose your appearance theme{user ? ' or sign out of your account.' : '.'}
               </div>
             </div>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
-              <div className="segmented" role="group" aria-label="Color scheme preference">
+              <div className="segmented" role="group" aria-label="Appearance theme">
                 {(
                   [
                     ['light dark', 'System'],
-                    ['light', 'Chalk-Paper'],
-                    ['dark', 'Blueprint'],
+                    ['light', 'Light'],
+                    ['dark', 'Dark'],
                   ] as [ColorSchemePref, string][]
                 ).map(([val, label]) => (
                   <button
@@ -639,20 +641,43 @@ export function AccountPage() {
                 ))}
               </div>
 
-              <button
-                type="button"
-                className="btn btn-sm"
-                onClick={() => togglePackDemo(TEST_PACKS[0].id)}
-              >
-                {isPackUnlocked(TEST_PACKS[0].id) ? 'Lock Ch 1 Pack (Demo)' : 'Unlock Ch 1 Pack (Demo)'}
-              </button>
-
-              <button type="button" className="btn btn-sm" onClick={resetDemoState}>
-                <RotateCcw size={13} />
-                <span>Reset Demo</span>
-              </button>
+              {user && (
+                <button type="button" className="btn btn-sm" onClick={() => void signOutUser()}>
+                  Sign out
+                </button>
+              )}
             </div>
           </div>
+
+          {import.meta.env.DEV && (
+            <div
+              style={{
+                marginTop: 16,
+                paddingTop: 14,
+                borderTop: '1px dashed var(--border-strong)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: 10,
+              }}
+            >
+              <span className="small muted">Dev controls (hidden in production builds)</span>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() => void togglePackDemo(TEST_PACKS[0].id)}
+                >
+                  {isPackUnlocked(TEST_PACKS[0].id) ? 'Lock Ch 1 Pack (Dev)' : 'Unlock Ch 1 Pack (Dev)'}
+                </button>
+                <button type="button" className="btn btn-sm" onClick={() => void resetDemoState()}>
+                  <RotateCcw size={13} aria-hidden="true" />
+                  <span>Reset Dev State</span>
+                </button>
+              </div>
+            </div>
+          )}
         </section>
 
         <PdfViewerDialog

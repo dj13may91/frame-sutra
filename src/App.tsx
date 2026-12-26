@@ -83,14 +83,15 @@ function AppShell() {
           }}
         >
           <div>
-            <strong style={{ color: 'var(--ink-primary)' }}>Frame Sutra</strong> (@motionpadhai) · Human-verified
-            curriculum · Visual/avatar instruction
+            <strong style={{ color: 'var(--ink-primary)' }}>Frame Sutra</strong> (@motionpadhai) · Animated lessons,
+            checked by our team · © {new Date().getFullYear()} Frame Sutra
           </div>
           <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
             <Link to="/about">About</Link>
-            <Link to="/methodology">Methodology</Link>
+            <Link to="/methodology">How we check</Link>
+            <Link to="/legal/privacy">Privacy</Link>
             <Link to="/legal/terms">Terms &amp; Refunds</Link>
-            <Link to="/account">Study Ledger</Link>
+            <Link to="/account">Profile</Link>
           </div>
         </div>
       </footer>

@@ -1,7 +1,7 @@
-import { ArrowRight, CheckCircle2, Filter, Lock, Search } from 'lucide-react';
+import { ArrowRight, Bell, CheckCircle2, Filter, Lock, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { CHAPTERS, COURSES, TEST_PACKS, getLessonsForChapter } from '../data/seed';
+import { CHAPTERS, COURSES, TEST_PACKS, getLessonsForChapter, pad2 } from '../data/seed';
 import { useStudy } from '../state/StudyContext';
 
 interface CatalogPageProps {
@@ -19,6 +19,28 @@ export function CatalogPage({ onOpenJump }: CatalogPageProps) {
   const [gradeFilter, setGradeFilter] = useState<'all' | 9 | 10>(initialGrade);
   const [subjectFilter, setSubjectFilter] = useState<'all' | 'Maths' | 'Science'>(initialSubject);
   const [availability, setAvailability] = useState<'all' | 'free' | 'pack'>('all');
+  const [notifiedIds, setNotifiedIds] = useState<string[]>(() => {
+    try {
+      const saved = localStorage.getItem('fs-chapter-notify');
+      return saved ? (JSON.parse(saved) as string[]) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const toggleNotify = (chapterId: string) => {
+    setNotifiedIds((prev) => {
+      const next = prev.includes(chapterId)
+        ? prev.filter((id) => id !== chapterId)
+        : [...prev, chapterId];
+      try {
+        localStorage.setItem('fs-chapter-notify', JSON.stringify(next));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
 
   const filteredChapters = useMemo(() => {
     return CHAPTERS.filter((ch) => {
@@ -37,16 +59,16 @@ export function CatalogPage({ onOpenJump }: CatalogPageProps) {
       <div className="container">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 16 }}>
           <div>
-            <div className="eyebrow">Catalog Explorer</div>
-            <h1 className="page-title">Structured NCERT Chapters</h1>
+            <div className="eyebrow">Classes &amp; chapters</div>
+            <h1 className="page-title">NCERT chapters</h1>
             <p className="muted small" style={{ marginTop: 8 }}>
-              Filter by grade, subject, or availability—or press <kbd className="mono">⌘K</kbd> to jump directly to any
-              lesson code or exercise.
+              Filter by class or subject, or press <kbd className="mono">⌘K</kbd> to jump straight to any lesson or
+              exercise.
             </p>
           </div>
           <button type="button" className="btn" onClick={onOpenJump}>
-            <Search size={15} />
-            <span>Syllabus Jump (⌘K)</span>
+            <Search size={15} aria-hidden="true" />
+            <span>Search lessons (⌘K)</span>
           </button>
         </div>
 
@@ -63,13 +85,13 @@ export function CatalogPage({ onOpenJump }: CatalogPageProps) {
           }}
         >
           <span className="eyebrow" style={{ marginRight: 4 }}>
-            <Filter size={13} />
+            <Filter size={13} aria-hidden="true" />
             <span>Filters</span>
           </span>
 
-          <div className="segmented" role="group" aria-label="Grade filter">
+          <div className="segmented" role="group" aria-label="Class filter">
             <button type="button" aria-pressed={gradeFilter === 'all'} onClick={() => setGradeFilter('all')}>
-              All Grades
+              All classes
             </button>
             <button type="button" aria-pressed={gradeFilter === 9} onClick={() => setGradeFilter(9)}>
               Class 9
@@ -81,7 +103,7 @@ export function CatalogPage({ onOpenJump }: CatalogPageProps) {
 
           <div className="segmented" role="group" aria-label="Subject filter">
             <button type="button" aria-pressed={subjectFilter === 'all'} onClick={() => setSubjectFilter('all')}>
-              All Subjects
+              All subjects
             </button>
             <button type="button" aria-pressed={subjectFilter === 'Maths'} onClick={() => setSubjectFilter('Maths')}>
               Maths
@@ -96,10 +118,10 @@ export function CatalogPage({ onOpenJump }: CatalogPageProps) {
               All
             </button>
             <button type="button" aria-pressed={availability === 'free'} onClick={() => setAvailability('free')}>
-              Free Lessons
+              Free lessons
             </button>
             <button type="button" aria-pressed={availability === 'pack'} onClick={() => setAvailability('pack')}>
-              Test Pack
+              Test pack
             </button>
           </div>
         </div>
@@ -108,10 +130,10 @@ export function CatalogPage({ onOpenJump }: CatalogPageProps) {
         <div style={{ marginTop: 22, display: 'grid', gap: 14 }}>
           {filteredChapters.length === 0 ? (
             <div className="surface-card" style={{ padding: 28, textAlign: 'center' }}>
-              <div style={{ fontWeight: 600 }}>No published chapters for this filter yet.</div>
+              <div style={{ fontWeight: 600 }}>Abhi is filter mein koi chapter live nahi hai.</div>
               <p className="small muted" style={{ marginTop: 6 }}>
-                Class 9 Mathematics (NCERT Ganita Manjari Part 1) is live first; Class 9 Science and Class 10 tracks
-                are queued next.
+                Class 9 Mathematics (NCERT Ganita Manjari Part 1) is live first; Class 9 Science and Class 10 chapters
+                are coming next.
               </p>
               <button
                 type="button"
@@ -134,38 +156,29 @@ export function CatalogPage({ onOpenJump }: CatalogPageProps) {
               const liveCount = lessons.filter((l) => Boolean(l.youtube_video_id)).length;
               const pack = TEST_PACKS.find((p) => p.chapter_id === ch.id);
               const unlocked = pack ? isPackUnlocked(pack.id) : false;
+              const isNotified = notifiedIds.includes(ch.id);
 
               return (
-                <div
-                  key={ch.id}
-                  className="surface-card"
-                  style={{
-                    padding: 20,
-                    display: 'grid',
-                    gridTemplateColumns: 'minmax(0, 1fr) auto',
-                    gap: 18,
-                    alignItems: 'center',
-                  }}
-                >
+                <div key={ch.id} className="surface-card catalog-row-card">
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                      <span className="mono pill pill-accent" style={{ fontSize: '0.72rem' }}>
-                        CH0{ch.number}
+                      <span className="mono pill pill-accent" style={{ fontSize: '0.76rem' }}>
+                        CH{pad2(ch.number)}
                       </span>
                       <span className="small muted">{course?.board_edition}</span>
                       {ch.is_published ? (
-                        <span className="pill pill-emerald mono" style={{ fontSize: '0.7rem' }}>
-                          {liveCount} FREE VIDEOS
+                        <span className="pill pill-emerald" style={{ fontSize: '0.78rem' }}>
+                          {liveCount} free videos
                         </span>
                       ) : (
-                        <span className="pill mono" style={{ fontSize: '0.7rem' }}>
-                          COMING SOON
+                        <span className="pill" style={{ fontSize: '0.78rem' }}>
+                          Coming soon
                         </span>
                       )}
                       {pack && (
-                        <span className="pill pill-amber mono" style={{ fontSize: '0.7rem' }}>
-                          {unlocked ? <CheckCircle2 size={12} /> : <Lock size={12} />}
-                          <span>{unlocked ? 'PACK UNLOCKED' : `TEST PACK ₹${pack.price_inr}`}</span>
+                        <span className="pill pill-amber" style={{ fontSize: '0.78rem' }}>
+                          {unlocked ? <CheckCircle2 size={13} /> : <Lock size={13} />}
+                          <span>{unlocked ? 'Pack unlocked' : `Test pack ₹${pack.price_inr}`}</span>
                         </span>
                       )}
                     </div>
@@ -176,19 +189,39 @@ export function CatalogPage({ onOpenJump }: CatalogPageProps) {
                     </p>
                   </div>
 
-                  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 10 }}>
+                  <div
+                    className="catalog-row-actions"
+                    style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 10 }}
+                  >
                     {lessons.length > 0 && (
                       <div style={{ textAlign: 'right' }}>
                         <div className="mono" style={{ fontSize: '0.88rem', fontWeight: 700 }}>
                           {doneCount}/{lessons.length}
                         </div>
-                        <div style={{ fontSize: '0.72rem', color: 'var(--ink-muted)' }}>Completed</div>
+                        <div style={{ fontSize: '0.76rem', color: 'var(--ink-muted)' }}>Watched</div>
                       </div>
                     )}
-                    <Link to={`/chapter/${ch.slug}`} className="btn btn-sm btn-primary">
-                      <span>Open Hub</span>
-                      <ArrowRight size={14} />
-                    </Link>
+                    {ch.is_published ? (
+                      <Link to={`/chapter/${ch.slug}`} className="btn btn-sm btn-primary">
+                        <span>Open chapter</span>
+                        <ArrowRight size={14} aria-hidden="true" />
+                      </Link>
+                    ) : (
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                        <button type="button" className="btn btn-sm" disabled style={{ opacity: 0.6, cursor: 'not-allowed' }}>
+                          Coming soon
+                        </button>
+                        <button
+                          type="button"
+                          className={`btn btn-sm ${isNotified ? 'btn-emerald' : ''}`}
+                          onClick={() => toggleNotify(ch.id)}
+                          aria-pressed={isNotified}
+                        >
+                          <Bell size={14} aria-hidden="true" />
+                          <span>{isNotified ? 'Saved' : 'Notify me'}</span>
+                        </button>
+                      </div>
+                    )}
                   </div>
                 </div>
               );
