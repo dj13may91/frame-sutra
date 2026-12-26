@@ -92,7 +92,9 @@ export function LessonPlayerPage() {
     user,
     signIn,
     completedLessonIds,
+    watchHistory,
     toggleLessonComplete,
+    markLessonComplete,
     setLastStudied,
     lessonNotes,
     addLessonNote,
@@ -125,17 +127,21 @@ export function LessonPlayerPage() {
   }, [lesson.slug]);
 
   useEffect(() => {
+    const hasTimeParam = searchParams.has('t');
     const t = Number(searchParams.get('t') ?? 0) || 0;
-    setSeekSec(t);
-    if (t > 0) {
+    const existingEntry = watchHistory.find((w) => w.lesson_slug === lesson.slug);
+    const resumeSec = hasTimeParam ? t : (existingEntry?.time_sec ?? 0);
+
+    setSeekSec(resumeSec);
+    if (hasTimeParam && t > 0) {
       setPlayerActive(true);
     }
-    setNoteTimeInput(formatDuration(t));
+    setNoteTimeInput(formatDuration(resumeSec));
     setLastStudied({
       lesson_slug: lesson.slug,
       chapter_slug: chapter.slug,
       code: lesson.code,
-      time_sec: t,
+      time_sec: resumeSec,
     });
   }, [lesson.slug, chapter.slug, lesson.code, searchParams]);
 
@@ -287,6 +293,28 @@ export function LessonPlayerPage() {
                     startSec={seekSec}
                     autoplay={shouldAutoplay}
                     defaultPlaybackRate={1.25}
+                    onProgress={(currentTime, duration) => {
+                      setLastStudied({
+                        lesson_slug: lesson.slug,
+                        chapter_slug: chapter.slug,
+                        code: lesson.code,
+                        time_sec: currentTime,
+                      });
+                      const totalSec = duration > 0 ? duration : lesson.duration_sec;
+                      if (totalSec > 0 && currentTime / totalSec >= 0.9) {
+                        void markLessonComplete(lesson.id);
+                      }
+                    }}
+                    onEnded={() => {
+                      const endSec = ytPlayerRef.current?.getDuration() ?? lesson.duration_sec;
+                      setLastStudied({
+                        lesson_slug: lesson.slug,
+                        chapter_slug: chapter.slug,
+                        code: lesson.code,
+                        time_sec: Math.max(0, endSec),
+                      });
+                      void markLessonComplete(lesson.id);
+                    }}
                   />
                 ) : (
                   <button

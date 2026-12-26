@@ -35,6 +35,7 @@ export type { LastStudied, StudyPlan };
 
 const THEME_KEY = 'fs-color-scheme';
 const HISTORY_KEY = 'fs-watch-history';
+const COMPLETED_KEY = 'fs-completed-lessons';
 const PLAN_KEY = 'fs-study-plan';
 const NOTES_KEY = 'fs-lesson-notes';
 const NOTIFY_KEY = 'fs-notify-chapters';
@@ -49,6 +50,34 @@ function planKey(uid?: string | null): string {
 
 function historyKey(uid?: string | null): string {
   return uid ? `${HISTORY_KEY}:${uid}` : `${HISTORY_KEY}:guest`;
+}
+
+function completedKey(uid?: string | null): string {
+  return uid ? `${COMPLETED_KEY}:${uid}` : `${COMPLETED_KEY}:guest`;
+}
+
+function readStoredCompletedIds(uid?: string | null): string[] {
+  try {
+    const raw = localStorage.getItem(completedKey(uid));
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return Array.from(new Set(parsed.filter((id): id is string => typeof id === 'string' && id.length > 0)));
+  } catch {
+    return [];
+  }
+}
+
+function writeStoredCompletedIds(ids: string[], uid?: string | null) {
+  try {
+    if (ids.length === 0) {
+      localStorage.removeItem(completedKey(uid));
+    } else {
+      localStorage.setItem(completedKey(uid), JSON.stringify(Array.from(new Set(ids))));
+    }
+  } catch {
+    // ignore storage restrictions
+  }
 }
 
 function notesKey(uid?: string | null): string {
@@ -224,11 +253,13 @@ function clearLocalStudyStorage(scope: 'guest' | 'all') {
   try {
     if (scope === 'guest') {
       localStorage.removeItem(HISTORY_KEY);
+      localStorage.removeItem(COMPLETED_KEY);
       localStorage.removeItem(PLAN_KEY);
       localStorage.removeItem(NOTES_KEY);
       localStorage.removeItem(NOTIFY_KEY);
       localStorage.removeItem('fs-chapter-notify');
       localStorage.removeItem(historyKey(null));
+      localStorage.removeItem(completedKey(null));
       localStorage.removeItem(planKey(null));
       localStorage.removeItem(notesKey(null));
       localStorage.removeItem(notifyKey(null));
@@ -239,11 +270,13 @@ function clearLocalStudyStorage(scope: 'guest' | 'all') {
     for (const key of keys) {
       if (
         key === HISTORY_KEY ||
+        key === COMPLETED_KEY ||
         key === PLAN_KEY ||
         key === NOTES_KEY ||
         key === NOTIFY_KEY ||
         key === 'fs-chapter-notify' ||
         key.startsWith(`${HISTORY_KEY}:`) ||
+        key.startsWith(`${COMPLETED_KEY}:`) ||
         key.startsWith(`${PLAN_KEY}:`) ||
         key.startsWith(`${NOTES_KEY}:`) ||
         key.startsWith(`${NOTIFY_KEY}:`)
@@ -291,6 +324,7 @@ interface StudyContextValue {
   ch1CompletedCount: number;
   ch1TotalCount: number;
   toggleLessonComplete: (lessonId: string) => Promise<void>;
+  markLessonComplete: (lessonId: string) => Promise<void>;
   setLastStudied: (entry: Omit<LastStudied, 'updated_at'>) => void;
   isPackUnlocked: (packId: string) => boolean;
   unlockPack: (packId: string) => Promise<void>;
@@ -401,7 +435,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
 
       if (!currentUser) {
         const guestHistory = readStoredHistory(null);
-        setCompletedLessonIds([]);
+        setCompletedLessonIds(readStoredCompletedIds(null));
         setWatchHistory(guestHistory);
         setLastStudiedState(guestHistory[0] ?? null);
         setStudyPlanState(readStoredPlan(null));
@@ -416,6 +450,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
 
       const uid = currentUser.uid;
       const userHistory = readStoredHistory(uid);
+      setCompletedLessonIds(readStoredCompletedIds(uid));
       setWatchHistory(userHistory);
       setLastStudiedState(userHistory[0] ?? null);
       setStudyPlanState(readStoredPlan(uid));
@@ -428,7 +463,9 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         (snap) => {
           if (snap.exists()) {
             const data = snap.data();
-            setCompletedLessonIds(Array.isArray(data.completedLessonIds) ? data.completedLessonIds : []);
+            const syncedCompleted = Array.isArray(data.completedLessonIds) ? data.completedLessonIds : [];
+            setCompletedLessonIds(syncedCompleted);
+            writeStoredCompletedIds(syncedCompleted, uid);
             setStreakDays(typeof data.streakDays === 'number' ? data.streakDays : 0);
             setGraceDaysLeft(typeof data.graceDaysLeft === 'number' ? data.graceDaysLeft : 2);
             if (typeof data.lastStudiedLessonSlug === 'string') {
@@ -741,6 +778,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
     progressRef.current.completedLessonIds = nextCompleted;
     progressRef.current.streakDays = nextStreak;
     setCompletedLessonIds(nextCompleted);
+    writeStoredCompletedIds(nextCompleted, activeUser.uid);
     setStreakDays(nextStreak);
 
     await saveProgressDoc(
@@ -752,6 +790,34 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
       progressRef.current.lessonNotes,
       progressRef.current.studyPlan
     );
+  };
+
+  const markLessonComplete = async (lessonId: string) => {
+    if (!lessonId || progressRef.current.completedLessonIds.includes(lessonId)) {
+      return;
+    }
+
+    const uid = auth.currentUser?.uid ?? null;
+    const nextCompleted = [...progressRef.current.completedLessonIds, lessonId];
+    const nextStreak = Math.max(progressRef.current.streakDays, 1);
+
+    progressRef.current.completedLessonIds = nextCompleted;
+    progressRef.current.streakDays = nextStreak;
+    setCompletedLessonIds(nextCompleted);
+    writeStoredCompletedIds(nextCompleted, uid);
+    setStreakDays(nextStreak);
+
+    if (auth.currentUser) {
+      await saveProgressDoc(
+        auth.currentUser.uid,
+        nextCompleted,
+        progressRef.current.lastStudied,
+        nextStreak,
+        progressRef.current.graceDaysLeft,
+        progressRef.current.lessonNotes,
+        progressRef.current.studyPlan
+      );
+    }
   };
 
   const setLastStudied = (entry: Omit<LastStudied, 'updated_at'>) => {
@@ -998,6 +1064,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         ch1CompletedCount,
         ch1TotalCount: ch1Lessons.length,
         toggleLessonComplete,
+        markLessonComplete,
         setLastStudied,
         isPackUnlocked,
         unlockPack,
