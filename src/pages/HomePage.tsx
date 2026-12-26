@@ -1,12 +1,24 @@
-import { ArrowRight, BookOpen, CheckCircle2, FileText, FlaskConical, Play, ShieldCheck, SlidersHorizontal } from 'lucide-react';
+import {
+  ArrowRight,
+  BookOpen,
+  CheckCircle2,
+  FileText,
+  FlaskConical,
+  Mail,
+  Play,
+  ShieldCheck,
+  SlidersHorizontal,
+} from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { MathText } from '../components/MathText';
 import { DeskAvatar } from '../components/avatars/AvatarRegistry';
 import { SubwaySpine, type PacingLens } from '../components/SubwaySpine';
 import {
   CHAPTERS,
   COURSES,
   LESSONS,
+  TEST_PACKS,
   formatDuration,
   getLessonBySlug,
   getLessonsForChapter,
@@ -14,22 +26,51 @@ import {
 } from '../data/seed';
 import { useStudy } from '../state/StudyContext';
 
+const FAQ_ITEMS = [
+  {
+    q: 'Are all lesson videos and notes really free?',
+    a: 'Yes. Every concept video, one-shot revision, NCERT practice video, and chapter Mind Map / Worksheet PDF is free with no sign-up wall. Optional auto-scored chapter test packs cost ₹79 one-time.',
+  },
+  {
+    q: 'Are the teachers real faculty or animated guides?',
+    a: 'Lessons are presented by animated guides (like Varsha Ma’am for Maths) so visuals stay calm and distraction-free. Every script, diagram, worked solution, and answer key is written and checked by our team.',
+  },
+  {
+    q: 'Does this match the new 2025–26 NCERT books?',
+    a: 'Yes. Class 9 Mathematics is built chapter by chapter on the new NCERT Ganita Manjari (Part 1, 2025–26) textbook, with exact section and exercise references.',
+  },
+  {
+    q: 'Is there any monthly subscription or auto-renewal?',
+    a: 'No. Chapter test packs are a one-time ₹79 purchase valid for the full academic year, backed by a 7-day fair refund policy.',
+  },
+  {
+    q: 'Do students need to create an account to start?',
+    a: 'No. Students can watch videos and open free PDFs immediately. Signing in with Google is only needed to sync progress, test reports, and unlocked packs across devices.',
+  },
+];
+
 export function HomePage() {
   const [lens, setLens] = useState<PacingLens>('learn');
-  const { lastStudied, watchHistory, completedLessonIds, studyPlan, setOnboardingOpen } = useStudy();
+  const { user, lastStudied, watchHistory, completedLessonIds, studyPlan, setOnboardingOpen } = useStudy();
   const [activeSubject, setActiveSubject] = useState<'Maths' | 'Science'>(
     studyPlan?.subjects[0] ?? 'Maths'
   );
-  const [showAllClasses, setShowAllClasses] = useState(false);
+  const [browseGrade, setBrowseGrade] = useState<9 | 10>(studyPlan?.classGrade ?? 9);
+
+  // Live 10-second inline demo question state (for new/logged-out visitors)
+  const demoQuestion = TEST_PACKS[0].specimen_question;
+  const [demoSelected, setDemoSelected] = useState<number | null>(null);
+  const [demoChecked, setDemoChecked] = useState(false);
+  const demoCorrect = demoSelected === demoQuestion.correct_index;
 
   useEffect(() => {
-    if (studyPlan?.subjects[0]) {
-      setActiveSubject(studyPlan.subjects[0]);
-      setShowAllClasses(false);
+    if (studyPlan) {
+      setBrowseGrade(studyPlan.classGrade);
+      if (studyPlan.subjects[0]) setActiveSubject(studyPlan.subjects[0]);
     }
   }, [studyPlan]);
 
-  const activeGrade: 9 | 10 = studyPlan?.classGrade ?? 9;
+  const activeGrade: 9 | 10 = studyPlan?.classGrade ?? browseGrade;
   const activeCourse = COURSES.find(
     (c) => c.class_grade === activeGrade && c.subject === activeSubject
   );
@@ -41,11 +82,8 @@ export function HomePage() {
   const firstLiveLesson = featuredLessons.find((l) => Boolean(l.youtube_video_id)) ?? null;
   const liveVideoCount = LESSONS.filter((l) => Boolean(l.youtube_video_id)).length;
 
-  // Strictly filter out other classes once a class is chosen (unless user opts to show all)
-  const visibleCourses =
-    studyPlan && !showAllClasses
-      ? COURSES.filter((c) => c.class_grade === studyPlan.classGrade)
-      : COURSES;
+  // Strictly show ONLY the selected class's subjects (never a cluttered multi-class wall)
+  const visibleCourses = COURSES.filter((c) => c.class_grade === activeGrade);
 
   const continueItems = watchHistory
     .map((entry) => {
@@ -62,70 +100,330 @@ export function HomePage() {
     })
     .filter((item): item is NonNullable<typeof item> => item !== null);
 
+  const isReturning = Boolean(user || continueItems.length > 0);
+  const firstName = user?.displayName?.split(/\s+/)[0];
+
+  /* =========================================================================
+     STATE B — Returning / Signed-In Student Study Home
+     ========================================================================= */
+  if (isReturning) {
+    return (
+      <main className="page">
+        <div className="container">
+          {/* Compact Returning Student Header */}
+          <section
+            className="surface-card paper-notebook"
+            style={{
+              padding: 24,
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: 18,
+              marginBottom: 24,
+            }}
+          >
+            <div>
+              <div className="eyebrow">
+                <span>{studyPlan ? `${studyPlan.board} Class ${studyPlan.classGrade}` : `Class ${activeGrade}`}</span>
+                <span>·</span>
+                <span>{studyPlan?.language ?? 'Hinglish'}</span>
+                {studyPlan?.examMonth && (
+                  <>
+                    <span>·</span>
+                    <span>Target: {studyPlan.examMonth}</span>
+                  </>
+                )}
+              </div>
+              <h1 className="page-title" style={{ marginTop: 6 }}>
+                {firstName ? `Welcome back, ${firstName}` : 'Your study desk'}
+              </h1>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 14 }}>
+                {lastStudied ? (
+                  <Link
+                    to={`/watch/${lastStudied.lesson_slug}?t=${lastStudied.time_sec}`}
+                    className="btn btn-primary"
+                  >
+                    <Play size={15} aria-hidden="true" />
+                    <span>
+                      Resume {lastStudied.code} · {formatDuration(lastStudied.time_sec)}
+                    </span>
+                  </Link>
+                ) : firstLiveLesson ? (
+                  <Link to={`/watch/${firstLiveLesson.slug}`} className="btn btn-primary">
+                    <Play size={15} aria-hidden="true" />
+                    <span>Start Chapter 1</span>
+                  </Link>
+                ) : null}
+
+                <button
+                  type="button"
+                  className="btn"
+                  onClick={() => setOnboardingOpen(true)}
+                >
+                  <SlidersHorizontal size={14} aria-hidden="true" />
+                  <span>Edit class &amp; plan</span>
+                </button>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 8 }}>
+              <span className="small muted">Active subject</span>
+              <div className="segmented" role="tablist" aria-label="Switch subject">
+                {(['Maths', 'Science'] as const).map((sub) => (
+                  <button
+                    key={sub}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeSubject === sub}
+                    onClick={() => setActiveSubject(sub)}
+                  >
+                    {sub}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* OTT-style Continue Here rail */}
+          {continueItems.length > 0 && (
+            <section aria-label="Continue watching" style={{ marginBottom: 28 }}>
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'baseline',
+                  gap: 12,
+                  marginBottom: 12,
+                }}
+              >
+                <div>
+                  <h2 className="section-title">Continue here</h2>
+                  <p className="small muted" style={{ margin: '2px 0 0' }}>
+                    Your last {continueItems.length} watched {continueItems.length === 1 ? 'lesson' : 'lessons'}.
+                  </p>
+                </div>
+                <Link to="/account" className="small" style={{ color: 'var(--accent-primary)', fontWeight: 600 }}>
+                  All progress →
+                </Link>
+              </div>
+
+              <div className="continue-rail" role="region" aria-label="Recently watched lessons" tabIndex={0}>
+                {continueItems.map(({ entry, lesson, chapter, isDone, pct }) => (
+                  <Link
+                    key={entry.lesson_slug}
+                    to={`/watch/${lesson.slug}?t=${entry.time_sec}`}
+                    className="continue-tile"
+                  >
+                    <div className="continue-tile-thumb">
+                      {lesson.youtube_video_id ? (
+                        <img
+                          src={`https://i.ytimg.com/vi/${lesson.youtube_video_id}/hqdefault.jpg`}
+                          alt={`${lesson.code}: ${lesson.title}`}
+                          width={320}
+                          height={180}
+                          loading="lazy"
+                        />
+                      ) : null}
+                      <span className="continue-tile-time mono">
+                        {isDone ? 'Done' : formatDuration(entry.time_sec)} / {formatDuration(lesson.duration_sec)}
+                      </span>
+                      <span className="continue-tile-play" aria-hidden="true">
+                        <Play size={15} fill="currentColor" />
+                      </span>
+                    </div>
+                    <div className="continue-tile-bar" aria-hidden="true">
+                      <div className="continue-tile-bar-fill" style={{ width: `${pct}%` }} />
+                    </div>
+                    <div className="continue-tile-body">
+                      <div className="mono" style={{ fontSize: '0.76rem', color: 'var(--ink-muted)' }}>
+                        Ch {pad2(chapter?.number ?? 1)} · {lesson.code}
+                      </div>
+                      <div style={{ fontWeight: 600, fontSize: '0.94rem', lineHeight: 1.32 }}>
+                        {lesson.title}
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* Active Chapter Path */}
+          <section aria-label="Active chapter path">
+            {featuredChapter ? (
+              <>
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    flexWrap: 'wrap',
+                    gap: 12,
+                    marginBottom: 12,
+                  }}
+                >
+                  <div>
+                    <span className="small muted">
+                      Chapter {pad2(featuredChapter.number)} · {activeCourse?.board_edition}
+                    </span>
+                    <h2 className="section-title" style={{ marginTop: 2 }}>
+                      {featuredChapter.title}
+                    </h2>
+                  </div>
+
+                  <div className="segmented" role="group" aria-label="Study mode">
+                    <button type="button" aria-pressed={lens === 'learn'} onClick={() => setLens('learn')}>
+                      Learn
+                    </button>
+                    <button type="button" aria-pressed={lens === 'revise'} onClick={() => setLens('revise')}>
+                      Revise
+                    </button>
+                  </div>
+                </div>
+
+                <SubwaySpine lessons={featuredLessons} lens={lens} />
+              </>
+            ) : (
+              <div className="surface-card" style={{ padding: 24, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 14 }}>
+                <div>
+                  <div className="eyebrow">Class {activeGrade} {activeSubject}</div>
+                  <h2 className="section-title" style={{ marginTop: 4 }}>
+                    Class {activeGrade} {activeSubject} chapters are coming soon
+                  </h2>
+                  <p className="small muted" style={{ margin: '6px 0 0', maxWidth: 560 }}>
+                    Class 9 Maths is live today. Switch subjects or update your study plan anytime.
+                  </p>
+                </div>
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                  {activeSubject !== 'Maths' && (
+                    <button type="button" className="btn btn-sm btn-primary" onClick={() => setActiveSubject('Maths')}>
+                      Switch to Maths
+                    </button>
+                  )}
+                  <button type="button" className="btn btn-sm" onClick={() => setOnboardingOpen(true)}>
+                    Change class
+                  </button>
+                </div>
+              </div>
+            )}
+          </section>
+
+          <div className="coord-rule" />
+
+          {/* Strictly filtered subjects for the student's selected class only */}
+          <section>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: 10, marginBottom: 16 }}>
+              <div>
+                <div className="eyebrow">Class {activeGrade} subjects</div>
+                <h2 className="section-title" style={{ marginTop: 4 }}>
+                  Your Class {activeGrade} syllabus
+                </h2>
+              </div>
+              <Link to={`/class-${activeGrade}/maths`} className="small" style={{ color: 'var(--accent-primary)', fontWeight: 600 }}>
+                All Class {activeGrade} chapters →
+              </Link>
+            </div>
+
+            <div className="grid-2">
+              {visibleCourses.map((course) => (
+                <Link
+                  key={course.id}
+                  to={`/class-${course.class_grade}/${course.subject_slug}`}
+                  className="surface-card"
+                  style={{
+                    padding: 20,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    gap: 14,
+                  }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
+                    <span className="small muted" style={{ fontWeight: 600 }}>
+                      Class {course.class_grade} · {course.subject}
+                    </span>
+                    <span className={`pill ${course.status === 'active' ? 'pill-emerald' : ''}`}>
+                      {course.status === 'active' ? 'Live now' : 'Coming soon'}
+                    </span>
+                  </div>
+                  <div>
+                    <h3 style={{ margin: 0, fontSize: '1.12rem', fontWeight: 700 }}>{course.title}</h3>
+                    <p className="small muted" style={{ margin: '4px 0 0' }}>
+                      {course.subtitle}
+                    </p>
+                  </div>
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      paddingTop: 12,
+                      borderTop: '1px solid var(--border-hairline)',
+                      fontSize: '0.86rem',
+                    }}
+                  >
+                    <span className="muted">{course.board_edition}</span>
+                    <span style={{ fontWeight: 600, color: 'var(--accent-primary)' }}>Open →</span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        </div>
+      </main>
+    );
+  }
+
+  /* =========================================================================
+     STATE A — New / Logged-Out Visitor Landing Page (Students & Parents)
+     ========================================================================= */
   return (
     <main className="page">
       <div className="container">
-        {/* Outcome-First Hero */}
+        {/* 1. Outcome-First Hero */}
         <section className="hero-grid">
           <div>
             <div className="eyebrow">
-              <span>{studyPlan ? `${studyPlan.board} Class ${studyPlan.classGrade}` : 'CBSE Class 9–10'}</span>
+              <span>CBSE Class 9–10</span>
               <span>·</span>
               <span>Videos in {studyPlan?.language ?? 'Hinglish'}</span>
             </div>
             <h1 className="hero-display">
               Class {activeGrade} {activeSubject}, chapter by chapter.
             </h1>
-            <p className="muted" style={{ margin: '12px 0 0', maxWidth: 560, fontSize: '1.04rem' }}>
+            <p className="muted" style={{ margin: '12px 0 0', maxWidth: 560, fontSize: '1.05rem' }}>
               Free animated videos, printable notes, and chapter tests that show you the exact second to rewatch when
               you get a question wrong.
             </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 20 }}>
-              {lastStudied ? (
-                <Link
-                  to={`/watch/${lastStudied.lesson_slug}?t=${lastStudied.time_sec}`}
-                  className="btn btn-primary"
-                >
-                  <Play size={15} aria-hidden="true" />
-                  <span>
-                    Resume {lastStudied.code} · {formatDuration(lastStudied.time_sec)}
-                  </span>
-                </Link>
-              ) : firstLiveLesson ? (
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 22 }}>
+              {firstLiveLesson ? (
                 <Link to={`/watch/${firstLiveLesson.slug}`} className="btn btn-primary">
                   <Play size={15} aria-hidden="true" />
                   <span>Start Chapter 1 free</span>
                 </Link>
               ) : (
                 <Link to="/classes" className="btn btn-primary">
-                  <span>Explore live chapters</span>
+                  <span>Explore chapters</span>
                   <ArrowRight size={15} aria-hidden="true" />
                 </Link>
               )}
-              <Link to="/tests" className="btn">
-                <span>See a sample test</span>
+              <a href="#try-it-now" className="btn">
+                <span>Try a sample question</span>
                 <ArrowRight size={15} aria-hidden="true" />
-              </Link>
-              <button
-                type="button"
-                className="btn btn-ghost"
-                onClick={() => setOnboardingOpen(true)}
-              >
+              </a>
+              <button type="button" className="btn btn-ghost" onClick={() => setOnboardingOpen(true)}>
                 <SlidersHorizontal size={14} aria-hidden="true" />
-                <span>
-                  {studyPlan
-                    ? `Class ${studyPlan.classGrade} · ${studyPlan.examMonth} (Edit)`
-                    : 'Set your class & exam goal'}
-                </span>
+                <span>{studyPlan ? `Class ${studyPlan.classGrade} (Change)` : 'Pick your class'}</span>
               </button>
             </div>
             <p className="small muted" style={{ margin: '14px 0 0' }}>
               {liveVideoCount} free videos live on <strong>@motionpadhai</strong> · Matched to NCERT 2025–26{' '}
-              <em>Ganita Manjari</em>
+              <em>Ganita Manjari</em> · No sign-up wall
             </p>
           </div>
 
-          {/* Subject-aware Guide Card (swaps presenter when subject changes) */}
+          {/* Subject-aware Guide Card */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
               <span className="small muted" style={{ fontWeight: 600 }}>
@@ -187,8 +485,7 @@ export function HomePage() {
                   </div>
                 </div>
                 <p className="small muted" style={{ margin: 0 }}>
-                  Each subject gets its own animated guide, lab diagrams, and team-checked NCERT notes. Class{' '}
-                  {activeGrade} Science is up next after Maths.
+                  Each subject gets its own animated guide, lab diagrams, and team-checked NCERT notes.
                 </p>
               </div>
             )}
@@ -221,236 +518,223 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* OTT-style Continue Here rail (shown only when real watch history exists) */}
-        {continueItems.length > 0 && (
-          <section aria-label="Continue watching" style={{ marginBottom: 28 }}>
-            <div
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'baseline',
-                gap: 12,
-                marginBottom: 12,
-              }}
-            >
+        <div className="coord-rule" />
+
+        {/* 2. Try It Now — 10-Second Interactive Demo */}
+        <section id="try-it-now" aria-label="Try a live sample question">
+          <div className="surface-card" style={{ padding: 24 }}>
+            <div className="grid-2" style={{ alignItems: 'center', gap: 24 }}>
               <div>
-                <h2 className="section-title">Continue here</h2>
-                <p className="small muted" style={{ margin: '2px 0 0' }}>
-                  Pick up right where you stopped.
-                </p>
-              </div>
-              <Link to="/account" className="small" style={{ color: 'var(--accent-primary)', fontWeight: 600 }}>
-                All progress →
-              </Link>
-            </div>
-
-            <div className="continue-rail" role="region" aria-label="Recently watched lessons" tabIndex={0}>
-              {continueItems.map(({ entry, lesson, chapter, isDone, pct }) => (
-                <Link
-                  key={entry.lesson_slug}
-                  to={`/watch/${lesson.slug}?t=${entry.time_sec}`}
-                  className="continue-tile"
-                >
-                  <div className="continue-tile-thumb">
-                    {lesson.youtube_video_id ? (
-                      <img
-                        src={`https://i.ytimg.com/vi/${lesson.youtube_video_id}/hqdefault.jpg`}
-                        alt={`${lesson.code}: ${lesson.title}`}
-                        width={320}
-                        height={180}
-                        loading="lazy"
-                      />
-                    ) : null}
-                    <span className="continue-tile-time mono">
-                      {isDone ? 'Done' : formatDuration(entry.time_sec)} / {formatDuration(lesson.duration_sec)}
-                    </span>
-                    <span className="continue-tile-play" aria-hidden="true">
-                      <Play size={15} fill="currentColor" />
-                    </span>
-                  </div>
-                  <div className="continue-tile-bar" aria-hidden="true">
-                    <div className="continue-tile-bar-fill" style={{ width: `${pct}%` }} />
-                  </div>
-                  <div className="continue-tile-body">
-                    <div className="mono" style={{ fontSize: '0.76rem', color: 'var(--ink-muted)' }}>
-                      Ch {pad2(chapter?.number ?? 1)} · {lesson.code}
-                    </div>
-                    <div style={{ fontWeight: 600, fontSize: '0.94rem', lineHeight: 1.32 }}>
-                      {lesson.title}
-                    </div>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* Active Class + Subject Chapter Path */}
-        <section aria-label="Featured chapter path">
-          {featuredChapter ? (
-            <>
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  flexWrap: 'wrap',
-                  gap: 12,
-                  marginBottom: 12,
-                }}
-              >
-                <div>
-                  <span className="small muted">
-                    Chapter {pad2(featuredChapter.number)} · {activeCourse?.board_edition}
-                  </span>
-                  <h2 className="section-title" style={{ marginTop: 2 }}>
-                    {featuredChapter.title}
-                  </h2>
-                </div>
-
-                <div className="segmented" role="group" aria-label="Study mode">
-                  <button
-                    type="button"
-                    aria-pressed={lens === 'learn'}
-                    onClick={() => setLens('learn')}
-                  >
-                    Learn
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={lens === 'revise'}
-                    onClick={() => setLens('revise')}
-                  >
-                    Revise
-                  </button>
-                </div>
-              </div>
-
-              <SubwaySpine lessons={featuredLessons} lens={lens} />
-            </>
-          ) : (
-            <div className="surface-card" style={{ padding: 24, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 14 }}>
-              <div>
-                <div className="eyebrow">Class {activeGrade} {activeSubject}</div>
-                <h2 className="section-title" style={{ marginTop: 4 }}>
-                  Chapters for Class {activeGrade} {activeSubject} are coming soon
+                <div className="eyebrow">Try it in 10 seconds</div>
+                <h2 className="section-title" style={{ marginTop: 6, fontSize: '1.35rem' }}>
+                  Wrong answer? We show you the exact second to rewatch.
                 </h2>
-                <p className="small muted" style={{ margin: '6px 0 0', maxWidth: 560 }}>
-                  Class 9 Maths is live today. You can switch to Maths or edit your study plan anytime.
+                <p className="small muted" style={{ marginTop: 8 }}>
+                  Try this real Class 9 Coordinate Geometry question. Even if you pick the wrong option, you jump
+                  straight to the exact moment in the video that explains it.
                 </p>
+                <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 14 }}>
+                  <Link to="/chapter/orienting-yourself-coordinates" className="btn btn-sm">
+                    Open Chapter 1 path
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </Link>
+                  <Link to="/tests" className="btn btn-sm btn-ghost">
+                    See ₹79 chapter test packs
+                  </Link>
+                </div>
               </div>
-              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                {activeSubject !== 'Maths' && (
-                  <button type="button" className="btn btn-sm btn-primary" onClick={() => setActiveSubject('Maths')}>
-                    View Maths
+
+              <div className="surface-paper" style={{ padding: 18 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, gap: 8, flexWrap: 'wrap' }}>
+                  <span className="pill pill-amber">Free sample question</span>
+                  <span className="small muted">{demoQuestion.concept_tag}</span>
+                </div>
+
+                <p style={{ margin: '0 0 12px', fontWeight: 500 }}>
+                  <MathText text={demoQuestion.prompt} />
+                </p>
+
+                <div style={{ display: 'grid', gap: 8 }}>
+                  {demoQuestion.options.map((opt, idx) => {
+                    const chosen = demoSelected === idx;
+                    let borderColor = 'var(--border-hairline)';
+                    let bg = 'var(--bg-card)';
+                    if (demoChecked && idx === demoQuestion.correct_index) {
+                      borderColor = 'var(--track-emerald)';
+                      bg = 'var(--track-emerald-soft)';
+                    } else if (demoChecked && chosen && !demoCorrect) {
+                      borderColor = 'var(--danger)';
+                      bg = 'var(--danger-soft)';
+                    } else if (chosen) {
+                      borderColor = 'var(--accent-primary)';
+                      bg = 'var(--accent-primary-soft)';
+                    }
+
+                    return (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => {
+                          setDemoSelected(idx);
+                          setDemoChecked(false);
+                        }}
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: 10,
+                          padding: '9px 12px',
+                          borderRadius: 9,
+                          border: `1px solid ${borderColor}`,
+                          background: bg,
+                          textAlign: 'left',
+                          fontSize: '0.92rem',
+                        }}
+                      >
+                        <span className="mono" style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--ink-muted)' }}>
+                          {String.fromCharCode(65 + idx)}
+                        </span>
+                        <MathText text={opt} />
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div style={{ marginTop: 12, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-primary"
+                    disabled={demoSelected === null}
+                    onClick={() => setDemoChecked(true)}
+                  >
+                    Check answer
                   </button>
+                  {demoChecked && (
+                    <span
+                      className="small"
+                      style={{ fontWeight: 600, color: demoCorrect ? 'var(--track-emerald)' : 'var(--danger)' }}
+                    >
+                      {demoCorrect ? 'Spot on!' : 'Not quite — rewatch this exact clip:'}
+                    </span>
+                  )}
+                </div>
+
+                {demoChecked && (
+                  <div
+                    style={{
+                      marginTop: 12,
+                      padding: 12,
+                      borderRadius: 8,
+                      background: 'var(--bg-card)',
+                      border: '1px solid var(--border-hairline)',
+                      display: 'grid',
+                      gap: 10,
+                    }}
+                    className="small"
+                  >
+                    <div>
+                      <MathText text={demoQuestion.explanation} />
+                    </div>
+                    <div>
+                      <Link
+                        to={`/watch/${demoQuestion.remediation_lesson_slug}?t=${demoQuestion.remediation_time_sec}`}
+                        className="btn btn-sm"
+                        style={{ borderColor: 'var(--express-amber)' }}
+                      >
+                        <Play size={13} color="var(--express-amber)" aria-hidden="true" />
+                        <span>Rewatch {formatDuration(demoQuestion.remediation_time_sec)} of L03 →</span>
+                      </Link>
+                    </div>
+                  </div>
                 )}
-                <button type="button" className="btn btn-sm" onClick={() => setOnboardingOpen(true)}>
-                  Change class
-                </button>
               </div>
             </div>
-          )}
+          </div>
         </section>
 
         <div className="coord-rule" />
 
-        {/* Subjects for Selected Class (hides other classes when plan is set) */}
+        {/* 3. Explore by Class (Inline switcher — shows only 1 class at a time) */}
         <section>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: 10, marginBottom: 16 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 14, marginBottom: 16 }}>
             <div>
-              <div className="eyebrow">
-                {studyPlan && !showAllClasses ? `Class ${studyPlan.classGrade} subjects` : 'Choose your class'}
-              </div>
+              <div className="eyebrow">Explore syllabus</div>
               <h2 className="section-title" style={{ marginTop: 4 }}>
-                {studyPlan && !showAllClasses
-                  ? `Your Class ${studyPlan.classGrade} subjects`
-                  : 'Class 9 & 10 subjects'}
+                Class {activeGrade} subjects
               </h2>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
-              {studyPlan && (
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+              <div className="segmented" role="group" aria-label="Choose class to explore">
                 <button
                   type="button"
-                  className="btn btn-sm btn-ghost"
-                  onClick={() => setShowAllClasses((s) => !s)}
+                  aria-pressed={activeGrade === 9}
+                  onClick={() => setBrowseGrade(9)}
                 >
-                  {showAllClasses ? `Show Class ${studyPlan.classGrade} only` : 'Show all classes'}
+                  Class 9
                 </button>
-              )}
-              <Link to="/classes" className="small" style={{ color: 'var(--accent-primary)', fontWeight: 600 }}>
-                View all chapters →
+                <button
+                  type="button"
+                  aria-pressed={activeGrade === 10}
+                  onClick={() => setBrowseGrade(10)}
+                >
+                  Class 10
+                </button>
+              </div>
+              <Link to={`/class-${activeGrade}/maths`} className="small" style={{ color: 'var(--accent-primary)', fontWeight: 600 }}>
+                All chapters →
               </Link>
             </div>
           </div>
 
           <div className="grid-2">
-            {visibleCourses.map((course) => {
-              const isPlanMatch =
-                studyPlan &&
-                course.class_grade === studyPlan.classGrade &&
-                studyPlan.subjects.includes(course.subject);
-              return (
-                <Link
-                  key={course.id}
-                  to={`/class-${course.class_grade}/${course.subject_slug}`}
-                  className="surface-card"
+            {visibleCourses.map((course) => (
+              <Link
+                key={course.id}
+                to={`/class-${course.class_grade}/${course.subject_slug}`}
+                className="surface-card"
+                style={{
+                  padding: 20,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                  gap: 14,
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
+                  <span className="small muted" style={{ fontWeight: 600 }}>
+                    Class {course.class_grade} · {course.subject}
+                  </span>
+                  <span className={`pill ${course.status === 'active' ? 'pill-emerald' : ''}`}>
+                    {course.status === 'active' ? 'Live now' : 'Coming soon'}
+                  </span>
+                </div>
+                <div>
+                  <h3 style={{ margin: 0, fontSize: '1.12rem', fontWeight: 700 }}>{course.title}</h3>
+                  <p className="small muted" style={{ margin: '4px 0 0' }}>
+                    {course.subtitle}
+                  </p>
+                </div>
+                <div
                   style={{
-                    padding: 20,
                     display: 'flex',
-                    flexDirection: 'column',
                     justifyContent: 'space-between',
-                    gap: 14,
+                    alignItems: 'center',
+                    paddingTop: 12,
+                    borderTop: '1px solid var(--border-hairline)',
+                    fontSize: '0.86rem',
                   }}
                 >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-                    <span className="small muted" style={{ fontWeight: 600 }}>
-                      Class {course.class_grade} · {course.subject}
-                    </span>
-                    <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-                      {isPlanMatch && (
-                        <span className="pill pill-accent" style={{ fontSize: '0.76rem' }}>
-                          Your plan
-                        </span>
-                      )}
-                      <span
-                        className={`pill ${course.status === 'active' ? 'pill-emerald' : ''}`}
-                        style={{ fontSize: '0.78rem' }}
-                      >
-                        {course.status === 'active' ? 'Live now' : 'Coming soon'}
-                      </span>
-                    </div>
-                  </div>
-                  <div>
-                    <h3 style={{ margin: 0, fontSize: '1.12rem', fontWeight: 700 }}>{course.title}</h3>
-                    <p className="small muted" style={{ margin: '4px 0 0' }}>
-                      {course.subtitle}
-                    </p>
-                  </div>
-                  <div
-                    style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                      paddingTop: 12,
-                      borderTop: '1px solid var(--border-hairline)',
-                      fontSize: '0.86rem',
-                    }}
-                  >
-                    <span className="muted">{course.board_edition}</span>
-                    <span style={{ fontWeight: 600, color: 'var(--accent-primary)' }}>
-                      Open →
-                    </span>
-                  </div>
-                </Link>
-              );
-            })}
+                  <span className="muted">{course.board_edition}</span>
+                  <span style={{ fontWeight: 600, color: 'var(--accent-primary)' }}>Open →</span>
+                </div>
+              </Link>
+            ))}
           </div>
         </section>
 
         <div className="coord-rule" />
 
-        {/* 3-Step How It Works Strip */}
+        {/* 4. How It Works */}
         <section>
           <div className="eyebrow" style={{ marginBottom: 12 }}>How Frame Sutra works</div>
           <div className="grid-3">
@@ -461,8 +745,7 @@ export function HomePage() {
               </div>
               <h3 style={{ margin: 0, fontSize: '1rem' }}>Watch free lessons</h3>
               <p className="small muted" style={{ margin: '6px 0 0' }}>
-                Every concept video (L01–L05), one-shot revision (L06), and NCERT practice video is free with exact
-                timestamps.
+                Concept videos, one-shot revision, and NCERT practice sessions in Hinglish with exact timestamps.
               </p>
             </div>
 
@@ -473,7 +756,7 @@ export function HomePage() {
               </div>
               <h3 style={{ margin: 0, fontSize: '1rem' }}>Download free notes</h3>
               <p className="small muted" style={{ margin: '6px 0 0' }}>
-                Open or download the printable Mind Map, Worksheet, and Chapter Test PDF directly—no sign-up wall.
+                Printable Mind Maps, Worksheets, and Chapter Test PDFs open right in the browser—no sign-up wall.
               </p>
             </div>
 
@@ -482,12 +765,179 @@ export function HomePage() {
                 <span className="pill pill-amber mono">03</span>
                 <CheckCircle2 size={16} color="var(--express-amber)" aria-hidden="true" />
               </div>
-              <h3 style={{ margin: 0, fontSize: '1rem' }}>Practise &amp; fix weak spots</h3>
+              <h3 style={{ margin: 0, fontSize: '1rem' }}>Fix weak spots fast</h3>
               <p className="small muted" style={{ margin: '6px 0 0' }}>
-                Try a free sample question first. Optional ₹79 chapter test packs score your answers and link every
-                mistake to the exact second in the video.
+                Optional ₹79 chapter test packs auto-score your answers and link every mistake straight to the video.
               </p>
             </div>
+          </div>
+        </section>
+
+        <div className="coord-rule" />
+
+        {/* 5. Why Frame Sutra Is Different (Verifiable Proof Rows) */}
+        <section aria-label="Why Frame Sutra is different">
+          <div className="eyebrow">Why Frame Sutra is different</div>
+          <h2 className="section-title" style={{ marginTop: 4, marginBottom: 14 }}>
+            Calm, verifiable study tools—zero coaching hype
+          </h2>
+
+          <div className="surface-card" style={{ overflow: 'hidden' }}>
+            <div className="diff-row">
+              <div>
+                <div style={{ fontWeight: 700 }}>Wrong answer? We show you the exact second to rewatch.</div>
+                <div className="small muted">Every test question links directly to the moment in the lesson that explains it.</div>
+              </div>
+              <span className="pill pill-amber mono">Q3 wrong → L03 · 02:32</span>
+            </div>
+
+            <div className="diff-row">
+              <div>
+                <div style={{ fontWeight: 700 }}>Built on the new NCERT books.</div>
+                <div className="small muted">Chapter by chapter on <em>Ganita Manjari</em> (2025–26), not old videos re-labelled.</div>
+              </div>
+              <span className="pill pill-accent">NCERT 2025–26</span>
+            </div>
+
+            <div className="diff-row">
+              <div>
+                <div style={{ fontWeight: 700 }}>Free to learn. Pay only for tests.</div>
+                <div className="small muted">All videos and chapter PDFs are free. Optional test packs are ₹79 one-time, no subscription.</div>
+              </div>
+              <span className="pill pill-emerald">Free vs ₹79 one-time</span>
+            </div>
+
+            <div className="diff-row">
+              <div>
+                <div style={{ fontWeight: 700 }}>Animated lessons, checked by people.</div>
+                <div className="small muted">Calm animated guides with no ads or noise. Every script and answer key is checked by our team.</div>
+              </div>
+              <span className="pill pill-emerald">Team reviewed</span>
+            </div>
+          </div>
+        </section>
+
+        <div className="coord-rule" />
+
+        {/* 6. For Parents — Transparent Pricing, Weekly Report Preview & Trust */}
+        <section aria-label="For parents">
+          <div className="surface-card paper-notebook parent-band">
+            <div style={{ marginBottom: 18 }}>
+              <div className="eyebrow">
+                <ShieldCheck size={14} color="var(--track-emerald)" aria-hidden="true" />
+                <span>For parents</span>
+              </div>
+              <h2 className="section-title" style={{ marginTop: 4, fontSize: '1.35rem' }}>
+                Honest pricing, real progress, zero distractions
+              </h2>
+              <p className="small muted" style={{ margin: '6px 0 0', maxWidth: 640 }}>
+                No pushy sales calls, no monthly auto-debits, and no noisy leaderboards. Know what your child watched,
+                how they scored, and what to revise in 30 seconds.
+              </p>
+            </div>
+
+            <div className="grid-2" style={{ gap: 20, alignItems: 'start' }}>
+              {/* Free vs ₹79 Comparison */}
+              <div className="surface-paper" style={{ padding: 18 }}>
+                <div style={{ fontWeight: 700, marginBottom: 10 }}>What is free vs ₹79</div>
+                <table className="compare-table">
+                  <thead>
+                    <tr>
+                      <th>Feature</th>
+                      <th>Free</th>
+                      <th>₹79 / ch</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>All Hinglish video lessons</td>
+                      <td className="compare-yes">Included</td>
+                      <td className="compare-yes">Included</td>
+                    </tr>
+                    <tr>
+                      <td>Mind Map &amp; Worksheet PDFs</td>
+                      <td className="compare-yes">Included</td>
+                      <td className="compare-yes">Included</td>
+                    </tr>
+                    <tr>
+                      <td>Auto-scored chapter test</td>
+                      <td className="muted">1 sample Q</td>
+                      <td className="compare-yes">Full test</td>
+                    </tr>
+                    <tr>
+                      <td>Worked solutions + rewatch links</td>
+                      <td className="muted">—</td>
+                      <td className="compare-yes">Included</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 14 }}>
+                  <Link to="/about" className="btn btn-sm">
+                    Who makes Frame Sutra
+                  </Link>
+                  <Link to="/legal/terms" className="btn btn-sm btn-ghost">
+                    7-day refund policy
+                  </Link>
+                  <a href="mailto:support@framesutra.in" className="btn btn-sm btn-ghost">
+                    <Mail size={14} aria-hidden="true" />
+                    <span>support@framesutra.in</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* Sample 30-second Weekly Parent Report Preview */}
+              <div className="surface-paper" style={{ padding: 18, display: 'grid', gap: 12 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                  <span style={{ fontWeight: 700 }}>Sample weekly parent snapshot</span>
+                  <span className="pill">Example</span>
+                </div>
+                <div className="small muted">
+                  Class 9 Maths · Chapter 1 (Coordinates)
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
+                  <div className="surface-card" style={{ padding: 10 }}>
+                    <div className="mono" style={{ fontWeight: 700 }}>5 / 8</div>
+                    <div style={{ fontSize: '0.74rem', color: 'var(--ink-muted)' }}>Lessons watched</div>
+                  </div>
+                  <div className="surface-card" style={{ padding: 10 }}>
+                    <div className="mono" style={{ fontWeight: 700, color: 'var(--track-emerald)' }}>80%</div>
+                    <div style={{ fontSize: '0.74rem', color: 'var(--ink-muted)' }}>Last test score</div>
+                  </div>
+                  <div className="surface-card" style={{ padding: 10 }}>
+                    <div className="mono" style={{ fontWeight: 700, color: 'var(--express-amber)' }}>1 topic</div>
+                    <div style={{ fontSize: '0.74rem', color: 'var(--ink-muted)' }}>Needs rewatch</div>
+                  </div>
+                </div>
+                <div className="surface-card" style={{ padding: '10px 12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                  <span className="small">
+                    <strong>Revise next:</strong> Quadrant sign rules
+                  </span>
+                  <span className="mono small" style={{ color: 'var(--accent-primary)', fontWeight: 600 }}>
+                    L03 · 02:32
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div className="coord-rule" />
+
+        {/* 7. FAQ (<details>) */}
+        <section aria-label="Frequently asked questions">
+          <div className="eyebrow">Questions from parents &amp; students</div>
+          <h2 className="section-title" style={{ marginTop: 4, marginBottom: 14 }}>
+            Frequently asked questions
+          </h2>
+
+          <div className="faq-list">
+            {FAQ_ITEMS.map((item) => (
+              <details key={item.q} className="faq-item surface-card">
+                <summary className="faq-summary">{item.q}</summary>
+                <p className="small muted faq-answer">{item.a}</p>
+              </details>
+            ))}
           </div>
         </section>
       </div>

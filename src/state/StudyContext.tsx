@@ -44,9 +44,17 @@ const HISTORY_KEY = 'fs-watch-history';
 const PLAN_KEY = 'fs-study-plan';
 const MAX_WATCH_HISTORY = 10;
 
-function readStoredPlan(): StudyPlan | null {
+function planKey(uid?: string | null): string {
+  return uid ? `${PLAN_KEY}:${uid}` : `${PLAN_KEY}:guest`;
+}
+
+function historyKey(uid?: string | null): string {
+  return uid ? `${HISTORY_KEY}:${uid}` : `${HISTORY_KEY}:guest`;
+}
+
+function readStoredPlan(uid?: string | null): StudyPlan | null {
   try {
-    const raw = localStorage.getItem(PLAN_KEY);
+    const raw = localStorage.getItem(planKey(uid));
     if (!raw) return null;
     const p = JSON.parse(raw);
     if (!p || (p.classGrade !== 9 && p.classGrade !== 10)) return null;
@@ -67,21 +75,21 @@ function readStoredPlan(): StudyPlan | null {
   }
 }
 
-function writeStoredPlan(plan: StudyPlan | null) {
+function writeStoredPlan(plan: StudyPlan | null, uid?: string | null) {
   try {
     if (!plan) {
-      localStorage.removeItem(PLAN_KEY);
+      localStorage.removeItem(planKey(uid));
     } else {
-      localStorage.setItem(PLAN_KEY, JSON.stringify(plan));
+      localStorage.setItem(planKey(uid), JSON.stringify(plan));
     }
   } catch {
     // ignore storage restrictions
   }
 }
 
-function readStoredHistory(): LastStudied[] {
+function readStoredHistory(uid?: string | null): LastStudied[] {
   try {
-    const raw = localStorage.getItem(HISTORY_KEY);
+    const raw = localStorage.getItem(historyKey(uid));
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
@@ -101,12 +109,12 @@ function readStoredHistory(): LastStudied[] {
   }
 }
 
-function writeStoredHistory(items: LastStudied[]) {
+function writeStoredHistory(items: LastStudied[], uid?: string | null) {
   try {
     if (items.length === 0) {
-      localStorage.removeItem(HISTORY_KEY);
+      localStorage.removeItem(historyKey(uid));
     } else {
-      localStorage.setItem(HISTORY_KEY, JSON.stringify(items.slice(0, MAX_WATCH_HISTORY)));
+      localStorage.setItem(historyKey(uid), JSON.stringify(items.slice(0, MAX_WATCH_HISTORY)));
     }
   } catch {
     // ignore storage restrictions
@@ -229,10 +237,11 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
       setAuthLoading(false);
 
       if (!currentUser) {
-        const localHistory = readStoredHistory();
+        const guestHistory = readStoredHistory(null);
         setCompletedLessonIds([]);
-        setWatchHistory(localHistory);
-        setLastStudiedState(localHistory[0] ?? null);
+        setWatchHistory(guestHistory);
+        setLastStudiedState(guestHistory[0] ?? null);
+        setStudyPlanState(readStoredPlan(null));
         setStreakDays(0);
         setGraceDaysLeft(2);
         setEntitlements([]);
@@ -240,9 +249,15 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         return;
       }
 
-      const progressPath = `study_progress/${currentUser.uid}`;
+      const uid = currentUser.uid;
+      const userHistory = readStoredHistory(uid);
+      setWatchHistory(userHistory);
+      setLastStudiedState(userHistory[0] ?? null);
+      setStudyPlanState(readStoredPlan(uid));
+
+      const progressPath = `study_progress/${uid}`;
       unsubProgress = onSnapshot(
-        doc(db, 'study_progress', currentUser.uid),
+        doc(db, 'study_progress', uid),
         (snap) => {
           if (snap.exists()) {
             const data = snap.data();
@@ -260,15 +275,15 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
               setLastStudiedState(synced);
               setWatchHistory((prev) => {
                 const next = upsertHistory(prev, synced);
-                writeStoredHistory(next);
+                writeStoredHistory(next, uid);
                 return next;
               });
             } else {
-              const localHistory = readStoredHistory();
+              const localHistory = readStoredHistory(uid);
               setLastStudiedState(localHistory[0] ?? null);
             }
           } else {
-            const localHistory = readStoredHistory();
+            const localHistory = readStoredHistory(uid);
             setCompletedLessonIds([]);
             setLastStudiedState(localHistory[0] ?? null);
             setStreakDays(0);
@@ -361,7 +376,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
   const saveStudyPlan = (plan: Omit<StudyPlan, 'updatedAt'>) => {
     const next: StudyPlan = { ...plan, updatedAt: new Date().toISOString() };
     setStudyPlanState(next);
-    writeStoredPlan(next);
+    writeStoredPlan(next, auth.currentUser?.uid ?? null);
   };
 
   const signIn = async (): Promise<User | null> => {
@@ -370,7 +385,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
     if (res.needsStandaloneUrl) {
       setAuthFallbackUrl(res.needsStandaloneUrl);
     }
-    if (res.user && !readStoredPlan()) {
+    if (res.user && !readStoredPlan(res.user.uid)) {
       setOnboardingOpen(true);
     }
     return res.user;
@@ -382,6 +397,19 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
   };
 
   const signOutUser = async () => {
+    // Clear active & legacy un-scoped history so logged-out state starts completely clean
+    try {
+      localStorage.removeItem(HISTORY_KEY);
+      localStorage.removeItem(PLAN_KEY);
+    } catch {
+      // ignore
+    }
+    writeStoredHistory([], null);
+    writeStoredPlan(null, null);
+    setWatchHistory([]);
+    setLastStudiedState(null);
+    setStudyPlanState(null);
+    setCompletedLessonIds([]);
     await signOutFromApp();
   };
 
@@ -427,11 +455,12 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
   };
 
   const setLastStudied = (entry: Omit<LastStudied, 'updated_at'>) => {
+    const uid = auth.currentUser?.uid ?? null;
     const nextLast: LastStudied = { ...entry, updated_at: new Date().toISOString() };
     setLastStudiedState(nextLast);
     setWatchHistory((prev) => {
       const next = upsertHistory(prev, nextLast);
-      writeStoredHistory(next);
+      writeStoredHistory(next, uid);
       return next;
     });
 
