@@ -1,13 +1,22 @@
-import { ArrowLeft, CheckCircle2, Play, RotateCcw, XCircle } from 'lucide-react';
+import { ArrowLeft, Check, CheckCircle2, Copy, Play, RotateCcw, Share2, XCircle } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { DeskAvatar } from '../components/avatars/AvatarRegistry';
 import { MathText } from '../components/MathText';
-import { TEST_PACKS, formatDuration } from '../data/seed';
+import { CHAPTERS, TEST_PACKS, formatDuration, pad2 } from '../data/seed';
 import { useStudy } from '../state/StudyContext';
+import { computeAttemptFixList } from '../utils/learning';
 
 export function AttemptReportPage() {
   const { attemptId } = useParams();
   const { attempts } = useStudy();
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!copied) return;
+    const timer = window.setTimeout(() => setCopied(false), 2000);
+    return () => window.clearTimeout(timer);
+  }, [copied]);
 
   const attempt = attempts.find((a) => a.id === attemptId) ?? attempts[0];
 
@@ -31,12 +40,34 @@ export function AttemptReportPage() {
   }
 
   const pack = TEST_PACKS.find((p) => p.id === attempt.test_pack_id) ?? TEST_PACKS[0];
-  const pct = Math.round((attempt.score / attempt.total) * 100);
+  const chapter = CHAPTERS.find((c) => c.slug === attempt.chapter_slug);
+  const pct = attempt.total > 0 ? Math.round((attempt.score / attempt.total) * 100) : 0;
+  const fixList = computeAttemptFixList(attempt);
 
-  const missedQuestions = pack.questions.filter((q) => {
-    const ans = attempt.answers.find((a) => a.question_id === q.id);
-    return !ans?.is_correct;
-  });
+  const chapterTitle = chapter
+    ? `Ch ${pad2(chapter.number)} · ${chapter.title}`
+    : attempt.pack_title;
+  const topWeakLine =
+    fixList.length > 0
+      ? `Top weak spot: ${fixList[0].concept_tag} (${
+          fixList[0].lesson_code ? `${fixList[0].lesson_code} · ` : ''
+        }${formatDuration(fixList[0].time_sec)})`
+      : 'No weak spots in this attempt.';
+  const shareText = [
+    `Frame Sutra — ${attempt.pack_title}`,
+    `Chapter: ${chapterTitle}`,
+    `Score: ${attempt.score}/${attempt.total} (${pct}%)`,
+    topWeakLine,
+  ].join('\n');
+
+  const handleCopySummary = async () => {
+    try {
+      await navigator.clipboard.writeText(shareText);
+      setCopied(true);
+    } catch {
+      // Clipboard API unavailable
+    }
+  };
 
   return (
     <main className="page">
@@ -70,10 +101,30 @@ export function AttemptReportPage() {
               <span className="pill pill-emerald mono" style={{ fontSize: '0.82rem' }}>
                 {pct}% accuracy
               </span>
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 14, flexWrap: 'wrap' }}>
               <Link to={`/tests/${pack.slug}/attempt`} className="btn btn-sm">
                 <RotateCcw size={13} aria-hidden="true" />
                 <span>Retake test</span>
               </Link>
+              <button type="button" className="btn btn-sm" onClick={() => void handleCopySummary()}>
+                {copied ? (
+                  <Check size={13} color="var(--track-emerald)" aria-hidden="true" />
+                ) : (
+                  <Copy size={13} aria-hidden="true" />
+                )}
+                <span>{copied ? 'Copied summary' : 'Copy summary'}</span>
+              </button>
+              <a
+                href={`https://wa.me/?text=${encodeURIComponent(shareText)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-sm"
+              >
+                <Share2 size={13} aria-hidden="true" />
+                <span>Share on WhatsApp</span>
+              </a>
             </div>
           </div>
 
@@ -86,30 +137,83 @@ export function AttemptReportPage() {
           </div>
         </section>
 
-        {/* Needs Review Concept Deep-Links */}
-        {missedQuestions.length > 0 && (
-          <section className="surface-paper" style={{ padding: 18, marginTop: 18 }}>
-            <div className="eyebrow" style={{ marginBottom: 10, color: 'var(--express-amber)' }}>
-              What to rewatch · Direct timestamp links
+        {/* 15-Minute Fix List */}
+        {fixList.length > 0 ? (
+          <section className="surface-card" aria-label="15-minute fix list" style={{ marginTop: 18, overflow: 'hidden' }}>
+            <div
+              style={{
+                padding: '16px 20px',
+                borderBottom: '1px solid var(--border-hairline)',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'baseline',
+                flexWrap: 'wrap',
+                gap: 10,
+              }}
+            >
+              <div>
+                <div className="eyebrow" style={{ color: 'var(--express-amber)' }}>
+                  15-minute fix list
+                </div>
+                <h2 className="section-title" style={{ marginTop: 2 }}>
+                  What to rewatch first
+                </h2>
+              </div>
+              <span className="mono small muted">
+                {fixList.length} {fixList.length === 1 ? 'concept' : 'concepts'}
+              </span>
             </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-              {missedQuestions.map((q) => (
+
+            {fixList.map((w) => (
+              <div key={w.id} className="diff-row">
+                <div style={{ minWidth: 0, flex: '1 1 240px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                    <span style={{ fontWeight: 700, fontSize: '0.95rem' }}>{w.concept_tag}</span>
+                    <span className="pill pill-amber mono" style={{ fontSize: '0.74rem' }}>
+                      {w.miss_count} {w.miss_count === 1 ? 'question' : 'questions'}
+                    </span>
+                  </div>
+                  {w.lesson_title && (
+                    <div className="small muted" style={{ marginTop: 3 }}>
+                      {w.lesson_code ? `${w.lesson_code} · ` : ''}
+                      {w.lesson_title}
+                    </div>
+                  )}
+                </div>
                 <Link
-                  key={q.id}
-                  to={`/watch/${q.remediation_lesson_slug}?t=${q.remediation_time_sec}`}
+                  to={`/watch/${w.lesson_slug}?t=${w.time_sec}`}
                   className="btn btn-sm"
-                  style={{ borderColor: 'var(--express-amber)' }}
+                  style={{ borderColor: 'var(--express-amber)', flexShrink: 0 }}
                 >
                   <Play size={13} color="var(--express-amber)" aria-hidden="true" />
-                  <span>{q.concept_tag}</span>
-                  <span className="mono" style={{ color: 'var(--ink-muted)' }}>
-                    {formatDuration(q.remediation_time_sec)}
+                  <span>
+                    Rewatch {w.lesson_code ? `${w.lesson_code} · ` : ''}
+                    {formatDuration(w.time_sec)} →
                   </span>
                 </Link>
-              ))}
-            </div>
+              </div>
+            ))}
           </section>
-        )}
+        ) : pct === 100 ? (
+          <section
+            className="surface-paper"
+            aria-label="15-minute fix list"
+            style={{
+              padding: '14px 18px',
+              marginTop: 18,
+              display: 'flex',
+              alignItems: 'center',
+              gap: 10,
+              borderColor: 'var(--track-emerald)',
+              background: 'var(--track-emerald-soft)',
+            }}
+          >
+            <CheckCircle2 size={18} color="var(--track-emerald)" aria-hidden="true" style={{ flexShrink: 0 }} />
+            <span className="small" style={{ fontWeight: 600, color: 'var(--ink-primary)' }}>
+              No weak spots in this attempt — ready for the next chapter.
+            </span>
+          </section>
+        ) : null}
 
         {/* Full Answer Key with Explanations */}
         <section style={{ marginTop: 22, display: 'grid', gap: 14 }}>

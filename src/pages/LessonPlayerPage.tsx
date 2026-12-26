@@ -10,9 +10,12 @@ import {
   Download,
   Eye,
   FileText,
+  Play,
   ShieldCheck,
+  StickyNote,
+  Trash2,
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { PdfViewerDialog, getDriveDownloadUrl } from '../components/PdfViewerDialog';
 import { DeskAvatar } from '../components/avatars/AvatarRegistry';
@@ -28,6 +31,29 @@ import {
 import { useStudy } from '../state/StudyContext';
 import type { Resource } from '../types/schema';
 
+type DetailTab = 'bookmarks' | 'notes' | 'pdfs' | 'verification';
+
+function parseTimestampInput(raw: string): number | null {
+  const trimmed = raw.trim();
+  if (!trimmed) return 0;
+  if (/^\d+$/.test(trimmed)) {
+    return Number(trimmed);
+  }
+  const parts = trimmed.split(':');
+  if (parts.length === 2 && /^\d+$/.test(parts[0]) && /^[0-5]?\d$/.test(parts[1])) {
+    return Number(parts[0]) * 60 + Number(parts[1]);
+  }
+  if (
+    parts.length === 3 &&
+    /^\d+$/.test(parts[0]) &&
+    /^[0-5]?\d$/.test(parts[1]) &&
+    /^[0-5]?\d$/.test(parts[2])
+  ) {
+    return Number(parts[0]) * 3600 + Number(parts[1]) * 60 + Number(parts[2]);
+  }
+  return null;
+}
+
 export function LessonPlayerPage() {
   const { lessonSlug } = useParams();
   const navigate = useNavigate();
@@ -40,12 +66,43 @@ export function LessonPlayerPage() {
   const initialSec = Number(searchParams.get('t') ?? 0) || 0;
   const [seekSec, setSeekSec] = useState<number>(initialSec);
   const [shouldAutoplay, setShouldAutoplay] = useState(false);
-  const [activeTab, setActiveTab] = useState<'bookmarks' | 'pdfs' | 'verification'>('bookmarks');
+  const [playerActive, setPlayerActive] = useState<boolean>(initialSec > 0);
+  const [activeTab, setActiveTab] = useState<DetailTab>('bookmarks');
   const [queueOpen, setQueueOpen] = useState(true);
   const [viewerResource, setViewerResource] = useState<Resource | null>(null);
 
-  const { completedLessonIds, toggleLessonComplete, setLastStudied } = useStudy();
+  const [noteTimeInput, setNoteTimeInput] = useState<string>(() => formatDuration(initialSec));
+  const [noteText, setNoteText] = useState<string>('');
+  const [noteError, setNoteError] = useState<string | null>(null);
+
+  const baseId = useId();
+  const noteTimeInputId = `${baseId}-note-time`;
+  const noteMarkSelectId = `${baseId}-note-mark`;
+  const noteTextInputId = `${baseId}-note-text`;
+  const tabButtonRefs = useRef<Record<DetailTab, HTMLButtonElement | null>>({
+    bookmarks: null,
+    notes: null,
+    pdfs: null,
+    verification: null,
+  });
+
+  const {
+    completedLessonIds,
+    toggleLessonComplete,
+    setLastStudied,
+    lessonNotes,
+    addLessonNote,
+    deleteLessonNote,
+  } = useStudy();
   const isDone = completedLessonIds.includes(lesson.id);
+
+  const currentLessonNotes = useMemo(
+    () =>
+      lessonNotes
+        .filter((n) => n.lesson_slug === lesson.slug)
+        .sort((a, b) => a.time_sec - b.time_sec || b.created_at.localeCompare(a.created_at)),
+    [lessonNotes, lesson.slug]
+  );
 
   // Strictly derived from lessons.order_index
   const currentIdx = chapterLessons.findIndex((l) => l.id === lesson.id);
@@ -54,14 +111,22 @@ export function LessonPlayerPage() {
     currentIdx >= 0 && currentIdx < chapterLessons.length - 1 ? chapterLessons[currentIdx + 1] : null;
   const hasLiveNext = Boolean(nextLesson && nextLesson.youtube_video_id);
 
-  // Reset autoplay whenever navigating to a different lesson
+  // Reset autoplay and facade whenever navigating to a different lesson (unless ?t > 0)
   useEffect(() => {
+    const t = Number(searchParams.get('t') ?? 0) || 0;
     setShouldAutoplay(false);
-  }, [lessonSlug]);
+    setPlayerActive(t > 0);
+    setNoteTimeInput(formatDuration(t));
+    setNoteError(null);
+  }, [lesson.slug]);
 
   useEffect(() => {
     const t = Number(searchParams.get('t') ?? 0) || 0;
     setSeekSec(t);
+    if (t > 0) {
+      setPlayerActive(true);
+    }
+    setNoteTimeInput(formatDuration(t));
     setLastStudied({
       lesson_slug: lesson.slug,
       chapter_slug: chapter.slug,
@@ -71,8 +136,10 @@ export function LessonPlayerPage() {
   }, [lesson.slug, chapter.slug, lesson.code, searchParams]);
 
   const jumpToTimestamp = (sec: number) => {
+    setPlayerActive(true);
     setShouldAutoplay(true);
     setSeekSec(sec);
+    setNoteTimeInput(formatDuration(sec));
     setSearchParams({ t: String(sec) }, { replace: true });
     setLastStudied({
       lesson_slug: lesson.slug,
@@ -91,6 +158,48 @@ export function LessonPlayerPage() {
     }
   };
 
+  const handleAddNote = (e: React.FormEvent) => {
+    e.preventDefault();
+    const parsedSec = parseTimestampInput(noteTimeInput);
+    if (parsedSec === null || parsedSec < 0) {
+      setNoteError('Enter a valid time like 2:15 or 0:45.');
+      return;
+    }
+    const trimmed = noteText.trim().slice(0, 280);
+    if (!trimmed) {
+      setNoteError('Write a short note before saving.');
+      return;
+    }
+
+    setNoteError(null);
+    addLessonNote({
+      lesson_slug: lesson.slug,
+      chapter_slug: chapter.slug,
+      lesson_code: lesson.code,
+      lesson_title: lesson.title,
+      time_sec: parsedSec,
+      text: trimmed,
+    });
+    setNoteText('');
+  };
+
+  const tabOrder: DetailTab[] = ['bookmarks', 'notes', 'pdfs', 'verification'];
+  const handleTabKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const idx = tabOrder.indexOf(activeTab);
+    if (idx === -1) return;
+    let nextIdx = idx;
+    if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabOrder.length;
+    else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabOrder.length) % tabOrder.length;
+    else if (e.key === 'Home') nextIdx = 0;
+    else if (e.key === 'End') nextIdx = tabOrder.length - 1;
+    else return;
+
+    e.preventDefault();
+    const nextTab = tabOrder[nextIdx];
+    setActiveTab(nextTab);
+    tabButtonRefs.current[nextTab]?.focus();
+  };
+
   const kindLabel =
     lesson.kind === 'revision'
       ? 'One-shot revision'
@@ -99,6 +208,10 @@ export function LessonPlayerPage() {
       : lesson.kind === 'short'
       ? 'PDF guide'
       : 'Concept lesson';
+
+  const youtubeWatchUrl = lesson.youtube_video_id
+    ? `https://www.youtube.com/watch?v=${lesson.youtube_video_id}${seekSec > 0 ? `&t=${seekSec}s` : ''}`
+    : '';
 
   return (
     <main className="page" style={{ paddingTop: 24 }}>
@@ -149,17 +262,99 @@ export function LessonPlayerPage() {
         </div>
 
         <div className="player-layout">
-          {/* Left: Distraction-free 16:9 YouTube Player + Tabs */}
+          {/* Left: Click-to-play 16:9 YouTube Player + Tabs */}
           <div>
             <div className="video-frame">
               {lesson.youtube_video_id ? (
-                <iframe
-                  key={`${lesson.youtube_video_id}-${seekSec}-${shouldAutoplay}`}
-                  src={`https://www.youtube-nocookie.com/embed/${lesson.youtube_video_id}?start=${seekSec}&autoplay=${shouldAutoplay ? 1 : 0}&rel=0&modestbranding=1`}
-                  title={`${lesson.code} — ${lesson.title}`}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
+                playerActive ? (
+                  <iframe
+                    key={`${lesson.youtube_video_id}-${seekSec}-${shouldAutoplay}`}
+                    src={`https://www.youtube-nocookie.com/embed/${lesson.youtube_video_id}?start=${seekSec}&autoplay=${shouldAutoplay ? 1 : 0}&rel=0&modestbranding=1`}
+                    title={`${lesson.code} — ${lesson.title}`}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                ) : (
+                  <button
+                    type="button"
+                    className="yt-facade"
+                    style={{ border: 0, borderRadius: 0 }}
+                    onClick={() => {
+                      setPlayerActive(true);
+                      setShouldAutoplay(true);
+                    }}
+                    aria-label={`Play ${lesson.code}: ${lesson.title} (${formatDuration(lesson.duration_sec)})`}
+                  >
+                    <img
+                      src={`https://i.ytimg.com/vi/${lesson.youtube_video_id}/hqdefault.jpg`}
+                      alt=""
+                      width={1280}
+                      height={720}
+                      loading="eager"
+                      decoding="async"
+                    />
+                    <span
+                      aria-hidden="true"
+                      style={{
+                        position: 'absolute',
+                        inset: 0,
+                        background:
+                          'linear-gradient(180deg, rgba(10, 14, 22, 0.28) 0%, rgba(10, 14, 22, 0.42) 45%, rgba(10, 14, 22, 0.86) 100%)',
+                        pointerEvents: 'none',
+                      }}
+                    />
+                    <span
+                      aria-hidden="true"
+                      style={{
+                        position: 'absolute',
+                        top: 12,
+                        right: 12,
+                        padding: '4px 10px',
+                        borderRadius: 999,
+                        background: 'rgba(15, 23, 42, 0.84)',
+                        border: '1px solid rgba(255, 255, 255, 0.22)',
+                        color: '#e2e8f0',
+                        fontSize: '0.75rem',
+                        fontWeight: 500,
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: 5,
+                        pointerEvents: 'none',
+                      }}
+                    >
+                      <ShieldCheck size={13} />
+                      <span>Privacy-enhanced YouTube player</span>
+                    </span>
+                    <span className="yt-facade-play" aria-hidden="true">
+                      <Play size={24} fill="currentColor" style={{ marginLeft: 2 }} />
+                    </span>
+                    <span
+                      className="yt-facade-badge"
+                      style={{
+                        right: 12,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: 10,
+                        textAlign: 'left',
+                      }}
+                    >
+                      <span
+                        style={{
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
+                          whiteSpace: 'nowrap',
+                          minWidth: 0,
+                        }}
+                      >
+                        {lesson.code} · {lesson.title}
+                      </span>
+                      <span className="mono" style={{ flexShrink: 0, opacity: 0.92 }}>
+                        {formatDuration(lesson.duration_sec)}
+                      </span>
+                    </span>
+                  </button>
+                )
               ) : (
                 <div
                   style={{
@@ -178,6 +373,38 @@ export function LessonPlayerPage() {
                 </div>
               )}
             </div>
+
+            {lesson.youtube_video_id && (
+              <div
+                style={{
+                  marginTop: 8,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  flexWrap: 'wrap',
+                  gap: 8,
+                  fontSize: '0.8rem',
+                  color: 'var(--ink-muted)',
+                }}
+              >
+                <span>If the embedded player doesn&apos;t load on restricted networks:</span>
+                <a
+                  href={youtubeWatchUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 4,
+                    color: 'var(--accent-primary)',
+                    fontWeight: 600,
+                  }}
+                >
+                  <span>Open on YouTube</span>
+                  <ArrowUpRight size={13} aria-hidden="true" />
+                </a>
+              </div>
+            )}
 
             {/* Lesson Title & Single Primary Action */}
             <div
@@ -254,36 +481,74 @@ export function LessonPlayerPage() {
               </div>
             </div>
 
-            {/* Tabs: Timestamps | Notes & PDFs | How this was checked */}
+            {/* Tabs: Timestamps | My Notes | Notes & PDFs | How this was checked */}
             <div style={{ marginTop: 22 }}>
-              <div className="segmented" role="tablist" aria-label="Lesson details">
+              <div
+                className="segmented"
+                role="tablist"
+                aria-label="Lesson details"
+                onKeyDown={handleTabKeyDown}
+              >
                 <button
+                  ref={(el) => {
+                    tabButtonRefs.current.bookmarks = el;
+                  }}
+                  id={`${baseId}-tab-bookmarks`}
                   type="button"
                   role="tab"
                   aria-selected={activeTab === 'bookmarks'}
+                  tabIndex={activeTab === 'bookmarks' ? 0 : -1}
                   onClick={() => setActiveTab('bookmarks')}
                 >
                   Timestamps ({lesson.chapters_json.length})
                 </button>
                 <button
+                  ref={(el) => {
+                    tabButtonRefs.current.notes = el;
+                  }}
+                  id={`${baseId}-tab-notes`}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === 'notes'}
+                  tabIndex={activeTab === 'notes' ? 0 : -1}
+                  onClick={() => setActiveTab('notes')}
+                >
+                  My Notes ({currentLessonNotes.length})
+                </button>
+                <button
+                  ref={(el) => {
+                    tabButtonRefs.current.pdfs = el;
+                  }}
+                  id={`${baseId}-tab-pdfs`}
                   type="button"
                   role="tab"
                   aria-selected={activeTab === 'pdfs'}
+                  tabIndex={activeTab === 'pdfs' ? 0 : -1}
                   onClick={() => setActiveTab('pdfs')}
                 >
                   Notes &amp; PDFs
                 </button>
                 <button
+                  ref={(el) => {
+                    tabButtonRefs.current.verification = el;
+                  }}
+                  id={`${baseId}-tab-verification`}
                   type="button"
                   role="tab"
                   aria-selected={activeTab === 'verification'}
+                  tabIndex={activeTab === 'verification' ? 0 : -1}
                   onClick={() => setActiveTab('verification')}
                 >
                   How this was checked
                 </button>
               </div>
 
-              <div className="surface-card" style={{ marginTop: 12, padding: 18 }}>
+              <div
+                className="surface-card"
+                role="tabpanel"
+                aria-labelledby={`${baseId}-tab-${activeTab}`}
+                style={{ marginTop: 12, padding: 18 }}
+              >
                 {activeTab === 'bookmarks' && (
                   <div style={{ display: 'grid', gap: 8 }}>
                     {lesson.chapters_json.map((mark) => {
@@ -322,6 +587,200 @@ export function LessonPlayerPage() {
                         </button>
                       );
                     })}
+                  </div>
+                )}
+
+                {activeTab === 'notes' && (
+                  <div style={{ display: 'grid', gap: 16 }}>
+                    <form onSubmit={handleAddNote} style={{ display: 'grid', gap: 12 }}>
+                      <div
+                        style={{
+                          display: 'flex',
+                          flexWrap: 'wrap',
+                          gap: 12,
+                          alignItems: 'flex-end',
+                        }}
+                      >
+                        <div style={{ display: 'grid', gap: 4 }}>
+                          <label
+                            htmlFor={noteTimeInputId}
+                            className="small"
+                            style={{ fontWeight: 600, fontSize: '0.8rem' }}
+                          >
+                            Timestamp (mm:ss)
+                          </label>
+                          <input
+                            id={noteTimeInputId}
+                            type="text"
+                            inputMode="numeric"
+                            value={noteTimeInput}
+                            onChange={(e) => {
+                              setNoteTimeInput(e.target.value);
+                              if (noteError) setNoteError(null);
+                            }}
+                            placeholder="0:00"
+                            className="mono"
+                            style={{
+                              width: 96,
+                              padding: '7px 10px',
+                              borderRadius: 'var(--radius-xs)',
+                              border: '1px solid var(--border-strong)',
+                              background: 'var(--bg-paper)',
+                              fontSize: '0.88rem',
+                            }}
+                          />
+                        </div>
+
+                        {lesson.chapters_json.length > 0 && (
+                          <div style={{ display: 'grid', gap: 4, flex: '1 1 220px', minWidth: 0 }}>
+                            <label
+                              htmlFor={noteMarkSelectId}
+                              className="small"
+                              style={{ fontWeight: 600, fontSize: '0.8rem' }}
+                            >
+                              Or pick a section mark
+                            </label>
+                            <select
+                              id={noteMarkSelectId}
+                              value=""
+                              onChange={(e) => {
+                                if (!e.target.value) return;
+                                setNoteTimeInput(formatDuration(Number(e.target.value)));
+                                if (noteError) setNoteError(null);
+                              }}
+                              style={{
+                                width: '100%',
+                                padding: '7px 10px',
+                                borderRadius: 'var(--radius-xs)',
+                                border: '1px solid var(--border-strong)',
+                                background: 'var(--bg-paper)',
+                                fontSize: '0.85rem',
+                              }}
+                            >
+                              <option value="">Choose a timestamp from this lesson…</option>
+                              {lesson.chapters_json.map((mark) => (
+                                <option key={`${mark.time_sec}-${mark.label}`} value={mark.time_sec}>
+                                  {formatDuration(mark.time_sec)} — {mark.label}
+                                </option>
+                              ))}
+                            </select>
+                          </div>
+                        )}
+                      </div>
+
+                      <div style={{ display: 'grid', gap: 4 }}>
+                        <div
+                          style={{
+                            display: 'flex',
+                            justifyContent: 'space-between',
+                            alignItems: 'center',
+                            gap: 8,
+                          }}
+                        >
+                          <label
+                            htmlFor={noteTextInputId}
+                            className="small"
+                            style={{ fontWeight: 600, fontSize: '0.8rem' }}
+                          >
+                            Personal note
+                          </label>
+                          <span className="mono" style={{ fontSize: '0.75rem', color: 'var(--ink-muted)' }}>
+                            {noteText.length}/280
+                          </span>
+                        </div>
+                        <textarea
+                          id={noteTextInputId}
+                          rows={2}
+                          maxLength={280}
+                          value={noteText}
+                          onChange={(e) => {
+                            setNoteText(e.target.value);
+                            if (noteError) setNoteError(null);
+                          }}
+                          placeholder="Save a formula, shortcut, or doubt to jump back to later…"
+                          style={{
+                            width: '100%',
+                            padding: '9px 12px',
+                            borderRadius: 'var(--radius-xs)',
+                            border: '1px solid var(--border-strong)',
+                            background: 'var(--bg-paper)',
+                            font: 'inherit',
+                            fontSize: '0.9rem',
+                            resize: 'vertical',
+                          }}
+                        />
+                      </div>
+
+                      {noteError && (
+                        <div role="alert" className="small" style={{ color: 'var(--danger)', fontWeight: 500 }}>
+                          {noteError}
+                        </div>
+                      )}
+
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                        <span className="small muted">
+                          Saved on this device and synced when signed in.
+                        </span>
+                        <button
+                          type="submit"
+                          className="btn btn-sm"
+                          disabled={!noteText.trim()}
+                        >
+                          <StickyNote size={14} aria-hidden="true" />
+                          <span>Save note</span>
+                        </button>
+                      </div>
+                    </form>
+
+                    <div style={{ borderTop: '1px solid var(--border-hairline)', paddingTop: 14 }}>
+                      {currentLessonNotes.length > 0 ? (
+                        <ul
+                          style={{
+                            listStyle: 'none',
+                            padding: 0,
+                            margin: 0,
+                            display: 'grid',
+                            gap: 8,
+                          }}
+                        >
+                          {currentLessonNotes.map((note) => (
+                            <li key={note.id} className="note-item">
+                              <div className="note-item-body">
+                                <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                                  <button
+                                    type="button"
+                                    className="btn btn-sm"
+                                    onClick={() => jumpToTimestamp(note.time_sec)}
+                                    aria-label={`Jump to ${formatDuration(note.time_sec)} and play`}
+                                    style={{ padding: '4px 9px' }}
+                                  >
+                                    <Clock size={12} color="var(--accent-primary)" aria-hidden="true" />
+                                    <span className="mono">{formatDuration(note.time_sec)}</span>
+                                  </button>
+                                </div>
+                                <p style={{ margin: '2px 0 0', fontSize: '0.9rem' }}>{note.text}</p>
+                              </div>
+                              <div className="note-item-actions">
+                                <button
+                                  type="button"
+                                  className="btn btn-sm btn-ghost"
+                                  onClick={() => deleteLessonNote(note.id)}
+                                  aria-label={`Delete note at ${formatDuration(note.time_sec)}`}
+                                  title="Delete note"
+                                  style={{ padding: 6 }}
+                                >
+                                  <Trash2 size={14} aria-hidden="true" />
+                                </button>
+                              </div>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p className="small muted" style={{ margin: 0 }}>
+                          No personal notes on {lesson.code} yet. Bookmark a timestamp above to revise fast before tests.
+                        </p>
+                      )}
+                    </div>
                   </div>
                 )}
 

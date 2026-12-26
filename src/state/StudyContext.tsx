@@ -1,9 +1,10 @@
-import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import {
   collection,
   deleteDoc,
   doc,
+  getDocs,
   onSnapshot,
   query,
   setDoc,
@@ -19,30 +20,25 @@ import {
   signInWithGoogle,
   signOutFromApp,
 } from '../lib/firebase';
-import type { AttemptRecord, BadgeId, Entitlement } from '../types/schema';
+import type {
+  AttemptRecord,
+  BadgeId,
+  Entitlement,
+  LastStudied,
+  LessonNote,
+  StudyPlan,
+  WeakTopic,
+} from '../types/schema';
+import { computeWeakTopics } from '../utils/learning';
 
-export interface LastStudied {
-  lesson_slug: string;
-  chapter_slug: string;
-  code: string;
-  time_sec: number;
-  updated_at: string;
-}
-
-export interface StudyPlan {
-  classGrade: 9 | 10;
-  board: 'CBSE' | 'State Board' | 'ICSE';
-  subjects: ('Maths' | 'Science')[];
-  examGoal: 'Unit test' | 'Half-yearly' | 'Annual / Board';
-  examMonth: string;
-  language: 'Hinglish' | 'English';
-  updatedAt: string;
-}
+export type { LastStudied, StudyPlan };
 
 const THEME_KEY = 'fs-color-scheme';
 const HISTORY_KEY = 'fs-watch-history';
 const PLAN_KEY = 'fs-study-plan';
+const NOTES_KEY = 'fs-lesson-notes';
 const MAX_WATCH_HISTORY = 10;
+const MAX_LESSON_NOTES = 50;
 
 function planKey(uid?: string | null): string {
   return uid ? `${PLAN_KEY}:${uid}` : `${PLAN_KEY}:guest`;
@@ -52,24 +48,60 @@ function historyKey(uid?: string | null): string {
   return uid ? `${HISTORY_KEY}:${uid}` : `${HISTORY_KEY}:guest`;
 }
 
+function notesKey(uid?: string | null): string {
+  return uid ? `${NOTES_KEY}:${uid}` : `${NOTES_KEY}:guest`;
+}
+
+function sanitizeStudyPlan(raw: unknown): StudyPlan | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const p = raw as Record<string, unknown>;
+  if (p.classGrade !== 9 && p.classGrade !== 10) return null;
+  return {
+    classGrade: p.classGrade,
+    board: p.board === 'State Board' || p.board === 'ICSE' ? p.board : 'CBSE',
+    subjects:
+      Array.isArray(p.subjects) && p.subjects.length > 0
+        ? (p.subjects.filter((s) => s === 'Maths' || s === 'Science') as ('Maths' | 'Science')[])
+        : ['Maths'],
+    examGoal:
+      p.examGoal === 'Unit test' || p.examGoal === 'Half-yearly' || p.examGoal === 'Annual / Board'
+        ? p.examGoal
+        : 'Annual / Board',
+    examMonth: typeof p.examMonth === 'string' && p.examMonth ? p.examMonth : 'Mar 2027',
+    language: p.language === 'English' ? 'English' : 'Hinglish',
+    updatedAt: typeof p.updatedAt === 'string' ? p.updatedAt : new Date().toISOString(),
+  };
+}
+
+function sanitizeLessonNotes(raw: unknown): LessonNote[] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .filter(
+      (item): item is LessonNote =>
+        Boolean(item) &&
+        typeof item === 'object' &&
+        typeof (item as LessonNote).id === 'string' &&
+        typeof (item as LessonNote).lesson_slug === 'string' &&
+        typeof (item as LessonNote).chapter_slug === 'string' &&
+        typeof (item as LessonNote).lesson_code === 'string' &&
+        typeof (item as LessonNote).lesson_title === 'string' &&
+        typeof (item as LessonNote).time_sec === 'number' &&
+        typeof (item as LessonNote).text === 'string' &&
+        typeof (item as LessonNote).created_at === 'string'
+    )
+    .slice(0, MAX_LESSON_NOTES);
+}
+
 function readStoredPlan(uid?: string | null): StudyPlan | null {
   try {
     const raw = localStorage.getItem(planKey(uid));
     if (!raw) return null;
-    const p = JSON.parse(raw);
-    if (!p || (p.classGrade !== 9 && p.classGrade !== 10)) return null;
-    return {
-      classGrade: p.classGrade,
-      board: p.board === 'State Board' || p.board === 'ICSE' ? p.board : 'CBSE',
-      subjects: Array.isArray(p.subjects) && p.subjects.length > 0 ? p.subjects : ['Maths'],
-      examGoal:
-        p.examGoal === 'Unit test' || p.examGoal === 'Half-yearly' || p.examGoal === 'Annual / Board'
-          ? p.examGoal
-          : 'Annual / Board',
-      examMonth: typeof p.examMonth === 'string' && p.examMonth ? p.examMonth : 'Mar 2027',
-      language: p.language === 'English' ? 'English' : 'Hinglish',
-      updatedAt: typeof p.updatedAt === 'string' ? p.updatedAt : new Date().toISOString(),
-    };
+    const parsed = sanitizeStudyPlan(JSON.parse(raw));
+    if (!parsed) return null;
+    if (parsed.subjects.length === 0) {
+      parsed.subjects = ['Maths'];
+    }
+    return parsed;
   } catch {
     return null;
   }
@@ -121,6 +153,58 @@ function writeStoredHistory(items: LastStudied[], uid?: string | null) {
   }
 }
 
+function readStoredNotes(uid?: string | null): LessonNote[] {
+  try {
+    const raw = localStorage.getItem(notesKey(uid));
+    if (!raw) return [];
+    return sanitizeLessonNotes(JSON.parse(raw));
+  } catch {
+    return [];
+  }
+}
+
+function writeStoredNotes(notes: LessonNote[], uid?: string | null) {
+  try {
+    if (notes.length === 0) {
+      localStorage.removeItem(notesKey(uid));
+    } else {
+      localStorage.setItem(notesKey(uid), JSON.stringify(notes.slice(0, MAX_LESSON_NOTES)));
+    }
+  } catch {
+    // ignore storage restrictions
+  }
+}
+
+function clearLocalStudyStorage(scope: 'guest' | 'all') {
+  try {
+    if (scope === 'guest') {
+      localStorage.removeItem(HISTORY_KEY);
+      localStorage.removeItem(PLAN_KEY);
+      localStorage.removeItem(NOTES_KEY);
+      localStorage.removeItem(historyKey(null));
+      localStorage.removeItem(planKey(null));
+      localStorage.removeItem(notesKey(null));
+      return;
+    }
+
+    const keys = Object.keys(localStorage);
+    for (const key of keys) {
+      if (
+        key === HISTORY_KEY ||
+        key === PLAN_KEY ||
+        key === NOTES_KEY ||
+        key.startsWith(`${HISTORY_KEY}:`) ||
+        key.startsWith(`${PLAN_KEY}:`) ||
+        key.startsWith(`${NOTES_KEY}:`)
+      ) {
+        localStorage.removeItem(key);
+      }
+    }
+  } catch {
+    // ignore storage restrictions
+  }
+}
+
 function upsertHistory(prev: LastStudied[], entry: LastStudied): LastStudied[] {
   const filtered = prev.filter((item) => item.lesson_slug !== entry.lesson_slug);
   return [entry, ...filtered].slice(0, MAX_WATCH_HISTORY);
@@ -140,6 +224,10 @@ interface StudyContextValue {
   watchHistory: LastStudied[];
   studyPlan: StudyPlan | null;
   saveStudyPlan: (plan: Omit<StudyPlan, 'updatedAt'>) => void;
+  lessonNotes: LessonNote[];
+  addLessonNote: (note: Omit<LessonNote, 'id' | 'created_at'>) => void;
+  deleteLessonNote: (id: string) => void;
+  weakTopics: WeakTopic[];
   onboardingOpen: boolean;
   setOnboardingOpen: (open: boolean) => void;
   streakDays: number;
@@ -156,6 +244,7 @@ interface StudyContextValue {
   togglePackDemo: (packId: string) => Promise<void>;
   recordAttempt: (attempt: AttemptRecord) => Promise<void>;
   resetDemoState: () => Promise<void>;
+  deleteAccountData: () => Promise<void>;
   colorScheme: ColorSchemePref;
   resolvedTheme: 'light' | 'dark';
   toggleTheme: () => void;
@@ -202,6 +291,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
     () => readStoredHistory()[0] ?? null
   );
   const [studyPlan, setStudyPlanState] = useState<StudyPlan | null>(readStoredPlan);
+  const [lessonNotes, setLessonNotes] = useState<LessonNote[]>(readStoredNotes);
   const [onboardingOpen, setOnboardingOpen] = useState(false);
   const [streakDays, setStreakDays] = useState<number>(0);
   const [graceDaysLeft, setGraceDaysLeft] = useState<number>(2);
@@ -210,6 +300,23 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
 
   const [colorScheme, setColorScheme] = useState<ColorSchemePref>(readStoredScheme);
   const [systemTheme, setSystemTheme] = useState<'light' | 'dark'>(getSystemTheme);
+
+  const progressRef = useRef({
+    completedLessonIds,
+    lastStudied,
+    streakDays,
+    graceDaysLeft,
+    lessonNotes,
+    studyPlan,
+  });
+  progressRef.current = {
+    completedLessonIds,
+    lastStudied,
+    streakDays,
+    graceDaysLeft,
+    lessonNotes,
+    studyPlan,
+  };
 
   // Sync theme on mount
   useEffect(() => {
@@ -242,6 +349,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         setWatchHistory(guestHistory);
         setLastStudiedState(guestHistory[0] ?? null);
         setStudyPlanState(readStoredPlan(null));
+        setLessonNotes(readStoredNotes(null));
         setStreakDays(0);
         setGraceDaysLeft(2);
         setEntitlements([]);
@@ -254,6 +362,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
       setWatchHistory(userHistory);
       setLastStudiedState(userHistory[0] ?? null);
       setStudyPlanState(readStoredPlan(uid));
+      setLessonNotes(readStoredNotes(uid));
 
       const progressPath = `study_progress/${uid}`;
       unsubProgress = onSnapshot(
@@ -281,6 +390,18 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
             } else {
               const localHistory = readStoredHistory(uid);
               setLastStudiedState(localHistory[0] ?? null);
+            }
+            if (Array.isArray(data.lessonNotes)) {
+              const syncedNotes = sanitizeLessonNotes(data.lessonNotes);
+              setLessonNotes(syncedNotes);
+              writeStoredNotes(syncedNotes, uid);
+            }
+            if (data.studyPlan) {
+              const syncedPlan = sanitizeStudyPlan(data.studyPlan);
+              if (syncedPlan) {
+                setStudyPlanState(syncedPlan);
+                writeStoredPlan(syncedPlan, uid);
+              }
             }
           } else {
             const localHistory = readStoredHistory(uid);
@@ -373,10 +494,110 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
     applySchemeMeta(pref);
   };
 
+  const saveProgressDoc = async (
+    uid: string,
+    nextCompleted: string[],
+    nextLast: LastStudied | null,
+    nextStreak: number,
+    nextGrace: number,
+    nextNotes: LessonNote[] = progressRef.current.lessonNotes,
+    nextPlan: StudyPlan | null = progressRef.current.studyPlan
+  ) => {
+    const payload: Record<string, unknown> = {
+      ownerId: uid,
+      completedLessonIds: nextCompleted,
+      streakDays: nextStreak,
+      graceDaysLeft: nextGrace,
+      lessonNotes: nextNotes.slice(0, MAX_LESSON_NOTES),
+      updatedAt: new Date().toISOString(),
+    };
+    if (nextLast) {
+      payload.lastStudiedLessonSlug = nextLast.lesson_slug;
+      payload.lastStudiedChapterSlug = nextLast.chapter_slug;
+      payload.lastStudiedCode = nextLast.code;
+      payload.lastStudiedTimeSec = nextLast.time_sec;
+    }
+    if (nextPlan) {
+      payload.studyPlan = nextPlan;
+    }
+    try {
+      await setDoc(doc(db, 'study_progress', uid), payload);
+    } catch (err) {
+      console.warn('Firestore study_progress write failed (local state preserved):', err);
+    }
+  };
+
   const saveStudyPlan = (plan: Omit<StudyPlan, 'updatedAt'>) => {
+    const uid = auth.currentUser?.uid ?? null;
     const next: StudyPlan = { ...plan, updatedAt: new Date().toISOString() };
+    progressRef.current.studyPlan = next;
     setStudyPlanState(next);
-    writeStoredPlan(next, auth.currentUser?.uid ?? null);
+    writeStoredPlan(next, uid);
+
+    if (auth.currentUser) {
+      const snap = progressRef.current;
+      void saveProgressDoc(
+        auth.currentUser.uid,
+        snap.completedLessonIds,
+        snap.lastStudied,
+        snap.streakDays,
+        snap.graceDaysLeft,
+        snap.lessonNotes,
+        next
+      );
+    }
+  };
+
+  const addLessonNote = (note: Omit<LessonNote, 'id' | 'created_at'>) => {
+    const trimmedText = note.text.trim();
+    if (!trimmedText) return;
+
+    const uid = auth.currentUser?.uid ?? null;
+    const created: LessonNote = {
+      ...note,
+      text: trimmedText,
+      id: `note-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
+      created_at: new Date().toISOString(),
+    };
+
+    const next = [created, ...progressRef.current.lessonNotes].slice(0, MAX_LESSON_NOTES);
+    progressRef.current.lessonNotes = next;
+    setLessonNotes(next);
+    writeStoredNotes(next, uid);
+
+    if (auth.currentUser) {
+      const snap = progressRef.current;
+      void saveProgressDoc(
+        auth.currentUser.uid,
+        snap.completedLessonIds,
+        snap.lastStudied,
+        snap.streakDays,
+        snap.graceDaysLeft,
+        next,
+        snap.studyPlan
+      );
+    }
+  };
+
+  const deleteLessonNote = (id: string) => {
+    const uid = auth.currentUser?.uid ?? null;
+    const next = progressRef.current.lessonNotes.filter((n) => n.id !== id);
+    progressRef.current.lessonNotes = next;
+    setLessonNotes(next);
+    writeStoredNotes(next, uid);
+
+    if (auth.currentUser) {
+      const snap = progressRef.current;
+      void saveProgressDoc(
+        auth.currentUser.uid,
+        snap.completedLessonIds,
+        snap.lastStudied,
+        snap.streakDays,
+        snap.graceDaysLeft,
+        next,
+        snap.studyPlan
+      );
+    }
   };
 
   const signIn = async (): Promise<User | null> => {
@@ -398,65 +619,45 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
 
   const signOutUser = async () => {
     // Clear active & legacy un-scoped history so logged-out state starts completely clean
-    try {
-      localStorage.removeItem(HISTORY_KEY);
-      localStorage.removeItem(PLAN_KEY);
-    } catch {
-      // ignore
-    }
-    writeStoredHistory([], null);
-    writeStoredPlan(null, null);
+    clearLocalStudyStorage('guest');
     setWatchHistory([]);
     setLastStudiedState(null);
     setStudyPlanState(null);
+    setLessonNotes([]);
     setCompletedLessonIds([]);
     await signOutFromApp();
-  };
-
-  const saveProgressDoc = async (
-    uid: string,
-    nextCompleted: string[],
-    nextLast: LastStudied | null,
-    nextStreak: number,
-    nextGrace: number
-  ) => {
-    const path = `study_progress/${uid}`;
-    const payload: Record<string, unknown> = {
-      ownerId: uid,
-      completedLessonIds: nextCompleted,
-      streakDays: nextStreak,
-      graceDaysLeft: nextGrace,
-      updatedAt: new Date().toISOString(),
-    };
-    if (nextLast) {
-      payload.lastStudiedLessonSlug = nextLast.lesson_slug;
-      payload.lastStudiedChapterSlug = nextLast.chapter_slug;
-      payload.lastStudiedCode = nextLast.code;
-      payload.lastStudiedTimeSec = nextLast.time_sec;
-    }
-    try {
-      await setDoc(doc(db, 'study_progress', uid), payload);
-    } catch (err) {
-      handleFirestoreError(err, OperationType.WRITE, path);
-    }
   };
 
   const toggleLessonComplete = async (lessonId: string) => {
     const activeUser = await ensureSignedIn();
     if (!activeUser) return;
 
-    const exists = completedLessonIds.includes(lessonId);
+    const exists = progressRef.current.completedLessonIds.includes(lessonId);
     const nextCompleted = exists
-      ? completedLessonIds.filter((id) => id !== lessonId)
-      : [...completedLessonIds, lessonId];
-    const nextStreak = exists ? streakDays : Math.max(streakDays, 1);
+      ? progressRef.current.completedLessonIds.filter((id) => id !== lessonId)
+      : [...progressRef.current.completedLessonIds, lessonId];
+    const nextStreak = exists ? progressRef.current.streakDays : Math.max(progressRef.current.streakDays, 1);
 
-    await saveProgressDoc(activeUser.uid, nextCompleted, lastStudied, nextStreak, graceDaysLeft);
+    progressRef.current.completedLessonIds = nextCompleted;
+    progressRef.current.streakDays = nextStreak;
+    setCompletedLessonIds(nextCompleted);
+    setStreakDays(nextStreak);
+
+    await saveProgressDoc(
+      activeUser.uid,
+      nextCompleted,
+      progressRef.current.lastStudied,
+      nextStreak,
+      progressRef.current.graceDaysLeft,
+      progressRef.current.lessonNotes,
+      progressRef.current.studyPlan
+    );
   };
 
   const setLastStudied = (entry: Omit<LastStudied, 'updated_at'>) => {
     const uid = auth.currentUser?.uid ?? null;
     const nextLast: LastStudied = { ...entry, updated_at: new Date().toISOString() };
+    progressRef.current.lastStudied = nextLast;
     setLastStudiedState(nextLast);
     setWatchHistory((prev) => {
       const next = upsertHistory(prev, nextLast);
@@ -465,12 +666,15 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
     });
 
     if (auth.currentUser) {
+      const snap = progressRef.current;
       void saveProgressDoc(
         auth.currentUser.uid,
-        completedLessonIds,
+        snap.completedLessonIds,
         nextLast,
-        streakDays,
-        graceDaysLeft
+        snap.streakDays,
+        snap.graceDaysLeft,
+        snap.lessonNotes,
+        snap.studyPlan
       );
     }
   };
@@ -518,7 +722,16 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
     const activeUser = await ensureSignedIn();
     if (!activeUser) return;
 
-    const path = `attempts/${attempt.id}`;
+    setAttempts((prev) =>
+      [attempt, ...prev.filter((a) => a.id !== attempt.id)].sort((a, b) =>
+        b.submitted_at.localeCompare(a.submitted_at)
+      )
+    );
+
+    const nextStreak = Math.max(progressRef.current.streakDays, 1);
+    progressRef.current.streakDays = nextStreak;
+    setStreakDays(nextStreak);
+
     try {
       await setDoc(doc(db, 'attempts', attempt.id), {
         ownerId: activeUser.uid,
@@ -531,29 +744,112 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         total: attempt.total,
         answers: attempt.answers,
       });
-      await saveProgressDoc(
-        activeUser.uid,
-        completedLessonIds,
-        lastStudied,
-        Math.max(streakDays, 1),
-        graceDaysLeft
-      );
     } catch (err) {
-      handleFirestoreError(err, OperationType.CREATE, path);
+      console.warn('Firestore attempt write failed (local state preserved):', err);
     }
+
+    await saveProgressDoc(
+      activeUser.uid,
+      progressRef.current.completedLessonIds,
+      progressRef.current.lastStudied,
+      nextStreak,
+      progressRef.current.graceDaysLeft,
+      progressRef.current.lessonNotes,
+      progressRef.current.studyPlan
+    );
   };
 
   const resetDemoState = async () => {
-    writeStoredHistory([]);
+    const uid = auth.currentUser?.uid ?? null;
+    writeStoredHistory([], uid);
+    progressRef.current.completedLessonIds = [];
+    progressRef.current.lastStudied = null;
+    progressRef.current.streakDays = 0;
+    progressRef.current.graceDaysLeft = 2;
     setWatchHistory([]);
     setLastStudiedState(null);
+    setCompletedLessonIds([]);
+    setStreakDays(0);
+    setGraceDaysLeft(2);
     const activeUser = await ensureSignedIn();
     if (!activeUser) return;
-    await saveProgressDoc(activeUser.uid, [], null, 0, 2);
+    await saveProgressDoc(
+      activeUser.uid,
+      [],
+      null,
+      0,
+      2,
+      progressRef.current.lessonNotes,
+      progressRef.current.studyPlan
+    );
+  };
+
+  const deleteAccountData = async () => {
+    const currentUser = auth.currentUser;
+
+    if (currentUser) {
+      const uid = currentUser.uid;
+
+      try {
+        await deleteDoc(doc(db, 'study_progress', uid));
+      } catch {
+        // best-effort deletion
+      }
+
+      try {
+        const entSnap = await getDocs(
+          query(collection(db, 'entitlements'), where('ownerId', '==', uid))
+        );
+        await Promise.allSettled(entSnap.docs.map((d) => deleteDoc(d.ref)));
+      } catch {
+        // best-effort deletion
+      }
+
+      try {
+        const attSnap = await getDocs(
+          query(collection(db, 'attempts'), where('ownerId', '==', uid))
+        );
+        await Promise.allSettled(attSnap.docs.map((d) => deleteDoc(d.ref)));
+      } catch {
+        // best-effort deletion
+      }
+
+      clearLocalStudyStorage('all');
+    } else {
+      clearLocalStudyStorage('guest');
+    }
+
+    progressRef.current = {
+      completedLessonIds: [],
+      lastStudied: null,
+      streakDays: 0,
+      graceDaysLeft: 2,
+      lessonNotes: [],
+      studyPlan: null,
+    };
+    setCompletedLessonIds([]);
+    setWatchHistory([]);
+    setLastStudiedState(null);
+    setStudyPlanState(null);
+    setLessonNotes([]);
+    setStreakDays(0);
+    setGraceDaysLeft(2);
+    setEntitlements([]);
+    setAttempts([]);
+    setOnboardingOpen(false);
+
+    if (currentUser) {
+      try {
+        await signOutFromApp();
+      } catch {
+        // best-effort sign-out
+      }
+    }
   };
 
   const ch1Lessons = useMemo(() => getLessonsForChapter('ch-01'), []);
   const ch1CompletedCount = ch1Lessons.filter((l) => completedLessonIds.includes(l.id)).length;
+  const weakTopics = useMemo<WeakTopic[]>(() => computeWeakTopics(attempts), [attempts]);
 
   const earnedBadges = useMemo<BadgeId[]>(() => {
     const done = new Set(completedLessonIds);
@@ -584,6 +880,10 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         watchHistory,
         studyPlan,
         saveStudyPlan,
+        lessonNotes,
+        addLessonNote,
+        deleteLessonNote,
+        weakTopics,
         onboardingOpen,
         setOnboardingOpen,
         streakDays,
@@ -600,6 +900,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         togglePackDemo,
         recordAttempt,
         resetDemoState,
+        deleteAccountData,
         colorScheme,
         resolvedTheme,
         toggleTheme,

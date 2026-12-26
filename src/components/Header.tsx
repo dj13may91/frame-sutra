@@ -42,14 +42,48 @@ export function Header({ onOpenJump }: HeaderProps) {
   );
   const chaptersOpen = openForPath === pathname;
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const [headerHidden, setHeaderHidden] = useState(false);
+  const lastScrollYRef = useRef(0);
+  const chaptersOpenRef = useRef(chaptersOpen);
+  chaptersOpenRef.current = chaptersOpen;
 
+  const isReadingRoute =
+    pathname.startsWith('/lesson/') ||
+    pathname.startsWith('/watch/') ||
+    pathname.startsWith('/chapter/');
   const isCurriculumRoute =
     pathname.startsWith('/chapter/') ||
     pathname.startsWith('/watch/') ||
+    pathname.startsWith('/lesson/') ||
     pathname === '/classes' ||
     pathname.startsWith('/class-');
   const isProfileRoute = pathname === '/account' || pathname === '/profile';
   const isAboutRoute = pathname === '/about' || pathname === '/methodology' || pathname.startsWith('/legal');
+
+  useEffect(() => {
+    setHeaderHidden(false);
+    if (!isReadingRoute) return;
+
+    lastScrollYRef.current = window.scrollY;
+
+    const handleScroll = () => {
+      const currentY = window.scrollY;
+      const lastY = lastScrollYRef.current;
+
+      if (currentY < 64 || chaptersOpenRef.current) {
+        setHeaderHidden(false);
+      } else if (currentY > 96 && currentY > lastY) {
+        setHeaderHidden(true);
+      } else if (currentY < lastY) {
+        setHeaderHidden(false);
+      }
+
+      lastScrollYRef.current = currentY;
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [isReadingRoute, pathname]);
 
   useEffect(() => {
     setAvatarFailed(false);
@@ -108,12 +142,12 @@ export function Header({ onOpenJump }: HeaderProps) {
 
   return (
     <>
-      <header className="site-header">
+      <header className={`site-header${headerHidden && isReadingRoute ? ' header-hidden' : ''}`}>
         <div className="container header-inner">
           <div className="header-left">
             <Link to="/" className="brand-link" aria-label="Frame Sutra Home">
               <img
-                src="/brand/frame-sutra-icon.jpg"
+                src="/brand/frame-sutra-icon.webp"
                 alt="Frame Sutra logo"
                 width={30}
                 height={30}

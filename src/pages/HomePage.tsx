@@ -1,8 +1,10 @@
 import {
   ArrowRight,
   BookOpen,
+  Calendar,
   CheckCircle2,
   FileText,
+  Flame,
   FlaskConical,
   Mail,
   Play,
@@ -25,6 +27,11 @@ import {
   pad2,
 } from '../data/seed';
 import { useStudy } from '../state/StudyContext';
+import {
+  buildTodayPlan,
+  computeChapterProgress,
+  computeExamCountdown,
+} from '../utils/learning';
 
 const FAQ_ITEMS = [
   {
@@ -51,7 +58,17 @@ const FAQ_ITEMS = [
 
 export function HomePage() {
   const [lens, setLens] = useState<PacingLens>('learn');
-  const { user, lastStudied, watchHistory, completedLessonIds, studyPlan, setOnboardingOpen } = useStudy();
+  const {
+    user,
+    lastStudied,
+    watchHistory,
+    completedLessonIds,
+    studyPlan,
+    setOnboardingOpen,
+    streakDays,
+    weakTopics,
+    attempts,
+  } = useStudy();
   const [activeSubject, setActiveSubject] = useState<'Maths' | 'Science'>(
     studyPlan?.subjects[0] ?? 'Maths'
   );
@@ -102,6 +119,18 @@ export function HomePage() {
 
   const isReturning = Boolean(user || continueItems.length > 0);
   const firstName = user?.displayName?.split(/\s+/)[0];
+  const countdown = studyPlan?.examMonth ? computeExamCountdown(studyPlan.examMonth) : null;
+  const todayPlan = buildTodayPlan({
+    grade: activeGrade,
+    completedLessonIds,
+    lastStudied,
+    weakTopics,
+    attempts,
+  });
+  const topWeakTopics = weakTopics.slice(0, 4);
+  const chapterProgress = featuredChapter
+    ? computeChapterProgress(featuredChapter.id, completedLessonIds, attempts)
+    : null;
 
   /* =========================================================================
      STATE B — Returning / Signed-In Student Study Home
@@ -123,21 +152,55 @@ export function HomePage() {
               marginBottom: 24,
             }}
           >
-            <div>
+            <div style={{ minWidth: 0, flex: '1 1 320px' }}>
               <div className="eyebrow">
                 <span>{studyPlan ? `${studyPlan.board} Class ${studyPlan.classGrade}` : `Class ${activeGrade}`}</span>
                 <span>·</span>
                 <span>{studyPlan?.language ?? 'Hinglish'}</span>
-                {studyPlan?.examMonth && (
+                {studyPlan?.examGoal && (
                   <>
                     <span>·</span>
-                    <span>Target: {studyPlan.examMonth}</span>
+                    <span>{studyPlan.examGoal}</span>
                   </>
                 )}
               </div>
               <h1 className="page-title" style={{ marginTop: 6 }}>
                 {firstName ? `Welcome back, ${firstName}` : 'Your study desk'}
               </h1>
+
+              {/* Streak + Exam countdown + subtle goal/class adjust */}
+              <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginTop: 12 }}>
+                <span className="pill pill-amber tabular" style={{ fontWeight: 600 }}>
+                  <Flame size={13} color="var(--express-amber)" aria-hidden="true" />
+                  <span>{streakDays} day streak</span>
+                </span>
+
+                {countdown ? (
+                  <span className="pill pill-accent tabular" style={{ fontWeight: 600 }}>
+                    <Calendar size={13} aria-hidden="true" />
+                    <span>
+                      {studyPlan?.examMonth} · {countdown.label}
+                    </span>
+                  </span>
+                ) : studyPlan?.examMonth ? (
+                  <span className="pill tabular">
+                    <Calendar size={13} aria-hidden="true" />
+                    <span>Target: {studyPlan.examMonth}</span>
+                  </span>
+                ) : null}
+
+                <button
+                  type="button"
+                  className="btn btn-sm btn-ghost"
+                  onClick={() => setOnboardingOpen(true)}
+                  aria-label="Adjust exam goal and class"
+                  style={{ padding: '4px 10px' }}
+                >
+                  <SlidersHorizontal size={13} aria-hidden="true" />
+                  <span>Adjust goal</span>
+                </button>
+              </div>
+
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 14 }}>
                 {lastStudied ? (
                   <Link
@@ -155,15 +218,6 @@ export function HomePage() {
                     <span>Start Chapter 1</span>
                   </Link>
                 ) : null}
-
-                <button
-                  type="button"
-                  className="btn"
-                  onClick={() => setOnboardingOpen(true)}
-                >
-                  <SlidersHorizontal size={14} aria-hidden="true" />
-                  <span>Edit class &amp; plan</span>
-                </button>
               </div>
             </div>
 
@@ -249,6 +303,190 @@ export function HomePage() {
             </section>
           )}
 
+          {/* Today's Plan (1-3 actionable cards) */}
+          {todayPlan.length > 0 && (
+            <section aria-label="Today's plan" style={{ marginBottom: 28 }}>
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'baseline',
+                  flexWrap: 'wrap',
+                  gap: 10,
+                  marginBottom: 12,
+                }}
+              >
+                <div>
+                  <h2 className="section-title">Today&apos;s plan</h2>
+                  <p className="small muted" style={{ margin: '2px 0 0' }}>
+                    Next steps for today&apos;s session.
+                  </p>
+                </div>
+                <span className="mono small muted">
+                  {todayPlan.length} {todayPlan.length === 1 ? 'step' : 'steps'}
+                </span>
+              </div>
+
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
+                  gap: 14,
+                }}
+              >
+                {todayPlan.map((item) => {
+                  const pillClass =
+                    item.kind === 'weak_spot'
+                      ? 'pill-amber'
+                      : item.kind === 'test'
+                      ? 'pill-emerald'
+                      : 'pill-accent';
+                  const kindLabel =
+                    item.kind === 'weak_spot'
+                      ? 'Fix weak spot'
+                      : item.kind === 'test'
+                      ? 'Chapter test'
+                      : 'Next lesson';
+
+                  return (
+                    <Link
+                      key={item.id}
+                      to={item.to}
+                      className="surface-card"
+                      style={{
+                        padding: 18,
+                        display: 'flex',
+                        flexDirection: 'column',
+                        justifyContent: 'space-between',
+                        gap: 14,
+                      }}
+                    >
+                      <div>
+                        <div
+                          style={{
+                            display: 'flex',
+                            justifyContent: 'space-between',
+                            alignItems: 'center',
+                            gap: 8,
+                            marginBottom: 10,
+                          }}
+                        >
+                          <span className={`pill ${pillClass}`}>{kindLabel}</span>
+                          <span className="mono" style={{ fontSize: '0.76rem', color: 'var(--ink-muted)' }}>
+                            {item.durationLabel}
+                          </span>
+                        </div>
+                        <div style={{ fontWeight: 700, fontSize: '0.96rem', lineHeight: 1.35 }}>
+                          {item.title}
+                        </div>
+                        <p className="small muted" style={{ margin: '4px 0 0' }}>
+                          {item.subtitle}
+                        </p>
+                      </div>
+
+                      <div
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          paddingTop: 10,
+                          borderTop: '1px solid var(--border-hairline)',
+                          fontSize: '0.84rem',
+                          fontWeight: 600,
+                          color: 'var(--accent-primary)',
+                        }}
+                      >
+                        <span>{item.ctaLabel}</span>
+                        <ArrowRight size={14} aria-hidden="true" />
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+
+          {/* Weak spots to fix */}
+          <section aria-label="Weak spots to fix" style={{ marginBottom: 28 }}>
+            {topWeakTopics.length > 0 ? (
+              <>
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'baseline',
+                    flexWrap: 'wrap',
+                    gap: 10,
+                    marginBottom: 12,
+                  }}
+                >
+                  <div>
+                    <h2 className="section-title">Weak spots to fix</h2>
+                    <p className="small muted" style={{ margin: '2px 0 0' }}>
+                      Concepts missed in your chapter tests, linked to the exact explanation.
+                    </p>
+                  </div>
+                  {weakTopics.length > 4 && (
+                    <Link to="/account" className="small" style={{ color: 'var(--accent-primary)', fontWeight: 600 }}>
+                      All {weakTopics.length} topics →
+                    </Link>
+                  )}
+                </div>
+
+                <div className="surface-card" style={{ overflow: 'hidden' }}>
+                  {topWeakTopics.map((w) => (
+                    <div key={w.id} className="diff-row">
+                      <div style={{ minWidth: 0, flex: '1 1 240px' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                          <span style={{ fontWeight: 700, fontSize: '0.95rem' }}>{w.concept_tag}</span>
+                          <span className="pill pill-amber mono" style={{ fontSize: '0.74rem' }}>
+                            Missed {w.miss_count}×
+                          </span>
+                        </div>
+                        {w.lesson_title && (
+                          <div className="small muted" style={{ marginTop: 3 }}>
+                            {w.lesson_code ? `${w.lesson_code} · ` : ''}
+                            {w.lesson_title}
+                          </div>
+                        )}
+                      </div>
+                      <Link
+                        to={`/watch/${w.lesson_slug}?t=${w.time_sec}`}
+                        className="btn btn-sm"
+                        style={{ borderColor: 'var(--express-amber)', flexShrink: 0 }}
+                      >
+                        <Play size={13} color="var(--express-amber)" aria-hidden="true" />
+                        <span>
+                          Rewatch {w.lesson_code ? `${w.lesson_code} · ` : ''}
+                          {formatDuration(w.time_sec)} →
+                        </span>
+                      </Link>
+                    </div>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <div
+                className="surface-paper"
+                style={{
+                  padding: '12px 16px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  flexWrap: 'wrap',
+                  gap: 10,
+                }}
+              >
+                <p className="small muted" style={{ margin: 0 }}>
+                  Take a chapter test to unlock your personalised timestamp fix list.
+                </p>
+                <Link to="/tests" className="small" style={{ color: 'var(--accent-primary)', fontWeight: 600 }}>
+                  Browse tests →
+                </Link>
+              </div>
+            )}
+          </section>
+
           {/* Active Chapter Path */}
           <section aria-label="Active chapter path">
             {featuredChapter ? (
@@ -256,7 +494,7 @@ export function HomePage() {
                 <div
                   style={{
                     display: 'flex',
-                    alignItems: 'center',
+                    alignItems: 'flex-start',
                     justifyContent: 'space-between',
                     flexWrap: 'wrap',
                     gap: 12,
@@ -270,6 +508,28 @@ export function HomePage() {
                     <h2 className="section-title" style={{ marginTop: 2 }}>
                       {featuredChapter.title}
                     </h2>
+                    {chapterProgress && (
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 10 }}>
+                        <span
+                          className={`pill tabular ${chapterProgress.watchedCount > 0 ? 'pill-emerald' : ''}`}
+                        >
+                          Watched {chapterProgress.watchedCount}/{chapterProgress.totalLiveCount}
+                        </span>
+                        <span
+                          className={`pill tabular ${chapterProgress.practisedCount > 0 ? 'pill-emerald' : ''}`}
+                        >
+                          Practised {chapterProgress.practisedCount}
+                        </span>
+                        <span
+                          className={`pill tabular ${chapterProgress.testedCount > 0 ? 'pill-emerald' : ''}`}
+                        >
+                          Tested {chapterProgress.testedCount}
+                          {chapterProgress.bestScorePct !== null
+                            ? ` · Best ${chapterProgress.bestScorePct}%`
+                            : ''}
+                        </span>
+                      </div>
+                    )}
                   </div>
 
                   <div className="segmented" role="group" aria-label="Study mode">

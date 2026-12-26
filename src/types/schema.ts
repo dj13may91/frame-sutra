@@ -142,3 +142,64 @@ export interface BadgeDefinition {
   criteria: string;
   requirement_label: string;
 }
+
+export interface LastStudied {
+  lesson_slug: string;
+  chapter_slug: string;
+  code: string;
+  time_sec: number;
+  updated_at: string;
+}
+
+export interface StudyPlan {
+  classGrade: 9 | 10;
+  board: 'CBSE' | 'State Board' | 'ICSE';
+  subjects: ('Maths' | 'Science')[];
+  examGoal: 'Unit test' | 'Half-yearly' | 'Annual / Board';
+  examMonth: string;
+  language: 'Hinglish' | 'English';
+  updatedAt: string;
+}
+
+export interface LessonNote {
+  id: string;
+  lesson_slug: string;
+  chapter_slug: string;
+  lesson_code: string;
+  lesson_title: string;
+  time_sec: number;
+  text: string;
+  created_at: string;
+}
+
+export interface WeakTopic {
+  id: string;
+  concept_tag: string;
+  lesson_slug: string;
+  lesson_code: string;
+  lesson_title: string;
+  chapter_slug: string;
+  time_sec: number;
+  miss_count: number;
+  last_missed_at: string;
+  sample_prompt: string;
+}
+
+export interface TodayPlanItem {
+  id: string;
+  kind: 'lesson' | 'weak_spot' | 'test';
+  title: string;
+  subtitle: string;
+  ctaLabel: string;
+  to: string;
+  durationLabel: string;
+}
+
+export interface ChapterProgressState {
+  watchedCount: number;
+  totalLiveCount: number;
+  practisedCount: number;
+  testedCount: number;
+  bestScorePct: number | null;
+}
+

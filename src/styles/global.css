@@ -279,6 +279,26 @@ a.surface-paper:hover {
   font-size: 0.8rem;
 }
 
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px;
+  min-width: 36px;
+  min-height: 36px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: transparent;
+  color: var(--ink-secondary);
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.icon-btn:hover:not(:disabled) {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+}
+
 /* Pills & Tags */
 .pill {
   display: inline-flex;
@@ -481,6 +501,15 @@ dialog.fs-dialog::backdrop {
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border-hairline);
+  transition: transform 220ms ease;
+}
+
+.site-header.header-hidden {
+  transform: translateY(-100%);
+}
+
+.site-header.header-hidden:focus-within {
+  transform: translateY(0);
 }
 
 .header-inner {
@@ -779,17 +808,51 @@ dialog.fs-dialog::backdrop {
   }
 }
 
-/* Touch target sizing on coarse pointers */
-@media (pointer: coarse) {
+/* Touch target sizing on coarse pointers and mobile viewports (WCAG 2.5.5) */
+@media (pointer: coarse), (max-width: 768px) {
   .btn,
   .btn-sm,
+  .icon-btn,
+  button.pill,
+  a.pill,
+  [role='button'].pill,
+  .fs-dialog-close,
+  button[aria-label*='Close' i],
   .header-avatar-link,
-  .segmented button {
-    min-height: var(--target-size);
+  .header-jump-btn,
+  .segmented button,
+  .mindmap-summary,
+  .faq-summary {
+    min-height: 44px;
+    min-width: 44px;
   }
 
   .btn-sm {
     padding: 8px 13px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    font-size: max(1rem, 16px);
+  }
+
+  .eyebrow,
+  .small,
+  .pill,
+  .btn-sm,
+  .cast-vignette-role,
+  .cast-vignette-note,
+  .mindmap-formula-label,
+  .mindmap-pill-count,
+  .spine-line-badge,
+  .spine-transit-banner-right,
+  .station-code-plaque,
+  .express-rail-badge,
+  .continue-tile-time,
+  .compare-table th,
+  .site-footer {
+    font-size: 0.875rem;
   }
 }
 
@@ -830,7 +893,7 @@ dialog.fs-dialog::backdrop {
     min-height: 44px;
     gap: 2px;
     padding: 6px 4px;
-    font-size: 0.78rem;
+    font-size: 0.8125rem;
     color: var(--ink-secondary);
     border-radius: 8px;
   }
@@ -1004,6 +1067,7 @@ dialog.fs-dialog.fs-pdf-dialog[open] {
 }
 
 .fs-pdf-dialog-body {
+  position: relative;
   flex: 1;
   min-height: 0;
   background: var(--bg-inset);
@@ -1014,6 +1078,76 @@ dialog.fs-dialog.fs-pdf-dialog[open] {
   height: 100%;
   border: 0;
   display: block;
+}
+
+.fs-pdf-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  background: var(--bg-inset);
+}
+
+.fs-pdf-skeleton-page {
+  width: min(560px, 100%);
+  flex: 1;
+  max-height: 440px;
+  padding: 24px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-card);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fs-pdf-skeleton-bar {
+  height: 14px;
+  border-radius: 6px;
+}
+
+.fs-pdf-error {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--bg-inset);
+}
+
+.fs-pdf-error-card {
+  max-width: 440px;
+  padding: 22px 24px;
+  text-align: center;
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+}
+
+.fs-pdf-dialog-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding: 10px 18px;
+  border-top: 1px solid var(--border-hairline);
+  background: var(--bg-paper);
+  flex-shrink: 0;
+}
+
+.fs-pdf-dialog-fallback-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 /* PDF Resource Card (In-page preview + direct download button) */
@@ -1680,9 +1814,11 @@ dialog.fs-dialog.fs-pdf-dialog[open] {
     opacity: 0.45;
   }
 
+  .site-header,
   .surface-card,
   .surface-paper,
   .btn,
+  .icon-btn,
   .spine-station,
   .station-node,
   .spine-rail-fill,
@@ -1846,3 +1982,341 @@ dialog.fs-dialog.fs-pdf-dialog[open] {
   color: var(--ink-muted);
   font-size: 0.875rem;
 }
+
+/* ==========================================================================
+   Phase 4–6 Reusable Utility Classes
+   ========================================================================== */
+
+/* Weak topic diagnostic row (AttemptReport / Account / Test analysis) */
+.weak-topic-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--express-amber);
+  background: var(--bg-paper);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.weak-topic-row:hover {
+  border-color: var(--border-strong);
+  border-left-color: var(--express-amber);
+  background: var(--bg-card);
+}
+
+.weak-topic-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1 1 220px;
+}
+
+.weak-topic-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Today's study plan grid */
+.today-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 640px) {
+  .today-plan-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+/* Watched / Practised / Tested progress triad */
+.progress-triad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.progress-triad-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-paper);
+}
+
+@media (max-width: 560px) {
+  .progress-triad {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Printable Parent Progress Report Card */
+.parent-report-card {
+  padding: 24px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  box-shadow: inset 0 1px 0 var(--surface-highlight), var(--shadow-paper-layered);
+  display: grid;
+  gap: 18px;
+}
+
+.parent-report-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.parent-report-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .parent-report-card {
+    padding: 18px 16px;
+    gap: 14px;
+  }
+}
+
+/* Click-to-load YouTube video facade */
+.yt-facade {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #0c1017;
+  border: 1px solid var(--border-hairline);
+  display: block;
+  padding: 0;
+}
+
+.yt-facade img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 220ms ease, opacity 180ms ease;
+}
+
+.yt-facade:hover img {
+  transform: scale(1.02);
+}
+
+.yt-facade-play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 60px;
+  height: 60px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: rgba(15, 23, 42, 0.86);
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.yt-facade:hover .yt-facade-play {
+  transform: scale(1.06);
+  background: var(--accent-primary);
+}
+
+.yt-facade-badge {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 4px 10px;
+  border-radius: var(--radius-xs);
+  background: rgba(15, 23, 42, 0.84);
+  color: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+/* Timestamped study note item */
+.note-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-paper);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.note-item:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-card);
+}
+
+.note-item-body {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.note-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Loading skeleton shimmer (Modern Web Guidance compliant) */
+.skeleton-shimmer {
+  --skeleton-tone: color-mix(in oklab, var(--ink-primary) 8%, var(--bg-subtle));
+  --skeleton-highlight: color-mix(in oklab, var(--ink-primary) 16%, var(--bg-subtle));
+  background-color: var(--skeleton-tone);
+  border-radius: var(--radius-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton-shimmer {
+    background-image: linear-gradient(
+      110deg,
+      transparent 25%,
+      var(--skeleton-highlight) 50%,
+      transparent 75%
+    );
+    background-size: 220% 100%;
+    animation: fs-skeleton-sweep 1.6s linear infinite;
+  }
+}
+
+@keyframes fs-skeleton-sweep {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .skeleton-shimmer {
+    forced-color-adjust: none;
+    --skeleton-tone: GrayText;
+    --skeleton-highlight: GrayText;
+    background-image: none;
+  }
+}
+
+/* ==========================================================================
+   Print Stylesheet (Chapter Kits & Parent Progress Reports on A4 Paper)
+   ========================================================================== */
+@page {
+  size: A4;
+  margin: 14mm 14mm 16mm;
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #111827 !important;
+    padding-bottom: 0 !important;
+    min-height: auto !important;
+    font-size: 11pt;
+  }
+
+  body::before {
+    display: none !important;
+  }
+
+  .site-header,
+  .mobile-nav,
+  .no-print,
+  button.no-print,
+  a.no-print,
+  .btn.no-print,
+  [role='button'].no-print,
+  dialog {
+    display: none !important;
+  }
+
+  .page {
+    padding: 0 !important;
+  }
+
+  .container {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .surface-card,
+  .surface-paper,
+  .surface-glass,
+  .parent-report-card,
+  .spine-shell,
+  .mindmap-sheet,
+  .stamp,
+  .badge-chip,
+  .weak-topic-row,
+  .progress-triad-item,
+  .note-item {
+    background: #ffffff !important;
+    color: #111827 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-color: #cbd5e1 !important;
+    break-inside: avoid;
+  }
+
+  .paper-notebook {
+    padding-left: 18px !important;
+  }
+
+  .paper-notebook::before {
+    background: #94a3b8 !important;
+  }
+
+  .muted,
+  .eyebrow,
+  .site-footer {
+    color: #374151 !important;
+  }
+
+  .pill {
+    background: #f8fafc !important;
+    color: #111827 !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: #111827 !important;
+    break-after: avoid;
+  }
+}
+

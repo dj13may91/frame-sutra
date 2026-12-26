@@ -35,10 +35,11 @@ export function DeskAvatar({
           <img
             src={meta.sceneImage}
             alt={`${meta.name} — ${meta.deskTitle}`}
-            width={800}
-            height={600}
+            width={720}
+            height={540}
             loading={priority ? 'eager' : 'lazy'}
-            fetchPriority={priority ? 'high' : 'auto'}
+            fetchPriority={priority ? 'high' : undefined}
+            decoding={priority ? undefined : 'async'}
             className="cast-vignette-img"
           />
         </div>
@@ -82,7 +83,9 @@ export function DeskAvatar({
           aria-hidden={showLabel ? true : undefined}
           width={size}
           height={size}
-          loading="lazy"
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : undefined}
+          decoding={priority ? undefined : 'async'}
           style={{
             width: '100%',
             height: '100%',
