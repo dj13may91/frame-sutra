@@ -13,6 +13,7 @@ interface YouTubePlayerProps {
   autoplay?: boolean;
   defaultPlaybackRate?: number;
   onEnded?: () => void;
+  onPause?: (currentTime: number, duration: number) => void;
   onProgress?: (currentTime: number, duration: number) => void;
 }
 
@@ -106,6 +107,7 @@ export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>
       autoplay = false,
       defaultPlaybackRate = 1.25,
       onEnded,
+      onPause,
       onProgress,
     },
     ref
@@ -116,9 +118,11 @@ export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>
     const initialAutoplayRef = useRef(autoplay);
     const defaultRateRef = useRef(defaultPlaybackRate);
     const onEndedRef = useRef(onEnded);
+    const onPauseRef = useRef(onPause);
     const onProgressRef = useRef(onProgress);
 
     onEndedRef.current = onEnded;
+    onPauseRef.current = onPause;
     onProgressRef.current = onProgress;
 
     useImperativeHandle(ref, () => ({
@@ -238,6 +242,20 @@ export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>
                 } else if (event.data === YT_STATE_PAUSED) {
                   stopPolling();
                   emitProgress(event.target);
+                  if (onPauseRef.current) {
+                    try {
+                      const t = event.target.getCurrentTime();
+                      const d = event.target.getDuration();
+                      if (Number.isFinite(t)) {
+                        onPauseRef.current(
+                          Math.max(0, Math.floor(t)),
+                          Number.isFinite(d) && d > 0 ? Math.floor(d) : 0
+                        );
+                      }
+                    } catch {
+                      // ignore cross-origin read failures
+                    }
+                  }
                 } else if (event.data === YT_STATE_ENDED) {
                   stopPolling();
                   emitProgress(event.target);
