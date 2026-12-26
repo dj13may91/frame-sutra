@@ -87,6 +87,8 @@ export function LessonPlayerPage() {
   });
 
   const {
+    user,
+    signIn,
     completedLessonIds,
     toggleLessonComplete,
     setLastStudied,
@@ -160,6 +162,10 @@ export function LessonPlayerPage() {
 
   const handleAddNote = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!user) {
+      setNoteError('Please sign in to save notes to your account.');
+      return;
+    }
     const parsedSec = parseTimestampInput(noteTimeInput);
     if (parsedSec === null || parsedSec < 0) {
       setNoteError('Enter a valid time like 2:15 or 0:45.');
@@ -550,7 +556,7 @@ export function LessonPlayerPage() {
                 style={{ marginTop: 12, padding: 18 }}
               >
                 {activeTab === 'bookmarks' && (
-                  <div style={{ display: 'grid', gap: 8 }}>
+                  <div style={{ display: 'grid', gap: 8, maxHeight: 420, overflowY: 'auto', paddingRight: 2 }}>
                     {lesson.chapters_json.map((mark) => {
                       const active = seekSec === mark.time_sec;
                       return (
@@ -592,6 +598,33 @@ export function LessonPlayerPage() {
 
                 {activeTab === 'notes' && (
                   <div style={{ display: 'grid', gap: 16 }}>
+                    {!user ? (
+                      <div
+                        className="surface-paper"
+                        style={{
+                          padding: '20px 18px',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          alignItems: 'flex-start',
+                          gap: 10,
+                        }}
+                      >
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700 }}>
+                          <StickyNote size={16} color="var(--accent-primary)" aria-hidden="true" />
+                          <span>Sign in to save timestamp notes</span>
+                        </div>
+                        <p className="small muted" style={{ margin: 0, maxWidth: 460 }}>
+                          Personal notes are saved to your Frame Sutra account so you can jump back to the exact second from any device.
+                        </p>
+                        <button
+                          type="button"
+                          className="btn btn-primary btn-sm"
+                          onClick={() => void signIn()}
+                        >
+                          <span>Sign in with Google</span>
+                        </button>
+                      </div>
+                    ) : (
                     <form onSubmit={handleAddNote} style={{ display: 'grid', gap: 12 }}>
                       <div
                         style={{
@@ -719,7 +752,7 @@ export function LessonPlayerPage() {
 
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
                         <span className="small muted">
-                          Saved on this device and synced when signed in.
+                          Saved to your account and synced across devices.
                         </span>
                         <button
                           type="submit"
@@ -731,6 +764,7 @@ export function LessonPlayerPage() {
                         </button>
                       </div>
                     </form>
+                    )}
 
                     <div style={{ borderTop: '1px solid var(--border-hairline)', paddingTop: 14 }}>
                       {currentLessonNotes.length > 0 ? (
