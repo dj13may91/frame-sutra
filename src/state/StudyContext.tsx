@@ -29,9 +29,55 @@ export interface LastStudied {
   updated_at: string;
 }
 
+export interface StudyPlan {
+  classGrade: 9 | 10;
+  board: 'CBSE' | 'State Board' | 'ICSE';
+  subjects: ('Maths' | 'Science')[];
+  examGoal: 'Unit test' | 'Half-yearly' | 'Annual / Board';
+  examMonth: string;
+  language: 'Hinglish' | 'English';
+  updatedAt: string;
+}
+
 const THEME_KEY = 'fs-color-scheme';
 const HISTORY_KEY = 'fs-watch-history';
+const PLAN_KEY = 'fs-study-plan';
 const MAX_WATCH_HISTORY = 10;
+
+function readStoredPlan(): StudyPlan | null {
+  try {
+    const raw = localStorage.getItem(PLAN_KEY);
+    if (!raw) return null;
+    const p = JSON.parse(raw);
+    if (!p || (p.classGrade !== 9 && p.classGrade !== 10)) return null;
+    return {
+      classGrade: p.classGrade,
+      board: p.board === 'State Board' || p.board === 'ICSE' ? p.board : 'CBSE',
+      subjects: Array.isArray(p.subjects) && p.subjects.length > 0 ? p.subjects : ['Maths'],
+      examGoal:
+        p.examGoal === 'Unit test' || p.examGoal === 'Half-yearly' || p.examGoal === 'Annual / Board'
+          ? p.examGoal
+          : 'Annual / Board',
+      examMonth: typeof p.examMonth === 'string' && p.examMonth ? p.examMonth : 'Mar 2027',
+      language: p.language === 'English' ? 'English' : 'Hinglish',
+      updatedAt: typeof p.updatedAt === 'string' ? p.updatedAt : new Date().toISOString(),
+    };
+  } catch {
+    return null;
+  }
+}
+
+function writeStoredPlan(plan: StudyPlan | null) {
+  try {
+    if (!plan) {
+      localStorage.removeItem(PLAN_KEY);
+    } else {
+      localStorage.setItem(PLAN_KEY, JSON.stringify(plan));
+    }
+  } catch {
+    // ignore storage restrictions
+  }
+}
 
 function readStoredHistory(): LastStudied[] {
   try {
@@ -84,6 +130,10 @@ interface StudyContextValue {
   completedLessonIds: string[];
   lastStudied: LastStudied | null;
   watchHistory: LastStudied[];
+  studyPlan: StudyPlan | null;
+  saveStudyPlan: (plan: Omit<StudyPlan, 'updatedAt'>) => void;
+  onboardingOpen: boolean;
+  setOnboardingOpen: (open: boolean) => void;
   streakDays: number;
   graceDaysLeft: number;
   entitlements: Entitlement[];
@@ -114,22 +164,20 @@ function getSystemTheme(): 'light' | 'dark' {
 function readStoredScheme(): ColorSchemePref {
   try {
     const v = localStorage.getItem(THEME_KEY);
-    if (v === 'light' || v === 'dark') return v;
+    if (v === 'light' || v === 'dark' || v === 'light dark') return v;
   } catch {
     // ignore storage restrictions
   }
-  return 'light dark';
+  return 'light';
 }
 
 function applySchemeMeta(pref: ColorSchemePref) {
+  const mode = pref === 'dark' ? 'dark' : pref === 'light dark' ? 'system' : 'light';
+  document.documentElement.setAttribute('data-theme', mode);
   const meta = document.querySelector('meta[name="color-scheme"]');
   if (meta) meta.setAttribute('content', pref);
   try {
-    if (pref === 'light dark') {
-      localStorage.removeItem(THEME_KEY);
-    } else {
-      localStorage.setItem(THEME_KEY, pref);
-    }
+    localStorage.setItem(THEME_KEY, pref);
   } catch {
     // ignore
   }
@@ -145,6 +193,8 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
   const [lastStudied, setLastStudiedState] = useState<LastStudied | null>(
     () => readStoredHistory()[0] ?? null
   );
+  const [studyPlan, setStudyPlanState] = useState<StudyPlan | null>(readStoredPlan);
+  const [onboardingOpen, setOnboardingOpen] = useState(false);
   const [streakDays, setStreakDays] = useState<number>(0);
   const [graceDaysLeft, setGraceDaysLeft] = useState<number>(2);
   const [entitlements, setEntitlements] = useState<Entitlement[]>([]);
@@ -152,6 +202,11 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
 
   const [colorScheme, setColorScheme] = useState<ColorSchemePref>(readStoredScheme);
   const [systemTheme, setSystemTheme] = useState<'light' | 'dark'>(getSystemTheme);
+
+  // Sync theme on mount
+  useEffect(() => {
+    applySchemeMeta(colorScheme);
+  }, [colorScheme]);
 
   // Auth & scoped Firestore listeners (never run unauthenticated Firestore queries)
   useEffect(() => {
@@ -294,9 +349,8 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
 
   const toggleTheme = () => {
     const target: 'light' | 'dark' = resolvedTheme === 'dark' ? 'light' : 'dark';
-    const nextPref: ColorSchemePref = target === systemTheme ? 'light dark' : target;
-    setColorScheme(nextPref);
-    applySchemeMeta(nextPref);
+    setColorScheme(target);
+    applySchemeMeta(target);
   };
 
   const setExplicitTheme = (pref: ColorSchemePref) => {
@@ -304,11 +358,20 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
     applySchemeMeta(pref);
   };
 
+  const saveStudyPlan = (plan: Omit<StudyPlan, 'updatedAt'>) => {
+    const next: StudyPlan = { ...plan, updatedAt: new Date().toISOString() };
+    setStudyPlanState(next);
+    writeStoredPlan(next);
+  };
+
   const signIn = async (): Promise<User | null> => {
     setAuthFallbackUrl(null);
     const res = await signInWithGoogle();
     if (res.needsStandaloneUrl) {
       setAuthFallbackUrl(res.needsStandaloneUrl);
+    }
+    if (res.user && !readStoredPlan()) {
+      setOnboardingOpen(true);
     }
     return res.user;
   };
@@ -490,6 +553,10 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         completedLessonIds,
         lastStudied,
         watchHistory,
+        studyPlan,
+        saveStudyPlan,
+        onboardingOpen,
+        setOnboardingOpen,
         streakDays,
         graceDaysLeft,
         entitlements,

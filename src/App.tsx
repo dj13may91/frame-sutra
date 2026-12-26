@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
 import { CommandJump } from './components/CommandJump';
 import { Header } from './components/Header';
+import { OnboardingDialog } from './components/OnboardingDialog';
 import { AccountPage } from './pages/AccountPage';
 import { AttemptReportPage } from './pages/AttemptReportPage';
 import { CatalogPage } from './pages/CatalogPage';
@@ -97,6 +98,7 @@ function AppShell() {
       </footer>
 
       <CommandJump open={jumpOpen} onClose={() => setJumpOpen(false)} />
+      <OnboardingDialog />
     </div>
   );
 }

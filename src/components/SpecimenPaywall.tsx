@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { formatDuration } from '../data/seed';
 import { useStudy } from '../state/StudyContext';
 import type { TestPack } from '../types/schema';
+import { DeskAvatar } from './avatars/AvatarRegistry';
 import { MathText } from './MathText';
 
 interface SpecimenPaywallProps {
@@ -247,10 +248,13 @@ export function SpecimenPaywall({ pack }: SpecimenPaywallProps) {
               background: 'var(--bg-paper)',
             }}
           >
-            <div>
-              <div style={{ fontWeight: 600, fontSize: '0.92rem' }}>One-time purchase · No subscription</div>
-              <div className="small muted">Valid for the full academic year · 7-day refund policy</div>
-            </div>
+            <DeskAvatar
+              role="bursar"
+              variant="bust"
+              size={44}
+              showLabel
+              note="Valid for the full academic year · 7-day refund policy"
+            />
             {unlocked ? (
               <Link to={`/tests/${pack.slug}/attempt`} className="btn btn-emerald">
                 <Play size={14} aria-hidden="true" />

@@ -10,12 +10,14 @@ import {
   Play,
   RotateCcw,
   Settings,
+  SlidersHorizontal,
   Unlock,
   User,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PdfViewerDialog, getDriveDownloadUrl } from '../components/PdfViewerDialog';
+import { DeskAvatar } from '../components/avatars/AvatarRegistry';
 import {
   BADGE_DEFINITIONS,
   CHAPTERS,
@@ -69,6 +71,8 @@ export function AccountPage() {
     signOutUser,
     completedLessonIds,
     lastStudied,
+    studyPlan,
+    setOnboardingOpen,
     streakDays,
     graceDaysLeft,
     entitlements,
@@ -105,7 +109,7 @@ export function AccountPage() {
             justifyContent: 'space-between',
             alignItems: 'center',
             flexWrap: 'wrap',
-            gap: 20,
+            gap: 24,
             marginBottom: 24,
           }}
         >
@@ -149,6 +153,19 @@ export function AccountPage() {
                   </span>
                 </span>
 
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() => setOnboardingOpen(true)}
+                >
+                  <SlidersHorizontal size={14} aria-hidden="true" />
+                  <span>
+                    {studyPlan
+                      ? `Class ${studyPlan.classGrade} · ${studyPlan.board} · ${studyPlan.examMonth}`
+                      : 'Set class & exam goal'}
+                  </span>
+                </button>
+
                 {!user && (
                   <button type="button" className="btn btn-sm btn-primary" onClick={() => void signIn()}>
                     Sign in with Google
@@ -159,6 +176,14 @@ export function AccountPage() {
                 Grace days let you miss up to 2 days without breaking your streak.
               </p>
             </div>
+          </div>
+
+          <div style={{ width: 'min(230px, 100%)', flexShrink: 0 }}>
+            <DeskAvatar
+              role="librarian"
+              variant="vignette"
+              note="Your progress, unlocked packs & study PDFs"
+            />
           </div>
         </section>
 
@@ -311,15 +336,33 @@ export function AccountPage() {
               </div>
 
               <div className="surface-card" style={{ padding: 24 }}>
-                <div style={{ marginBottom: 18 }}>
-                  <div className="eyebrow">
-                    <span>
-                      Badges · {earnedBadges.length}/{BADGE_DEFINITIONS.length} earned
-                    </span>
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    flexWrap: 'wrap',
+                    gap: 14,
+                    marginBottom: 18,
+                  }}
+                >
+                  <div>
+                    <div className="eyebrow">
+                      <span>
+                        Badges · {earnedBadges.length}/{BADGE_DEFINITIONS.length} earned
+                      </span>
+                    </div>
+                    <h2 className="section-title" style={{ marginTop: 4 }}>
+                      Study milestones
+                    </h2>
                   </div>
-                  <h2 className="section-title" style={{ marginTop: 4 }}>
-                    Study milestones
-                  </h2>
+                  <DeskAvatar
+                    role="quartermaster"
+                    variant="bust"
+                    size={46}
+                    showLabel
+                    note="Earn badges as you finish lessons & tests"
+                  />
                 </div>
 
                 <div className="grid-3">

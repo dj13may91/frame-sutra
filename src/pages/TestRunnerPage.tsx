@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock, Lock, LogOut } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { DeskAvatar } from '../components/avatars/AvatarRegistry';
 import { MathText } from '../components/MathText';
 import { CHAPTERS, TEST_PACKS, getPackBySlug } from '../data/seed';
 import { useStudy } from '../state/StudyContext';
@@ -117,12 +118,17 @@ export function TestRunnerPage() {
         {/* Briefing Stage */}
         {phase === 'briefing' && (
           <div className="surface-card" style={{ padding: 28 }}>
-            <div>
-              <div className="eyebrow">Chapter test · Ready to begin</div>
-              <h1 className="page-title" style={{ margin: '6px 0 6px', fontSize: '1.65rem' }}>{pack.title}</h1>
-              <p className="small muted" style={{ margin: 0 }}>
-                Auto-scored test with instant feedback and timestamp links for any wrong answers.
-              </p>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 20 }}>
+              <div style={{ flex: '1 1 280px' }}>
+                <div className="eyebrow">Chapter test · Ready to begin</div>
+                <h1 className="page-title" style={{ margin: '6px 0 6px', fontSize: '1.65rem' }}>{pack.title}</h1>
+                <p className="small muted" style={{ margin: 0 }}>
+                  Auto-scored test with instant feedback and timestamp links for any wrong answers.
+                </p>
+              </div>
+              <div style={{ width: 'min(230px, 100%)', flexShrink: 0 }}>
+                <DeskAvatar role="proctor" variant="vignette" note="Quiet test view · Keyboard shortcuts enabled" />
+              </div>
             </div>
 
             <div className="coord-rule" />

@@ -3,13 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
     <script>
       try {
         var saved = localStorage.getItem('fs-color-scheme');
-        if (saved === 'light' || saved === 'dark') {
-          document.querySelector('meta[name="color-scheme"]').content = saved;
-        }
+        var mode = saved === 'dark' ? 'dark' : saved === 'light dark' ? 'system' : 'light';
+        document.documentElement.setAttribute('data-theme', mode);
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.content = mode === 'system' ? 'light dark' : mode;
       } catch (e) {}
     </script>
     <title>Frame Sutra — Class 9–10 NCERT Maths &amp; Science in Hinglish</title>

@@ -160,12 +160,6 @@ export function Header({ onOpenJump }: HeaderProps) {
               <NavLink to="/tests" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
                 Tests
               </NavLink>
-              <NavLink
-                to="/account"
-                className={() => `nav-link ${isProfileRoute ? 'active' : ''}`}
-              >
-                Profile
-              </NavLink>
               <NavLink to="/about" className={() => `nav-link ${isAboutRoute ? 'active' : ''}`}>
                 About
               </NavLink>
@@ -218,7 +212,7 @@ export function Header({ onOpenJump }: HeaderProps) {
             {user ? (
               <Link
                 to="/account"
-                className="header-avatar-link"
+                className={`header-avatar-link ${isProfileRoute ? 'active' : ''}`}
                 aria-label="Open your study profile"
                 title={user.displayName ? `${user.displayName} · Profile` : 'Profile'}
               >
@@ -226,8 +220,8 @@ export function Header({ onOpenJump }: HeaderProps) {
                   <img
                     src={user.photoURL}
                     alt={user.displayName || 'Student profile'}
-                    width={30}
-                    height={30}
+                    width={38}
+                    height={38}
                     className="header-avatar-img"
                     referrerPolicy="no-referrer"
                     onError={() => setAvatarFailed(true)}
@@ -237,10 +231,22 @@ export function Header({ onOpenJump }: HeaderProps) {
                 )}
               </Link>
             ) : (
-              <button type="button" className="btn btn-sm btn-primary" onClick={() => void signIn()}>
-                <span className="header-signin-full">Sign in with Google</span>
-                <span className="header-signin-short">Sign in</span>
-              </button>
+              <>
+                <button type="button" className="btn btn-sm btn-primary" onClick={() => void signIn()}>
+                  <span className="header-signin-full">Sign in with Google</span>
+                  <span className="header-signin-short">Sign in</span>
+                </button>
+                <Link
+                  to="/account"
+                  className={`header-avatar-link header-guest-profile ${isProfileRoute ? 'active' : ''}`}
+                  aria-label="Open your study profile"
+                  title="Your study profile"
+                >
+                  <span className="header-avatar-initials">
+                    <User size={18} aria-hidden="true" />
+                  </span>
+                </Link>
+              </>
             )}
 
             <button

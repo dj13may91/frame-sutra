@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, CheckCircle2, FileText, Play, ShieldCheck } from 'lucide-react';
+import { ArrowRight, BookOpen, CheckCircle2, FileText, Play, ShieldCheck, SlidersHorizontal } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { DeskAvatar } from '../components/avatars/AvatarRegistry';
@@ -16,11 +16,19 @@ import { useStudy } from '../state/StudyContext';
 
 export function HomePage() {
   const [lens, setLens] = useState<PacingLens>('learn');
-  const { lastStudied, watchHistory, completedLessonIds } = useStudy();
+  const { lastStudied, watchHistory, completedLessonIds, studyPlan, setOnboardingOpen } = useStudy();
   const ch1 = CHAPTERS[0];
   const ch1Lessons = getLessonsForChapter(ch1.id);
   const firstLiveLesson = ch1Lessons.find((l) => Boolean(l.youtube_video_id)) ?? ch1Lessons[0];
   const liveVideoCount = LESSONS.filter((l) => Boolean(l.youtube_video_id)).length;
+
+  const sortedCourses = [...COURSES].sort((a, b) => {
+    if (!studyPlan) return 0;
+    const score = (c: (typeof COURSES)[number]) =>
+      (c.class_grade === studyPlan.classGrade ? 2 : 0) +
+      (studyPlan.subjects.includes(c.subject) ? 1 : 0);
+    return score(b) - score(a);
+  });
 
   const continueItems = watchHistory
     .map((entry) => {
@@ -44,12 +52,14 @@ export function HomePage() {
         <section className="hero-grid">
           <div>
             <div className="eyebrow">
-              <span>CBSE Class 9–10</span>
+              <span>{studyPlan ? `${studyPlan.board} Class ${studyPlan.classGrade}` : 'CBSE Class 9–10'}</span>
               <span>·</span>
-              <span>Videos in Hinglish</span>
+              <span>Videos in {studyPlan?.language ?? 'Hinglish'}</span>
             </div>
             <h1 className="hero-display">
-              Class 9 Maths, chapter by chapter.
+              {studyPlan
+                ? `Class ${studyPlan.classGrade} ${studyPlan.subjects.join(' & ')}, chapter by chapter.`
+                : 'Class 9 Maths, chapter by chapter.'}
             </h1>
             <p className="muted" style={{ margin: '12px 0 0', maxWidth: 560, fontSize: '1.04rem' }}>
               Free animated videos, printable notes, and chapter tests that show you the exact second to rewatch when
@@ -76,6 +86,18 @@ export function HomePage() {
                 <span>See a sample test</span>
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
+              <button
+                type="button"
+                className="btn btn-ghost"
+                onClick={() => setOnboardingOpen(true)}
+              >
+                <SlidersHorizontal size={14} aria-hidden="true" />
+                <span>
+                  {studyPlan
+                    ? `Class ${studyPlan.classGrade} · ${studyPlan.examMonth} (Edit)`
+                    : 'Set your class & exam goal'}
+                </span>
+              </button>
             </div>
             <p className="small muted" style={{ margin: '14px 0 0' }}>
               {liveVideoCount} free videos live on <strong>@motionpadhai</strong> · Matched to NCERT 2025–26{' '}
@@ -239,30 +261,42 @@ export function HomePage() {
           </div>
 
           <div className="grid-2">
-            {COURSES.map((course) => (
-              <Link
-                key={course.id}
-                to={`/class-${course.class_grade}/${course.subject_slug}`}
-                className="surface-card"
-                style={{
-                  padding: 20,
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  gap: 14,
-                }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
-                  <span className="small muted" style={{ fontWeight: 600 }}>
-                    Class {course.class_grade} · {course.subject}
-                  </span>
-                  <span
-                    className={`pill ${course.status === 'active' ? 'pill-emerald' : ''}`}
-                    style={{ fontSize: '0.78rem' }}
-                  >
-                    {course.status === 'active' ? 'Live now' : 'Coming soon'}
-                  </span>
-                </div>
+            {sortedCourses.map((course) => {
+              const isPlanMatch =
+                studyPlan &&
+                course.class_grade === studyPlan.classGrade &&
+                studyPlan.subjects.includes(course.subject);
+              return (
+                <Link
+                  key={course.id}
+                  to={`/class-${course.class_grade}/${course.subject_slug}`}
+                  className="surface-card"
+                  style={{
+                    padding: 20,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    gap: 14,
+                  }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                    <span className="small muted" style={{ fontWeight: 600 }}>
+                      Class {course.class_grade} · {course.subject}
+                    </span>
+                    <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+                      {isPlanMatch && (
+                        <span className="pill pill-accent" style={{ fontSize: '0.76rem' }}>
+                          Your plan
+                        </span>
+                      )}
+                      <span
+                        className={`pill ${course.status === 'active' ? 'pill-emerald' : ''}`}
+                        style={{ fontSize: '0.78rem' }}
+                      >
+                        {course.status === 'active' ? 'Live now' : 'Coming soon'}
+                      </span>
+                    </div>
+                  </div>
                 <div>
                   <h3 style={{ margin: 0, fontSize: '1.12rem', fontWeight: 700 }}>{course.title}</h3>
                   <p className="small muted" style={{ margin: '4px 0 0' }}>
@@ -285,7 +319,8 @@ export function HomePage() {
                   </span>
                 </div>
               </Link>
-            ))}
+              );
+            })}
           </div>
         </section>
 
