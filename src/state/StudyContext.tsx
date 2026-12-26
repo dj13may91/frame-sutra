@@ -37,8 +37,11 @@ const THEME_KEY = 'fs-color-scheme';
 const HISTORY_KEY = 'fs-watch-history';
 const PLAN_KEY = 'fs-study-plan';
 const NOTES_KEY = 'fs-lesson-notes';
+const NOTIFY_KEY = 'fs-notify-chapters';
 const MAX_WATCH_HISTORY = 10;
 const MAX_LESSON_NOTES = 50;
+const MAX_NOTIFY_CHAPTERS = 50;
+const MAX_NOTIFY_ID_LEN = 80;
 
 function planKey(uid?: string | null): string {
   return uid ? `${PLAN_KEY}:${uid}` : `${PLAN_KEY}:guest`;
@@ -50,6 +53,25 @@ function historyKey(uid?: string | null): string {
 
 function notesKey(uid?: string | null): string {
   return uid ? `${NOTES_KEY}:${uid}` : `${NOTES_KEY}:guest`;
+}
+
+function notifyKey(uid?: string | null): string {
+  return uid ? `${NOTIFY_KEY}:${uid}` : `${NOTIFY_KEY}:guest`;
+}
+
+function sanitizeNotifyIds(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return [];
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const item of raw) {
+    if (typeof item !== 'string') continue;
+    const trimmed = item.trim();
+    if (!trimmed || trimmed.length > MAX_NOTIFY_ID_LEN || seen.has(trimmed)) continue;
+    seen.add(trimmed);
+    out.push(trimmed);
+    if (out.length >= MAX_NOTIFY_CHAPTERS) break;
+  }
+  return out;
 }
 
 function sanitizeStudyPlan(raw: unknown): StudyPlan | null {
@@ -175,15 +197,41 @@ function writeStoredNotes(notes: LessonNote[], uid?: string | null) {
   }
 }
 
+function readStoredNotifyIds(uid?: string | null): string[] {
+  try {
+    const raw = localStorage.getItem(notifyKey(uid));
+    if (!raw) return [];
+    return sanitizeNotifyIds(JSON.parse(raw));
+  } catch {
+    return [];
+  }
+}
+
+function writeStoredNotifyIds(ids: string[], uid?: string | null) {
+  try {
+    const clean = sanitizeNotifyIds(ids);
+    if (clean.length === 0) {
+      localStorage.removeItem(notifyKey(uid));
+    } else {
+      localStorage.setItem(notifyKey(uid), JSON.stringify(clean));
+    }
+  } catch {
+    // ignore storage restrictions
+  }
+}
+
 function clearLocalStudyStorage(scope: 'guest' | 'all') {
   try {
     if (scope === 'guest') {
       localStorage.removeItem(HISTORY_KEY);
       localStorage.removeItem(PLAN_KEY);
       localStorage.removeItem(NOTES_KEY);
+      localStorage.removeItem(NOTIFY_KEY);
+      localStorage.removeItem('fs-chapter-notify');
       localStorage.removeItem(historyKey(null));
       localStorage.removeItem(planKey(null));
       localStorage.removeItem(notesKey(null));
+      localStorage.removeItem(notifyKey(null));
       return;
     }
 
@@ -193,9 +241,12 @@ function clearLocalStudyStorage(scope: 'guest' | 'all') {
         key === HISTORY_KEY ||
         key === PLAN_KEY ||
         key === NOTES_KEY ||
+        key === NOTIFY_KEY ||
+        key === 'fs-chapter-notify' ||
         key.startsWith(`${HISTORY_KEY}:`) ||
         key.startsWith(`${PLAN_KEY}:`) ||
-        key.startsWith(`${NOTES_KEY}:`)
+        key.startsWith(`${NOTES_KEY}:`) ||
+        key.startsWith(`${NOTIFY_KEY}:`)
       ) {
         localStorage.removeItem(key);
       }
@@ -227,6 +278,8 @@ interface StudyContextValue {
   lessonNotes: LessonNote[];
   addLessonNote: (note: Omit<LessonNote, 'id' | 'created_at'>) => void;
   deleteLessonNote: (id: string) => void;
+  notifyChapterIds: string[];
+  toggleNotifyChapter: (id: string) => void;
   weakTopics: WeakTopic[];
   onboardingOpen: boolean;
   setOnboardingOpen: (open: boolean) => void;
@@ -292,6 +345,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
   );
   const [studyPlan, setStudyPlanState] = useState<StudyPlan | null>(readStoredPlan);
   const [lessonNotes, setLessonNotes] = useState<LessonNote[]>(readStoredNotes);
+  const [notifyChapterIds, setNotifyChapterIds] = useState<string[]>(readStoredNotifyIds);
   const [onboardingOpen, setOnboardingOpen] = useState(false);
   const [streakDays, setStreakDays] = useState<number>(0);
   const [graceDaysLeft, setGraceDaysLeft] = useState<number>(2);
@@ -308,6 +362,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
     graceDaysLeft,
     lessonNotes,
     studyPlan,
+    notifyChapterIds,
   });
   progressRef.current = {
     completedLessonIds,
@@ -316,6 +371,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
     graceDaysLeft,
     lessonNotes,
     studyPlan,
+    notifyChapterIds,
   };
 
   // Sync theme on mount
@@ -350,6 +406,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         setLastStudiedState(guestHistory[0] ?? null);
         setStudyPlanState(readStoredPlan(null));
         setLessonNotes(readStoredNotes(null));
+        setNotifyChapterIds(readStoredNotifyIds(null));
         setStreakDays(0);
         setGraceDaysLeft(2);
         setEntitlements([]);
@@ -363,6 +420,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
       setLastStudiedState(userHistory[0] ?? null);
       setStudyPlanState(readStoredPlan(uid));
       setLessonNotes(readStoredNotes(uid));
+      setNotifyChapterIds(readStoredNotifyIds(uid));
 
       const progressPath = `study_progress/${uid}`;
       unsubProgress = onSnapshot(
@@ -402,6 +460,11 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
                 setStudyPlanState(syncedPlan);
                 writeStoredPlan(syncedPlan, uid);
               }
+            }
+            if (Array.isArray(data.notifyChapterIds)) {
+              const syncedNotify = sanitizeNotifyIds(data.notifyChapterIds);
+              setNotifyChapterIds(syncedNotify);
+              writeStoredNotifyIds(syncedNotify, uid);
             }
           } else {
             const localHistory = readStoredHistory(uid);
@@ -501,7 +564,8 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
     nextStreak: number,
     nextGrace: number,
     nextNotes: LessonNote[] = progressRef.current.lessonNotes,
-    nextPlan: StudyPlan | null = progressRef.current.studyPlan
+    nextPlan: StudyPlan | null = progressRef.current.studyPlan,
+    nextNotify: string[] = progressRef.current.notifyChapterIds
   ) => {
     const payload: Record<string, unknown> = {
       ownerId: uid,
@@ -509,6 +573,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
       streakDays: nextStreak,
       graceDaysLeft: nextGrace,
       lessonNotes: nextNotes.slice(0, MAX_LESSON_NOTES),
+      notifyChapterIds: sanitizeNotifyIds(nextNotify),
       updatedAt: new Date().toISOString(),
     };
     if (nextLast) {
@@ -543,7 +608,8 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         snap.streakDays,
         snap.graceDaysLeft,
         snap.lessonNotes,
-        next
+        next,
+        snap.notifyChapterIds
       );
     }
   };
@@ -574,7 +640,8 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         snap.streakDays,
         snap.graceDaysLeft,
         next,
-        snap.studyPlan
+        snap.studyPlan,
+        snap.notifyChapterIds
       );
     }
   };
@@ -595,7 +662,38 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         snap.streakDays,
         snap.graceDaysLeft,
         next,
-        snap.studyPlan
+        snap.studyPlan,
+        snap.notifyChapterIds
+      );
+    }
+  };
+
+  const toggleNotifyChapter = (id: string) => {
+    const trimmed = id.trim();
+    if (!trimmed || trimmed.length > MAX_NOTIFY_ID_LEN) return;
+
+    const uid = auth.currentUser?.uid ?? null;
+    const prev = progressRef.current.notifyChapterIds;
+    const exists = prev.includes(trimmed);
+    const next = exists
+      ? prev.filter((item) => item !== trimmed)
+      : [trimmed, ...prev].slice(0, MAX_NOTIFY_CHAPTERS);
+
+    progressRef.current.notifyChapterIds = next;
+    setNotifyChapterIds(next);
+    writeStoredNotifyIds(next, uid);
+
+    if (auth.currentUser) {
+      const snap = progressRef.current;
+      void saveProgressDoc(
+        auth.currentUser.uid,
+        snap.completedLessonIds,
+        snap.lastStudied,
+        snap.streakDays,
+        snap.graceDaysLeft,
+        snap.lessonNotes,
+        snap.studyPlan,
+        next
       );
     }
   };
@@ -620,10 +718,12 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
   const signOutUser = async () => {
     // Clear active & legacy un-scoped history so logged-out state starts completely clean
     clearLocalStudyStorage('guest');
+    progressRef.current.notifyChapterIds = [];
     setWatchHistory([]);
     setLastStudiedState(null);
     setStudyPlanState(null);
     setLessonNotes([]);
+    setNotifyChapterIds([]);
     setCompletedLessonIds([]);
     await signOutFromApp();
   };
@@ -826,12 +926,14 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
       graceDaysLeft: 2,
       lessonNotes: [],
       studyPlan: null,
+      notifyChapterIds: [],
     };
     setCompletedLessonIds([]);
     setWatchHistory([]);
     setLastStudiedState(null);
     setStudyPlanState(null);
     setLessonNotes([]);
+    setNotifyChapterIds([]);
     setStreakDays(0);
     setGraceDaysLeft(2);
     setEntitlements([]);
@@ -883,6 +985,8 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         lessonNotes,
         addLessonNote,
         deleteLessonNote,
+        notifyChapterIds,
+        toggleNotifyChapter,
         weakTopics,
         onboardingOpen,
         setOnboardingOpen,

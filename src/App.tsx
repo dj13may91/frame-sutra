@@ -1,18 +1,21 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
-import { CommandJump } from './components/CommandJump';
 import { Header } from './components/Header';
-import { OnboardingDialog } from './components/OnboardingDialog';
-import { AccountPage } from './pages/AccountPage';
-import { AttemptReportPage } from './pages/AttemptReportPage';
-import { CatalogPage } from './pages/CatalogPage';
-import { ChapterHubPage } from './pages/ChapterHubPage';
-import { HomePage } from './pages/HomePage';
-import { LessonPlayerPage } from './pages/LessonPlayerPage';
-import { TestRunnerPage } from './pages/TestRunnerPage';
-import { TestsPage } from './pages/TestsPage';
-import { TrustPage } from './pages/TrustPage';
 import { StudyProvider } from './state/StudyContext';
+
+const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
+const CatalogPage = lazy(() => import('./pages/CatalogPage').then((m) => ({ default: m.CatalogPage })));
+const ChapterHubPage = lazy(() => import('./pages/ChapterHubPage').then((m) => ({ default: m.ChapterHubPage })));
+const LessonPlayerPage = lazy(() => import('./pages/LessonPlayerPage').then((m) => ({ default: m.LessonPlayerPage })));
+const TestsPage = lazy(() => import('./pages/TestsPage').then((m) => ({ default: m.TestsPage })));
+const TestRunnerPage = lazy(() => import('./pages/TestRunnerPage').then((m) => ({ default: m.TestRunnerPage })));
+const AttemptReportPage = lazy(() => import('./pages/AttemptReportPage').then((m) => ({ default: m.AttemptReportPage })));
+const AccountPage = lazy(() => import('./pages/AccountPage').then((m) => ({ default: m.AccountPage })));
+const TrustPage = lazy(() => import('./pages/TrustPage').then((m) => ({ default: m.TrustPage })));
+const CommandJump = lazy(() => import('./components/CommandJump').then((m) => ({ default: m.CommandJump })));
+const OnboardingDialog = lazy(() =>
+  import('./components/OnboardingDialog').then((m) => ({ default: m.OnboardingDialog }))
+);
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -20,6 +23,26 @@ function ScrollToTop() {
     window.scrollTo(0, 0);
   }, [pathname]);
   return null;
+}
+
+function RouteSkeleton() {
+  return (
+    <div
+      className="container"
+      role="status"
+      aria-label="Loading page"
+      style={{
+        paddingTop: 32,
+        paddingBottom: 48,
+        display: 'grid',
+        gap: 14,
+      }}
+    >
+      <div className="skeleton-shimmer" style={{ width: '36%', maxWidth: 240, height: 22 }} />
+      <div className="skeleton-shimmer" style={{ width: '100%', height: 112, borderRadius: 'var(--radius-md)' }} />
+      <div className="skeleton-shimmer" style={{ width: '68%', height: 16 }} />
+    </div>
+  );
 }
 
 function AppShell() {
@@ -53,23 +76,25 @@ function AppShell() {
       <Header onOpenJump={() => setJumpOpen(true)} />
 
       <div style={{ flex: 1 }}>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/classes" element={<CatalogPage onOpenJump={() => setJumpOpen(true)} />} />
-          <Route path="/chapter/:slug" element={<ChapterHubPage />} />
-          <Route path="/watch/:lessonSlug" element={<LessonPlayerPage />} />
-          <Route path="/tests" element={<TestsPage />} />
-          <Route path="/tests/:packSlug" element={<TestsPage />} />
-          <Route path="/tests/:packSlug/attempt" element={<TestRunnerPage />} />
-          <Route path="/attempts/:attemptId" element={<AttemptReportPage />} />
-          <Route path="/account" element={<AccountPage />} />
-          <Route path="/profile" element={<AccountPage />} />
-          <Route path="/about" element={<TrustPage />} />
-          <Route path="/methodology" element={<TrustPage />} />
-          <Route path="/legal/:doc" element={<TrustPage />} />
-          <Route path="/:classSlug/:subjectSlug" element={<CatalogPage onOpenJump={() => setJumpOpen(true)} />} />
-          <Route path="*" element={<HomePage />} />
-        </Routes>
+        <Suspense fallback={<RouteSkeleton />}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/classes" element={<CatalogPage onOpenJump={() => setJumpOpen(true)} />} />
+            <Route path="/chapter/:slug" element={<ChapterHubPage />} />
+            <Route path="/watch/:lessonSlug" element={<LessonPlayerPage />} />
+            <Route path="/tests" element={<TestsPage />} />
+            <Route path="/tests/:packSlug" element={<TestsPage />} />
+            <Route path="/tests/:packSlug/attempt" element={<TestRunnerPage />} />
+            <Route path="/attempts/:attemptId" element={<AttemptReportPage />} />
+            <Route path="/account" element={<AccountPage />} />
+            <Route path="/profile" element={<AccountPage />} />
+            <Route path="/about" element={<TrustPage />} />
+            <Route path="/methodology" element={<TrustPage />} />
+            <Route path="/legal/:doc" element={<TrustPage />} />
+            <Route path="/:classSlug/:subjectSlug" element={<CatalogPage onOpenJump={() => setJumpOpen(true)} />} />
+            <Route path="*" element={<HomePage />} />
+          </Routes>
+        </Suspense>
       </div>
 
       <footer className="site-footer">
@@ -97,8 +122,10 @@ function AppShell() {
         </div>
       </footer>
 
-      <CommandJump open={jumpOpen} onClose={() => setJumpOpen(false)} />
-      <OnboardingDialog />
+      <Suspense fallback={null}>
+        {jumpOpen && <CommandJump open={jumpOpen} onClose={() => setJumpOpen(false)} />}
+        <OnboardingDialog />
+      </Suspense>
     </div>
   );
 }

@@ -1,5 +1,7 @@
 import {
   ArrowRight,
+  Bell,
+  BellRing,
   BookOpen,
   Calendar,
   CheckCircle2,
@@ -68,6 +70,8 @@ export function HomePage() {
     streakDays,
     weakTopics,
     attempts,
+    notifyChapterIds,
+    toggleNotifyChapter,
   } = useStudy();
   const [activeSubject, setActiveSubject] = useState<'Maths' | 'Science'>(
     studyPlan?.subjects[0] ?? 'Maths'
@@ -556,6 +560,24 @@ export function HomePage() {
                   </p>
                 </div>
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                  {activeCourse && activeCourse.status === 'upcoming' && (() => {
+                    const isCourseNotified = notifyChapterIds.includes(activeCourse.id);
+                    return (
+                      <button
+                        type="button"
+                        className={`btn btn-sm ${isCourseNotified ? 'btn-emerald' : ''}`}
+                        aria-pressed={isCourseNotified}
+                        onClick={() => toggleNotifyChapter(activeCourse.id)}
+                      >
+                        {isCourseNotified ? (
+                          <BellRing size={14} aria-hidden="true" />
+                        ) : (
+                          <Bell size={14} aria-hidden="true" />
+                        )}
+                        <span>{isCourseNotified ? 'Notified ✓' : 'Notify me'}</span>
+                      </button>
+                    );
+                  })()}
                   {activeSubject !== 'Maths' && (
                     <button type="button" className="btn btn-sm btn-primary" onClick={() => setActiveSubject('Maths')}>
                       Switch to Maths
@@ -586,48 +608,73 @@ export function HomePage() {
             </div>
 
             <div className="grid-2">
-              {visibleCourses.map((course) => (
-                <Link
-                  key={course.id}
-                  to={`/class-${course.class_grade}/${course.subject_slug}`}
-                  className="surface-card"
-                  style={{
-                    padding: 20,
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                    gap: 14,
-                  }}
-                >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
-                    <span className="small muted" style={{ fontWeight: 600 }}>
-                      Class {course.class_grade} · {course.subject}
-                    </span>
-                    <span className={`pill ${course.status === 'active' ? 'pill-emerald' : ''}`}>
-                      {course.status === 'active' ? 'Live now' : 'Coming soon'}
-                    </span>
-                  </div>
-                  <div>
-                    <h3 style={{ margin: 0, fontSize: '1.12rem', fontWeight: 700 }}>{course.title}</h3>
-                    <p className="small muted" style={{ margin: '4px 0 0' }}>
-                      {course.subtitle}
-                    </p>
-                  </div>
-                  <div
+              {visibleCourses.map((course) => {
+                const isNotified = notifyChapterIds.includes(course.id);
+                return (
+                  <Link
+                    key={course.id}
+                    to={`/class-${course.class_grade}/${course.subject_slug}`}
+                    className="surface-card"
                     style={{
+                      padding: 20,
                       display: 'flex',
+                      flexDirection: 'column',
                       justifyContent: 'space-between',
-                      alignItems: 'center',
-                      paddingTop: 12,
-                      borderTop: '1px solid var(--border-hairline)',
-                      fontSize: '0.86rem',
+                      gap: 14,
                     }}
                   >
-                    <span className="muted">{course.board_edition}</span>
-                    <span style={{ fontWeight: 600, color: 'var(--accent-primary)' }}>Open →</span>
-                  </div>
-                </Link>
-              ))}
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
+                      <span className="small muted" style={{ fontWeight: 600 }}>
+                        Class {course.class_grade} · {course.subject}
+                      </span>
+                      <span className={`pill ${course.status === 'active' ? 'pill-emerald' : ''}`}>
+                        {course.status === 'active' ? 'Live now' : 'Coming soon'}
+                      </span>
+                    </div>
+                    <div>
+                      <h3 style={{ margin: 0, fontSize: '1.12rem', fontWeight: 700 }}>{course.title}</h3>
+                      <p className="small muted" style={{ margin: '4px 0 0' }}>
+                        {course.subtitle}
+                      </p>
+                    </div>
+                    <div
+                      style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        gap: 10,
+                        flexWrap: 'wrap',
+                        paddingTop: 12,
+                        borderTop: '1px solid var(--border-hairline)',
+                        fontSize: '0.86rem',
+                      }}
+                    >
+                      <span className="muted">{course.board_edition}</span>
+                      {course.status === 'upcoming' ? (
+                        <button
+                          type="button"
+                          className={`btn btn-sm ${isNotified ? 'btn-emerald' : ''}`}
+                          aria-pressed={isNotified}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            toggleNotifyChapter(course.id);
+                          }}
+                        >
+                          {isNotified ? (
+                            <BellRing size={14} aria-hidden="true" />
+                          ) : (
+                            <Bell size={14} aria-hidden="true" />
+                          )}
+                          <span>{isNotified ? 'Notified ✓' : 'Notify me'}</span>
+                        </button>
+                      ) : (
+                        <span style={{ fontWeight: 600, color: 'var(--accent-primary)' }}>Open →</span>
+                      )}
+                    </div>
+                  </Link>
+                );
+              })}
             </div>
           </section>
         </div>
@@ -947,48 +994,73 @@ export function HomePage() {
           </div>
 
           <div className="grid-2">
-            {visibleCourses.map((course) => (
-              <Link
-                key={course.id}
-                to={`/class-${course.class_grade}/${course.subject_slug}`}
-                className="surface-card"
-                style={{
-                  padding: 20,
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  gap: 14,
-                }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
-                  <span className="small muted" style={{ fontWeight: 600 }}>
-                    Class {course.class_grade} · {course.subject}
-                  </span>
-                  <span className={`pill ${course.status === 'active' ? 'pill-emerald' : ''}`}>
-                    {course.status === 'active' ? 'Live now' : 'Coming soon'}
-                  </span>
-                </div>
-                <div>
-                  <h3 style={{ margin: 0, fontSize: '1.12rem', fontWeight: 700 }}>{course.title}</h3>
-                  <p className="small muted" style={{ margin: '4px 0 0' }}>
-                    {course.subtitle}
-                  </p>
-                </div>
-                <div
+            {visibleCourses.map((course) => {
+              const isNotified = notifyChapterIds.includes(course.id);
+              return (
+                <Link
+                  key={course.id}
+                  to={`/class-${course.class_grade}/${course.subject_slug}`}
+                  className="surface-card"
                   style={{
+                    padding: 20,
                     display: 'flex',
+                    flexDirection: 'column',
                     justifyContent: 'space-between',
-                    alignItems: 'center',
-                    paddingTop: 12,
-                    borderTop: '1px solid var(--border-hairline)',
-                    fontSize: '0.86rem',
+                    gap: 14,
                   }}
                 >
-                  <span className="muted">{course.board_edition}</span>
-                  <span style={{ fontWeight: 600, color: 'var(--accent-primary)' }}>Open →</span>
-                </div>
-              </Link>
-            ))}
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
+                    <span className="small muted" style={{ fontWeight: 600 }}>
+                      Class {course.class_grade} · {course.subject}
+                    </span>
+                    <span className={`pill ${course.status === 'active' ? 'pill-emerald' : ''}`}>
+                      {course.status === 'active' ? 'Live now' : 'Coming soon'}
+                    </span>
+                  </div>
+                  <div>
+                    <h3 style={{ margin: 0, fontSize: '1.12rem', fontWeight: 700 }}>{course.title}</h3>
+                    <p className="small muted" style={{ margin: '4px 0 0' }}>
+                      {course.subtitle}
+                    </p>
+                  </div>
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      gap: 10,
+                      flexWrap: 'wrap',
+                      paddingTop: 12,
+                      borderTop: '1px solid var(--border-hairline)',
+                      fontSize: '0.86rem',
+                    }}
+                  >
+                    <span className="muted">{course.board_edition}</span>
+                    {course.status === 'upcoming' ? (
+                      <button
+                        type="button"
+                        className={`btn btn-sm ${isNotified ? 'btn-emerald' : ''}`}
+                        aria-pressed={isNotified}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          toggleNotifyChapter(course.id);
+                        }}
+                      >
+                        {isNotified ? (
+                          <BellRing size={14} aria-hidden="true" />
+                        ) : (
+                          <Bell size={14} aria-hidden="true" />
+                        )}
+                        <span>{isNotified ? 'Notified ✓' : 'Notify me'}</span>
+                      </button>
+                    ) : (
+                      <span style={{ fontWeight: 600, color: 'var(--accent-primary)' }}>Open →</span>
+                    )}
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </section>
 

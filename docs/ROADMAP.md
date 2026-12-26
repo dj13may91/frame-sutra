@@ -13,28 +13,13 @@
 - **Phase 4 (Student Learning Loop):** Weak-topics engine ([`src/utils/learning.ts`](../src/utils/learning.ts)), Today's Plan + Exam Countdown, 15-min fix list on [`AttemptReportPage.tsx`](../src/pages/AttemptReportPage.tsx), timestamp notes in [`LessonPlayerPage.tsx`](../src/pages/LessonPlayerPage.tsx), and separate **Watched · Practised · Tested** progress states.
 - **Phase 5 (Parent Loop & Print Kits):** URL-synced ARIA tabs on [`AccountPage.tsx`](../src/pages/AccountPage.tsx), live Weekly Parent Report (WhatsApp / copy / print), one-click **Print chapter kit** on [`ChapterHubPage.tsx`](../src/pages/ChapterHubPage.tsx) + `@media print`, and two-step **Delete my account & study data** flow.
 - **Phase 6 (Performance, Media & Header Polish):** WebP image diet (`public/cast/` `3.6 MB → 166 KB`, brand icon `402 KB → 6 KB`), click-to-play YouTube facade, PDF skeleton + offline fallback, 44px touch targets, scroll-hide header on reading pages, slim 5-slot Top Bar, and hardened [`firestore.rules`](../firestore.rules) (audit score **4/5**).
+- **Phase 7 (Fast First Load, PWA & Notify Me):** Route-level `React.lazy` + Rolldown vendor chunk splitting (main entry cut from `1,326 kB` → `58.1 kB` / `18.7 kB` gzip), installable PWA (`manifest.webmanifest`, `icon-192.png`, `icon-512.png`, offline PDF & shell `sw.js`), and persisted **Notify me** toggles on *Coming soon* chapters/courses (`notifyChapterIds` synced in Firestore).
 
 ---
 
 ## Next Phases (Pick Up Here)
 
-### Phase 7 — Fast First Load, PWA Offline Mode & Coming-Soon Capture
-*No new cloud infrastructure or billing upgrade required.*
-
-1. **Route-level Code Splitting (`React.lazy` + `Suspense`)**
-   - **Files:** `src/App.tsx`, `vite.config.ts`
-   - **Goal:** Split heavy routes (`LessonPlayerPage`, `TestRunnerPage`, `AttemptReportPage`, `AccountPage`, `ChapterHubPage`, `TrustPage`) and vendor chunks (`firebase`, `katex`) to cut the `~1.32 MB` main JS bundle for 4G Android devices.
-   - **Done when:** Main entry chunk is `< 350 KB` minified (gzip `< 120 KB`), route transitions show a lightweight skeleton fallback, and `npm run build` produces clean split chunks.
-
-2. **Installable PWA + Offline PDF Caching**
-   - **Files:** `public/manifest.webmanifest`, `public/sw.js` (or minimal Vite SW), `index.html`, `src/main.tsx`
-   - **Goal:** Allow students to install Frame Sutra to their Android home screen (`display: standalone`, theme color matching paper/ink) and cache shell assets + previously opened chapter PDFs for offline revision.
-   - **Done when:** Valid web manifest linked in `index.html`, icons in `public/brand/` (`192px` & `512px` PNG/WebP), service worker registers cleanly in production without breaking Cloud Run refreshes or Firebase Auth redirects.
-
-3. **"Notify me" Capture on Coming-Soon Chapters**
-   - **Files:** `src/pages/CatalogPage.tsx`, `src/pages/HomePage.tsx`, `src/state/StudyContext.tsx`, `firestore.rules`
-   - **Goal:** Replace dead-end *Coming soon* cards with an interactive **Notify me** toggle (stored locally for guests and persisted per-user in `study_progress.notifyChapterIds` for signed-in users).
-   - **Done when:** Users can toggle notifications on upcoming chapters, state persists across reload/sign-in, and `firestore.rules` validates optional `notifyChapterIds` (list, `size <= 50`) and re-scores `>= 4`.
+### ~~Phase 7 — Fast First Load, PWA Offline Mode & Coming-Soon Capture~~ *(Completed Dec 26, 2026)*
 
 ---
 

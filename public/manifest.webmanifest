@@ -1,0 +1,24 @@
+{
+  "name": "Frame Sutra — NCERT Maths & Science",
+  "short_name": "Frame Sutra",
+  "description": "Class 9–10 NCERT Maths & Science in Hinglish. Free animated videos, printable notes, and timestamped chapter tests.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f5f0",
+  "theme_color": "#1f4d3a",
+  "icons": [
+    {
+      "src": "/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

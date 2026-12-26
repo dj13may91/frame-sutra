@@ -1,4 +1,4 @@
-import { ArrowRight, Bell, CheckCircle2, Filter, Lock, Search } from 'lucide-react';
+import { ArrowRight, Bell, BellRing, CheckCircle2, Filter, Lock, Search } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { CHAPTERS, COURSES, TEST_PACKS, getLessonsForChapter, pad2 } from '../data/seed';
@@ -10,7 +10,13 @@ interface CatalogPageProps {
 
 export function CatalogPage({ onOpenJump }: CatalogPageProps) {
   const { classSlug, subjectSlug } = useParams();
-  const { completedLessonIds, isPackUnlocked, studyPlan } = useStudy();
+  const {
+    completedLessonIds,
+    isPackUnlocked,
+    studyPlan,
+    notifyChapterIds,
+    toggleNotifyChapter,
+  } = useStudy();
 
   const urlGrade = classSlug === 'class-9' ? 9 : classSlug === 'class-10' ? 10 : null;
   const urlSubject =
@@ -36,28 +42,6 @@ export function CatalogPage({ onOpenJump }: CatalogPageProps) {
       setSubjectFilter(studyPlan.subjects.length === 1 ? studyPlan.subjects[0] : 'all');
     }
   }, [urlGrade, urlSubject, studyPlan]);
-  const [notifiedIds, setNotifiedIds] = useState<string[]>(() => {
-    try {
-      const saved = localStorage.getItem('fs-chapter-notify');
-      return saved ? (JSON.parse(saved) as string[]) : [];
-    } catch {
-      return [];
-    }
-  });
-
-  const toggleNotify = (chapterId: string) => {
-    setNotifiedIds((prev) => {
-      const next = prev.includes(chapterId)
-        ? prev.filter((id) => id !== chapterId)
-        : [...prev, chapterId];
-      try {
-        localStorage.setItem('fs-chapter-notify', JSON.stringify(next));
-      } catch {
-        // ignore storage errors
-      }
-      return next;
-    });
-  };
 
   const filteredChapters = useMemo(() => {
     return CHAPTERS.filter((ch) => {
@@ -173,7 +157,7 @@ export function CatalogPage({ onOpenJump }: CatalogPageProps) {
               const liveCount = lessons.filter((l) => Boolean(l.youtube_video_id)).length;
               const pack = TEST_PACKS.find((p) => p.chapter_id === ch.id);
               const unlocked = pack ? isPackUnlocked(pack.id) : false;
-              const isNotified = notifiedIds.includes(ch.id);
+              const isNotified = notifyChapterIds.includes(ch.id);
 
               return (
                 <div key={ch.id} className="surface-card catalog-row-card">
@@ -224,20 +208,19 @@ export function CatalogPage({ onOpenJump }: CatalogPageProps) {
                         <ArrowRight size={14} aria-hidden="true" />
                       </Link>
                     ) : (
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                        <button type="button" className="btn btn-sm" disabled style={{ opacity: 0.6, cursor: 'not-allowed' }}>
-                          Coming soon
-                        </button>
-                        <button
-                          type="button"
-                          className={`btn btn-sm ${isNotified ? 'btn-emerald' : ''}`}
-                          onClick={() => toggleNotify(ch.id)}
-                          aria-pressed={isNotified}
-                        >
+                      <button
+                        type="button"
+                        className={`btn btn-sm ${isNotified ? 'btn-emerald' : ''}`}
+                        onClick={() => toggleNotifyChapter(ch.id)}
+                        aria-pressed={isNotified}
+                      >
+                        {isNotified ? (
+                          <BellRing size={14} aria-hidden="true" />
+                        ) : (
                           <Bell size={14} aria-hidden="true" />
-                          <span>{isNotified ? 'Saved' : 'Notify me'}</span>
-                        </button>
-                      </div>
+                        )}
+                        <span>{isNotified ? 'Notified ✓' : 'Notify me'}</span>
+                      </button>
                     )}
                   </div>
                 </div>
