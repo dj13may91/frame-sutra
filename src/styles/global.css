@@ -1187,8 +1187,42 @@ dialog.fs-dialog.fs-pdf-dialog[open] {
 }
 
 /* Interactive Folded Mind Map (<details> / <summary> — Modern Web Guidance) */
-.mindmap-sheet {
-  padding: 22px 24px 24px;
+.surface-card.mindmap-sheet {
+  position: relative;
+  overflow: hidden;
+  padding: 24px 24px 24px 32px;
+  border: 1.5px solid color-mix(in oklab, var(--accent-primary) 32%, var(--border-strong));
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--accent-primary) 5%, var(--bg-card)) 0%,
+    var(--bg-card) 136px
+  );
+  box-shadow:
+    inset 0 1px 0 var(--surface-highlight),
+    0 6px 20px -10px color-mix(in oklab, var(--accent-primary) 24%, transparent),
+    var(--shadow-paper-layered);
+}
+
+.surface-card.mindmap-sheet::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--accent-primary) 0%,
+    var(--track-emerald) 55%,
+    var(--express-amber) 100%
+  );
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .surface-card.mindmap-sheet {
+    padding: 20px 16px 20px 28px;
+  }
 }
 
 .mindmap-header {
@@ -1200,6 +1234,23 @@ dialog.fs-dialog.fs-pdf-dialog[open] {
   margin-bottom: 16px;
 }
 
+.mindmap-eyebrow-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+.mindmap-interactive-badge {
+  padding: 3px 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  border: 1px solid color-mix(in oklab, var(--accent-primary) 28%, transparent);
+  background: color-mix(in oklab, var(--accent-primary) 12%, var(--bg-card));
+  color: var(--accent-primary-ink);
+}
+
 .mindmap-controls {
   display: flex;
   align-items: center;
@@ -1209,12 +1260,36 @@ dialog.fs-dialog.fs-pdf-dialog[open] {
 
 .mindmap-recall-switch {
   gap: 8px;
+  font-weight: 600;
+  border-color: color-mix(in oklab, var(--express-amber) 34%, var(--border-strong));
+  background: color-mix(in oklab, var(--express-amber) 6%, var(--bg-card));
+  color: var(--ink-primary);
+}
+
+.mindmap-recall-switch:hover:not(:disabled) {
+  border-color: var(--express-amber);
+  background: var(--express-amber-soft);
+  color: var(--express-amber);
 }
 
 .mindmap-recall-switch.active {
   background: var(--express-amber-soft);
   border-color: var(--express-amber);
   color: var(--express-amber);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--express-amber) 18%, transparent);
+}
+
+.mindmap-expand-btn {
+  font-weight: 600;
+  border-color: color-mix(in oklab, var(--accent-primary) 30%, var(--border-strong));
+  background: color-mix(in oklab, var(--accent-primary) 6%, var(--bg-card));
+  color: var(--accent-primary-ink);
+}
+
+.mindmap-expand-btn:hover:not(:disabled) {
+  border-color: var(--accent-primary);
+  background: var(--accent-primary-soft);
+  color: var(--accent-primary-ink);
 }
 
 .mindmap-switch-track {
@@ -1262,28 +1337,35 @@ dialog.fs-dialog.fs-pdf-dialog[open] {
 .mindmap-branch {
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-hairline);
-  border-left: 3px solid var(--branch-accent, var(--accent-primary));
+  border-left: 3.5px solid var(--branch-accent, var(--accent-primary));
   background: var(--bg-paper);
   overflow: hidden;
-  transition: border-color 160ms ease, background-color 160ms ease;
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.mindmap-branch:hover {
+  border-color: color-mix(in oklab, var(--branch-accent, var(--accent-primary)) 44%, var(--border-strong));
+  border-left-color: var(--branch-accent, var(--accent-primary));
 }
 
 .mindmap-branch[open] {
   background: var(--bg-card);
-  border-color: var(--border-strong);
+  border-color: color-mix(in oklab, var(--branch-accent, var(--accent-primary)) 44%, var(--border-strong));
   border-left-color: var(--branch-accent, var(--accent-primary));
+  box-shadow: 0 4px 14px -8px color-mix(in oklab, var(--branch-accent, var(--accent-primary)) 26%, transparent);
 }
 
 .mindmap-summary {
   list-style: none;
   display: flex;
   align-items: center;
-  gap: 0.6ch;
+  gap: 0.75ch;
   padding: 13px 16px;
   cursor: pointer;
   font-weight: 600;
   font-size: 0.96rem;
   user-select: none;
+  transition: background-color 150ms ease;
 }
 
 .mindmap-summary::-webkit-details-marker {
@@ -1291,15 +1373,23 @@ dialog.fs-dialog.fs-pdf-dialog[open] {
 }
 
 .mindmap-summary:hover {
-  background: var(--bg-subtle);
+  background: color-mix(in oklab, var(--branch-accent, var(--accent-primary)) 8%, var(--bg-paper));
+}
+
+.mindmap-branch[open] > .mindmap-summary {
+  background: color-mix(in oklab, var(--branch-accent, var(--accent-primary)) 9%, var(--bg-card));
+}
+
+.mindmap-branch[open] > .mindmap-summary:hover {
+  background: color-mix(in oklab, var(--branch-accent, var(--accent-primary)) 13%, var(--bg-card));
 }
 
 .mindmap-summary::before {
   content: '';
-  inline-size: 1em;
-  block-size: 1em;
+  inline-size: 1.05em;
+  block-size: 1.05em;
   flex-shrink: 0;
-  background-color: currentColor;
+  background-color: var(--branch-accent, var(--accent-primary));
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
     no-repeat center / contain;
   rotate: -90deg;
@@ -1312,19 +1402,51 @@ dialog.fs-dialog.fs-pdf-dialog[open] {
 .mindmap-summary-text {
   display: flex;
   align-items: center;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 6px 10px;
   min-width: 0;
+  flex: 1;
+}
+
+.mindmap-branch-code {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: color-mix(in oklab, var(--branch-accent, var(--accent-primary)) 14%, var(--bg-card));
+  border: 1px solid color-mix(in oklab, var(--branch-accent, var(--accent-primary)) 34%, transparent);
+  color: var(--ink-primary);
+  flex-shrink: 0;
+}
+
+.mindmap-branch[open] .mindmap-branch-code {
+  background: color-mix(in oklab, var(--branch-accent, var(--accent-primary)) 20%, var(--bg-card));
+  border-color: color-mix(in oklab, var(--branch-accent, var(--accent-primary)) 52%, transparent);
 }
 
 .mindmap-branch-title {
   line-height: 1.3;
+  min-width: 0;
 }
 
 .mindmap-pill-count {
   margin-left: auto;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-card);
   font-size: 0.72rem;
-  color: var(--ink-muted);
+  font-weight: 600;
+  color: var(--ink-secondary);
   flex-shrink: 0;
+}
+
+.mindmap-branch[open] .mindmap-pill-count {
+  border-color: color-mix(in oklab, var(--branch-accent, var(--accent-primary)) 34%, var(--border-hairline));
+  color: var(--ink-primary);
 }
 
 .mindmap-branch::details-content {
@@ -1359,7 +1481,7 @@ dialog.fs-dialog.fs-pdf-dialog[open] {
 
 .mindmap-pill-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
   gap: 10px;
   margin-top: 10px;
 }
@@ -1819,7 +1941,10 @@ dialog.fs-dialog.fs-pdf-dialog[open] {
   .spine-rail-fill,
   .spine-banner-meter-fill,
   .stamp,
-  .continue-tile {
+  .continue-tile,
+  .mindmap-branch,
+  .mindmap-summary,
+  .player-lesson-row {
     transition: none;
   }
 }
@@ -1847,15 +1972,131 @@ dialog.fs-dialog.fs-pdf-dialog[open] {
 /* Player layout */
 .player-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 330px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 330px);
   gap: 24px;
   align-items: start;
 }
 
+.player-layout > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
 @media (max-width: 980px) {
   .player-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.player-sidebar {
+  padding: 16px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.player-sidebar-toggle {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+}
+
+.player-lesson-list {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.player-lesson-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  text-decoration: none;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.player-lesson-row:hover:not(.is-upcoming) {
+  background: var(--bg-paper);
+  border-color: var(--border-hairline);
+}
+
+.player-lesson-row.is-active {
+  border-color: var(--accent-primary);
+  background: var(--accent-primary-soft);
+}
+
+.player-lesson-row.is-upcoming {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.player-lesson-badge {
+  width: 28px;
+  height: 28px;
+  margin-top: 1px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.72rem;
+  font-weight: 600;
+  flex-shrink: 0;
+  background: var(--bg-subtle);
+  color: var(--ink-primary);
+}
+
+.player-lesson-badge.is-active {
+  background: var(--accent-primary);
+  color: #ffffff;
+}
+
+.player-lesson-badge.is-done {
+  background: var(--track-emerald);
+  color: #ffffff;
+}
+
+.player-lesson-meta {
+  min-width: 0;
+  max-width: 100%;
+  flex: 1 1 0%;
+}
+
+.player-lesson-title {
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: var(--ink-primary);
+}
+
+.player-lesson-row.is-active .player-lesson-title {
+  font-weight: 700;
+}
+
+.player-lesson-duration {
+  margin-top: 2px;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
 }
 
 .video-frame {
@@ -2293,6 +2534,10 @@ dialog.fs-dialog.fs-pdf-dialog[open] {
 
   .paper-notebook::before {
     background: #94a3b8 !important;
+  }
+
+  .surface-card.mindmap-sheet::after {
+    display: none !important;
   }
 
   .muted,

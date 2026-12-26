@@ -872,31 +872,28 @@ export function LessonPlayerPage() {
           </div>
 
           {/* Right: Collapsible Chapter Queue */}
-          <aside className="surface-card" style={{ padding: 16 }}>
+          <aside className="surface-card player-sidebar">
             <button
               type="button"
+              className="player-sidebar-toggle"
+              aria-expanded={queueOpen}
               onClick={() => setQueueOpen((o) => !o)}
-              style={{
-                width: '100%',
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                border: 'none',
-                background: 'transparent',
-                padding: 0,
-              }}
             >
-              <div style={{ textAlign: 'left' }}>
+              <div style={{ minWidth: 0, textAlign: 'left' }}>
                 <div className="eyebrow">Chapter {pad2(chapter.number)} lessons</div>
                 <div style={{ fontWeight: 700, fontSize: '0.96rem', marginTop: 2 }}>
                   {chapterLessons.length} lessons
                 </div>
               </div>
-              {queueOpen ? <ChevronUp size={16} aria-hidden="true" /> : <ChevronDown size={16} aria-hidden="true" />}
+              {queueOpen ? (
+                <ChevronUp size={16} aria-hidden="true" style={{ flexShrink: 0 }} />
+              ) : (
+                <ChevronDown size={16} aria-hidden="true" style={{ flexShrink: 0 }} />
+              )}
             </button>
 
             {queueOpen && (
-              <div style={{ marginTop: 14, display: 'grid', gap: 6 }}>
+              <div className="player-lesson-list">
                 {chapterLessons.map((item) => {
                   const active = item.id === lesson.id;
                   const done = completedLessonIds.includes(item.id);
@@ -906,50 +903,20 @@ export function LessonPlayerPage() {
                     <Link
                       key={item.id}
                       to={upcoming ? '#' : `/watch/${item.slug}`}
+                      aria-current={active ? 'page' : undefined}
                       onClick={(e) => {
                         if (upcoming) e.preventDefault();
                       }}
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 10,
-                        padding: '9px 10px',
-                        borderRadius: 10,
-                        border: `1px solid ${active ? 'var(--accent-primary)' : 'transparent'}`,
-                        background: active ? 'var(--accent-primary-soft)' : 'transparent',
-                        opacity: upcoming ? 0.5 : 1,
-                      }}
+                      className={`player-lesson-row${active ? ' is-active' : ''}${upcoming ? ' is-upcoming' : ''}`}
                     >
                       <span
-                        className="mono"
-                        style={{
-                          width: 28,
-                          height: 28,
-                          borderRadius: '50%',
-                          display: 'grid',
-                          placeItems: 'center',
-                          fontSize: '0.72rem',
-                          fontWeight: 600,
-                          flexShrink: 0,
-                          background: done ? 'var(--track-emerald)' : 'var(--bg-subtle)',
-                          color: done ? '#fff' : 'var(--ink-primary)',
-                        }}
+                        className={`mono player-lesson-badge${done ? ' is-done' : ''}${active && !done ? ' is-active' : ''}`}
                       >
                         {done ? <Check size={13} strokeWidth={2.8} /> : item.code}
                       </span>
-                      <div style={{ minWidth: 0, flex: 1 }}>
-                        <div
-                          style={{
-                            fontSize: '0.88rem',
-                            fontWeight: active ? 700 : 500,
-                            whiteSpace: 'nowrap',
-                            overflow: 'hidden',
-                            textOverflow: 'ellipsis',
-                          }}
-                        >
-                          {item.title}
-                        </div>
-                        <div className="mono" style={{ fontSize: '0.76rem', color: 'var(--ink-muted)' }}>
+                      <div className="player-lesson-meta">
+                        <div className="player-lesson-title">{item.title}</div>
+                        <div className="mono player-lesson-duration">
                           {upcoming ? 'Coming soon' : formatDuration(item.duration_sec)}
                         </div>
                       </div>

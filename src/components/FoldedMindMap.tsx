@@ -1,4 +1,4 @@
-import { BookOpen, Eye, FileText, Play, Sparkles } from 'lucide-react';
+import { BookOpen, ChevronsDownUp, ChevronsUpDown, Eye, FileText, Layers, Play, Sparkles } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { RESOURCES } from '../data/seed';
@@ -127,11 +127,17 @@ export function FoldedMindMap({ onOpenPdf }: FoldedMindMapProps) {
     >
       <div className="mindmap-header">
         <div>
-          <div className="eyebrow">
-            <BookOpen size={13} />
-            <span>Chapter 01 · Tactile Folded Revision Sheet</span>
+          <div className="mindmap-eyebrow-row">
+            <div className="eyebrow">
+              <BookOpen size={13} aria-hidden="true" />
+              <span>Chapter 01 · Tactile Folded Revision Sheet</span>
+            </div>
+            <span className="pill pill-accent mindmap-interactive-badge">
+              <Layers size={12} aria-hidden="true" />
+              <span>Interactive · Tap to fold &amp; recall</span>
+            </span>
           </div>
-          <h2 id="folded-mindmap-heading" className="section-title" style={{ marginTop: 4 }}>
+          <h2 id="folded-mindmap-heading" className="section-title" style={{ marginTop: 6 }}>
             Interactive Folded Mind Map
           </h2>
         </div>
@@ -144,8 +150,8 @@ export function FoldedMindMap({ onOpenPdf }: FoldedMindMapProps) {
             onClick={toggleRecallMode}
             className={`btn btn-sm mindmap-recall-switch ${recallMode ? 'active' : ''}`}
           >
-            <Sparkles size={14} />
-            <span>Practice Recall Mode</span>
+            <Sparkles size={14} aria-hidden="true" />
+            <span>Recall Mode</span>
             <span className="mindmap-switch-track" aria-hidden="true">
               <span className="mindmap-switch-thumb" />
             </span>
@@ -153,11 +159,16 @@ export function FoldedMindMap({ onOpenPdf }: FoldedMindMapProps) {
 
           <button
             type="button"
-            className="btn btn-sm"
+            className="btn btn-sm mindmap-expand-btn"
             aria-expanded={allExpanded}
             onClick={toggleExpandAll}
           >
-            {allExpanded ? 'Collapse all' : 'Expand all'}
+            {allExpanded ? (
+              <ChevronsDownUp size={14} aria-hidden="true" />
+            ) : (
+              <ChevronsUpDown size={14} aria-hidden="true" />
+            )}
+            <span>{allExpanded ? 'Collapse all' : 'Expand all'}</span>
           </button>
 
           {mindMapResource && (
@@ -166,7 +177,7 @@ export function FoldedMindMap({ onOpenPdf }: FoldedMindMapProps) {
               className="btn btn-sm btn-primary"
               onClick={() => onOpenPdf(mindMapResource)}
             >
-              <FileText size={14} />
+              <FileText size={14} aria-hidden="true" />
               <span>Open Mind Map PDF</span>
             </button>
           )}
@@ -199,9 +210,8 @@ export function FoldedMindMap({ onOpenPdf }: FoldedMindMapProps) {
             >
               <summary className="mindmap-summary">
                 <span className="mindmap-summary-text">
-                  <span className="mindmap-branch-title">
-                    {branch.code} · {branch.title}
-                  </span>
+                  <span className="mono mindmap-branch-code">{branch.code}</span>
+                  <span className="mindmap-branch-title">{branch.title}</span>
                 </span>
                 <span className="mono mindmap-pill-count">{branch.pills.length} rules</span>
               </summary>
