@@ -18,6 +18,7 @@ import {
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { PdfViewerDialog, getDriveDownloadUrl } from '../components/PdfViewerDialog';
+import { YouTubePlayer, type YouTubePlayerHandle } from '../components/YouTubePlayer';
 import { DeskAvatar } from '../components/avatars/AvatarRegistry';
 import {
   CHAPTERS,
@@ -85,6 +86,7 @@ export function LessonPlayerPage() {
     pdfs: null,
     verification: null,
   });
+  const ytPlayerRef = useRef<YouTubePlayerHandle | null>(null);
 
   const {
     user,
@@ -138,10 +140,14 @@ export function LessonPlayerPage() {
   }, [lesson.slug, chapter.slug, lesson.code, searchParams]);
 
   const jumpToTimestamp = (sec: number) => {
+    const wasActive = playerActive;
     setPlayerActive(true);
     setShouldAutoplay(true);
     setSeekSec(sec);
     setNoteTimeInput(formatDuration(sec));
+    if (wasActive) {
+      ytPlayerRef.current?.seekTo(sec, true);
+    }
     setSearchParams({ t: String(sec) }, { replace: true });
     setLastStudied({
       lesson_slug: lesson.slug,
@@ -273,12 +279,14 @@ export function LessonPlayerPage() {
             <div className="video-frame">
               {lesson.youtube_video_id ? (
                 playerActive ? (
-                  <iframe
-                    key={`${lesson.youtube_video_id}-${seekSec}-${shouldAutoplay}`}
-                    src={`https://www.youtube-nocookie.com/embed/${lesson.youtube_video_id}?start=${seekSec}&autoplay=${shouldAutoplay ? 1 : 0}&rel=0&modestbranding=1`}
+                  <YouTubePlayer
+                    key={lesson.youtube_video_id}
+                    ref={ytPlayerRef}
+                    videoId={lesson.youtube_video_id}
                     title={`${lesson.code} — ${lesson.title}`}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
+                    startSec={seekSec}
+                    autoplay={shouldAutoplay}
+                    defaultPlaybackRate={1.25}
                   />
                 ) : (
                   <button
@@ -642,26 +650,44 @@ export function LessonPlayerPage() {
                           >
                             Timestamp (mm:ss)
                           </label>
-                          <input
-                            id={noteTimeInputId}
-                            type="text"
-                            inputMode="numeric"
-                            value={noteTimeInput}
-                            onChange={(e) => {
-                              setNoteTimeInput(e.target.value);
-                              if (noteError) setNoteError(null);
-                            }}
-                            placeholder="0:00"
-                            className="mono"
-                            style={{
-                              width: 96,
-                              padding: '7px 10px',
-                              borderRadius: 'var(--radius-xs)',
-                              border: '1px solid var(--border-strong)',
-                              background: 'var(--bg-paper)',
-                              fontSize: '0.88rem',
-                            }}
-                          />
+                          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                            <input
+                              id={noteTimeInputId}
+                              type="text"
+                              inputMode="numeric"
+                              value={noteTimeInput}
+                              onChange={(e) => {
+                                setNoteTimeInput(e.target.value);
+                                if (noteError) setNoteError(null);
+                              }}
+                              placeholder="0:00"
+                              className="mono"
+                              style={{
+                                width: 96,
+                                padding: '7px 10px',
+                                borderRadius: 'var(--radius-xs)',
+                                border: '1px solid var(--border-strong)',
+                                background: 'var(--bg-paper)',
+                                fontSize: '0.88rem',
+                              }}
+                            />
+                            {playerActive && (
+                              <button
+                                type="button"
+                                className="btn btn-sm btn-ghost"
+                                style={{ padding: '6px 8px', fontSize: '0.78rem' }}
+                                onClick={() => {
+                                  const t = ytPlayerRef.current?.getCurrentTime();
+                                  if (t !== null && t !== undefined) {
+                                    setNoteTimeInput(formatDuration(t));
+                                    if (noteError) setNoteError(null);
+                                  }
+                                }}
+                              >
+                                Use current
+                              </button>
+                            )}
+                          </div>
                         </div>
 
                         {lesson.chapters_json.length > 0 && (
