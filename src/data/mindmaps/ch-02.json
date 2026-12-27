@@ -1,0 +1,66 @@
+[
+  {
+    "id": "ch02-b1",
+    "code": "L01",
+    "title": "Expressions, Polynomials & Degree",
+    "accentVar": "var(--station-1)",
+    "pills": [
+      { "label": "Parts of a term", "formula": "Sign + coefficient + variable (in $-3x$, coeff is $-3$)" },
+      { "label": "One-variable polynomial", "formula": "Whole-number powers $0, 1, 2, \\dots$" },
+      { "label": "Degree of polynomial", "formula": "Highest power of the variable" },
+      { "label": "Non-zero constant", "formula": "Degree $0$ (e.g. $7 = 7x^0$)" }
+    ],
+    "quickCheckQuestion": "Coefficient of $x$ in $6x^2 - 3x + 7$?",
+    "quickCheckAnswer": "$-3$",
+    "watchUrl": "/watch/ch02-l01-expressions-to-polynomials?t=104",
+    "watchLabel": "Watch L01 · 01:44"
+  },
+  {
+    "id": "ch02-b2",
+    "code": "L03",
+    "title": "Linear Patterns & the nth Term",
+    "accentVar": "var(--station-3)",
+    "pills": [
+      { "label": "Linear pattern test", "formula": "Constant difference $a$ between consecutive terms" },
+      { "label": "General $n$-th term", "formula": "$a \\cdot n + b$" },
+      { "label": "Step size $a$", "formula": "Change for every $+1$ step in $n$" },
+      { "label": "Odd-number pattern", "formula": "Stage $n = 2n - 1$" }
+    ],
+    "quickCheckQuestion": "Value of $120 - 9n$ when $n = 3$?",
+    "quickCheckAnswer": "$93$",
+    "watchUrl": "/watch/ch02-l03-linear-patterns-nth-term?t=293",
+    "watchLabel": "Watch L03 · 04:53"
+  },
+  {
+    "id": "ch02-b3",
+    "code": "L04",
+    "title": "Linear Growth & Linear Decay",
+    "accentVar": "var(--station-4)",
+    "pills": [
+      { "label": "Linear growth ($a > 0$)", "formula": "Same step $\\to$ same $+a$ rise (e.g. $C(d) = 100 + 60d$)" },
+      { "label": "Linear decay ($a < 0$)", "formula": "Same step $\\to$ same $-|a|$ drop (e.g. $10000 - 800t$)" },
+      { "label": "Non-linear trap", "formula": "Doubling or halving each step is NOT linear" },
+      { "label": "Quick check rule", "formula": "Same step, same change $\\implies$ linear" }
+    ],
+    "quickCheckQuestion": "Is $V(t) = 10000 - 800t$ growth or decay?",
+    "quickCheckAnswer": "Linear decay ($-800$/year)",
+    "watchUrl": "/watch/ch02-l04-linear-growth-and-decay?t=287",
+    "watchLabel": "Watch L04 · 04:47"
+  },
+  {
+    "id": "ch02-b4",
+    "code": "L05",
+    "title": "Finding a and b in y = ax + b",
+    "accentVar": "var(--station-5)",
+    "pills": [
+      { "label": "Linear rule", "formula": "$y = ax + b$" },
+      { "label": "Rate $a$", "formula": "Change in $y$ per $+1$ unit of $x$" },
+      { "label": "Fixed part $b$", "formula": "Starting value when $x = 0$" },
+      { "label": "From two pairs", "formula": "Substitute both $(x, y)$ pairs $\\to$ solve for $a$, then $b$" }
+    ],
+    "quickCheckQuestion": "If $y = 76$ at $x = 1$ and $y = 92$ at $x = 2$, find $a, b$.",
+    "quickCheckAnswer": "$a = 16,\\; b = 60$",
+    "watchUrl": "/watch/ch02-l05-linear-relationships-a-and-b?t=272",
+    "watchLabel": "Watch L05 · 04:32"
+  }
+]

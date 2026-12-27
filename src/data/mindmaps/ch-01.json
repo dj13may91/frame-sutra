@@ -1,0 +1,66 @@
+[
+  {
+    "id": "b1",
+    "code": "L01–L02",
+    "title": "Coordinate Plane, Axes & Origin",
+    "accentVar": "var(--station-2)",
+    "pills": [
+      { "label": "Ordered pair", "formula": "$(x, y)$" },
+      { "label": "Origin", "formula": "$O(0, 0)$" },
+      { "label": "On $x$-axis", "formula": "$(x, 0)$" },
+      { "label": "On $y$-axis", "formula": "$(0, y)$" }
+    ],
+    "quickCheckQuestion": "Where does $(0, -6)$ lie?",
+    "quickCheckAnswer": "On the negative $y$-axis",
+    "watchUrl": "/watch/ch01-l02-axes-origin-points?t=274",
+    "watchLabel": "Watch L02 · 04:34"
+  },
+  {
+    "id": "b2",
+    "code": "L03",
+    "title": "The Four Quadrants",
+    "accentVar": "var(--station-3)",
+    "pills": [
+      { "label": "Anti-clockwise Q-I", "formula": "$(+, +)$" },
+      { "label": "Q-II", "formula": "$(-, +)$" },
+      { "label": "Q-III", "formula": "$(-, -)$" },
+      { "label": "Q-IV", "formula": "$(+, -)$" },
+      { "label": "Coordinates", "formula": "Abscissa ($x$) vs Ordinate ($y$)" }
+    ],
+    "quickCheckQuestion": "Quadrant of $P(-4, 7)$?",
+    "quickCheckAnswer": "Quadrant II $(-, +)$",
+    "watchUrl": "/watch/ch01-l03-quadrants-coordinates?t=152",
+    "watchLabel": "Watch L03 · 02:32"
+  },
+  {
+    "id": "b3",
+    "code": "L04",
+    "title": "Distance Formula & Circles",
+    "accentVar": "var(--station-4)",
+    "pills": [
+      { "label": "Axis-parallel shift", "formula": "$|x_2 - x_1|$ or $|y_2 - y_1|$" },
+      { "label": "Distance formula", "formula": "$AB = \\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2}$" },
+      { "label": "From origin", "formula": "$\\sqrt{x^2 + y^2}$" },
+      { "label": "Circle rule", "formula": "Inside $OP < r$ · On $OP = r$ · Outside $OP > r$" }
+    ],
+    "quickCheckQuestion": "Distance from $A(-2, 3)$ to $B(3, -2)$?",
+    "quickCheckAnswer": "$\\sqrt{50} = 5\\sqrt{2}$ units",
+    "watchUrl": "/watch/ch01-l04-distance-between-points?t=168",
+    "watchLabel": "Watch L04 · 02:48"
+  },
+  {
+    "id": "b4",
+    "code": "L05",
+    "title": "Mirror Reflections & Invariance",
+    "accentVar": "var(--station-5)",
+    "pills": [
+      { "label": "Across $x$-axis", "formula": "$(x, y) \\to (x, -y)$" },
+      { "label": "Across $y$-axis", "formula": "$(x, y) \\to (-x, y)$" },
+      { "label": "Length invariance", "formula": "Reflection preserves all lengths ($M'N' = MN$)" }
+    ],
+    "quickCheckQuestion": "Reflection of $(5, -3)$ across $x$-axis?",
+    "quickCheckAnswer": "$(5, 3)$",
+    "watchUrl": "/watch/ch01-l05-reflection-keeps-lengths?t=0",
+    "watchLabel": "Watch L05 · 00:00"
+  }
+]
