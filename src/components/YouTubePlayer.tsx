@@ -15,6 +15,7 @@ interface YouTubePlayerProps {
   onEnded?: () => void;
   onPause?: (currentTime: number, duration: number) => void;
   onProgress?: (currentTime: number, duration: number) => void;
+  onError?: (reason: 'error' | 'timeout') => void;
 }
 
 interface YTPlayerInstance {
@@ -40,6 +41,7 @@ interface YTNamespace {
       events?: {
         onReady?: (event: { target: YTPlayerInstance }) => void;
         onStateChange?: (event: { data: number; target: YTPlayerInstance }) => void;
+        onError?: (event: { data: number; target: YTPlayerInstance }) => void;
       };
     }
   ) => YTPlayerInstance;
@@ -97,6 +99,7 @@ const YT_STATE_ENDED = 0;
 const YT_STATE_PLAYING = 1;
 const YT_STATE_PAUSED = 2;
 const PROGRESS_POLL_MS = 10000;
+const LOAD_TIMEOUT_MS = 10000;
 
 export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>(
   function YouTubePlayer(
@@ -109,6 +112,7 @@ export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>
       onEnded,
       onPause,
       onProgress,
+      onError,
     },
     ref
   ) {
@@ -120,10 +124,12 @@ export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>
     const onEndedRef = useRef(onEnded);
     const onPauseRef = useRef(onPause);
     const onProgressRef = useRef(onProgress);
+    const onErrorRef = useRef(onError);
 
     onEndedRef.current = onEnded;
     onPauseRef.current = onPause;
     onProgressRef.current = onProgress;
+    onErrorRef.current = onError;
 
     useImperativeHandle(ref, () => ({
       seekTo(sec: number, shouldPlay = true) {
@@ -160,9 +166,18 @@ export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>
 
     useEffect(() => {
       let cancelled = false;
+      let isReady = false;
       let pollTimer: number | null = null;
+      let loadTimer: number | null = null;
       const container = mountRef.current;
       if (!container) return;
+
+      const clearLoadTimer = () => {
+        if (loadTimer !== null) {
+          window.clearTimeout(loadTimer);
+          loadTimer = null;
+        }
+      };
 
       const stopPolling = () => {
         if (pollTimer !== null) {
@@ -189,6 +204,12 @@ export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>
       const targetEl = document.createElement('div');
       container.appendChild(targetEl);
 
+      loadTimer = window.setTimeout(() => {
+        if (!cancelled && !isReady) {
+          onErrorRef.current?.('timeout');
+        }
+      }, LOAD_TIMEOUT_MS);
+
       loadYouTubeIframeApi()
         .then((YT) => {
           if (cancelled || !mountRef.current) return;
@@ -207,6 +228,8 @@ export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>
             events: {
               onReady(event) {
                 if (cancelled) return;
+                isReady = true;
+                clearLoadTimer();
                 try {
                   const available = event.target.getAvailablePlaybackRates?.() ?? [];
                   const desired = defaultRateRef.current;
@@ -230,6 +253,11 @@ export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>
                 } catch {
                   // ignore rate/attribute failures from cross-origin player
                 }
+              },
+              onError() {
+                if (cancelled) return;
+                clearLoadTimer();
+                onErrorRef.current?.('error');
               },
               onStateChange(event) {
                 if (cancelled) return;
@@ -269,8 +297,10 @@ export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>
           playerRef.current = player;
         })
         .catch(() => {
-          // If the IFrame API fails to load, fall back to a plain youtube-nocookie iframe
+          // If the IFrame API fails to load, report error and fall back to a plain youtube-nocookie iframe
           if (cancelled || !mountRef.current) return;
+          clearLoadTimer();
+          onErrorRef.current?.('error');
           const iframe = document.createElement('iframe');
           iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?start=${Math.max(0, Math.floor(initialStartRef.current))}&autoplay=${initialAutoplayRef.current ? 1 : 0}&rel=0&modestbranding=1&playsinline=1`;
           iframe.title = title;
@@ -285,6 +315,7 @@ export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>
 
       return () => {
         cancelled = true;
+        clearLoadTimer();
         stopPolling();
         const p = playerRef.current;
         playerRef.current = null;
