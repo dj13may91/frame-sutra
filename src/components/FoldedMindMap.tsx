@@ -1,7 +1,7 @@
 import { BookOpen, ChevronsDownUp, ChevronsUpDown, Eye, FileText, Layers, Play, Sparkles } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { RESOURCES } from '../data/seed';
+import { pad2, RESOURCES } from '../data/seed';
 import type { Resource } from '../types/schema';
 import { MathText } from './MathText';
 
@@ -17,94 +17,166 @@ interface MindMapBranch {
   watchLabel: string;
 }
 
-const CH1_BRANCHES: MindMapBranch[] = [
-  {
-    id: 'b1',
-    code: 'L01–L02',
-    title: 'Coordinate Plane, Axes & Origin',
-    accentVar: 'var(--station-2)',
-    pills: [
-      { label: 'Ordered pair', formula: '$(x, y)$' },
-      { label: 'Origin', formula: '$O(0, 0)$' },
-      { label: 'On $x$-axis', formula: '$(x, 0)$' },
-      { label: 'On $y$-axis', formula: '$(0, y)$' },
-    ],
-    quickCheckQuestion: 'Where does $(0, -6)$ lie?',
-    quickCheckAnswer: 'On the negative $y$-axis',
-    watchUrl: '/watch/ch01-l02-axes-origin-points?t=274',
-    watchLabel: 'Watch L02 · 04:34',
-  },
-  {
-    id: 'b2',
-    code: 'L03',
-    title: 'The Four Quadrants',
-    accentVar: 'var(--station-3)',
-    pills: [
-      { label: 'Anti-clockwise Q-I', formula: '$(+, +)$' },
-      { label: 'Q-II', formula: '$(-, +)$' },
-      { label: 'Q-III', formula: '$(-, -)$' },
-      { label: 'Q-IV', formula: '$(+, -)$' },
-      { label: 'Coordinates', formula: 'Abscissa ($x$) vs Ordinate ($y$)' },
-    ],
-    quickCheckQuestion: 'Quadrant of $P(-4, 7)$?',
-    quickCheckAnswer: 'Quadrant II $(-, +)$',
-    watchUrl: '/watch/ch01-l03-quadrants-coordinates?t=152',
-    watchLabel: 'Watch L03 · 02:32',
-  },
-  {
-    id: 'b3',
-    code: 'L04',
-    title: 'Distance Formula & Circles',
-    accentVar: 'var(--station-4)',
-    pills: [
-      { label: 'Axis-parallel shift', formula: '$|x_2 - x_1|$ or $|y_2 - y_1|$' },
-      { label: 'Distance formula', formula: '$AB = \\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2}$' },
-      { label: 'From origin', formula: '$\\sqrt{x^2 + y^2}$' },
-      { label: 'Circle rule', formula: 'Inside $OP < r$ · On $OP = r$ · Outside $OP > r$' },
-    ],
-    quickCheckQuestion: 'Distance from $A(-2, 3)$ to $B(3, -2)$?',
-    quickCheckAnswer: '$\\sqrt{50} = 5\\sqrt{2}$ units',
-    watchUrl: '/watch/ch01-l04-distance-between-points?t=168',
-    watchLabel: 'Watch L04 · 02:48',
-  },
-  {
-    id: 'b4',
-    code: 'L05',
-    title: 'Mirror Reflections & Invariance',
-    accentVar: 'var(--station-5)',
-    pills: [
-      { label: 'Across $x$-axis', formula: '$(x, y) \\to (x, -y)$' },
-      { label: 'Across $y$-axis', formula: '$(x, y) \\to (-x, y)$' },
-      { label: 'Length invariance', formula: "Reflection preserves all lengths ($M'N' = MN$)" },
-    ],
-    quickCheckQuestion: 'Reflection of $(5, -3)$ across $x$-axis?',
-    quickCheckAnswer: '$(5, 3)$',
-    watchUrl: '/watch/ch01-l05-reflection-keeps-lengths?t=0',
-    watchLabel: 'Watch L05 · 00:00',
-  },
-];
+const CHAPTER_MINDMAPS: Record<string, MindMapBranch[]> = {
+  'ch-01': [
+    {
+      id: 'b1',
+      code: 'L01–L02',
+      title: 'Coordinate Plane, Axes & Origin',
+      accentVar: 'var(--station-2)',
+      pills: [
+        { label: 'Ordered pair', formula: '$(x, y)$' },
+        { label: 'Origin', formula: '$O(0, 0)$' },
+        { label: 'On $x$-axis', formula: '$(x, 0)$' },
+        { label: 'On $y$-axis', formula: '$(0, y)$' },
+      ],
+      quickCheckQuestion: 'Where does $(0, -6)$ lie?',
+      quickCheckAnswer: 'On the negative $y$-axis',
+      watchUrl: '/watch/ch01-l02-axes-origin-points?t=274',
+      watchLabel: 'Watch L02 · 04:34',
+    },
+    {
+      id: 'b2',
+      code: 'L03',
+      title: 'The Four Quadrants',
+      accentVar: 'var(--station-3)',
+      pills: [
+        { label: 'Anti-clockwise Q-I', formula: '$(+, +)$' },
+        { label: 'Q-II', formula: '$(-, +)$' },
+        { label: 'Q-III', formula: '$(-, -)$' },
+        { label: 'Q-IV', formula: '$(+, -)$' },
+        { label: 'Coordinates', formula: 'Abscissa ($x$) vs Ordinate ($y$)' },
+      ],
+      quickCheckQuestion: 'Quadrant of $P(-4, 7)$?',
+      quickCheckAnswer: 'Quadrant II $(-, +)$',
+      watchUrl: '/watch/ch01-l03-quadrants-coordinates?t=152',
+      watchLabel: 'Watch L03 · 02:32',
+    },
+    {
+      id: 'b3',
+      code: 'L04',
+      title: 'Distance Formula & Circles',
+      accentVar: 'var(--station-4)',
+      pills: [
+        { label: 'Axis-parallel shift', formula: '$|x_2 - x_1|$ or $|y_2 - y_1|$' },
+        { label: 'Distance formula', formula: '$AB = \\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2}$' },
+        { label: 'From origin', formula: '$\\sqrt{x^2 + y^2}$' },
+        { label: 'Circle rule', formula: 'Inside $OP < r$ · On $OP = r$ · Outside $OP > r$' },
+      ],
+      quickCheckQuestion: 'Distance from $A(-2, 3)$ to $B(3, -2)$?',
+      quickCheckAnswer: '$\\sqrt{50} = 5\\sqrt{2}$ units',
+      watchUrl: '/watch/ch01-l04-distance-between-points?t=168',
+      watchLabel: 'Watch L04 · 02:48',
+    },
+    {
+      id: 'b4',
+      code: 'L05',
+      title: 'Mirror Reflections & Invariance',
+      accentVar: 'var(--station-5)',
+      pills: [
+        { label: 'Across $x$-axis', formula: '$(x, y) \\to (x, -y)$' },
+        { label: 'Across $y$-axis', formula: '$(x, y) \\to (-x, y)$' },
+        { label: 'Length invariance', formula: "Reflection preserves all lengths ($M'N' = MN$)" },
+      ],
+      quickCheckQuestion: 'Reflection of $(5, -3)$ across $x$-axis?',
+      quickCheckAnswer: '$(5, 3)$',
+      watchUrl: '/watch/ch01-l05-reflection-keeps-lengths?t=0',
+      watchLabel: 'Watch L05 · 00:00',
+    },
+  ],
+  'ch-02': [
+    {
+      id: 'ch02-b1',
+      code: 'L01',
+      title: 'Expressions, Polynomials & Degree',
+      accentVar: 'var(--station-1)',
+      pills: [
+        { label: 'Parts of a term', formula: 'Sign + coefficient + variable (in $-3x$, coeff is $-3$)' },
+        { label: 'One-variable polynomial', formula: 'Whole-number powers $0, 1, 2, \\dots$' },
+        { label: 'Degree of polynomial', formula: 'Highest power of the variable' },
+        { label: 'Non-zero constant', formula: 'Degree $0$ (e.g. $7 = 7x^0$)' },
+      ],
+      quickCheckQuestion: 'Coefficient of $x$ in $6x^2 - 3x + 7$?',
+      quickCheckAnswer: '$-3$',
+      watchUrl: '/watch/ch02-l01-expressions-to-polynomials?t=104',
+      watchLabel: 'Watch L01 · 01:44',
+    },
+    {
+      id: 'ch02-b2',
+      code: 'L03',
+      title: 'Linear Patterns & the nth Term',
+      accentVar: 'var(--station-3)',
+      pills: [
+        { label: 'Linear pattern test', formula: 'Constant difference $a$ between consecutive terms' },
+        { label: 'General $n$-th term', formula: '$a \\cdot n + b$' },
+        { label: 'Step size $a$', formula: 'Change for every $+1$ step in $n$' },
+        { label: 'Odd-number pattern', formula: 'Stage $n = 2n - 1$' },
+      ],
+      quickCheckQuestion: 'Value of $120 - 9n$ when $n = 3$?',
+      quickCheckAnswer: '$93$',
+      watchUrl: '/watch/ch02-l03-linear-patterns-nth-term?t=293',
+      watchLabel: 'Watch L03 · 04:53',
+    },
+    {
+      id: 'ch02-b3',
+      code: 'L04',
+      title: 'Linear Growth & Linear Decay',
+      accentVar: 'var(--station-4)',
+      pills: [
+        { label: 'Linear growth ($a > 0$)', formula: 'Same step $\\to$ same $+a$ rise (e.g. $C(d) = 100 + 60d$)' },
+        { label: 'Linear decay ($a < 0$)', formula: 'Same step $\\to$ same $-|a|$ drop (e.g. $10000 - 800t$)' },
+        { label: 'Non-linear trap', formula: 'Doubling or halving each step is NOT linear' },
+        { label: 'Quick check rule', formula: 'Same step, same change $\\implies$ linear' },
+      ],
+      quickCheckQuestion: 'Is $V(t) = 10000 - 800t$ growth or decay?',
+      quickCheckAnswer: 'Linear decay ($-800$/year)',
+      watchUrl: '/watch/ch02-l04-linear-growth-and-decay?t=287',
+      watchLabel: 'Watch L04 · 04:47',
+    },
+    {
+      id: 'ch02-b4',
+      code: 'L05',
+      title: 'Finding a and b in y = ax + b',
+      accentVar: 'var(--station-5)',
+      pills: [
+        { label: 'Linear rule', formula: '$y = ax + b$' },
+        { label: 'Rate $a$', formula: 'Change in $y$ per $+1$ unit of $x$' },
+        { label: 'Fixed part $b$', formula: 'Starting value when $x = 0$' },
+        { label: 'From two pairs', formula: 'Substitute both $(x, y)$ pairs $\\to$ solve for $a$, then $b$' },
+      ],
+      quickCheckQuestion: 'If $y = 76$ at $x = 1$ and $y = 92$ at $x = 2$, find $a, b$.',
+      quickCheckAnswer: '$a = 16,\\; b = 60$',
+      watchUrl: '/watch/ch02-l05-linear-relationships-a-and-b?t=272',
+      watchLabel: 'Watch L05 · 04:32',
+    },
+  ],
+};
 
 interface FoldedMindMapProps {
+  chapterId: string;
+  chapterNumber: number;
   onOpenPdf: (resource: Resource) => void;
 }
 
-export function FoldedMindMap({ onOpenPdf }: FoldedMindMapProps) {
-  const [openBranches, setOpenBranches] = useState<Record<string, boolean>>({
-    b1: true,
-    b2: false,
-    b3: false,
-    b4: false,
-  });
+export function FoldedMindMap({ chapterId, chapterNumber, onOpenPdf }: FoldedMindMapProps) {
+  const branches = CHAPTER_MINDMAPS[chapterId] ?? [];
+  const [openBranches, setOpenBranches] = useState<Record<string, boolean>>(() =>
+    Object.fromEntries(branches.map((b, index) => [b.id, index === 0]))
+  );
   const [recallMode, setRecallMode] = useState(false);
   const [revealedKeys, setRevealedKeys] = useState<Record<string, boolean>>({});
 
-  const mindMapResource = RESOURCES.find((r) => r.id === 'res-ch01-mindmap');
-  const allExpanded = CH1_BRANCHES.every((b) => openBranches[b.id]);
+  if (branches.length === 0) {
+    return null;
+  }
+
+  const mindMapResource = RESOURCES.find((r) => r.chapter_id === chapterId && r.type === 'mindmap');
+  const allExpanded = branches.every((b) => openBranches[b.id]);
 
   const toggleExpandAll = () => {
     const nextState = !allExpanded;
     const updated: Record<string, boolean> = {};
-    for (const b of CH1_BRANCHES) {
+    for (const b of branches) {
       updated[b.id] = nextState;
     }
     setOpenBranches(updated);
@@ -130,7 +202,7 @@ export function FoldedMindMap({ onOpenPdf }: FoldedMindMapProps) {
           <div className="mindmap-eyebrow-row">
             <div className="eyebrow">
               <BookOpen size={13} aria-hidden="true" />
-              <span>Chapter 01 · Tactile Folded Revision Sheet</span>
+              <span>Chapter {pad2(chapterNumber)} · Tactile Folded Revision Sheet</span>
             </div>
             <span className="pill pill-accent mindmap-interactive-badge">
               <Layers size={12} aria-hidden="true" />
@@ -192,7 +264,7 @@ export function FoldedMindMap({ onOpenPdf }: FoldedMindMapProps) {
       )}
 
       <div className="mindmap-branches">
-        {CH1_BRANCHES.map((branch) => {
+        {branches.map((branch) => {
           const isOpen = Boolean(openBranches[branch.id]);
           const checkKey = `${branch.id}-check`;
           const checkVisible = !recallMode || Boolean(revealedKeys[checkKey]);
