@@ -80,6 +80,36 @@ function writeStoredCompletedIds(ids: string[], uid?: string | null) {
   }
 }
 
+const UNMARKED_KEY = 'fs-manually-unmarked';
+
+function unmarkedKey(uid?: string | null): string {
+  return uid ? `${UNMARKED_KEY}:${uid}` : `${UNMARKED_KEY}:guest`;
+}
+
+function readStoredUnmarkedIds(uid?: string | null): string[] {
+  try {
+    const raw = localStorage.getItem(unmarkedKey(uid));
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return Array.from(new Set(parsed.filter((id): id is string => typeof id === 'string' && id.length > 0)));
+  } catch {
+    return [];
+  }
+}
+
+function writeStoredUnmarkedIds(ids: string[], uid?: string | null) {
+  try {
+    if (ids.length === 0) {
+      localStorage.removeItem(unmarkedKey(uid));
+    } else {
+      localStorage.setItem(unmarkedKey(uid), JSON.stringify(Array.from(new Set(ids))));
+    }
+  } catch {
+    // ignore storage restrictions
+  }
+}
+
 function notesKey(uid?: string | null): string {
   return uid ? `${NOTES_KEY}:${uid}` : `${NOTES_KEY}:guest`;
 }
@@ -254,12 +284,14 @@ function clearLocalStudyStorage(scope: 'guest' | 'all') {
     if (scope === 'guest') {
       localStorage.removeItem(HISTORY_KEY);
       localStorage.removeItem(COMPLETED_KEY);
+      localStorage.removeItem(UNMARKED_KEY);
       localStorage.removeItem(PLAN_KEY);
       localStorage.removeItem(NOTES_KEY);
       localStorage.removeItem(NOTIFY_KEY);
       localStorage.removeItem('fs-chapter-notify');
       localStorage.removeItem(historyKey(null));
       localStorage.removeItem(completedKey(null));
+      localStorage.removeItem(unmarkedKey(null));
       localStorage.removeItem(planKey(null));
       localStorage.removeItem(notesKey(null));
       localStorage.removeItem(notifyKey(null));
@@ -271,12 +303,14 @@ function clearLocalStudyStorage(scope: 'guest' | 'all') {
       if (
         key === HISTORY_KEY ||
         key === COMPLETED_KEY ||
+        key === UNMARKED_KEY ||
         key === PLAN_KEY ||
         key === NOTES_KEY ||
         key === NOTIFY_KEY ||
         key === 'fs-chapter-notify' ||
         key.startsWith(`${HISTORY_KEY}:`) ||
         key.startsWith(`${COMPLETED_KEY}:`) ||
+        key.startsWith(`${UNMARKED_KEY}:`) ||
         key.startsWith(`${PLAN_KEY}:`) ||
         key.startsWith(`${NOTES_KEY}:`) ||
         key.startsWith(`${NOTIFY_KEY}:`)
@@ -299,6 +333,7 @@ export type ColorSchemePref = 'light dark' | 'light' | 'dark';
 interface StudyContextValue {
   user: User | null;
   authLoading: boolean;
+  progressLoaded: boolean;
   authFallbackUrl: string | null;
   clearAuthFallback: () => void;
   signIn: () => Promise<User | null>;
@@ -370,6 +405,7 @@ function applySchemeMeta(pref: ColorSchemePref) {
 export function StudyProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
+  const [progressLoaded, setProgressLoaded] = useState(false);
   const [authFallbackUrl, setAuthFallbackUrl] = useState<string | null>(null);
 
   const [completedLessonIds, setCompletedLessonIds] = useState<string[]>([]);
@@ -398,7 +434,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
     studyPlan,
     notifyChapterIds,
   });
-  const manuallyUnmarkedRef = useRef<Set<string>>(new Set());
+  const manuallyUnmarkedRef = useRef<Set<string>>(new Set(readStoredUnmarkedIds()));
   progressRef.current = {
     completedLessonIds,
     lastStudied,
@@ -436,6 +472,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
 
       if (!currentUser) {
         const guestHistory = readStoredHistory(null);
+        manuallyUnmarkedRef.current = new Set(readStoredUnmarkedIds(null));
         setCompletedLessonIds(readStoredCompletedIds(null));
         setWatchHistory(guestHistory);
         setLastStudiedState(guestHistory[0] ?? null);
@@ -446,11 +483,14 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         setGraceDaysLeft(2);
         setEntitlements([]);
         setAttempts([]);
+        setProgressLoaded(true);
         return;
       }
 
       const uid = currentUser.uid;
       const userHistory = readStoredHistory(uid);
+      manuallyUnmarkedRef.current = new Set(readStoredUnmarkedIds(uid));
+      setProgressLoaded(false);
       setCompletedLessonIds(readStoredCompletedIds(uid));
       setWatchHistory(userHistory);
       setLastStudiedState(userHistory[0] ?? null);
@@ -538,15 +578,17 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
             writeStoredCompletedIds(mergedCompleted, uid);
             if (guestCompleted.length > 0) {
               writeStoredCompletedIds([], null);
-              void setDoc(doc(db, 'study_progress', uid), {
-                ownerId: uid,
-                completedLessonIds: mergedCompleted,
-                streakDays: mergedCompleted.length > 0 ? 1 : 0,
-                graceDaysLeft: 2,
-                lessonNotes: [],
-                notifyChapterIds: [],
-                updatedAt: new Date().toISOString(),
-              }).catch((err) => {
+              void setDoc(
+                doc(db, 'study_progress', uid),
+                {
+                  ownerId: uid,
+                  completedLessonIds: mergedCompleted,
+                  streakDays: mergedCompleted.length > 0 ? 1 : 0,
+                  graceDaysLeft: 2,
+                  updatedAt: new Date().toISOString(),
+                },
+                { merge: true }
+              ).catch((err) => {
                 console.warn('Firestore initial guest completion merge failed:', err);
               });
             }
@@ -554,8 +596,12 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
             setStreakDays(mergedCompleted.length > 0 ? 1 : 0);
             setGraceDaysLeft(2);
           }
+          setProgressLoaded(true);
         },
-        (err) => handleFirestoreError(err, OperationType.GET, progressPath)
+        (err) => {
+          setProgressLoaded(true);
+          handleFirestoreError(err, OperationType.GET, progressPath);
+        }
       );
 
       unsubEntitlements = onSnapshot(
@@ -822,6 +868,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
     } else {
       manuallyUnmarkedRef.current.delete(lessonId);
     }
+    writeStoredUnmarkedIds(Array.from(manuallyUnmarkedRef.current), uid);
 
     progressRef.current.completedLessonIds = nextCompleted;
     progressRef.current.streakDays = nextStreak;
@@ -1099,6 +1146,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
       value={{
         user,
         authLoading,
+        progressLoaded,
         authFallbackUrl,
         clearAuthFallback: () => setAuthFallbackUrl(null),
         signIn,

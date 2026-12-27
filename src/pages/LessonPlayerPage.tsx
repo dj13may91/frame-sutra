@@ -89,10 +89,13 @@ export function LessonPlayerPage() {
   const ytPlayerRef = useRef<YouTubePlayerHandle | null>(null);
   const resumeAppliedForRef = useRef<string | null>(null);
   const lastRemoteSyncRef = useRef<number>(0);
+  const latestTimeRef = useRef<number | null>(null);
+  const dirtyRemoteRef = useRef<boolean>(false);
 
   const {
     user,
     authLoading,
+    progressLoaded,
     signIn,
     completedLessonIds,
     watchHistory,
@@ -130,7 +133,7 @@ export function LessonPlayerPage() {
   }, [lesson.slug]);
 
   useEffect(() => {
-    if (authLoading) return;
+    if (authLoading || !progressLoaded) return;
 
     const hasTimeParam = searchParams.has('t');
     const t = Number(searchParams.get('t') ?? 0) || 0;
@@ -155,7 +158,34 @@ export function LessonPlayerPage() {
       },
       { syncRemote: false }
     );
-  }, [authLoading, lesson.slug, chapter.slug, lesson.code, searchParams, watchHistory]);
+  }, [authLoading, progressLoaded, lesson.slug, chapter.slug, lesson.code, searchParams, watchHistory]);
+
+  // Flush unsynced playback progress to Firestore when leaving the page or hiding the tab
+  useEffect(() => {
+    latestTimeRef.current = null;
+    dirtyRemoteRef.current = false;
+
+    const flushProgress = () => {
+      if (!dirtyRemoteRef.current || latestTimeRef.current === null) return;
+      dirtyRemoteRef.current = false;
+      lastRemoteSyncRef.current = Date.now();
+      setLastStudied(
+        {
+          lesson_slug: lesson.slug,
+          chapter_slug: chapter.slug,
+          code: lesson.code,
+          time_sec: latestTimeRef.current,
+        },
+        { syncRemote: true }
+      );
+    };
+
+    window.addEventListener('pagehide', flushProgress);
+    return () => {
+      window.removeEventListener('pagehide', flushProgress);
+      flushProgress();
+    };
+  }, [lesson.slug, chapter.slug, lesson.code]);
 
   const jumpToTimestamp = (sec: number) => {
     const wasActive = playerActive;
@@ -306,10 +336,14 @@ export function LessonPlayerPage() {
                     autoplay={shouldAutoplay}
                     defaultPlaybackRate={1.25}
                     onProgress={(currentTime, duration) => {
+                      latestTimeRef.current = currentTime;
                       const now = Date.now();
                       const shouldSyncRemote = now - lastRemoteSyncRef.current >= 60000;
                       if (shouldSyncRemote) {
                         lastRemoteSyncRef.current = now;
+                        dirtyRemoteRef.current = false;
+                      } else {
+                        dirtyRemoteRef.current = true;
                       }
                       setLastStudied(
                         {
@@ -326,6 +360,8 @@ export function LessonPlayerPage() {
                       }
                     }}
                     onPause={(currentTime) => {
+                      latestTimeRef.current = currentTime;
+                      dirtyRemoteRef.current = false;
                       lastRemoteSyncRef.current = Date.now();
                       setLastStudied(
                         {
@@ -338,6 +374,8 @@ export function LessonPlayerPage() {
                       );
                     }}
                     onEnded={() => {
+                      latestTimeRef.current = 0;
+                      dirtyRemoteRef.current = false;
                       lastRemoteSyncRef.current = Date.now();
                       setLastStudied(
                         {
