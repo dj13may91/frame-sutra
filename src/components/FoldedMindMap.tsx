@@ -1,7 +1,7 @@
 import { BookOpen, ChevronsDownUp, ChevronsUpDown, Eye, FileText, Layers, Play, Sparkles } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { RESOURCES } from '../data/seed';
+import { pad2, RESOURCES } from '../data/seed';
 import type { Resource } from '../types/schema';
 import { MathText } from './MathText';
 
@@ -17,94 +17,44 @@ interface MindMapBranch {
   watchLabel: string;
 }
 
-const CH1_BRANCHES: MindMapBranch[] = [
-  {
-    id: 'b1',
-    code: 'L01–L02',
-    title: 'Coordinate Plane, Axes & Origin',
-    accentVar: 'var(--station-2)',
-    pills: [
-      { label: 'Ordered pair', formula: '$(x, y)$' },
-      { label: 'Origin', formula: '$O(0, 0)$' },
-      { label: 'On $x$-axis', formula: '$(x, 0)$' },
-      { label: 'On $y$-axis', formula: '$(0, y)$' },
-    ],
-    quickCheckQuestion: 'Where does $(0, -6)$ lie?',
-    quickCheckAnswer: 'On the negative $y$-axis',
-    watchUrl: '/watch/ch01-l02-axes-origin-points?t=274',
-    watchLabel: 'Watch L02 · 04:34',
-  },
-  {
-    id: 'b2',
-    code: 'L03',
-    title: 'The Four Quadrants',
-    accentVar: 'var(--station-3)',
-    pills: [
-      { label: 'Anti-clockwise Q-I', formula: '$(+, +)$' },
-      { label: 'Q-II', formula: '$(-, +)$' },
-      { label: 'Q-III', formula: '$(-, -)$' },
-      { label: 'Q-IV', formula: '$(+, -)$' },
-      { label: 'Coordinates', formula: 'Abscissa ($x$) vs Ordinate ($y$)' },
-    ],
-    quickCheckQuestion: 'Quadrant of $P(-4, 7)$?',
-    quickCheckAnswer: 'Quadrant II $(-, +)$',
-    watchUrl: '/watch/ch01-l03-quadrants-coordinates?t=152',
-    watchLabel: 'Watch L03 · 02:32',
-  },
-  {
-    id: 'b3',
-    code: 'L04',
-    title: 'Distance Formula & Circles',
-    accentVar: 'var(--station-4)',
-    pills: [
-      { label: 'Axis-parallel shift', formula: '$|x_2 - x_1|$ or $|y_2 - y_1|$' },
-      { label: 'Distance formula', formula: '$AB = \\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2}$' },
-      { label: 'From origin', formula: '$\\sqrt{x^2 + y^2}$' },
-      { label: 'Circle rule', formula: 'Inside $OP < r$ · On $OP = r$ · Outside $OP > r$' },
-    ],
-    quickCheckQuestion: 'Distance from $A(-2, 3)$ to $B(3, -2)$?',
-    quickCheckAnswer: '$\\sqrt{50} = 5\\sqrt{2}$ units',
-    watchUrl: '/watch/ch01-l04-distance-between-points?t=168',
-    watchLabel: 'Watch L04 · 02:48',
-  },
-  {
-    id: 'b4',
-    code: 'L05',
-    title: 'Mirror Reflections & Invariance',
-    accentVar: 'var(--station-5)',
-    pills: [
-      { label: 'Across $x$-axis', formula: '$(x, y) \\to (x, -y)$' },
-      { label: 'Across $y$-axis', formula: '$(x, y) \\to (-x, y)$' },
-      { label: 'Length invariance', formula: "Reflection preserves all lengths ($M'N' = MN$)" },
-    ],
-    quickCheckQuestion: 'Reflection of $(5, -3)$ across $x$-axis?',
-    quickCheckAnswer: '$(5, 3)$',
-    watchUrl: '/watch/ch01-l05-reflection-keeps-lengths?t=0',
-    watchLabel: 'Watch L05 · 00:00',
-  },
-];
+const mindMapModules = import.meta.glob<MindMapBranch[]>('../data/mindmaps/*.json', {
+  eager: true,
+  import: 'default',
+});
+
+const CHAPTER_MINDMAPS: Record<string, MindMapBranch[]> = Object.fromEntries(
+  Object.entries(mindMapModules).flatMap(([path, branches]) => {
+    const match = path.match(/\/([^/]+)\.json$/);
+    if (!match || !Array.isArray(branches)) return [];
+    return [[match[1], branches]];
+  })
+);
 
 interface FoldedMindMapProps {
+  chapterId: string;
+  chapterNumber: number;
   onOpenPdf: (resource: Resource) => void;
 }
 
-export function FoldedMindMap({ onOpenPdf }: FoldedMindMapProps) {
-  const [openBranches, setOpenBranches] = useState<Record<string, boolean>>({
-    b1: true,
-    b2: false,
-    b3: false,
-    b4: false,
-  });
+export function FoldedMindMap({ chapterId, chapterNumber, onOpenPdf }: FoldedMindMapProps) {
+  const branches = CHAPTER_MINDMAPS[chapterId] ?? [];
+  const [openBranches, setOpenBranches] = useState<Record<string, boolean>>(() =>
+    Object.fromEntries(branches.map((b, index) => [b.id, index === 0]))
+  );
   const [recallMode, setRecallMode] = useState(false);
   const [revealedKeys, setRevealedKeys] = useState<Record<string, boolean>>({});
 
-  const mindMapResource = RESOURCES.find((r) => r.id === 'res-ch01-mindmap');
-  const allExpanded = CH1_BRANCHES.every((b) => openBranches[b.id]);
+  if (branches.length === 0) {
+    return null;
+  }
+
+  const mindMapResource = RESOURCES.find((r) => r.chapter_id === chapterId && r.type === 'mindmap');
+  const allExpanded = branches.every((b) => openBranches[b.id]);
 
   const toggleExpandAll = () => {
     const nextState = !allExpanded;
     const updated: Record<string, boolean> = {};
-    for (const b of CH1_BRANCHES) {
+    for (const b of branches) {
       updated[b.id] = nextState;
     }
     setOpenBranches(updated);
@@ -130,7 +80,7 @@ export function FoldedMindMap({ onOpenPdf }: FoldedMindMapProps) {
           <div className="mindmap-eyebrow-row">
             <div className="eyebrow">
               <BookOpen size={13} aria-hidden="true" />
-              <span>Chapter 01 · Tactile Folded Revision Sheet</span>
+              <span>Chapter {pad2(chapterNumber)} · Tactile Folded Revision Sheet</span>
             </div>
             <span className="pill pill-accent mindmap-interactive-badge">
               <Layers size={12} aria-hidden="true" />
@@ -192,7 +142,7 @@ export function FoldedMindMap({ onOpenPdf }: FoldedMindMapProps) {
       )}
 
       <div className="mindmap-branches">
-        {CH1_BRANCHES.map((branch) => {
+        {branches.map((branch) => {
           const isOpen = Boolean(openBranches[branch.id]);
           const checkKey = `${branch.id}-check`;
           const checkVisible = !recallMode || Boolean(revealedKeys[checkKey]);

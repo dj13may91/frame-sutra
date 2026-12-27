@@ -229,8 +229,13 @@ export function ChapterHubPage() {
 
         <div className="coord-rule" />
 
-        {/* Interactive Folded Mind Map for Chapter 1 */}
-        {chapter.id === 'ch-01' && <FoldedMindMap onOpenPdf={setViewerResource} />}
+        {/* Interactive Folded Mind Map (renders whenever the chapter has mind map branches) */}
+        <FoldedMindMap
+          key={chapter.id}
+          chapterId={chapter.id}
+          chapterNumber={chapter.number}
+          onOpenPdf={setViewerResource}
+        />
 
         {/* Free Study Kit PDF Shelf */}
         <section style={{ marginBottom: 28 }}>
