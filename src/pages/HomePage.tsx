@@ -686,7 +686,7 @@ export function HomePage() {
           >
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
               <ShieldCheck size={14} color="var(--track-emerald)" aria-hidden="true" />
-              <span>All videos, mind maps &amp; worksheets free · Optional ₹79 chapter tests · NCERT 2025–26</span>
+              <span>Videos free (plus free mind maps &amp; worksheets where published) · Optional ₹79 chapter tests · NCERT Ganita Manjari (2026)</span>
             </span>
             <Link to="/parents" style={{ color: 'var(--accent-primary)', fontWeight: 600 }}>
               For parents →

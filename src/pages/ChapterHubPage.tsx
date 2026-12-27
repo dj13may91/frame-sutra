@@ -64,15 +64,17 @@ export function ChapterHubPage() {
   const toFix = pack ? computeConceptMastery(pack, attempts).toFix : [];
 
   const selectTab = (next: HubTab, moveFocus = false) => {
-    const params = new URLSearchParams(searchParams);
-    if (next === 'lessons') {
-      params.delete('tab');
-    } else {
-      params.set('tab', next);
+    if (next !== activeTab) {
+      const params = new URLSearchParams(searchParams);
+      if (next === 'lessons') {
+        params.delete('tab');
+      } else {
+        params.set('tab', next);
+      }
+      setSearchParams(params);
     }
-    setSearchParams(params, { replace: true });
     if (moveFocus) {
-      window.requestAnimationFrame(() => tabRefs.current[next]?.focus());
+      tabRefs.current[next]?.focus();
     }
   };
 
@@ -198,6 +200,7 @@ export function ChapterHubPage() {
               type="button"
               role="tab"
               aria-selected={activeTab === 'lessons'}
+              aria-controls="chapter-panel-lessons"
               tabIndex={activeTab === 'lessons' ? 0 : -1}
               onClick={() => selectTab('lessons')}
             >
@@ -211,6 +214,7 @@ export function ChapterHubPage() {
               type="button"
               role="tab"
               aria-selected={activeTab === 'notes'}
+              aria-controls="chapter-panel-notes"
               tabIndex={activeTab === 'notes' ? 0 : -1}
               onClick={() => selectTab('notes')}
             >
@@ -224,6 +228,7 @@ export function ChapterHubPage() {
               type="button"
               role="tab"
               aria-selected={activeTab === 'test'}
+              aria-controls="chapter-panel-test"
               tabIndex={activeTab === 'test' ? 0 : -1}
               onClick={() => selectTab('test')}
             >
@@ -259,6 +264,7 @@ export function ChapterHubPage() {
           id="chapter-panel-lessons"
           role="tabpanel"
           aria-labelledby="chapter-tab-lessons"
+          tabIndex={activeTab === 'lessons' ? 0 : -1}
           hidden={activeTab !== 'lessons'}
           className="print-tab-panel"
         >
@@ -279,6 +285,7 @@ export function ChapterHubPage() {
           id="chapter-panel-notes"
           role="tabpanel"
           aria-labelledby="chapter-tab-notes"
+          tabIndex={activeTab === 'notes' ? 0 : -1}
           hidden={activeTab !== 'notes'}
           className="print-tab-panel"
         >
@@ -427,15 +434,16 @@ export function ChapterHubPage() {
             </div>
         </section>
 
-        {/* Tab 3: Test (Non-empty fix list + single SpecimenPaywall) */}
-        {activeTab === 'test' && (
-          <section
-            id="chapter-panel-test"
-            role="tabpanel"
-            aria-labelledby="chapter-tab-test"
-            className="no-print"
-            style={{ display: 'grid', gap: 18 }}
-          >
+        {/* Tab 3: Test (kept mounted to preserve SpecimenPaywall state) */}
+        <section
+          id="chapter-panel-test"
+          role="tabpanel"
+          aria-labelledby="chapter-tab-test"
+          tabIndex={activeTab === 'test' ? 0 : -1}
+          hidden={activeTab !== 'test'}
+          className="no-print"
+        >
+          <div style={{ display: 'grid', gap: 18 }}>
             {toFix.length > 0 && (
               <div className="surface-card" style={{ padding: 20, display: 'grid', gap: 12 }}>
                 <h2 className="section-title">Topics to review</h2>
@@ -477,8 +485,8 @@ export function ChapterHubPage() {
                 </p>
               </div>
             )}
-          </section>
-        )}
+          </div>
+        </section>
 
         {/* Quiet verification link */}
         <div className="no-print" style={{ marginTop: 22, display: 'flex', justifyContent: 'flex-start' }}>

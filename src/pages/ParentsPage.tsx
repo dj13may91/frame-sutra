@@ -8,19 +8,19 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Are all lesson videos and notes really free?',
-    a: 'Yes. Every concept video, one-shot revision, NCERT practice video, and chapter Mind Map / Worksheet PDF is free with no sign-up wall. Optional chapter test packs cost ₹79 one-time.',
+    a: 'All concept videos, one-shot revisions, and NCERT practice videos are free with no sign-up wall. Where published, chapter Mind Map and Worksheet PDFs are free too (Chapter 1 also includes a paid Worked Solutions PDF inside the test pack). Optional chapter test packs cost ₹79 one-time.',
   },
   {
     q: 'Are the teachers real faculty or animated guides?',
     a: 'Lessons are presented by animated guides (like Varsha Ma’am for Maths) so visuals stay calm and distraction-free. Every script, diagram, worked solution, and answer key is written and checked by our team.',
   },
   {
-    q: 'Does this match the new 2025–26 NCERT books?',
-    a: 'Yes. Class 9 Mathematics is built chapter by chapter on the new NCERT Ganita Manjari (Part 1, 2025–26) textbook, with exact section and exercise references.',
+    q: 'Does this match the new 2026 NCERT books?',
+    a: 'Yes. Class 9 Mathematics follows the NCERT Ganita Manjari (Part 1, 2026) textbook chapter by chapter, with exact section and exercise references.',
   },
   {
     q: 'Is there any monthly subscription or auto-renewal?',
-    a: 'No. Chapter test packs are a one-time ₹79 purchase valid for the full academic year, backed by a 7-day fair refund policy.',
+    a: 'No. Chapter test packs are listed as a one-time ₹79 purchase with no subscription or auto-renewal. Final refund and payment terms will be published on the Terms & Privacy page before live checkout is turned on.',
   },
   {
     q: 'Do students need to create an account to start?',
@@ -66,7 +66,7 @@ export function ParentsPage() {
                     <td className="compare-yes">Included</td>
                   </tr>
                   <tr>
-                    <td>Mind Map &amp; Worksheet PDFs</td>
+                    <td>Mind Map &amp; Worksheet PDFs (where published)</td>
                     <td className="compare-yes">Included</td>
                     <td className="compare-yes">Included</td>
                   </tr>
@@ -76,7 +76,7 @@ export function ParentsPage() {
                     <td className="compare-yes">Full test</td>
                   </tr>
                   <tr>
-                    <td>Worked solutions + video links</td>
+                    <td>Worked solutions PDF + video links</td>
                     <td className="muted">—</td>
                     <td className="compare-yes">Included</td>
                   </tr>
@@ -88,7 +88,7 @@ export function ParentsPage() {
                   Who makes Frame Sutra
                 </Link>
                 <Link to="/legal/terms" className="btn btn-sm btn-ghost">
-                  7-day refund policy
+                  Terms &amp; privacy (draft)
                 </Link>
                 <a href="mailto:support@framesutra.in" className="btn btn-sm btn-ghost">
                   <Mail size={14} aria-hidden="true" />
@@ -98,9 +98,13 @@ export function ParentsPage() {
             </div>
 
             <div className="surface-card paper-notebook" style={{ padding: 20, display: 'grid', gap: 12 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-                <span style={{ fontWeight: 700 }}>Sample weekly parent snapshot</span>
-                <span className="pill">Example</span>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                <span style={{ fontWeight: 700 }}>Preview: weekly parent snapshot</span>
+                <span className="pill">Sample data</span>
+              </div>
+              <div className="small muted">
+                Illustrative numbers only (not live student data). Once signed in, your real weekly summary is generated
+                inside <Link to="/account" style={{ color: 'var(--accent-primary)', fontWeight: 600 }}>Profile</Link>.
               </div>
               <div className="small muted">Class 9 Maths · Chapter 1 (Coordinates)</div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
@@ -160,15 +164,15 @@ export function ParentsPage() {
             <div className="diff-row">
               <div>
                 <div style={{ fontWeight: 700 }}>Built on the new NCERT books.</div>
-                <div className="small muted">Chapter by chapter on <em>Ganita Manjari</em> (2025–26), not old videos re-labelled.</div>
+                <div className="small muted">Chapter by chapter on <em>Ganita Manjari</em> (Part 1, 2026), not old videos re-labelled.</div>
               </div>
-              <span className="pill pill-accent">NCERT 2025–26</span>
+              <span className="pill pill-accent">NCERT 2026</span>
             </div>
 
             <div className="diff-row">
               <div>
-                <div style={{ fontWeight: 700 }}>Free to learn. Pay only for tests.</div>
-                <div className="small muted">All videos, mind maps, and worksheets are free. Optional test packs are ₹79 one-time, no subscription.</div>
+                <div style={{ fontWeight: 700 }}>Free to learn. Pay only for tests &amp; solutions.</div>
+                <div className="small muted">All videos, plus mind maps and worksheets where published, are free. Optional test packs are ₹79 one-time, no subscription.</div>
               </div>
               <span className="pill pill-emerald">Free vs ₹79 one-time</span>
             </div>
