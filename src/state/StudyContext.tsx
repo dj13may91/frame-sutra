@@ -35,6 +35,7 @@ export type { LastStudied, StudyPlan };
 
 const THEME_KEY = 'fs-color-scheme';
 const HISTORY_KEY = 'fs-watch-history';
+const COMPLETED_KEY = 'fs-completed-lessons';
 const PLAN_KEY = 'fs-study-plan';
 const NOTES_KEY = 'fs-lesson-notes';
 const NOTIFY_KEY = 'fs-notify-chapters';
@@ -49,6 +50,64 @@ function planKey(uid?: string | null): string {
 
 function historyKey(uid?: string | null): string {
   return uid ? `${HISTORY_KEY}:${uid}` : `${HISTORY_KEY}:guest`;
+}
+
+function completedKey(uid?: string | null): string {
+  return uid ? `${COMPLETED_KEY}:${uid}` : `${COMPLETED_KEY}:guest`;
+}
+
+function readStoredCompletedIds(uid?: string | null): string[] {
+  try {
+    const raw = localStorage.getItem(completedKey(uid));
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return Array.from(new Set(parsed.filter((id): id is string => typeof id === 'string' && id.length > 0)));
+  } catch {
+    return [];
+  }
+}
+
+function writeStoredCompletedIds(ids: string[], uid?: string | null) {
+  try {
+    if (ids.length === 0) {
+      localStorage.removeItem(completedKey(uid));
+    } else {
+      localStorage.setItem(completedKey(uid), JSON.stringify(Array.from(new Set(ids))));
+    }
+  } catch {
+    // ignore storage restrictions
+  }
+}
+
+const UNMARKED_KEY = 'fs-manually-unmarked';
+
+function unmarkedKey(uid?: string | null): string {
+  return uid ? `${UNMARKED_KEY}:${uid}` : `${UNMARKED_KEY}:guest`;
+}
+
+function readStoredUnmarkedIds(uid?: string | null): string[] {
+  try {
+    const raw = localStorage.getItem(unmarkedKey(uid));
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return Array.from(new Set(parsed.filter((id): id is string => typeof id === 'string' && id.length > 0)));
+  } catch {
+    return [];
+  }
+}
+
+function writeStoredUnmarkedIds(ids: string[], uid?: string | null) {
+  try {
+    if (ids.length === 0) {
+      localStorage.removeItem(unmarkedKey(uid));
+    } else {
+      localStorage.setItem(unmarkedKey(uid), JSON.stringify(Array.from(new Set(ids))));
+    }
+  } catch {
+    // ignore storage restrictions
+  }
 }
 
 function notesKey(uid?: string | null): string {
@@ -224,11 +283,15 @@ function clearLocalStudyStorage(scope: 'guest' | 'all') {
   try {
     if (scope === 'guest') {
       localStorage.removeItem(HISTORY_KEY);
+      localStorage.removeItem(COMPLETED_KEY);
+      localStorage.removeItem(UNMARKED_KEY);
       localStorage.removeItem(PLAN_KEY);
       localStorage.removeItem(NOTES_KEY);
       localStorage.removeItem(NOTIFY_KEY);
       localStorage.removeItem('fs-chapter-notify');
       localStorage.removeItem(historyKey(null));
+      localStorage.removeItem(completedKey(null));
+      localStorage.removeItem(unmarkedKey(null));
       localStorage.removeItem(planKey(null));
       localStorage.removeItem(notesKey(null));
       localStorage.removeItem(notifyKey(null));
@@ -239,11 +302,15 @@ function clearLocalStudyStorage(scope: 'guest' | 'all') {
     for (const key of keys) {
       if (
         key === HISTORY_KEY ||
+        key === COMPLETED_KEY ||
+        key === UNMARKED_KEY ||
         key === PLAN_KEY ||
         key === NOTES_KEY ||
         key === NOTIFY_KEY ||
         key === 'fs-chapter-notify' ||
         key.startsWith(`${HISTORY_KEY}:`) ||
+        key.startsWith(`${COMPLETED_KEY}:`) ||
+        key.startsWith(`${UNMARKED_KEY}:`) ||
         key.startsWith(`${PLAN_KEY}:`) ||
         key.startsWith(`${NOTES_KEY}:`) ||
         key.startsWith(`${NOTIFY_KEY}:`)
@@ -266,6 +333,7 @@ export type ColorSchemePref = 'light dark' | 'light' | 'dark';
 interface StudyContextValue {
   user: User | null;
   authLoading: boolean;
+  progressLoaded: boolean;
   authFallbackUrl: string | null;
   clearAuthFallback: () => void;
   signIn: () => Promise<User | null>;
@@ -291,7 +359,8 @@ interface StudyContextValue {
   ch1CompletedCount: number;
   ch1TotalCount: number;
   toggleLessonComplete: (lessonId: string) => Promise<void>;
-  setLastStudied: (entry: Omit<LastStudied, 'updated_at'>) => void;
+  markLessonComplete: (lessonId: string) => Promise<void>;
+  setLastStudied: (entry: Omit<LastStudied, 'updated_at'>, options?: { syncRemote?: boolean }) => void;
   isPackUnlocked: (packId: string) => boolean;
   unlockPack: (packId: string) => Promise<void>;
   togglePackDemo: (packId: string) => Promise<void>;
@@ -336,6 +405,7 @@ function applySchemeMeta(pref: ColorSchemePref) {
 export function StudyProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
+  const [progressLoaded, setProgressLoaded] = useState(false);
   const [authFallbackUrl, setAuthFallbackUrl] = useState<string | null>(null);
 
   const [completedLessonIds, setCompletedLessonIds] = useState<string[]>([]);
@@ -364,6 +434,8 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
     studyPlan,
     notifyChapterIds,
   });
+  const manuallyUnmarkedRef = useRef<Set<string>>(new Set(readStoredUnmarkedIds()));
+  const progressWriteQueueRef = useRef<Promise<void>>(Promise.resolve());
   progressRef.current = {
     completedLessonIds,
     lastStudied,
@@ -401,7 +473,8 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
 
       if (!currentUser) {
         const guestHistory = readStoredHistory(null);
-        setCompletedLessonIds([]);
+        manuallyUnmarkedRef.current = new Set(readStoredUnmarkedIds(null));
+        setCompletedLessonIds(readStoredCompletedIds(null));
         setWatchHistory(guestHistory);
         setLastStudiedState(guestHistory[0] ?? null);
         setStudyPlanState(readStoredPlan(null));
@@ -411,11 +484,15 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         setGraceDaysLeft(2);
         setEntitlements([]);
         setAttempts([]);
+        setProgressLoaded(true);
         return;
       }
 
       const uid = currentUser.uid;
       const userHistory = readStoredHistory(uid);
+      manuallyUnmarkedRef.current = new Set(readStoredUnmarkedIds(uid));
+      setProgressLoaded(false);
+      setCompletedLessonIds(readStoredCompletedIds(uid));
       setWatchHistory(userHistory);
       setLastStudiedState(userHistory[0] ?? null);
       setStudyPlanState(readStoredPlan(uid));
@@ -423,12 +500,39 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
       setNotifyChapterIds(readStoredNotifyIds(uid));
 
       const progressPath = `study_progress/${uid}`;
+      let mergedGuestOnce = false;
       unsubProgress = onSnapshot(
         doc(db, 'study_progress', uid),
         (snap) => {
+          const guestCompleted = !mergedGuestOnce ? readStoredCompletedIds(null) : [];
+          mergedGuestOnce = true;
+
           if (snap.exists()) {
             const data = snap.data();
-            setCompletedLessonIds(Array.isArray(data.completedLessonIds) ? data.completedLessonIds : []);
+            const remoteCompleted = Array.isArray(data.completedLessonIds) ? data.completedLessonIds : [];
+            const mergedCompleted =
+              guestCompleted.length > 0
+                ? Array.from(new Set([...remoteCompleted, ...guestCompleted]))
+                : remoteCompleted;
+            setCompletedLessonIds(mergedCompleted);
+            writeStoredCompletedIds(mergedCompleted, uid);
+            if (guestCompleted.length > 0) {
+              writeStoredCompletedIds([], null);
+              if (mergedCompleted.length > remoteCompleted.length) {
+                void setDoc(
+                  doc(db, 'study_progress', uid),
+                  {
+                    ...data,
+                    ownerId: uid,
+                    completedLessonIds: mergedCompleted,
+                    updatedAt: new Date().toISOString(),
+                  },
+                  { merge: true }
+                ).catch((err) => {
+                  console.warn('Firestore guest completion merge failed:', err);
+                });
+              }
+            }
             setStreakDays(typeof data.streakDays === 'number' ? data.streakDays : 0);
             setGraceDaysLeft(typeof data.graceDaysLeft === 'number' ? data.graceDaysLeft : 2);
             if (typeof data.lastStudiedLessonSlug === 'string') {
@@ -468,13 +572,37 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
             }
           } else {
             const localHistory = readStoredHistory(uid);
-            setCompletedLessonIds([]);
+            const mergedCompleted = Array.from(
+              new Set([...readStoredCompletedIds(uid), ...guestCompleted])
+            );
+            setCompletedLessonIds(mergedCompleted);
+            writeStoredCompletedIds(mergedCompleted, uid);
+            if (guestCompleted.length > 0) {
+              writeStoredCompletedIds([], null);
+              void setDoc(
+                doc(db, 'study_progress', uid),
+                {
+                  ownerId: uid,
+                  completedLessonIds: mergedCompleted,
+                  streakDays: mergedCompleted.length > 0 ? 1 : 0,
+                  graceDaysLeft: 2,
+                  updatedAt: new Date().toISOString(),
+                },
+                { merge: true }
+              ).catch((err) => {
+                console.warn('Firestore initial guest completion merge failed:', err);
+              });
+            }
             setLastStudiedState(localHistory[0] ?? null);
-            setStreakDays(0);
+            setStreakDays(mergedCompleted.length > 0 ? 1 : 0);
             setGraceDaysLeft(2);
           }
+          setProgressLoaded(true);
         },
-        (err) => handleFirestoreError(err, OperationType.GET, progressPath)
+        (err) => {
+          setProgressLoaded(true);
+          handleFirestoreError(err, OperationType.GET, progressPath);
+        }
       );
 
       unsubEntitlements = onSnapshot(
@@ -557,39 +685,46 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
     applySchemeMeta(pref);
   };
 
-  const saveProgressDoc = async (
+  const saveProgressDoc = (
     uid: string,
-    nextCompleted: string[],
-    nextLast: LastStudied | null,
-    nextStreak: number,
-    nextGrace: number,
-    nextNotes: LessonNote[] = progressRef.current.lessonNotes,
-    nextPlan: StudyPlan | null = progressRef.current.studyPlan,
-    nextNotify: string[] = progressRef.current.notifyChapterIds
-  ) => {
-    const payload: Record<string, unknown> = {
-      ownerId: uid,
-      completedLessonIds: nextCompleted,
-      streakDays: nextStreak,
-      graceDaysLeft: nextGrace,
-      lessonNotes: nextNotes.slice(0, MAX_LESSON_NOTES),
-      notifyChapterIds: sanitizeNotifyIds(nextNotify),
-      updatedAt: new Date().toISOString(),
+    _nextCompleted: string[],
+    _nextLast: LastStudied | null,
+    _nextStreak: number,
+    _nextGrace: number,
+    _nextNotes: LessonNote[] = progressRef.current.lessonNotes,
+    _nextPlan: StudyPlan | null = progressRef.current.studyPlan,
+    _nextNotify: string[] = progressRef.current.notifyChapterIds
+  ): Promise<void> => {
+    const run = async () => {
+      const snap = progressRef.current;
+      const payload: Record<string, unknown> = {
+        ownerId: uid,
+        completedLessonIds: snap.completedLessonIds,
+        streakDays: snap.streakDays,
+        graceDaysLeft: snap.graceDaysLeft,
+        lessonNotes: snap.lessonNotes.slice(0, MAX_LESSON_NOTES),
+        notifyChapterIds: sanitizeNotifyIds(snap.notifyChapterIds),
+        updatedAt: new Date().toISOString(),
+      };
+      if (snap.lastStudied) {
+        payload.lastStudiedLessonSlug = snap.lastStudied.lesson_slug;
+        payload.lastStudiedChapterSlug = snap.lastStudied.chapter_slug;
+        payload.lastStudiedCode = snap.lastStudied.code;
+        payload.lastStudiedTimeSec = snap.lastStudied.time_sec;
+      }
+      if (snap.studyPlan) {
+        payload.studyPlan = snap.studyPlan;
+      }
+      try {
+        await setDoc(doc(db, 'study_progress', uid), payload);
+      } catch (err) {
+        console.warn('Firestore study_progress write failed (local state preserved):', err);
+      }
     };
-    if (nextLast) {
-      payload.lastStudiedLessonSlug = nextLast.lesson_slug;
-      payload.lastStudiedChapterSlug = nextLast.chapter_slug;
-      payload.lastStudiedCode = nextLast.code;
-      payload.lastStudiedTimeSec = nextLast.time_sec;
-    }
-    if (nextPlan) {
-      payload.studyPlan = nextPlan;
-    }
-    try {
-      await setDoc(doc(db, 'study_progress', uid), payload);
-    } catch (err) {
-      console.warn('Firestore study_progress write failed (local state preserved):', err);
-    }
+
+    const queued = progressWriteQueueRef.current.then(run, run);
+    progressWriteQueueRef.current = queued;
+    return queued;
   };
 
   const saveStudyPlan = (plan: Omit<StudyPlan, 'updatedAt'>) => {
@@ -729,32 +864,76 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
   };
 
   const toggleLessonComplete = async (lessonId: string) => {
-    const activeUser = await ensureSignedIn();
-    if (!activeUser) return;
-
+    const uid = auth.currentUser?.uid ?? null;
     const exists = progressRef.current.completedLessonIds.includes(lessonId);
     const nextCompleted = exists
       ? progressRef.current.completedLessonIds.filter((id) => id !== lessonId)
       : [...progressRef.current.completedLessonIds, lessonId];
     const nextStreak = exists ? progressRef.current.streakDays : Math.max(progressRef.current.streakDays, 1);
 
+    if (exists) {
+      manuallyUnmarkedRef.current.add(lessonId);
+    } else {
+      manuallyUnmarkedRef.current.delete(lessonId);
+    }
+    writeStoredUnmarkedIds(Array.from(manuallyUnmarkedRef.current), uid);
+
     progressRef.current.completedLessonIds = nextCompleted;
     progressRef.current.streakDays = nextStreak;
     setCompletedLessonIds(nextCompleted);
+    writeStoredCompletedIds(nextCompleted, uid);
     setStreakDays(nextStreak);
 
-    await saveProgressDoc(
-      activeUser.uid,
-      nextCompleted,
-      progressRef.current.lastStudied,
-      nextStreak,
-      progressRef.current.graceDaysLeft,
-      progressRef.current.lessonNotes,
-      progressRef.current.studyPlan
-    );
+    if (auth.currentUser) {
+      await saveProgressDoc(
+        auth.currentUser.uid,
+        nextCompleted,
+        progressRef.current.lastStudied,
+        nextStreak,
+        progressRef.current.graceDaysLeft,
+        progressRef.current.lessonNotes,
+        progressRef.current.studyPlan
+      );
+    }
   };
 
-  const setLastStudied = (entry: Omit<LastStudied, 'updated_at'>) => {
+  const markLessonComplete = async (lessonId: string) => {
+    if (
+      !lessonId ||
+      progressRef.current.completedLessonIds.includes(lessonId) ||
+      manuallyUnmarkedRef.current.has(lessonId)
+    ) {
+      return;
+    }
+
+    const uid = auth.currentUser?.uid ?? null;
+    const nextCompleted = [...progressRef.current.completedLessonIds, lessonId];
+    const nextStreak = Math.max(progressRef.current.streakDays, 1);
+
+    progressRef.current.completedLessonIds = nextCompleted;
+    progressRef.current.streakDays = nextStreak;
+    setCompletedLessonIds(nextCompleted);
+    writeStoredCompletedIds(nextCompleted, uid);
+    setStreakDays(nextStreak);
+
+    if (auth.currentUser) {
+      await saveProgressDoc(
+        auth.currentUser.uid,
+        nextCompleted,
+        progressRef.current.lastStudied,
+        nextStreak,
+        progressRef.current.graceDaysLeft,
+        progressRef.current.lessonNotes,
+        progressRef.current.studyPlan
+      );
+    }
+  };
+
+  const setLastStudied = (
+    entry: Omit<LastStudied, 'updated_at'>,
+    options: { syncRemote?: boolean } = {}
+  ) => {
+    const syncRemote = options.syncRemote ?? true;
     const uid = auth.currentUser?.uid ?? null;
     const nextLast: LastStudied = { ...entry, updated_at: new Date().toISOString() };
     progressRef.current.lastStudied = nextLast;
@@ -765,7 +944,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
       return next;
     });
 
-    if (auth.currentUser) {
+    if (syncRemote && auth.currentUser) {
       const snap = progressRef.current;
       void saveProgressDoc(
         auth.currentUser.uid,
@@ -862,6 +1041,8 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
   const resetDemoState = async () => {
     const uid = auth.currentUser?.uid ?? null;
     writeStoredHistory([], uid);
+    writeStoredCompletedIds([], uid);
+    manuallyUnmarkedRef.current.clear();
     progressRef.current.completedLessonIds = [];
     progressRef.current.lastStudied = null;
     progressRef.current.streakDays = 0;
@@ -973,6 +1154,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
       value={{
         user,
         authLoading,
+        progressLoaded,
         authFallbackUrl,
         clearAuthFallback: () => setAuthFallbackUrl(null),
         signIn,
@@ -998,6 +1180,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         ch1CompletedCount,
         ch1TotalCount: ch1Lessons.length,
         toggleLessonComplete,
+        markLessonComplete,
         setLastStudied,
         isPackUnlocked,
         unlockPack,

@@ -87,17 +87,27 @@ export function LessonPlayerPage() {
     verification: null,
   });
   const ytPlayerRef = useRef<YouTubePlayerHandle | null>(null);
+  const resumeAppliedForRef = useRef<string | null>(null);
+  const lastRemoteSyncRef = useRef<number>(0);
+  const latestTimeRef = useRef<number | null>(null);
+  const dirtyRemoteRef = useRef<boolean>(false);
 
   const {
     user,
+    authLoading,
+    progressLoaded,
     signIn,
     completedLessonIds,
+    watchHistory,
     toggleLessonComplete,
+    markLessonComplete,
     setLastStudied,
     lessonNotes,
     addLessonNote,
     deleteLessonNote,
   } = useStudy();
+  const watchHistoryRef = useRef(watchHistory);
+  watchHistoryRef.current = watchHistory;
   const isDone = completedLessonIds.includes(lesson.id);
 
   const currentLessonNotes = useMemo(
@@ -125,19 +135,59 @@ export function LessonPlayerPage() {
   }, [lesson.slug]);
 
   useEffect(() => {
+    if (authLoading || !progressLoaded) return;
+
+    const hasTimeParam = searchParams.has('t');
     const t = Number(searchParams.get('t') ?? 0) || 0;
-    setSeekSec(t);
-    if (t > 0) {
+    const key = hasTimeParam ? `${lesson.slug}?t=${t}` : lesson.slug;
+    if (resumeAppliedForRef.current === key) return;
+    resumeAppliedForRef.current = key;
+
+    const existingEntry = watchHistoryRef.current.find((w) => w.lesson_slug === lesson.slug);
+    const resumeSec = hasTimeParam ? t : (existingEntry?.time_sec ?? 0);
+
+    setSeekSec(resumeSec);
+    if (hasTimeParam && t > 0) {
       setPlayerActive(true);
     }
-    setNoteTimeInput(formatDuration(t));
-    setLastStudied({
-      lesson_slug: lesson.slug,
-      chapter_slug: chapter.slug,
-      code: lesson.code,
-      time_sec: t,
-    });
-  }, [lesson.slug, chapter.slug, lesson.code, searchParams]);
+    setNoteTimeInput(formatDuration(resumeSec));
+    setLastStudied(
+      {
+        lesson_slug: lesson.slug,
+        chapter_slug: chapter.slug,
+        code: lesson.code,
+        time_sec: resumeSec,
+      },
+      { syncRemote: false }
+    );
+  }, [authLoading, progressLoaded, lesson.slug, chapter.slug, lesson.code, searchParams]);
+
+  // Flush unsynced playback progress to Firestore when leaving the page or hiding the tab
+  useEffect(() => {
+    latestTimeRef.current = null;
+    dirtyRemoteRef.current = false;
+
+    const flushProgress = () => {
+      if (!dirtyRemoteRef.current || latestTimeRef.current === null) return;
+      dirtyRemoteRef.current = false;
+      lastRemoteSyncRef.current = Date.now();
+      setLastStudied(
+        {
+          lesson_slug: lesson.slug,
+          chapter_slug: chapter.slug,
+          code: lesson.code,
+          time_sec: latestTimeRef.current,
+        },
+        { syncRemote: true }
+      );
+    };
+
+    window.addEventListener('pagehide', flushProgress);
+    return () => {
+      window.removeEventListener('pagehide', flushProgress);
+      flushProgress();
+    };
+  }, [lesson.slug, chapter.slug, lesson.code]);
 
   const jumpToTimestamp = (sec: number) => {
     const wasActive = playerActive;
@@ -287,6 +337,59 @@ export function LessonPlayerPage() {
                     startSec={seekSec}
                     autoplay={shouldAutoplay}
                     defaultPlaybackRate={1.25}
+                    onProgress={(currentTime, duration) => {
+                      latestTimeRef.current = currentTime;
+                      const now = Date.now();
+                      const shouldSyncRemote = now - lastRemoteSyncRef.current >= 60000;
+                      if (shouldSyncRemote) {
+                        lastRemoteSyncRef.current = now;
+                        dirtyRemoteRef.current = false;
+                      } else {
+                        dirtyRemoteRef.current = true;
+                      }
+                      setLastStudied(
+                        {
+                          lesson_slug: lesson.slug,
+                          chapter_slug: chapter.slug,
+                          code: lesson.code,
+                          time_sec: currentTime,
+                        },
+                        { syncRemote: shouldSyncRemote }
+                      );
+                      const totalSec = duration > 0 ? duration : lesson.duration_sec;
+                      if (totalSec > 0 && currentTime / totalSec >= 0.9) {
+                        void markLessonComplete(lesson.id);
+                      }
+                    }}
+                    onPause={(currentTime) => {
+                      latestTimeRef.current = currentTime;
+                      dirtyRemoteRef.current = false;
+                      lastRemoteSyncRef.current = Date.now();
+                      setLastStudied(
+                        {
+                          lesson_slug: lesson.slug,
+                          chapter_slug: chapter.slug,
+                          code: lesson.code,
+                          time_sec: currentTime,
+                        },
+                        { syncRemote: true }
+                      );
+                    }}
+                    onEnded={() => {
+                      latestTimeRef.current = 0;
+                      dirtyRemoteRef.current = false;
+                      lastRemoteSyncRef.current = Date.now();
+                      setLastStudied(
+                        {
+                          lesson_slug: lesson.slug,
+                          chapter_slug: chapter.slug,
+                          code: lesson.code,
+                          time_sec: 0,
+                        },
+                        { syncRemote: true }
+                      );
+                      void markLessonComplete(lesson.id);
+                    }}
                   />
                 ) : (
                   <button

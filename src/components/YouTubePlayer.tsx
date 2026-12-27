@@ -3,6 +3,7 @@ import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
 export interface YouTubePlayerHandle {
   seekTo: (sec: number, autoplay?: boolean) => void;
   getCurrentTime: () => number | null;
+  getDuration: () => number | null;
 }
 
 interface YouTubePlayerProps {
@@ -11,6 +12,9 @@ interface YouTubePlayerProps {
   startSec?: number;
   autoplay?: boolean;
   defaultPlaybackRate?: number;
+  onEnded?: () => void;
+  onPause?: (currentTime: number, duration: number) => void;
+  onProgress?: (currentTime: number, duration: number) => void;
 }
 
 interface YTPlayerInstance {
@@ -18,6 +22,8 @@ interface YTPlayerInstance {
   seekTo: (seconds: number, allowSeekAhead?: boolean) => void;
   playVideo: () => void;
   getCurrentTime: () => number;
+  getDuration: () => number;
+  getPlayerState: () => number;
   getAvailablePlaybackRates: () => number[];
   setPlaybackRate: (suggestedRate: number) => void;
 }
@@ -33,6 +39,7 @@ interface YTNamespace {
       playerVars?: Record<string, string | number>;
       events?: {
         onReady?: (event: { target: YTPlayerInstance }) => void;
+        onStateChange?: (event: { data: number; target: YTPlayerInstance }) => void;
       };
     }
   ) => YTPlayerInstance;
@@ -85,9 +92,24 @@ function loadYouTubeIframeApi(): Promise<YTNamespace> {
   return apiLoadPromise;
 }
 
+// YT.PlayerState constants
+const YT_STATE_ENDED = 0;
+const YT_STATE_PLAYING = 1;
+const YT_STATE_PAUSED = 2;
+const PROGRESS_POLL_MS = 10000;
+
 export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>(
   function YouTubePlayer(
-    { videoId, title, startSec = 0, autoplay = false, defaultPlaybackRate = 1.25 },
+    {
+      videoId,
+      title,
+      startSec = 0,
+      autoplay = false,
+      defaultPlaybackRate = 1.25,
+      onEnded,
+      onPause,
+      onProgress,
+    },
     ref
   ) {
     const mountRef = useRef<HTMLDivElement | null>(null);
@@ -95,6 +117,13 @@ export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>
     const initialStartRef = useRef(startSec);
     const initialAutoplayRef = useRef(autoplay);
     const defaultRateRef = useRef(defaultPlaybackRate);
+    const onEndedRef = useRef(onEnded);
+    const onPauseRef = useRef(onPause);
+    const onProgressRef = useRef(onProgress);
+
+    onEndedRef.current = onEnded;
+    onPauseRef.current = onPause;
+    onProgressRef.current = onProgress;
 
     useImperativeHandle(ref, () => ({
       seekTo(sec: number, shouldPlay = true) {
@@ -117,12 +146,43 @@ export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>
           return null;
         }
       },
+      getDuration() {
+        const player = playerRef.current;
+        if (!player) return null;
+        try {
+          const d = player.getDuration();
+          return Number.isFinite(d) && d > 0 ? Math.floor(d) : null;
+        } catch {
+          return null;
+        }
+      },
     }));
 
     useEffect(() => {
       let cancelled = false;
+      let pollTimer: number | null = null;
       const container = mountRef.current;
       if (!container) return;
+
+      const stopPolling = () => {
+        if (pollTimer !== null) {
+          window.clearInterval(pollTimer);
+          pollTimer = null;
+        }
+      };
+
+      const emitProgress = (player: YTPlayerInstance) => {
+        if (!onProgressRef.current) return;
+        try {
+          const t = player.getCurrentTime();
+          const d = player.getDuration();
+          if (Number.isFinite(t)) {
+            onProgressRef.current(Math.max(0, Math.floor(t)), Number.isFinite(d) && d > 0 ? Math.floor(d) : 0);
+          }
+        } catch {
+          // ignore cross-origin read failures
+        }
+      };
 
       // Clear any leftover node before mounting a fresh player for this videoId
       container.innerHTML = '';
@@ -171,6 +231,39 @@ export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>
                   // ignore rate/attribute failures from cross-origin player
                 }
               },
+              onStateChange(event) {
+                if (cancelled) return;
+                if (event.data === YT_STATE_PLAYING) {
+                  stopPolling();
+                  emitProgress(event.target);
+                  pollTimer = window.setInterval(() => {
+                    if (!cancelled) emitProgress(event.target);
+                  }, PROGRESS_POLL_MS);
+                } else if (event.data === YT_STATE_PAUSED) {
+                  stopPolling();
+                  emitProgress(event.target);
+                  if (onPauseRef.current) {
+                    try {
+                      const t = event.target.getCurrentTime();
+                      const d = event.target.getDuration();
+                      if (Number.isFinite(t)) {
+                        onPauseRef.current(
+                          Math.max(0, Math.floor(t)),
+                          Number.isFinite(d) && d > 0 ? Math.floor(d) : 0
+                        );
+                      }
+                    } catch {
+                      // ignore cross-origin read failures
+                    }
+                  }
+                } else if (event.data === YT_STATE_ENDED) {
+                  stopPolling();
+                  emitProgress(event.target);
+                  onEndedRef.current?.();
+                } else {
+                  stopPolling();
+                }
+              },
             },
           });
           playerRef.current = player;
@@ -192,6 +285,7 @@ export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>
 
       return () => {
         cancelled = true;
+        stopPolling();
         const p = playerRef.current;
         playerRef.current = null;
         if (p) {
