@@ -1,4 +1,4 @@
-import { BookOpen, CheckCircle2, Mail, MessageCircle, ShieldCheck } from 'lucide-react';
+import { BookOpen, CheckCircle2, Mail, ShieldCheck } from 'lucide-react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { DeskAvatar } from '../components/avatars/AvatarRegistry';
 
@@ -117,15 +117,6 @@ export function TrustPage() {
                 <a href="mailto:support@framesutra.in" className="btn btn-sm">
                   <Mail size={14} aria-hidden="true" />
                   <span>support@framesutra.in</span>
-                </a>
-                <a
-                  href="https://wa.me/910000000000"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-sm"
-                >
-                  <MessageCircle size={14} aria-hidden="true" />
-                  <span>WhatsApp support (placeholder)</span>
                 </a>
               </div>
             </section>

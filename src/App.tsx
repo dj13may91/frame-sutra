@@ -11,6 +11,7 @@ const TestsPage = lazy(() => import('./pages/TestsPage').then((m) => ({ default:
 const TestRunnerPage = lazy(() => import('./pages/TestRunnerPage').then((m) => ({ default: m.TestRunnerPage })));
 const AttemptReportPage = lazy(() => import('./pages/AttemptReportPage').then((m) => ({ default: m.AttemptReportPage })));
 const AccountPage = lazy(() => import('./pages/AccountPage').then((m) => ({ default: m.AccountPage })));
+const ParentsPage = lazy(() => import('./pages/ParentsPage').then((m) => ({ default: m.ParentsPage })));
 const TrustPage = lazy(() => import('./pages/TrustPage').then((m) => ({ default: m.TrustPage })));
 const CommandJump = lazy(() => import('./components/CommandJump').then((m) => ({ default: m.CommandJump })));
 const OnboardingDialog = lazy(() =>
@@ -88,6 +89,7 @@ function AppShell() {
             <Route path="/attempts/:attemptId" element={<AttemptReportPage />} />
             <Route path="/account" element={<AccountPage />} />
             <Route path="/profile" element={<AccountPage />} />
+            <Route path="/parents" element={<ParentsPage />} />
             <Route path="/about" element={<TrustPage />} />
             <Route path="/methodology" element={<TrustPage />} />
             <Route path="/legal/:doc" element={<TrustPage />} />
@@ -113,6 +115,7 @@ function AppShell() {
             checked by our team · © {new Date().getFullYear()} Frame Sutra
           </div>
           <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
+            <Link to="/parents">For parents</Link>
             <Link to="/about">About</Link>
             <Link to="/methodology">How we check</Link>
             <Link to="/legal/privacy">Privacy</Link>
