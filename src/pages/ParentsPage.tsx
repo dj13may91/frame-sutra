@@ -168,7 +168,7 @@ export function ParentsPage() {
             <div className="diff-row">
               <div>
                 <div style={{ fontWeight: 700 }}>Free to learn. Pay only for tests.</div>
-                <div className="small muted">All videos and chapter PDFs are free. Optional test packs are ₹79 one-time, no subscription.</div>
+                <div className="small muted">All videos, mind maps, and worksheets are free. Optional test packs are ₹79 one-time, no subscription.</div>
               </div>
               <span className="pill pill-emerald">Free vs ₹79 one-time</span>
             </div>

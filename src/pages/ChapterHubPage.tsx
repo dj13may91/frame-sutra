@@ -70,7 +70,7 @@ export function ChapterHubPage() {
     } else {
       params.set('tab', next);
     }
-    setSearchParams(params, { replace: false });
+    setSearchParams(params, { replace: true });
     if (moveFocus) {
       window.requestAnimationFrame(() => tabRefs.current[next]?.focus());
     }
@@ -254,39 +254,40 @@ export function ChapterHubPage() {
           )}
         </div>
 
-        {/* Tab 1: Lessons */}
-        {activeTab === 'lessons' && (
-          <section
-            id="chapter-panel-lessons"
-            role="tabpanel"
-            aria-labelledby="chapter-tab-lessons"
-          >
-            {lessons.length > 0 ? (
-              <SubwaySpine lessons={lessons} lens={lens} />
-            ) : (
-              <div className="surface-paper" style={{ padding: 28, textAlign: 'center' }}>
-                <div style={{ fontWeight: 600 }}>Chapter {chapter.number} lessons are in progress.</div>
-                <p className="small muted" style={{ marginTop: 6 }}>
-                  Lessons will appear here as soon as diagrams and worked solutions pass review.
-                </p>
-              </div>
-            )}
-          </section>
-        )}
+        {/* Tab 1: Lessons (kept mounted for print) */}
+        <section
+          id="chapter-panel-lessons"
+          role="tabpanel"
+          aria-labelledby="chapter-tab-lessons"
+          hidden={activeTab !== 'lessons'}
+          className="print-tab-panel"
+        >
+          {lessons.length > 0 ? (
+            <SubwaySpine lessons={lessons} lens={lens} />
+          ) : (
+            <div className="surface-paper" style={{ padding: 28, textAlign: 'center' }}>
+              <div style={{ fontWeight: 600 }}>Chapter {chapter.number} lessons are in progress.</div>
+              <p className="small muted" style={{ marginTop: 6 }}>
+                Lessons will appear here as soon as diagrams and worked solutions pass review.
+              </p>
+            </div>
+          )}
+        </section>
 
-        {/* Tab 2: Notes (Mind Map + PDFs) */}
-        {activeTab === 'notes' && (
-          <section
-            id="chapter-panel-notes"
-            role="tabpanel"
-            aria-labelledby="chapter-tab-notes"
-          >
-            <FoldedMindMap
-              key={chapter.id}
-              chapterId={chapter.id}
-              chapterNumber={chapter.number}
-              onOpenPdf={setViewerResource}
-            />
+        {/* Tab 2: Notes (Mind Map + PDFs — kept mounted to preserve state and print) */}
+        <section
+          id="chapter-panel-notes"
+          role="tabpanel"
+          aria-labelledby="chapter-tab-notes"
+          hidden={activeTab !== 'notes'}
+          className="print-tab-panel"
+        >
+          <FoldedMindMap
+            key={chapter.id}
+            chapterId={chapter.id}
+            chapterNumber={chapter.number}
+            onOpenPdf={setViewerResource}
+          />
 
             <div style={{ marginBottom: 24 }}>
               <div
@@ -424,8 +425,7 @@ export function ChapterHubPage() {
                 </div>
               )}
             </div>
-          </section>
-        )}
+        </section>
 
         {/* Tab 3: Test (Non-empty fix list + single SpecimenPaywall) */}
         {activeTab === 'test' && (

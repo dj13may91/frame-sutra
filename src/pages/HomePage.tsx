@@ -686,7 +686,7 @@ export function HomePage() {
           >
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
               <ShieldCheck size={14} color="var(--track-emerald)" aria-hidden="true" />
-              <span>All videos &amp; PDFs free · Optional ₹79 chapter tests · NCERT 2025–26</span>
+              <span>All videos, mind maps &amp; worksheets free · Optional ₹79 chapter tests · NCERT 2025–26</span>
             </span>
             <Link to="/parents" style={{ color: 'var(--accent-primary)', fontWeight: 600 }}>
               For parents →
@@ -791,7 +791,10 @@ export function HomePage() {
                     style={{ borderColor: 'var(--express-amber)' }}
                   >
                     <Play size={13} color="var(--express-amber)" aria-hidden="true" />
-                    <span>Rewatch {formatDuration(demoQuestion.remediation_time_sec)} of L03 →</span>
+                    <span>
+                      Rewatch {formatDuration(demoQuestion.remediation_time_sec)} of{' '}
+                      {getLessonBySlug(demoQuestion.remediation_lesson_slug)?.code ?? 'lesson'} →
+                    </span>
                   </Link>
                 </div>
               </div>
