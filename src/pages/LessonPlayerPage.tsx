@@ -106,6 +106,8 @@ export function LessonPlayerPage() {
     addLessonNote,
     deleteLessonNote,
   } = useStudy();
+  const watchHistoryRef = useRef(watchHistory);
+  watchHistoryRef.current = watchHistory;
   const isDone = completedLessonIds.includes(lesson.id);
 
   const currentLessonNotes = useMemo(
@@ -141,7 +143,7 @@ export function LessonPlayerPage() {
     if (resumeAppliedForRef.current === key) return;
     resumeAppliedForRef.current = key;
 
-    const existingEntry = watchHistory.find((w) => w.lesson_slug === lesson.slug);
+    const existingEntry = watchHistoryRef.current.find((w) => w.lesson_slug === lesson.slug);
     const resumeSec = hasTimeParam ? t : (existingEntry?.time_sec ?? 0);
 
     setSeekSec(resumeSec);
@@ -158,7 +160,7 @@ export function LessonPlayerPage() {
       },
       { syncRemote: false }
     );
-  }, [authLoading, progressLoaded, lesson.slug, chapter.slug, lesson.code, searchParams, watchHistory]);
+  }, [authLoading, progressLoaded, lesson.slug, chapter.slug, lesson.code, searchParams]);
 
   // Flush unsynced playback progress to Firestore when leaving the page or hiding the tab
   useEffect(() => {

@@ -435,6 +435,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
     notifyChapterIds,
   });
   const manuallyUnmarkedRef = useRef<Set<string>>(new Set(readStoredUnmarkedIds()));
+  const progressWriteQueueRef = useRef<Promise<void>>(Promise.resolve());
   progressRef.current = {
     completedLessonIds,
     lastStudied,
@@ -684,39 +685,46 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
     applySchemeMeta(pref);
   };
 
-  const saveProgressDoc = async (
+  const saveProgressDoc = (
     uid: string,
-    nextCompleted: string[],
-    nextLast: LastStudied | null,
-    nextStreak: number,
-    nextGrace: number,
-    nextNotes: LessonNote[] = progressRef.current.lessonNotes,
-    nextPlan: StudyPlan | null = progressRef.current.studyPlan,
-    nextNotify: string[] = progressRef.current.notifyChapterIds
-  ) => {
-    const payload: Record<string, unknown> = {
-      ownerId: uid,
-      completedLessonIds: nextCompleted,
-      streakDays: nextStreak,
-      graceDaysLeft: nextGrace,
-      lessonNotes: nextNotes.slice(0, MAX_LESSON_NOTES),
-      notifyChapterIds: sanitizeNotifyIds(nextNotify),
-      updatedAt: new Date().toISOString(),
+    _nextCompleted: string[],
+    _nextLast: LastStudied | null,
+    _nextStreak: number,
+    _nextGrace: number,
+    _nextNotes: LessonNote[] = progressRef.current.lessonNotes,
+    _nextPlan: StudyPlan | null = progressRef.current.studyPlan,
+    _nextNotify: string[] = progressRef.current.notifyChapterIds
+  ): Promise<void> => {
+    const run = async () => {
+      const snap = progressRef.current;
+      const payload: Record<string, unknown> = {
+        ownerId: uid,
+        completedLessonIds: snap.completedLessonIds,
+        streakDays: snap.streakDays,
+        graceDaysLeft: snap.graceDaysLeft,
+        lessonNotes: snap.lessonNotes.slice(0, MAX_LESSON_NOTES),
+        notifyChapterIds: sanitizeNotifyIds(snap.notifyChapterIds),
+        updatedAt: new Date().toISOString(),
+      };
+      if (snap.lastStudied) {
+        payload.lastStudiedLessonSlug = snap.lastStudied.lesson_slug;
+        payload.lastStudiedChapterSlug = snap.lastStudied.chapter_slug;
+        payload.lastStudiedCode = snap.lastStudied.code;
+        payload.lastStudiedTimeSec = snap.lastStudied.time_sec;
+      }
+      if (snap.studyPlan) {
+        payload.studyPlan = snap.studyPlan;
+      }
+      try {
+        await setDoc(doc(db, 'study_progress', uid), payload);
+      } catch (err) {
+        console.warn('Firestore study_progress write failed (local state preserved):', err);
+      }
     };
-    if (nextLast) {
-      payload.lastStudiedLessonSlug = nextLast.lesson_slug;
-      payload.lastStudiedChapterSlug = nextLast.chapter_slug;
-      payload.lastStudiedCode = nextLast.code;
-      payload.lastStudiedTimeSec = nextLast.time_sec;
-    }
-    if (nextPlan) {
-      payload.studyPlan = nextPlan;
-    }
-    try {
-      await setDoc(doc(db, 'study_progress', uid), payload);
-    } catch (err) {
-      console.warn('Firestore study_progress write failed (local state preserved):', err);
-    }
+
+    const queued = progressWriteQueueRef.current.then(run, run);
+    progressWriteQueueRef.current = queued;
+    return queued;
   };
 
   const saveStudyPlan = (plan: Omit<StudyPlan, 'updatedAt'>) => {
