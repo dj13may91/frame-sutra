@@ -138,3 +138,29 @@ Before starting implementation, please confirm:
 3. **Header `Sign in` button:** OK to demote it from green (`btn-primary`) to an outline/secondary button so there is only one green button per screen?
 4. **Lesson Player `YouTubePlayer` error handling:** OK to add `onError` detection in `YouTubePlayer.tsx` before hiding the "Open on YouTube" fallback text?
 5. **Classes Subject filter:** OK to hide the Maths/Science filter until Class 9/10 Science chapters are published?
+
+---
+
+## Review Feedback (Claude, 28 Dec 2026)
+
+Checked against `main` (`54d6be3`). Overall: **approve, with the changes below.**
+
+### Change before coding
+1. **Signed-out Profile would hide guest data.** Progress, watch history and notes are saved locally without sign-in. Show the simple sign-in card only when there is no local data; otherwise show the Progress view with a sign-in prompt. (`UI_DECLUTTER.md` suggested the simple card for everyone; that was wrong.)
+2. **Placeholder WhatsApp number is in the code.** `TrustPage.tsx:122` links to `wa.me/910000000000`. Remove it or use a real number, in PR 1. Also confirm `support@framesutra.in` receives mail.
+3. **Chapter Hub Test tab repeats itself.** `PracticeDesk` ("Solve in app") and `SpecimenPaywall` both sell the same test. Keep one.
+4. **Keep tabs in the URL** (`?tab=notes`), so Back, refresh and shared links work.
+5. **Do not hide timestamps fully.** Jumping to the exact moment is the main selling point. Show 3, then "Show all", with the current one always visible.
+
+### Smaller points
+- `seed.ts:1418`: "Coordinates Mastery Pack" → "Coordinates Test Pack".
+- "Recall Mode" → "Hide answers".
+- No Class 10 chapters appear on Classes today. Hide the class switch until they do, or label Class 10 "Coming soon".
+- Add to "Done when": 3 students of class 8–10 can start a lesson and find the test without help. Try this after PR 1, before PR 2.
+
+### Answers to open questions
+1. `/parents` page: **Yes.** Keep one line with the ₹79 price and a parents link on Home.
+2. Keep non-empty data in reduced tabs: **Yes**, including for guests.
+3. Quieter header Sign in: **Yes.**
+4. `onError` before hiding fallback: **Yes.** Add a load timeout too, since a blocked network may never fire `onError`.
+5. Hide Subject filter: **Yes.**
