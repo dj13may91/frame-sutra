@@ -69,7 +69,7 @@ export function CatalogPage({ onOpenJump: _onOpenJump }: CatalogPageProps) {
         </div>
 
         {/* Chapters */}
-        {gradeFilter === 10 || publishedChapters.length === 0 ? (
+        {publishedChapters.length === 0 ? (
           <div className="surface-card" style={{ marginTop: 22, padding: 24 }}>
             <div className="eyebrow">Class {gradeFilter}</div>
             <h2 style={{ margin: '6px 0 6px', fontSize: '1.15rem', fontWeight: 700 }}>

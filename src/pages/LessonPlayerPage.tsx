@@ -326,6 +326,7 @@ export function LessonPlayerPage() {
                     startSec={seekSec}
                     autoplay={shouldAutoplay}
                     defaultPlaybackRate={1.25}
+                    onReady={() => setPlayerError(null)}
                     onError={(reason) => setPlayerError(reason)}
                     onProgress={(currentTime, duration) => {
                       latestTimeRef.current = currentTime;
