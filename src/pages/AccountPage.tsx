@@ -10,7 +10,6 @@ import {
   Eye,
   Flame,
   LogOut,
-  Package,
   Play,
   Printer,
   RotateCcw,
@@ -45,22 +44,19 @@ import {
   computeExamCountdown,
 } from '../utils/learning';
 
-type ProfileTab = 'progress' | 'attempts' | 'notes' | 'packs' | 'settings';
+type ProfileTab = 'progress' | 'tests' | 'settings';
 
-const PROFILE_TABS: readonly ProfileTab[] = [
-  'progress',
-  'attempts',
-  'notes',
-  'packs',
-  'settings',
-];
+const PROFILE_TABS: readonly ProfileTab[] = ['progress', 'tests', 'settings'];
 
 function resolveTabParam(raw: string | null): ProfileTab {
-  if (raw === 'attempts' || raw === 'notes' || raw === 'packs' || raw === 'settings') {
-    return raw;
+  if (raw === 'attempts' || raw === 'packs' || raw === 'pdfs' || raw === 'tests') {
+    return 'tests';
   }
-  if (raw === 'pdfs') {
-    return 'packs';
+  if (raw === 'settings') {
+    return 'settings';
+  }
+  if (raw === 'notes' || raw === 'progress') {
+    return 'progress';
   }
   return 'progress';
 }
@@ -120,6 +116,7 @@ export function AccountPage() {
     signOutUser,
     completedLessonIds,
     lastStudied,
+    watchHistory,
     studyPlan,
     lessonNotes,
     deleteLessonNote,
@@ -279,6 +276,52 @@ export function AccountPage() {
 
   const displayGrade = studyPlan?.classGrade ?? 9;
   const displayBoard = studyPlan?.board ?? 'CBSE';
+  const hasLocalData =
+    watchHistory.length > 0 ||
+    lessonNotes.length > 0 ||
+    completedLessonIds.length > 0 ||
+    attempts.length > 0;
+
+  if (!user && !hasLocalData) {
+    return (
+      <main className="page">
+        <div className="container">
+          <section
+            className="surface-card paper-notebook"
+            style={{
+              padding: 28,
+              maxWidth: 640,
+              margin: '0 auto',
+            }}
+          >
+            <div className="eyebrow">Your study profile</div>
+            <h1 className="page-title" style={{ marginTop: 6 }}>
+              Save your progress &amp; notes
+            </h1>
+            <p className="small muted" style={{ margin: '8px 0 18px', maxWidth: 520 }}>
+              Sign in with Google to save your progress, test reports, timestamp notes, and unlocked
+              packs across devices — or start Chapter 1 right away.
+            </p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => void signIn()}
+              >
+                Sign in with Google
+              </button>
+              {firstLesson && (
+                <Link to={`/watch/${firstLesson.slug}`} className="btn">
+                  <Play size={14} aria-hidden="true" />
+                  <span>Start Chapter 1</span>
+                </Link>
+              )}
+            </div>
+          </section>
+        </div>
+      </main>
+    );
+  }
 
   return (
     <main className="page">
@@ -343,14 +386,16 @@ export function AccountPage() {
                   </span>
                 </span>
 
-                <span className="pill pill-amber tabular" style={{ fontWeight: 600 }}>
-                  <Flame size={14} color="var(--express-amber)" aria-hidden="true" />
-                  <span>{streakDays} day streak</span>
-                  <span style={{ opacity: 0.5 }}>·</span>
-                  <span className="mono" style={{ fontSize: '0.76rem' }}>
-                    {graceDaysLeft} grace days left
+                {streakDays > 0 && (
+                  <span className="pill pill-amber tabular" style={{ fontWeight: 600 }}>
+                    <Flame size={14} color="var(--express-amber)" aria-hidden="true" />
+                    <span>{streakDays} day streak</span>
+                    <span style={{ opacity: 0.5 }}>·</span>
+                    <span className="mono" style={{ fontSize: '0.76rem' }}>
+                      {graceDaysLeft} grace days left
+                    </span>
                   </span>
-                </span>
+                )}
 
                 {examCountdown ? (
                   <span className="pill pill-emerald tabular" style={{ fontWeight: 600 }}>
@@ -380,9 +425,11 @@ export function AccountPage() {
                   </button>
                 )}
               </div>
-              <p className="small muted" style={{ margin: '8px 0 0', fontSize: '0.82rem' }}>
-                Grace days let you miss up to 2 days without breaking your streak.
-              </p>
+              {streakDays > 0 && (
+                <p className="small muted" style={{ margin: '8px 0 0', fontSize: '0.82rem' }}>
+                  Grace days let you miss up to 2 days without breaking your streak.
+                </p>
+              )}
             </div>
           </div>
 
@@ -422,65 +469,31 @@ export function AccountPage() {
                 type="button"
                 role="tab"
                 aria-selected={activeTab === 'progress'}
+                aria-controls="account-panel-progress"
                 tabIndex={activeTab === 'progress' ? 0 : -1}
                 onClick={() => selectTab('progress')}
               >
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                   <Award size={14} aria-hidden="true" />
-                  <span>Overview &amp; Progress</span>
+                  <span>Progress</span>
                 </span>
               </button>
 
               <button
                 ref={(el) => {
-                  tabRefs.current.attempts = el;
+                  tabRefs.current.tests = el;
                 }}
-                id="account-tab-attempts"
+                id="account-tab-tests"
                 type="button"
                 role="tab"
-                aria-selected={activeTab === 'attempts'}
-                tabIndex={activeTab === 'attempts' ? 0 : -1}
-                onClick={() => selectTab('attempts')}
+                aria-selected={activeTab === 'tests'}
+                aria-controls="account-panel-tests"
+                tabIndex={activeTab === 'tests' ? 0 : -1}
+                onClick={() => selectTab('tests')}
               >
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                   <ClipboardList size={14} aria-hidden="true" />
-                  <span>My Tests ({attempts.length})</span>
-                </span>
-              </button>
-
-              <button
-                ref={(el) => {
-                  tabRefs.current.notes = el;
-                }}
-                id="account-tab-notes"
-                type="button"
-                role="tab"
-                aria-selected={activeTab === 'notes'}
-                tabIndex={activeTab === 'notes' ? 0 : -1}
-                onClick={() => selectTab('notes')}
-              >
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                  <StickyNote size={14} aria-hidden="true" />
-                  <span>Notes ({lessonNotes.length})</span>
-                </span>
-              </button>
-
-              <button
-                ref={(el) => {
-                  tabRefs.current.packs = el;
-                }}
-                id="account-tab-packs"
-                type="button"
-                role="tab"
-                aria-selected={activeTab === 'packs'}
-                tabIndex={activeTab === 'packs' ? 0 : -1}
-                onClick={() => selectTab('packs')}
-              >
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                  <Package size={14} aria-hidden="true" />
-                  <span>
-                    Packs &amp; PDFs ({entitlements.length + freeResources.length})
-                  </span>
+                  <span>Tests</span>
                 </span>
               </button>
 
@@ -492,6 +505,7 @@ export function AccountPage() {
                 type="button"
                 role="tab"
                 aria-selected={activeTab === 'settings'}
+                aria-controls="account-panel-settings"
                 tabIndex={activeTab === 'settings' ? 0 : -1}
                 onClick={() => selectTab('settings')}
               >
@@ -646,450 +660,436 @@ export function AccountPage() {
               </div>
 
               {/* Weak topics to rewatch + Live Weekly Parent Report */}
-              <div className="grid-2">
-                <section className="surface-card" style={{ padding: 20 }}>
-                  <div className="eyebrow" style={{ color: 'var(--express-amber)' }}>
-                    Targeted revision
-                  </div>
-                  <h2 className="section-title" style={{ marginTop: 4, marginBottom: 12 }}>
-                    Weak topics to rewatch
-                  </h2>
-
-                  {weakTopics.length === 0 ? (
-                    <div className="surface-paper" style={{ padding: 16 }}>
-                      <div style={{ fontWeight: 600, fontSize: '0.94rem' }}>
-                        No weak spots flagged yet
+              {(weakTopics.length > 0 || completedLiveCount > 0 || attempts.length > 0) && (
+                <div
+                  className={
+                    weakTopics.length > 0 && (completedLiveCount > 0 || attempts.length > 0)
+                      ? 'grid-2'
+                      : undefined
+                  }
+                >
+                  {weakTopics.length > 0 && (
+                    <section className="surface-card" style={{ padding: 20 }}>
+                      <div className="eyebrow" style={{ color: 'var(--express-amber)' }}>
+                        Targeted revision
                       </div>
-                      <p className="small muted" style={{ margin: '6px 0 12px' }}>
-                        Whenever a question in a chapter test needs another look, the exact lesson
-                        timestamp appears here.
+                      <h2 className="section-title" style={{ marginTop: 4, marginBottom: 12 }}>
+                        Weak topics to rewatch
+                      </h2>
+
+                      <div style={{ display: 'grid', gap: 10 }}>
+                        {weakTopics.map((w) => (
+                          <div
+                            key={w.id}
+                            className="surface-paper"
+                            style={{
+                              padding: 14,
+                              display: 'flex',
+                              justifyContent: 'space-between',
+                              alignItems: 'center',
+                              flexWrap: 'wrap',
+                              gap: 10,
+                            }}
+                          >
+                            <div style={{ minWidth: 0, flex: '1 1 200px' }}>
+                              <div
+                                style={{
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  gap: 8,
+                                  flexWrap: 'wrap',
+                                }}
+                              >
+                                <span style={{ fontWeight: 700, fontSize: '0.94rem' }}>
+                                  {w.concept_tag}
+                                </span>
+                                <span
+                                  className="pill pill-amber mono"
+                                  style={{ fontSize: '0.72rem' }}
+                                >
+                                  Missed {w.miss_count}×
+                                </span>
+                              </div>
+                              <div className="small muted" style={{ marginTop: 3 }}>
+                                {w.lesson_title || w.lesson_slug}
+                              </div>
+                            </div>
+
+                            <Link
+                              to={`/watch/${w.lesson_slug}?t=${w.time_sec}`}
+                              className="btn btn-sm no-print"
+                              style={{ borderColor: 'var(--express-amber)', flexShrink: 0 }}
+                            >
+                              <Play size={12} color="var(--express-amber)" aria-hidden="true" />
+                              <span className="mono">
+                                Rewatch {w.lesson_code || 'Lesson'} · {formatDuration(w.time_sec)} →
+                              </span>
+                            </Link>
+                          </div>
+                        ))}
+                      </div>
+                    </section>
+                  )}
+
+                  {/* Live Weekly Parent Report */}
+                  {(completedLiveCount > 0 || attempts.length > 0) && (
+                    <section className="surface-card paper-notebook" style={{ padding: 20 }}>
+                      <div className="eyebrow">Live weekly parent report</div>
+                      <h2 className="section-title" style={{ marginTop: 4 }}>
+                        {weeklySummary.headline}
+                      </h2>
+
+                      <dl
+                        style={{
+                          margin: '14px 0 0',
+                          display: 'grid',
+                          gap: 10,
+                          fontSize: '0.9rem',
+                        }}
+                      >
+                        <div className="surface-paper" style={{ padding: '10px 12px' }}>
+                          <dt className="eyebrow" style={{ marginBottom: 2 }}>
+                            Lessons watched
+                          </dt>
+                          <dd style={{ margin: 0 }}>{weeklySummary.lessonsSummary}</dd>
+                        </div>
+
+                        <div className="surface-paper" style={{ padding: '10px 12px' }}>
+                          <dt className="eyebrow" style={{ marginBottom: 2 }}>
+                            Test scores
+                          </dt>
+                          <dd style={{ margin: 0 }}>{weeklySummary.testSummary}</dd>
+                        </div>
+
+                        <div className="surface-paper" style={{ padding: '10px 12px' }}>
+                          <dt className="eyebrow" style={{ marginBottom: 2 }}>
+                            Weak topics
+                          </dt>
+                          <dd style={{ margin: 0 }}>{weeklySummary.weakSpotsSummary}</dd>
+                        </div>
+                      </dl>
+
+                      <div
+                        className="no-print"
+                        style={{
+                          display: 'flex',
+                          flexWrap: 'wrap',
+                          alignItems: 'center',
+                          gap: 8,
+                          marginTop: 14,
+                        }}
+                      >
+                        <a
+                          href={`https://wa.me/?text=${encodeURIComponent(weeklySummary.shareText)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn btn-sm btn-emerald"
+                        >
+                          <Share2 size={13} aria-hidden="true" />
+                          <span>Share on WhatsApp</span>
+                        </a>
+
+                        <button
+                          type="button"
+                          className="btn btn-sm"
+                          onClick={() => void handleCopySummary()}
+                        >
+                          {copyState === 'copied' ? (
+                            <Check size={13} color="var(--track-emerald)" aria-hidden="true" />
+                          ) : (
+                            <Copy size={13} aria-hidden="true" />
+                          )}
+                          <span>
+                            {copyState === 'copied'
+                              ? 'Copied!'
+                              : copyState === 'failed'
+                              ? 'Copy failed'
+                              : 'Copy summary'}
+                          </span>
+                        </button>
+
+                        <button
+                          type="button"
+                          className="btn btn-sm"
+                          onClick={() => window.print()}
+                        >
+                          <Printer size={13} aria-hidden="true" />
+                          <span>Print report</span>
+                        </button>
+
+                        <span
+                          role="status"
+                          className="small muted"
+                          style={{
+                            position: 'absolute',
+                            width: 1,
+                            height: 1,
+                            overflow: 'hidden',
+                            clip: 'rect(0, 0, 0, 0)',
+                            whiteSpace: 'nowrap',
+                          }}
+                        >
+                          {copyState === 'copied'
+                            ? 'Weekly parent summary copied to clipboard'
+                            : copyState === 'failed'
+                            ? 'Unable to copy weekly parent summary'
+                            : ''}
+                        </span>
+                      </div>
+                    </section>
+                  )}
+                </div>
+              )}
+
+              {/* Collapsible My Notes */}
+              <details className="surface-card faq-item">
+                <summary className="faq-summary">
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                    <StickyNote size={16} aria-hidden="true" />
+                    <span>My Notes ({lessonNotes.length})</span>
+                  </span>
+                </summary>
+                <div style={{ padding: '0 20px 20px' }}>
+                  {lessonNotes.length === 0 ? (
+                    <div className="surface-paper" style={{ padding: 20 }}>
+                      <div style={{ fontWeight: 600 }}>No saved timestamp notes yet.</div>
+                      <p className="small muted" style={{ margin: '6px 0 14px', maxWidth: 520 }}>
+                        While watching any lesson, jot down key formulas or doubts at a specific
+                        second so you can jump straight back to that moment before exams.
                       </p>
-                      <Link to="/tests" className="btn btn-sm no-print">
-                        Browse chapter tests
-                      </Link>
+                      {firstLesson ? (
+                        <Link to={`/watch/${firstLesson.slug}`} className="btn btn-sm btn-primary">
+                          <Play size={13} aria-hidden="true" />
+                          <span>Open a lesson to save notes</span>
+                        </Link>
+                      ) : (
+                        <Link to="/classes" className="btn btn-sm btn-primary">
+                          Browse lessons
+                        </Link>
+                      )}
                     </div>
                   ) : (
-                    <div style={{ display: 'grid', gap: 10 }}>
-                      {weakTopics.map((w) => (
-                        <div
-                          key={w.id}
+                    <div style={{ display: 'grid', gap: 12 }}>
+                      {lessonNotes.map((n) => (
+                        <article
+                          key={n.id}
                           className="surface-paper"
                           style={{
-                            padding: 14,
+                            padding: 16,
+                            display: 'flex',
+                            justifyContent: 'space-between',
+                            alignItems: 'flex-start',
+                            gap: 14,
+                            flexWrap: 'wrap',
+                          }}
+                        >
+                          <div style={{ flex: '1 1 280px', minWidth: 0 }}>
+                            <div
+                              style={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: 8,
+                                flexWrap: 'wrap',
+                                marginBottom: 8,
+                              }}
+                            >
+                              <span className="pill mono" style={{ fontWeight: 700 }}>
+                                {n.lesson_code}
+                              </span>
+                              <Link
+                                to={`/watch/${n.lesson_slug}?t=${n.time_sec}`}
+                                className="pill pill-accent mono"
+                                style={{ fontWeight: 600 }}
+                                title={`Jump to ${n.lesson_code} at ${formatDuration(n.time_sec)}`}
+                              >
+                                <Play size={11} aria-hidden="true" />
+                                <span>{formatDuration(n.time_sec)}</span>
+                              </Link>
+                              <span className="small muted" style={{ fontWeight: 500 }}>
+                                {n.lesson_title}
+                              </span>
+                            </div>
+
+                            <p style={{ margin: 0, fontSize: '0.94rem', lineHeight: 1.5 }}>
+                              {n.text}
+                            </p>
+
+                            <div className="small muted" style={{ marginTop: 8, fontSize: '0.78rem' }}>
+                              Saved {formatDateTime(n.created_at)}
+                            </div>
+                          </div>
+
+                          <button
+                            type="button"
+                            className="btn btn-sm btn-ghost"
+                            onClick={() => deleteLessonNote(n.id)}
+                            aria-label={`Delete note from ${n.lesson_code} at ${formatDuration(n.time_sec)}`}
+                            title="Delete note"
+                            style={{ color: 'var(--danger)' }}
+                          >
+                            <Trash2 size={14} aria-hidden="true" />
+                            <span>Delete</span>
+                          </button>
+                        </article>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </details>
+
+              {/* Study Milestones / Badges */}
+              {earnedBadges.length > 0 && (
+                <div className="surface-card" style={{ padding: 24 }}>
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      flexWrap: 'wrap',
+                      gap: 14,
+                      marginBottom: 18,
+                    }}
+                  >
+                    <div>
+                      <div className="eyebrow">
+                        <span>
+                          Badges · {earnedBadges.length}/{BADGE_DEFINITIONS.length} earned
+                        </span>
+                      </div>
+                      <h2 className="section-title" style={{ marginTop: 4 }}>
+                        Study milestones
+                      </h2>
+                    </div>
+                    <div className="no-print">
+                      <DeskAvatar
+                        role="quartermaster"
+                        variant="bust"
+                        size={46}
+                        showLabel
+                        note="Earn badges as you finish lessons & tests"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="badge-grid">
+                    {BADGE_DEFINITIONS.map((badge) => {
+                      const earned = earnedBadges.includes(badge.id);
+                      return (
+                        <div
+                          key={badge.id}
+                          className={`badge-chip ${earned ? 'earned' : 'locked'}`}
+                          title={badge.criteria}
+                        >
+                          <span className="badge-chip-icon" aria-hidden="true">
+                            {earned ? <CheckCircle2 size={16} /> : <Award size={15} />}
+                          </span>
+                          <div style={{ minWidth: 0 }}>
+                            <div style={{ fontWeight: 600, fontSize: '0.88rem', lineHeight: 1.25 }}>
+                              {badge.title}
+                            </div>
+                            <div
+                              className="mono"
+                              style={{
+                                fontSize: '0.72rem',
+                                color: 'var(--ink-muted)',
+                                marginTop: 2,
+                              }}
+                            >
+                              {badge.requirement_label}
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Tab 2: Tests, Unlocked Packs & Free Printable PDFs */}
+          {activeTab === 'tests' && (
+            <div
+              id="account-panel-tests"
+              role="tabpanel"
+              aria-labelledby="account-tab-tests"
+              tabIndex={0}
+              style={{ display: 'grid', gap: 20 }}
+            >
+              <section className="surface-card" style={{ padding: 22 }}>
+                <div className="eyebrow" style={{ marginBottom: 4 }}>
+                  Auto-scored tests
+                </div>
+                <h2 className="section-title" style={{ marginBottom: 16 }}>
+                  My test attempts
+                </h2>
+
+                {attempts.length === 0 ? (
+                  <div className="surface-paper" style={{ padding: 20 }}>
+                    <div style={{ fontWeight: 600 }}>Abhi koi test attempt nahi hai.</div>
+                    <p className="small muted" style={{ margin: '6px 0 14px', maxWidth: 520 }}>
+                      Once you complete a chapter test pack, your score, accuracy, test report, and
+                      rewatch timestamps appear here.
+                    </p>
+                    <Link to="/tests" className="btn btn-sm btn-primary">
+                      Browse chapter tests
+                    </Link>
+                  </div>
+                ) : (
+                  <div style={{ display: 'grid', gap: 12 }}>
+                    {attempts.map((att) => {
+                      const accuracy =
+                        att.total > 0 ? Math.round((att.score / att.total) * 100) : 0;
+                      return (
+                        <div
+                          key={att.id}
+                          className="surface-paper"
+                          style={{
+                            padding: 16,
                             display: 'flex',
                             justifyContent: 'space-between',
                             alignItems: 'center',
                             flexWrap: 'wrap',
-                            gap: 10,
+                            gap: 14,
                           }}
                         >
-                          <div style={{ minWidth: 0, flex: '1 1 200px' }}>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                              <span style={{ fontWeight: 700, fontSize: '0.94rem' }}>
-                                {w.concept_tag}
-                              </span>
-                              <span className="pill pill-amber mono" style={{ fontSize: '0.72rem' }}>
-                                Missed {w.miss_count}×
-                              </span>
+                          <div>
+                            <div style={{ fontWeight: 700, fontSize: '0.98rem' }}>
+                              {att.pack_title}
                             </div>
                             <div className="small muted" style={{ marginTop: 3 }}>
-                              {w.lesson_title || w.lesson_slug}
+                              Attempted {formatDateTime(att.submitted_at)}
                             </div>
                           </div>
 
-                          <Link
-                            to={`/watch/${w.lesson_slug}?t=${w.time_sec}`}
-                            className="btn btn-sm no-print"
-                            style={{ borderColor: 'var(--express-amber)', flexShrink: 0 }}
-                          >
-                            <Play size={12} color="var(--express-amber)" aria-hidden="true" />
-                            <span className="mono">
-                              Rewatch {w.lesson_code || 'Lesson'} · {formatDuration(w.time_sec)} →
-                            </span>
-                          </Link>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </section>
-
-                {/* Live Weekly Parent Report */}
-                <section className="surface-card paper-notebook" style={{ padding: 20 }}>
-                  <div className="eyebrow">Live weekly parent report</div>
-                  <h2 className="section-title" style={{ marginTop: 4 }}>
-                    {weeklySummary.headline}
-                  </h2>
-
-                  <dl
-                    style={{
-                      margin: '14px 0 0',
-                      display: 'grid',
-                      gap: 10,
-                      fontSize: '0.9rem',
-                    }}
-                  >
-                    <div
-                      className="surface-paper"
-                      style={{ padding: '10px 12px' }}
-                    >
-                      <dt className="eyebrow" style={{ marginBottom: 2 }}>
-                        Lessons watched
-                      </dt>
-                      <dd style={{ margin: 0 }}>{weeklySummary.lessonsSummary}</dd>
-                    </div>
-
-                    <div
-                      className="surface-paper"
-                      style={{ padding: '10px 12px' }}
-                    >
-                      <dt className="eyebrow" style={{ marginBottom: 2 }}>
-                        Test scores
-                      </dt>
-                      <dd style={{ margin: 0 }}>{weeklySummary.testSummary}</dd>
-                    </div>
-
-                    <div
-                      className="surface-paper"
-                      style={{ padding: '10px 12px' }}
-                    >
-                      <dt className="eyebrow" style={{ marginBottom: 2 }}>
-                        Weak topics
-                      </dt>
-                      <dd style={{ margin: 0 }}>{weeklySummary.weakSpotsSummary}</dd>
-                    </div>
-                  </dl>
-
-                  <div
-                    className="no-print"
-                    style={{
-                      display: 'flex',
-                      flexWrap: 'wrap',
-                      alignItems: 'center',
-                      gap: 8,
-                      marginTop: 14,
-                    }}
-                  >
-                    <a
-                      href={`https://wa.me/?text=${encodeURIComponent(weeklySummary.shareText)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-sm btn-emerald"
-                    >
-                      <Share2 size={13} aria-hidden="true" />
-                      <span>Share on WhatsApp</span>
-                    </a>
-
-                    <button
-                      type="button"
-                      className="btn btn-sm"
-                      onClick={() => void handleCopySummary()}
-                    >
-                      {copyState === 'copied' ? (
-                        <Check size={13} color="var(--track-emerald)" aria-hidden="true" />
-                      ) : (
-                        <Copy size={13} aria-hidden="true" />
-                      )}
-                      <span>
-                        {copyState === 'copied'
-                          ? 'Copied!'
-                          : copyState === 'failed'
-                          ? 'Copy failed'
-                          : 'Copy summary'}
-                      </span>
-                    </button>
-
-                    <button
-                      type="button"
-                      className="btn btn-sm"
-                      onClick={() => window.print()}
-                    >
-                      <Printer size={13} aria-hidden="true" />
-                      <span>Print report</span>
-                    </button>
-
-                    <span
-                      role="status"
-                      className="small muted"
-                      style={{
-                        position: 'absolute',
-                        width: 1,
-                        height: 1,
-                        overflow: 'hidden',
-                        clip: 'rect(0, 0, 0, 0)',
-                        whiteSpace: 'nowrap',
-                      }}
-                    >
-                      {copyState === 'copied'
-                        ? 'Weekly parent summary copied to clipboard'
-                        : copyState === 'failed'
-                        ? 'Unable to copy weekly parent summary'
-                        : ''}
-                    </span>
-                  </div>
-                </section>
-              </div>
-
-              {/* Study Milestones / Badges */}
-              <div className="surface-card" style={{ padding: 24 }}>
-                <div
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    flexWrap: 'wrap',
-                    gap: 14,
-                    marginBottom: 18,
-                  }}
-                >
-                  <div>
-                    <div className="eyebrow">
-                      <span>
-                        Badges · {earnedBadges.length}/{BADGE_DEFINITIONS.length} earned
-                      </span>
-                    </div>
-                    <h2 className="section-title" style={{ marginTop: 4 }}>
-                      Study milestones
-                    </h2>
-                  </div>
-                  <div className="no-print">
-                    <DeskAvatar
-                      role="quartermaster"
-                      variant="bust"
-                      size={46}
-                      showLabel
-                      note="Earn badges as you finish lessons & tests"
-                    />
-                  </div>
-                </div>
-
-                <div className="badge-grid">
-                  {BADGE_DEFINITIONS.map((badge) => {
-                    const earned = earnedBadges.includes(badge.id);
-                    return (
-                      <div
-                        key={badge.id}
-                        className={`badge-chip ${earned ? 'earned' : 'locked'}`}
-                        title={badge.criteria}
-                      >
-                        <span className="badge-chip-icon" aria-hidden="true">
-                          {earned ? <CheckCircle2 size={16} /> : <Award size={15} />}
-                        </span>
-                        <div style={{ minWidth: 0 }}>
-                          <div style={{ fontWeight: 600, fontSize: '0.88rem', lineHeight: 1.25 }}>
-                            {badge.title}
-                          </div>
                           <div
-                            className="mono"
-                            style={{ fontSize: '0.72rem', color: 'var(--ink-muted)', marginTop: 2 }}
+                            style={{
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: 10,
+                              flexWrap: 'wrap',
+                            }}
                           >
-                            {badge.requirement_label}
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Tab 2: My Tests */}
-          {activeTab === 'attempts' && (
-            <div
-              id="account-panel-attempts"
-              role="tabpanel"
-              aria-labelledby="account-tab-attempts"
-              tabIndex={0}
-              className="surface-card"
-              style={{ padding: 22 }}
-            >
-              <div className="eyebrow" style={{ marginBottom: 4 }}>
-                Auto-scored tests
-              </div>
-              <h2 className="section-title" style={{ marginBottom: 16 }}>
-                My test attempts
-              </h2>
-
-              {attempts.length === 0 ? (
-                <div className="surface-paper" style={{ padding: 20 }}>
-                  <div style={{ fontWeight: 600 }}>Abhi koi test attempt nahi hai.</div>
-                  <p className="small muted" style={{ margin: '6px 0 14px', maxWidth: 520 }}>
-                    Once you complete a chapter test pack, your score, accuracy, test report, and
-                    rewatch timestamps appear here.
-                  </p>
-                  <Link to="/tests" className="btn btn-sm btn-primary">
-                    Browse chapter tests
-                  </Link>
-                </div>
-              ) : (
-                <div style={{ display: 'grid', gap: 12 }}>
-                  {attempts.map((att) => {
-                    const accuracy =
-                      att.total > 0 ? Math.round((att.score / att.total) * 100) : 0;
-                    return (
-                      <div
-                        key={att.id}
-                        className="surface-paper"
-                        style={{
-                          padding: 16,
-                          display: 'flex',
-                          justifyContent: 'space-between',
-                          alignItems: 'center',
-                          flexWrap: 'wrap',
-                          gap: 14,
-                        }}
-                      >
-                        <div>
-                          <div style={{ fontWeight: 700, fontSize: '0.98rem' }}>
-                            {att.pack_title}
-                          </div>
-                          <div className="small muted" style={{ marginTop: 3 }}>
-                            Attempted {formatDateTime(att.submitted_at)}
-                          </div>
-                        </div>
-
-                        <div
-                          style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: 10,
-                            flexWrap: 'wrap',
-                          }}
-                        >
-                          <span className="pill pill-emerald mono" style={{ fontWeight: 700 }}>
-                            <CheckCircle2 size={13} aria-hidden="true" />
-                            <span>
-                              {att.score}/{att.total} ({accuracy}%)
+                            <span className="pill pill-emerald mono" style={{ fontWeight: 700 }}>
+                              <CheckCircle2 size={13} aria-hidden="true" />
+                              <span>
+                                {att.score}/{att.total} ({accuracy}%)
+                              </span>
                             </span>
-                          </span>
-                          <Link to={`/attempts/${att.id}`} className="btn btn-sm btn-primary">
-                            View test report
-                          </Link>
-                          <Link to={`/tests/${att.pack_slug}/attempt`} className="btn btn-sm">
-                            Retake
-                          </Link>
+                            <Link to={`/attempts/${att.id}`} className="btn btn-sm btn-primary">
+                              View test report
+                            </Link>
+                            <Link to={`/tests/${att.pack_slug}/attempt`} className="btn btn-sm">
+                              Retake
+                            </Link>
+                          </div>
                         </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-          )}
+                      );
+                    })}
+                  </div>
+                )}
+              </section>
 
-          {/* Tab 3: Saved / Notes */}
-          {activeTab === 'notes' && (
-            <div
-              id="account-panel-notes"
-              role="tabpanel"
-              aria-labelledby="account-tab-notes"
-              tabIndex={0}
-              className="surface-card"
-              style={{ padding: 22 }}
-            >
-              <div className="eyebrow" style={{ marginBottom: 4 }}>
-                Timestamped study notes
-              </div>
-              <h2 className="section-title" style={{ marginBottom: 16 }}>
-                Saved lesson notes ({lessonNotes.length})
-              </h2>
-
-              {lessonNotes.length === 0 ? (
-                <div className="surface-paper" style={{ padding: 20 }}>
-                  <div style={{ fontWeight: 600 }}>No saved timestamp notes yet.</div>
-                  <p className="small muted" style={{ margin: '6px 0 14px', maxWidth: 520 }}>
-                    While watching any lesson, jot down key formulas or doubts at a specific second
-                    so you can jump straight back to that moment before exams.
-                  </p>
-                  {firstLesson ? (
-                    <Link to={`/watch/${firstLesson.slug}`} className="btn btn-sm btn-primary">
-                      <Play size={13} aria-hidden="true" />
-                      <span>Open a lesson to save notes</span>
-                    </Link>
-                  ) : (
-                    <Link to="/classes" className="btn btn-sm btn-primary">
-                      Browse lessons
-                    </Link>
-                  )}
-                </div>
-              ) : (
-                <div style={{ display: 'grid', gap: 12 }}>
-                  {lessonNotes.map((n) => (
-                    <article
-                      key={n.id}
-                      className="surface-paper"
-                      style={{
-                        padding: 16,
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'flex-start',
-                        gap: 14,
-                        flexWrap: 'wrap',
-                      }}
-                    >
-                      <div style={{ flex: '1 1 280px', minWidth: 0 }}>
-                        <div
-                          style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: 8,
-                            flexWrap: 'wrap',
-                            marginBottom: 8,
-                          }}
-                        >
-                          <span className="pill mono" style={{ fontWeight: 700 }}>
-                            {n.lesson_code}
-                          </span>
-                          <Link
-                            to={`/watch/${n.lesson_slug}?t=${n.time_sec}`}
-                            className="pill pill-accent mono"
-                            style={{ fontWeight: 600 }}
-                            title={`Jump to ${n.lesson_code} at ${formatDuration(n.time_sec)}`}
-                          >
-                            <Play size={11} aria-hidden="true" />
-                            <span>{formatDuration(n.time_sec)}</span>
-                          </Link>
-                          <span className="small muted" style={{ fontWeight: 500 }}>
-                            {n.lesson_title}
-                          </span>
-                        </div>
-
-                        <p style={{ margin: 0, fontSize: '0.94rem', lineHeight: 1.5 }}>
-                          {n.text}
-                        </p>
-
-                        <div className="small muted" style={{ marginTop: 8, fontSize: '0.78rem' }}>
-                          Saved {formatDateTime(n.created_at)}
-                        </div>
-                      </div>
-
-                      <button
-                        type="button"
-                        className="btn btn-sm btn-ghost"
-                        onClick={() => deleteLessonNote(n.id)}
-                        aria-label={`Delete note from ${n.lesson_code} at ${formatDuration(n.time_sec)}`}
-                        title="Delete note"
-                        style={{ color: 'var(--danger)' }}
-                      >
-                        <Trash2 size={14} aria-hidden="true" />
-                        <span>Delete</span>
-                      </button>
-                    </article>
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* Tab 4: My Packs & Free Printable PDFs */}
-          {activeTab === 'packs' && (
-            <div
-              id="account-panel-packs"
-              role="tabpanel"
-              aria-labelledby="account-tab-packs"
-              tabIndex={0}
-              style={{ display: 'grid', gap: 20 }}
-            >
               <section className="surface-card" style={{ padding: 22 }}>
                 <div className="eyebrow" style={{ marginBottom: 4 }}>
                   Chapter test packs
@@ -1316,7 +1316,7 @@ export function AccountPage() {
             </div>
           )}
 
-          {/* Tab 5: Settings & Minor Privacy */}
+          {/* Tab 3: Settings & Minor Privacy */}
           {activeTab === 'settings' && (
             <div
               id="account-panel-settings"

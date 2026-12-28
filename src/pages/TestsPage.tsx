@@ -1,83 +1,129 @@
-import { CheckCircle2, Layers, ShieldCheck } from 'lucide-react';
-import { useParams } from 'react-router-dom';
+import { ArrowRight, CheckCircle2, Layers, Play } from 'lucide-react';
+import { Link, useParams } from 'react-router-dom';
 import { SpecimenPaywall } from '../components/SpecimenPaywall';
-import { TEST_PACKS, getPackBySlug } from '../data/seed';
+import { CHAPTERS, TEST_PACKS, getPackBySlug, pad2 } from '../data/seed';
+import { useStudy } from '../state/StudyContext';
 
 export function TestsPage() {
   const { packSlug } = useParams();
+  const { isPackUnlocked } = useStudy();
   const focusedPack = packSlug ? getPackBySlug(packSlug) : undefined;
-  const packsToShow = focusedPack ? [focusedPack] : TEST_PACKS;
+
+  if (focusedPack) {
+    return (
+      <main className="page">
+        <div className="container">
+          <div style={{ marginBottom: 14 }}>
+            <Link to="/tests" className="btn btn-sm btn-ghost">
+              ← All tests
+            </Link>
+          </div>
+
+          <div style={{ maxWidth: 680, marginBottom: 24 }}>
+            <div className="eyebrow">
+              <Layers size={13} aria-hidden="true" />
+              <span>Auto-scored chapter tests</span>
+            </div>
+            <h1 className="page-title">{focusedPack.title}</h1>
+            <p className="muted" style={{ marginTop: 8 }}>
+              {focusedPack.subtitle}
+            </p>
+          </div>
+
+          <SpecimenPaywall pack={focusedPack} />
+        </div>
+      </main>
+    );
+  }
 
   return (
     <main className="page">
       <div className="container">
-        <div style={{ maxWidth: 680, marginBottom: 24 }}>
+        <div style={{ maxWidth: 680, marginBottom: 20 }}>
           <div className="eyebrow">
             <Layers size={13} aria-hidden="true" />
             <span>Auto-scored chapter tests</span>
           </div>
-          <h1 className="page-title">
-            {focusedPack ? focusedPack.title : 'Chapter test packs & printable mocks'}
-          </h1>
-          <p className="muted" style={{ marginTop: 8 }}>
-            Every pack includes auto-scored questions, checked worked solutions, printable mock PDFs, and direct
-            timestamp links for any question you miss. Try the free sample question before unlocking.
-          </p>
+          <h1 className="page-title">Chapter test packs &amp; printable mocks</h1>
         </div>
 
-        {/* Comparison strip: Chapter Pack vs Full Term Bundle */}
-        {!focusedPack && (
-          <div className="grid-2" style={{ marginBottom: 26 }}>
-            <div className="surface-paper" style={{ padding: 20 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span className="eyebrow">Single chapter pack</span>
-                <span className="mono" style={{ fontWeight: 700 }}>₹79 / chapter</span>
-              </div>
-              <p className="small muted" style={{ margin: '8px 0 12px' }}>
-                Ideal when preparing for a unit test or mastering one chapter at a time.
-              </p>
-              <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: 6 }} className="small">
-                <li style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                  <CheckCircle2 size={14} color="var(--track-emerald)" aria-hidden="true" />
-                  <span>Auto-scored interactive test</span>
-                </li>
-                <li style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                  <CheckCircle2 size={14} color="var(--track-emerald)" aria-hidden="true" />
-                  <span>Extra practice bank + worked solution PDFs</span>
-                </li>
-                <li style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                  <CheckCircle2 size={14} color="var(--track-emerald)" aria-hidden="true" />
-                  <span>Full test history saved in your Profile</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="surface-paper" style={{ padding: 20 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                <span className="eyebrow">Ganita Manjari Part 1 bundle</span>
-                <span className="pill" style={{ fontSize: '0.76rem' }}>Coming with Ch 3</span>
-              </div>
-              <p className="small muted" style={{ margin: '8px 0 12px' }}>
-                All published Part 1 chapters plus combined term mock papers in one one-time purchase.
-              </p>
-              <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: 6 }} className="small">
-                <li style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                  <ShieldCheck size={14} color="var(--accent-primary)" aria-hidden="true" />
-                  <span>No auto-renewing subscriptions</span>
-                </li>
-                <li style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                  <ShieldCheck size={14} color="var(--accent-primary)" aria-hidden="true" />
-                  <span>Existing single-chapter purchases credited toward bundle</span>
-                </li>
-              </ul>
-            </div>
+        {/* Single compact price & contents strip */}
+        <div
+          className="surface-paper"
+          style={{
+            marginBottom: 22,
+            padding: '14px 18px',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: 12,
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+            <span className="mono pill pill-amber" style={{ fontWeight: 700 }}>
+              ₹79 / chapter
+            </span>
+            <span className="small" style={{ fontWeight: 500 }}>
+              One-time unlock · Auto-scored test, worked solution &amp; mock PDFs, and lesson timestamp links
+            </span>
           </div>
-        )}
+          <span className="small muted">Try the free sample question before unlocking.</span>
+        </div>
 
-        <div style={{ display: 'grid', gap: 22 }}>
-          {packsToShow.map((pack) => (
-            <SpecimenPaywall key={pack.id} pack={pack} />
-          ))}
+        <div style={{ display: 'grid', gap: 14 }}>
+          {TEST_PACKS.map((pack) => {
+            const unlocked = isPackUnlocked(pack.id);
+            const chapter = CHAPTERS.find((c) => c.id === pack.chapter_id);
+
+            return (
+              <article key={pack.id} className="surface-card catalog-row-card">
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                    {chapter && (
+                      <span className="mono pill pill-accent" style={{ fontSize: '0.76rem' }}>
+                        CH{pad2(chapter.number)}
+                      </span>
+                    )}
+                    {unlocked ? (
+                      <span className="pill pill-emerald" style={{ fontSize: '0.78rem' }}>
+                        <CheckCircle2 size={13} aria-hidden="true" />
+                        <span>Unlocked</span>
+                      </span>
+                    ) : (
+                      <span className="mono pill pill-amber" style={{ fontSize: '0.78rem' }}>
+                        ₹{pack.price_inr} one-time
+                      </span>
+                    )}
+                    <span className="small muted tabular">
+                      {pack.question_count} questions · {pack.duration_min} min
+                    </span>
+                  </div>
+
+                  <h2 style={{ margin: '10px 0 4px', fontSize: '1.12rem', fontWeight: 700 }}>
+                    {chapter ? chapter.title : pack.title}
+                  </h2>
+                  <p className="small muted" style={{ margin: 0 }}>
+                    {pack.title}
+                  </p>
+                </div>
+
+                <div className="catalog-row-actions" style={{ display: 'flex', alignItems: 'center' }}>
+                  {unlocked ? (
+                    <Link to={`/tests/${pack.slug}/attempt`} className="btn btn-sm btn-emerald">
+                      <Play size={14} aria-hidden="true" />
+                      <span>Start test</span>
+                    </Link>
+                  ) : (
+                    <Link to={`/tests/${pack.slug}`} className="btn btn-sm btn-primary">
+                      <span>Try free question</span>
+                      <ArrowRight size={14} aria-hidden="true" />
+                    </Link>
+                  )}
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </main>

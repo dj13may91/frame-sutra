@@ -68,8 +68,10 @@ export function LessonPlayerPage() {
   const [seekSec, setSeekSec] = useState<number>(initialSec);
   const [shouldAutoplay, setShouldAutoplay] = useState(false);
   const [playerActive, setPlayerActive] = useState<boolean>(initialSec > 0);
+  const [playerError, setPlayerError] = useState<'error' | 'timeout' | null>(null);
   const [activeTab, setActiveTab] = useState<DetailTab>('bookmarks');
-  const [queueOpen, setQueueOpen] = useState(true);
+  const [showAllTimestamps, setShowAllTimestamps] = useState(false);
+  const [queueOpen, setQueueOpen] = useState(false);
   const [viewerResource, setViewerResource] = useState<Resource | null>(null);
 
   const [noteTimeInput, setNoteTimeInput] = useState<string>(() => formatDuration(initialSec));
@@ -118,18 +120,31 @@ export function LessonPlayerPage() {
     [lessonNotes, lesson.slug]
   );
 
+  const hasMoreTimestamps = lesson.chapters_json.length > 4;
+  const visibleTimestamps = useMemo(() => {
+    const marks = lesson.chapters_json;
+    if (showAllTimestamps || marks.length <= 4) return marks;
+    const firstFour = marks.slice(0, 4);
+    const activeMark = marks.find((m) => m.time_sec === seekSec);
+    if (!activeMark || firstFour.some((m) => m.time_sec === seekSec)) {
+      return firstFour;
+    }
+    return [...firstFour, activeMark];
+  }, [lesson.chapters_json, showAllTimestamps, seekSec]);
+
   // Strictly derived from lessons.order_index
   const currentIdx = chapterLessons.findIndex((l) => l.id === lesson.id);
-  const prevLesson = currentIdx > 0 ? chapterLessons[currentIdx - 1] : null;
   const nextLesson =
     currentIdx >= 0 && currentIdx < chapterLessons.length - 1 ? chapterLessons[currentIdx + 1] : null;
   const hasLiveNext = Boolean(nextLesson && nextLesson.youtube_video_id);
 
-  // Reset autoplay and facade whenever navigating to a different lesson (unless ?t > 0)
+  // Reset autoplay, error, and facade whenever navigating to a different lesson (unless ?t > 0)
   useEffect(() => {
     const t = Number(searchParams.get('t') ?? 0) || 0;
     setShouldAutoplay(false);
     setPlayerActive(t > 0);
+    setPlayerError(null);
+    setShowAllTimestamps(false);
     setNoteTimeInput(formatDuration(t));
     setNoteError(null);
   }, [lesson.slug]);
@@ -278,7 +293,7 @@ export function LessonPlayerPage() {
   return (
     <main className="page" style={{ paddingTop: 24 }}>
       <div className="container">
-        {/* Top breadcrumb + Prev/Next */}
+        {/* Top breadcrumb */}
         <div
           style={{
             display: 'flex',
@@ -295,32 +310,6 @@ export function LessonPlayerPage() {
               Ch {pad2(chapter.number)} · {chapter.title}
             </span>
           </Link>
-
-          <div style={{ display: 'flex', gap: 8 }}>
-            {prevLesson && prevLesson.youtube_video_id ? (
-              <Link to={`/watch/${prevLesson.slug}`} className="btn btn-sm">
-                <ArrowLeft size={14} aria-hidden="true" />
-                <span>Prev {prevLesson.code}</span>
-              </Link>
-            ) : (
-              <button type="button" className="btn btn-sm" disabled style={{ opacity: 0.45 }}>
-                <ArrowLeft size={14} aria-hidden="true" />
-                <span>Prev</span>
-              </button>
-            )}
-
-            {hasLiveNext && nextLesson ? (
-              <Link to={`/watch/${nextLesson.slug}`} className="btn btn-sm">
-                <span>Next {nextLesson.code}</span>
-                <ArrowRight size={14} aria-hidden="true" />
-              </Link>
-            ) : (
-              <button type="button" className="btn btn-sm" disabled style={{ opacity: 0.45 }}>
-                <span>Next</span>
-                <ArrowRight size={14} aria-hidden="true" />
-              </button>
-            )}
-          </div>
         </div>
 
         <div className="player-layout">
@@ -337,6 +326,8 @@ export function LessonPlayerPage() {
                     startSec={seekSec}
                     autoplay={shouldAutoplay}
                     defaultPlaybackRate={1.25}
+                    onReady={() => setPlayerError(null)}
+                    onError={(reason) => setPlayerError(reason)}
                     onProgress={(currentTime, duration) => {
                       latestTimeRef.current = currentTime;
                       const now = Date.now();
@@ -491,8 +482,9 @@ export function LessonPlayerPage() {
               )}
             </div>
 
-            {lesson.youtube_video_id && (
+            {lesson.youtube_video_id && playerError && (
               <div
+                role="status"
                 style={{
                   marginTop: 8,
                   display: 'flex',
@@ -504,7 +496,11 @@ export function LessonPlayerPage() {
                   color: 'var(--ink-muted)',
                 }}
               >
-                <span>If the embedded player doesn&apos;t load on restricted networks:</span>
+                <span>
+                  {playerError === 'timeout'
+                    ? 'The embedded player is taking longer than expected to load.'
+                    : "The embedded player couldn't load on this network."}
+                </span>
                 <a
                   href={youtubeWatchUrl}
                   target="_blank"
@@ -667,43 +663,62 @@ export function LessonPlayerPage() {
                 style={{ marginTop: 12, padding: 18 }}
               >
                 {activeTab === 'bookmarks' && (
-                  <div style={{ display: 'grid', gap: 8, maxHeight: 420, overflowY: 'auto', paddingRight: 2 }}>
-                    {lesson.chapters_json.map((mark) => {
-                      const active = seekSec === mark.time_sec;
-                      return (
-                        <button
-                          key={`${mark.time_sec}-${mark.label}`}
-                          type="button"
-                          onClick={() => jumpToTimestamp(mark.time_sec)}
-                          style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'space-between',
-                            gap: 12,
-                            padding: '10px 12px',
-                            borderRadius: 10,
-                            border: `1px solid ${active ? 'var(--accent-primary)' : 'var(--border-hairline)'}`,
-                            background: active ? 'var(--accent-primary-soft)' : 'var(--bg-paper)',
-                            textAlign: 'left',
-                          }}
-                        >
-                          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                            <Clock size={14} color="var(--accent-primary)" aria-hidden="true" />
-                            <span className="mono" style={{ fontSize: '0.84rem', fontWeight: 600 }}>
-                              {formatDuration(mark.time_sec)}
-                            </span>
-                            <span className="small" style={{ fontWeight: 500 }}>
-                              {mark.label}
-                            </span>
-                          </div>
-                          {mark.exercise_ref && (
-                            <span className="pill pill-emerald mono" style={{ fontSize: '0.72rem' }}>
-                              Ex {mark.exercise_ref}
-                            </span>
-                          )}
-                        </button>
-                      );
-                    })}
+                  <div style={{ display: 'grid', gap: 10 }}>
+                    <div style={{ display: 'grid', gap: 8, maxHeight: 420, overflowY: 'auto', paddingRight: 2 }}>
+                      {visibleTimestamps.map((mark) => {
+                        const active = seekSec === mark.time_sec;
+                        return (
+                          <button
+                            key={`${mark.time_sec}-${mark.label}`}
+                            type="button"
+                            onClick={() => jumpToTimestamp(mark.time_sec)}
+                            style={{
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'space-between',
+                              gap: 12,
+                              padding: '10px 12px',
+                              borderRadius: 10,
+                              border: `1px solid ${active ? 'var(--accent-primary)' : 'var(--border-hairline)'}`,
+                              background: active ? 'var(--accent-primary-soft)' : 'var(--bg-paper)',
+                              textAlign: 'left',
+                            }}
+                          >
+                            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                              <Clock size={14} color="var(--accent-primary)" aria-hidden="true" />
+                              <span className="mono" style={{ fontSize: '0.84rem', fontWeight: 600 }}>
+                                {formatDuration(mark.time_sec)}
+                              </span>
+                              <span className="small" style={{ fontWeight: 500 }}>
+                                {mark.label}
+                              </span>
+                            </div>
+                            {mark.exercise_ref && (
+                              <span className="pill pill-emerald mono" style={{ fontSize: '0.72rem' }}>
+                                Ex {mark.exercise_ref}
+                              </span>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {hasMoreTimestamps && (
+                      <button
+                        type="button"
+                        className="btn btn-sm btn-ghost"
+                        aria-expanded={showAllTimestamps}
+                        onClick={() => setShowAllTimestamps((prev) => !prev)}
+                        style={{ justifySelf: 'start' }}
+                      >
+                        <span>{showAllTimestamps ? 'Show fewer' : 'Show all'}</span>
+                        {showAllTimestamps ? (
+                          <ChevronUp size={14} aria-hidden="true" />
+                        ) : (
+                          <ChevronDown size={14} aria-hidden="true" />
+                        )}
+                      </button>
+                    )}
                   </div>
                 )}
 
