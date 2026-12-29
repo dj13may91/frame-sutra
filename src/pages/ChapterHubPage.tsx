@@ -159,7 +159,7 @@ export function ChapterHubPage() {
                     ? `?t=${lastStudied.time_sec}`
                     : ''
                 }`}
-                className="btn btn-primary"
+                className={activeTab === 'test' ? 'btn' : 'btn btn-primary'}
               >
                 <Play size={15} aria-hidden="true" />
                 <span>

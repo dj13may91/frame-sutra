@@ -1,4 +1,4 @@
-import { BookOpen, ChevronsDownUp, ChevronsUpDown, Eye, FileText, Layers, Play, Sparkles } from 'lucide-react';
+import { BookOpen, ChevronsDownUp, ChevronsUpDown, Eye, FileText, Play, Sparkles } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { pad2, RESOURCES } from '../data/seed';
@@ -80,15 +80,11 @@ export function FoldedMindMap({ chapterId, chapterNumber, onOpenPdf }: FoldedMin
           <div className="mindmap-eyebrow-row">
             <div className="eyebrow">
               <BookOpen size={13} aria-hidden="true" />
-              <span>Chapter {pad2(chapterNumber)} · Tactile Folded Revision Sheet</span>
+              <span>Chapter {pad2(chapterNumber)} · Revision sheet</span>
             </div>
-            <span className="pill pill-accent mindmap-interactive-badge">
-              <Layers size={12} aria-hidden="true" />
-              <span>Interactive · Tap to fold &amp; recall</span>
-            </span>
           </div>
           <h2 id="folded-mindmap-heading" className="section-title" style={{ marginTop: 6 }}>
-            Interactive Folded Mind Map
+            Mind Map
           </h2>
         </div>
 
@@ -101,7 +97,7 @@ export function FoldedMindMap({ chapterId, chapterNumber, onOpenPdf }: FoldedMin
             className={`btn btn-sm mindmap-recall-switch ${recallMode ? 'active' : ''}`}
           >
             <Sparkles size={14} aria-hidden="true" />
-            <span>Recall Mode</span>
+            <span>Hide answers</span>
             <span className="mindmap-switch-track" aria-hidden="true">
               <span className="mindmap-switch-thumb" />
             </span>
@@ -124,7 +120,7 @@ export function FoldedMindMap({ chapterId, chapterNumber, onOpenPdf }: FoldedMin
           {mindMapResource && (
             <button
               type="button"
-              className="btn btn-sm btn-primary"
+              className="btn btn-sm"
               onClick={() => onOpenPdf(mindMapResource)}
             >
               <FileText size={14} aria-hidden="true" />
@@ -136,7 +132,7 @@ export function FoldedMindMap({ chapterId, chapterNumber, onOpenPdf }: FoldedMin
 
       {recallMode && (
         <div className="mindmap-recall-banner small">
-          <strong>Recall Mode active:</strong> Key formulas and Quick Check answers are folded away. Recite each one
+          <strong>Answers hidden:</strong> Key formulas and Quick Check answers are folded away. Recite each one
           first, then tap to verify.
         </div>
       )}

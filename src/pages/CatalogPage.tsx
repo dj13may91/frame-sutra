@@ -139,7 +139,7 @@ export function CatalogPage({ onOpenJump: _onOpenJump }: CatalogPageProps) {
                           <div style={{ fontSize: '0.76rem', color: 'var(--ink-muted)' }}>Watched</div>
                         </div>
                       )}
-                      <Link to={`/chapter/${ch.slug}`} className="btn btn-sm btn-primary">
+                      <Link to={`/chapter/${ch.slug}`} className="btn btn-sm">
                         <span>Open chapter</span>
                         <ArrowRight size={14} aria-hidden="true" />
                       </Link>
