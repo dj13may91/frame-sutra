@@ -355,7 +355,7 @@ export function Header({ onOpenJump }: HeaderProps) {
             ) : (
               <button
                 type="button"
-                className="btn btn-sm btn-primary header-signin-btn"
+                className="btn btn-sm header-signin-btn"
                 onClick={() => void signIn()}
               >
                 Sign in
