@@ -1,4 +1,4 @@
-import { BookOpen, ChevronsDownUp, ChevronsUpDown, Eye, FileText, Layers, Play, Sparkles } from 'lucide-react';
+import { BookOpen, ChevronsDownUp, ChevronsUpDown, Eye, FileText, Play, Sparkles } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { pad2, RESOURCES } from '../data/seed';
@@ -82,13 +82,9 @@ export function FoldedMindMap({ chapterId, chapterNumber, onOpenPdf }: FoldedMin
               <BookOpen size={13} aria-hidden="true" />
               <span>Chapter {pad2(chapterNumber)} · Revision sheet</span>
             </div>
-            <span className="pill pill-accent mindmap-interactive-badge">
-              <Layers size={12} aria-hidden="true" />
-              <span>Interactive · Tap to fold &amp; recall</span>
-            </span>
           </div>
           <h2 id="folded-mindmap-heading" className="section-title" style={{ marginTop: 6 }}>
-            Interactive Folded Mind Map
+            Mind Map
           </h2>
         </div>
 

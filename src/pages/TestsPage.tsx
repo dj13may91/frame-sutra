@@ -115,7 +115,7 @@ export function TestsPage() {
                       <span>Start test</span>
                     </Link>
                   ) : (
-                    <Link to={`/tests/${pack.slug}`} className="btn btn-sm btn-primary">
+                    <Link to={`/tests/${pack.slug}`} className="btn btn-sm">
                       <span>Try free question</span>
                       <ArrowRight size={14} aria-hidden="true" />
                     </Link>

@@ -342,8 +342,7 @@ export const LESSONS: Lesson[] = [
     kind: 'short',
     station_color_var: 'var(--station-8)',
     concepts: ['mindmap', 'worksheet', 'chapter test', 'pdf'],
-    summary:
-      '58-second terminal walkthrough showing how to use the free Mind Map, Worksheet, and Chapter Test PDF before the scored pack.',
+    summary: 'A 58-second guide to the free Mind Map, Worksheet and Chapter Test PDF.',
     verified_by_note: 'Links synced directly to the Chapter 1 Free Study Kit PDFs · Timestamps synced from YouTube.',
     chapters_json: [
       { time_sec: 0, label: 'Overview of the 3 Free PDFs' },
@@ -1531,8 +1530,8 @@ export const TEST_PACKS: TestPack[] = [
     id: 'pack-ch02-linear',
     chapter_id: 'ch-02',
     slug: 'ch02-linear-polynomials-pack',
-    title: 'Chapter 2 · Linear Polynomials Pack',
-    subtitle: 'Auto-scored practice on degrees, nth-term rules, growth/decay & finding a, b',
+    title: 'Chapter 2 · Linear Polynomials Test Pack',
+    subtitle: 'Test with instant score on degrees, nth-term rules, growth/decay & finding a, b',
     price_inr: 79,
     grading_mode: 'auto',
     max_llm_attempts: null,
