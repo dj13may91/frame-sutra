@@ -114,9 +114,15 @@ export function CatalogPage({ onOpenJump: _onOpenJump }: CatalogPageProps) {
                           {liveCount} free videos
                         </span>
                         {pack && (
-                          <span className="pill pill-amber" style={{ fontSize: '0.78rem' }}>
+                          <span className="pill pill-emerald" style={{ fontSize: '0.78rem' }}>
                             {unlocked ? <CheckCircle2 size={13} /> : <Lock size={13} />}
-                            <span>{unlocked ? 'Pack unlocked' : `Test pack ₹${pack.price_inr}`}</span>
+                            {unlocked ? (
+                              <span>Pack unlocked</span>
+                            ) : (
+                              <span>
+                                Test pack <s className="mono price-strike-on-pill">₹{pack.price_inr}</s> Free
+                              </span>
+                            )}
                           </span>
                         )}
                       </div>

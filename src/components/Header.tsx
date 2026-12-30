@@ -151,159 +151,174 @@ export function Header({ onOpenJump }: HeaderProps) {
               <span>Frame Sutra</span>
             </Link>
 
-            <nav className="nav-links" aria-label="Primary">
-              <div className="nav-dropdown" ref={dropdownRef}>
-                <button
-                  type="button"
-                  className={`nav-link nav-dropdown-trigger ${isCurriculumRoute || chaptersOpen ? 'active' : ''}`}
-                  aria-expanded={chaptersOpen}
-                  aria-controls="curriculum-dropdown-menu"
-                  onClick={() => setOpenForPath((prev) => (prev === pathname ? null : pathname))}
+            <div className="nav-dropdown" ref={dropdownRef}>
+              <button
+                type="button"
+                className={`nav-link nav-dropdown-trigger ${chaptersOpen ? 'active' : ''}`}
+                aria-expanded={chaptersOpen}
+                aria-controls="curriculum-dropdown-menu"
+                onClick={() => setOpenForPath((prev) => (prev === pathname ? null : pathname))}
+              >
+                <span>Courses</span>
+                <ChevronDown
+                  size={14}
+                  aria-hidden="true"
+                  style={{
+                    transition: 'transform 160ms ease',
+                    transform: chaptersOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                  }}
+                />
+              </button>
+
+              {chaptersOpen && (
+                <div
+                  id="curriculum-dropdown-menu"
+                  className="nav-dropdown-panel curriculum-popover surface-card"
                 >
-                  <span>Curriculum</span>
-                  <ChevronDown
-                    size={14}
-                    aria-hidden="true"
-                    style={{
-                      transition: 'transform 160ms ease',
-                      transform: chaptersOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                    }}
-                  />
-                </button>
-
-                {chaptersOpen && (
-                  <div
-                    id="curriculum-dropdown-menu"
-                    className="nav-dropdown-panel curriculum-popover surface-card"
-                  >
-                    {/* Scalable Class + Language scope bar */}
-                    <div className="curriculum-popover-top">
-                      <div className="segmented" role="group" aria-label="Switch class">
-                        <button
-                          type="button"
-                          aria-pressed={menuGrade === 9}
-                          onClick={() => handleQuickGradeSwitch(9)}
-                        >
-                          Class 9
-                        </button>
-                        <button
-                          type="button"
-                          aria-pressed={menuGrade === 10}
-                          onClick={() => handleQuickGradeSwitch(10)}
-                        >
-                          Class 10
-                        </button>
-                      </div>
-
+                  {/* Scalable Class + Language scope bar */}
+                  <div className="curriculum-popover-top">
+                    <div className="segmented" role="group" aria-label="Switch class">
                       <button
                         type="button"
-                        className="btn btn-sm btn-ghost"
-                        onClick={() => {
-                          setOpenForPath(null);
-                          setOnboardingOpen(true);
-                        }}
-                        title="Change board, subjects, or language"
+                        aria-pressed={menuGrade === 9}
+                        onClick={() => handleQuickGradeSwitch(9)}
                       >
-                        <Globe size={13} aria-hidden="true" />
-                        <span>{studyPlan?.language ?? 'Hinglish'}</span>
+                        Class 9
+                      </button>
+                      <button
+                        type="button"
+                        aria-pressed={menuGrade === 10}
+                        onClick={() => handleQuickGradeSwitch(10)}
+                      >
+                        Class 10
                       </button>
                     </div>
 
-                    {/* Subject tabs */}
-                    <div className="curriculum-subject-row" role="tablist" aria-label="Subjects">
-                      {(['Maths', 'Science'] as const).map((sub) => {
-                        const course = COURSES.find(
-                          (c) => c.class_grade === menuGrade && c.subject === sub
-                        );
-                        return (
-                          <button
-                            key={sub}
-                            type="button"
-                            role="tab"
-                            aria-selected={menuSubject === sub}
-                            className={`curriculum-subject-tab ${menuSubject === sub ? 'active' : ''}`}
-                            onClick={() => setMenuSubject(sub)}
-                          >
-                            <span>{sub}</span>
-                            <span className="curriculum-subject-dot">
-                              {course?.status === 'active' ? 'Live' : 'Soon'}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    {/* Scrollable chapter list for active Class + Subject */}
-                    <div className="nav-dropdown-list curriculum-chapter-scroll">
-                      {menuChapters.length > 0 ? (
-                        menuChapters.map((ch) => {
-                          const code = `CH${pad2(ch.number)}`;
-                          const activeChapter = pathname === `/chapter/${ch.slug}`;
-                          return ch.is_published ? (
-                            <Link
-                              key={ch.id}
-                              to={`/chapter/${ch.slug}`}
-                              aria-current={activeChapter ? 'page' : undefined}
-                              onClick={() => setOpenForPath(null)}
-                              className={`nav-dropdown-item ${activeChapter ? 'active' : ''}`}
-                            >
-                              <span className="mono pill pill-accent nav-dropdown-code">{code}</span>
-                              <span className="nav-dropdown-title">{ch.title}</span>
-                              <span className="pill pill-emerald mono nav-dropdown-status">Live</span>
-                            </Link>
-                          ) : (
-                            <div
-                              key={ch.id}
-                              className="nav-dropdown-item"
-                              style={{ opacity: 0.6, cursor: 'default' }}
-                            >
-                              <span className="mono pill nav-dropdown-code">{code}</span>
-                              <span className="nav-dropdown-title">{ch.title}</span>
-                              <span className="pill mono nav-dropdown-status">Soon</span>
-                            </div>
-                          );
-                        })
-                      ) : (
-                        <div className="small muted" style={{ padding: '14px 10px' }}>
-                          Class {menuGrade} {menuSubject} chapters are coming soon.
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="nav-dropdown-footer" style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
-                      <Link
-                        to={`/class-${menuGrade}/${menuSubject.toLowerCase()}`}
-                        onClick={() => setOpenForPath(null)}
-                        className="nav-dropdown-all"
-                        style={{ flex: 1 }}
-                      >
-                        <span>Browse Class {menuGrade} {menuSubject}</span>
-                        <ArrowRight size={13} aria-hidden="true" />
-                      </Link>
-                      <button
-                        type="button"
-                        className="btn btn-sm btn-ghost"
-                        onClick={() => {
-                          setOpenForPath(null);
-                          onOpenJump();
-                        }}
-                      >
-                        <Search size={13} aria-hidden="true" />
-                        <span>⌘K</span>
-                      </button>
-                    </div>
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-ghost"
+                      onClick={() => {
+                        setOpenForPath(null);
+                        setOnboardingOpen(true);
+                      }}
+                      title="Change board, subjects, or language"
+                    >
+                      <Globe size={13} aria-hidden="true" />
+                      <span>{studyPlan?.language ?? 'Hinglish'}</span>
+                    </button>
                   </div>
-                )}
-              </div>
 
-              <NavLink to="/tests" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-                Tests
-              </NavLink>
-              <NavLink to="/about" className={() => `nav-link ${isAboutRoute ? 'active' : ''}`}>
-                About
-              </NavLink>
-            </nav>
+                  {/* Subject tabs */}
+                  <div className="curriculum-subject-row" role="tablist" aria-label="Subjects">
+                    {(['Maths', 'Science'] as const).map((sub) => {
+                      const course = COURSES.find(
+                        (c) => c.class_grade === menuGrade && c.subject === sub
+                      );
+                      return (
+                        <button
+                          key={sub}
+                          type="button"
+                          role="tab"
+                          aria-selected={menuSubject === sub}
+                          className={`curriculum-subject-tab ${menuSubject === sub ? 'active' : ''}`}
+                          onClick={() => setMenuSubject(sub)}
+                        >
+                          <span>{sub}</span>
+                          <span className="curriculum-subject-dot">
+                            {course?.status === 'active' ? 'Live' : 'Soon'}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Scrollable chapter list for active Class + Subject */}
+                  <div className="nav-dropdown-list curriculum-chapter-scroll">
+                    {menuChapters.length > 0 ? (
+                      menuChapters.map((ch) => {
+                        const code = `CH${pad2(ch.number)}`;
+                        const activeChapter = pathname === `/chapter/${ch.slug}`;
+                        return ch.is_published ? (
+                          <Link
+                            key={ch.id}
+                            to={`/chapter/${ch.slug}`}
+                            aria-current={activeChapter ? 'page' : undefined}
+                            onClick={() => setOpenForPath(null)}
+                            className={`nav-dropdown-item ${activeChapter ? 'active' : ''}`}
+                          >
+                            <span className="mono pill pill-accent nav-dropdown-code">{code}</span>
+                            <span className="nav-dropdown-title">{ch.title}</span>
+                            <span className="pill pill-emerald mono nav-dropdown-status">Live</span>
+                          </Link>
+                        ) : (
+                          <div
+                            key={ch.id}
+                            className="nav-dropdown-item"
+                            style={{ opacity: 0.6, cursor: 'default' }}
+                          >
+                            <span className="mono pill nav-dropdown-code">{code}</span>
+                            <span className="nav-dropdown-title">{ch.title}</span>
+                            <span className="pill mono nav-dropdown-status">Soon</span>
+                          </div>
+                        );
+                      })
+                    ) : (
+                      <div className="small muted" style={{ padding: '14px 10px' }}>
+                        Class {menuGrade} {menuSubject} chapters are coming soon.
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="nav-dropdown-footer" style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                    <Link
+                      to={`/class-${menuGrade}/${menuSubject.toLowerCase()}`}
+                      onClick={() => setOpenForPath(null)}
+                      className="nav-dropdown-all"
+                      style={{ flex: 1 }}
+                    >
+                      <span>Browse Class {menuGrade} {menuSubject}</span>
+                      <ArrowRight size={13} aria-hidden="true" />
+                    </Link>
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-ghost"
+                      onClick={() => {
+                        setOpenForPath(null);
+                        onOpenJump();
+                      }}
+                    >
+                      <Search size={13} aria-hidden="true" />
+                      <span>⌘K</span>
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
+
+          <nav className="nav-pill-group" aria-label="Primary">
+            <NavLink to="/" end className={({ isActive }) => `nav-pill-link ${isActive ? 'active' : ''}`}>
+              Home
+            </NavLink>
+            <NavLink
+              to="/classes"
+              className={() => `nav-pill-link ${isCurriculumRoute ? 'active' : ''}`}
+            >
+              Chapters
+            </NavLink>
+            <NavLink
+              to="/tests"
+              className={({ isActive }) => `nav-pill-link ${isActive ? 'active' : ''}`}
+            >
+              Tests
+            </NavLink>
+            <NavLink
+              to="/about"
+              className={() => `nav-pill-link ${isAboutRoute ? 'active' : ''}`}
+            >
+              About
+            </NavLink>
+          </nav>
 
           <div className="header-actions">
             <button

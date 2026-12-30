@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
 import { Header } from './components/Header';
+import { HumanVerifiedBadge } from './components/HumanVerifiedBadge';
 import { StudyProvider } from './state/StudyContext';
 
 const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
@@ -79,7 +80,7 @@ function AppShell() {
       <div style={{ flex: 1 }}>
         <Suspense fallback={<RouteSkeleton />}>
           <Routes>
-            <Route path="/" element={<HomePage />} />
+            <Route path="/" element={<HomePage onOpenJump={() => setJumpOpen(true)} />} />
             <Route path="/classes" element={<CatalogPage onOpenJump={() => setJumpOpen(true)} />} />
             <Route path="/chapter/:slug" element={<ChapterHubPage />} />
             <Route path="/watch/:lessonSlug" element={<LessonPlayerPage />} />
@@ -94,7 +95,7 @@ function AppShell() {
             <Route path="/methodology" element={<TrustPage />} />
             <Route path="/legal/:doc" element={<TrustPage />} />
             <Route path="/:classSlug/:subjectSlug" element={<CatalogPage onOpenJump={() => setJumpOpen(true)} />} />
-            <Route path="*" element={<HomePage />} />
+            <Route path="*" element={<HomePage onOpenJump={() => setJumpOpen(true)} />} />
           </Routes>
         </Suspense>
       </div>
@@ -110,17 +111,29 @@ function AppShell() {
             gap: 14,
           }}
         >
-          <div>
-            <strong style={{ color: 'var(--ink-primary)' }}>Frame Sutra</strong> (@motionpadhai) · Animated lessons,
-            checked by our team · © {new Date().getFullYear()} Frame Sutra
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+            <HumanVerifiedBadge compact />
+            <span>
+              Avatar-led instruction · Checked against NCERT 2026 Ganita Manjari Part I · © {new Date().getFullYear()} Frame Sutra
+            </span>
           </div>
-          <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', alignItems: 'center' }}>
+            <Link to="/">Home</Link>
+            <Link to="/classes">Chapters</Link>
             <Link to="/parents">For parents</Link>
             <Link to="/about">About</Link>
-            <Link to="/methodology">How we check</Link>
             <Link to="/legal/privacy">Privacy</Link>
-            <Link to="/legal/terms">Terms &amp; Refunds</Link>
+            <Link to="/legal/terms">Terms</Link>
             <Link to="/account">Profile</Link>
+            <a
+              href="https://www.youtube.com/@motionpadhai"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mono"
+              style={{ fontSize: '0.82rem' }}
+            >
+              @motionpadhai ↗
+            </a>
           </div>
         </div>
       </footer>

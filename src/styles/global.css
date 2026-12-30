@@ -16,26 +16,18 @@ body {
   margin: 0;
   min-height: 100vh;
   background-color: var(--bg-canvas);
-  background-image:
-    var(--bg-skylight),
-    linear-gradient(to right, var(--blueprint-grid-color) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--blueprint-grid-color) 1px, transparent 1px);
-  background-size: 100% 100%, 28px 28px, 28px 28px;
-  background-repeat: no-repeat, repeat, repeat;
   color: var(--ink-primary);
   font-size: 1rem;
   line-height: 1.55;
   overflow-wrap: break-word;
 }
 
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  opacity: var(--paper-noise-opacity);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='paper-grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paper-grain)'/%3E%3C/svg%3E");
+:root[data-theme="paper"] body {
+  background-image:
+    linear-gradient(to right, var(--blueprint-grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--blueprint-grid-color) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-repeat: repeat;
 }
 
 #root {
@@ -225,27 +217,28 @@ a.surface-paper:hover {
 .btn-primary {
   background: var(--accent-fill);
   border-color: var(--accent-fill);
-  color: #ffffff;
+  color: var(--on-accent);
+  font-weight: 600;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: light-dark(#23483a, #285f46);
-  border-color: light-dark(#23483a, #285f46);
-  color: #ffffff;
-  box-shadow: 0 4px 12px -4px rgba(47, 93, 71, 0.45);
+  background: var(--accent-fill-hover);
+  border-color: var(--accent-fill-hover);
+  color: var(--on-accent);
+  box-shadow: 0 4px 12px -4px color-mix(in srgb, var(--accent-fill) 45%, transparent);
 }
 
 .btn-emerald {
   background: var(--track-emerald);
   border-color: var(--track-emerald);
-  color: #ffffff;
+  color: var(--on-success);
 }
 
 .btn-emerald:hover:not(:disabled) {
   opacity: 0.92;
   background: var(--track-emerald);
   border-color: var(--track-emerald);
-  color: #ffffff;
+  color: var(--on-success);
 }
 
 .btn-ghost {
@@ -313,6 +306,13 @@ a.surface-paper:hover {
   background: var(--express-amber-soft);
   border-color: transparent;
   color: var(--express-amber);
+}
+
+.pill-express {
+  background: var(--express-purple-soft);
+  border: 1px dashed var(--express-purple);
+  color: var(--express-purple);
+  font-weight: 600;
 }
 
 /* Segmented Control */
@@ -913,14 +913,17 @@ dialog.fs-dialog::backdrop {
   right: 0;
 }
 
-/* Tactile Notebook Paper Sheet */
+/* Tactile Notebook Paper Sheet — subtle margin rule only in Notebook mode */
 .paper-notebook {
   position: relative;
-  padding-left: 30px !important;
-  box-shadow: inset 0 1px 0 var(--surface-highlight), var(--shadow-paper-layered);
 }
 
-.paper-notebook::before {
+:root[data-theme="paper"] .paper-notebook {
+  padding-left: 30px !important;
+  box-shadow: none;
+}
+
+:root[data-theme="paper"] .paper-notebook::before {
   content: '';
   position: absolute;
   top: 12px;
@@ -2553,5 +2556,258 @@ dialog.fs-dialog.fs-pdf-dialog[open] {
   .print-tab-panel[hidden] {
     display: block !important;
     margin-top: 20px;
+  }
+}
+
+/* ==========================================================================
+   Gemini v1.1 Unified System — Shared Primitives & Layouts
+   ========================================================================== */
+
+/* Scoped 24px coordinate grid (diagram boxes only — never global on Bento) */
+.plot-frame {
+  position: relative;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-paper);
+  background-image:
+    linear-gradient(to right, var(--plot-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--plot-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  overflow: hidden;
+}
+
+/* Zine DNA — reserved strictly for avatars and the 5 utility milestone stamps */
+.zine-frame {
+  border: 2px solid var(--zine-ink) !important;
+  box-shadow: 2px 2px 0 var(--zine-ink) !important;
+}
+
+/* Shared promotional pricing (slashed list price + limited-time free) */
+.price-promo {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.price-promo-stacked {
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+}
+
+.price-strike {
+  color: var(--ink-muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  font-weight: 600;
+}
+
+.price-strike-on-pill {
+  opacity: 0.72;
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+
+.price-free-text {
+  color: var(--track-emerald);
+  font-weight: 700;
+}
+
+.price-free-pill {
+  font-weight: 600;
+}
+
+/* Segmented top-nav pills (Gemini Canvas unified header) */
+.nav-pill-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+}
+
+.nav-pill-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+
+.nav-pill-link:hover {
+  color: var(--ink-primary);
+}
+
+.nav-pill-link[aria-current="page"],
+.nav-pill-link.active {
+  background: var(--bg-card);
+  color: var(--ink-primary);
+  box-shadow: 0 1px 3px rgba(24, 24, 32, 0.1);
+}
+
+/* Human-verified inline badge + accessible popover */
+.hv-badge-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.hv-badge-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in srgb, var(--track-emerald) 28%, transparent);
+  background: var(--track-emerald-soft);
+  color: var(--track-emerald);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.hv-badge-btn:hover {
+  border-color: var(--track-emerald);
+}
+
+.hv-popover-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 40;
+  width: min(320px, calc(100vw - 32px));
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-card-hover);
+  color: var(--ink-primary);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+/* Gemini Home Layout */
+.fs-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.fs-hero-card {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.fs-hero-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-paper);
+  color: var(--ink-muted);
+  font-size: 0.88rem;
+  text-align: left;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.fs-hero-search:hover {
+  border-color: var(--accent-primary);
+  background: var(--bg-card);
+  color: var(--ink-primary);
+}
+
+.fs-feature-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.fs-feature-card {
+  padding: 18px 20px;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+
+.fs-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.fs-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.fs-progress-track {
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.fs-progress-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--track-emerald);
+  transition: width 240ms ease;
+}
+
+/* Player quiet Day/Night pill */
+.player-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-card);
+  color: var(--ink-secondary);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.player-theme-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+}
+
+@media (max-width: 900px) {
+  .fs-hero-grid,
+  .fs-feature-strip,
+  .fs-catalog-grid,
+  .fs-compare-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fs-hero-card {
+    padding: 20px;
+  }
+
+  .nav-pill-group {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .price-promo-stacked {
+    justify-items: start;
   }
 }

@@ -6,6 +6,7 @@ import { useStudy } from '../state/StudyContext';
 import type { TestPack } from '../types/schema';
 import { DeskAvatar } from './avatars/AvatarRegistry';
 import { MathText } from './MathText';
+import { PriceTag } from './PriceTag';
 
 interface SpecimenPaywallProps {
   pack: TestPack;
@@ -59,7 +60,7 @@ export function SpecimenPaywall({ pack }: SpecimenPaywallProps) {
             ) : (
               <>
                 <Lock size={13} color="var(--express-amber)" aria-hidden="true" />
-                <span>Chapter test pack · Try a free sample question</span>
+                <span>Optional test pack · Try a Quick Concept Check</span>
               </>
             )}
           </div>
@@ -71,22 +72,17 @@ export function SpecimenPaywall({ pack }: SpecimenPaywallProps) {
           </p>
         </div>
 
-        <div style={{ textAlign: 'right' }}>
-          <div className="mono" style={{ fontSize: '1.35rem', fontWeight: 700 }}>
-            ₹{pack.price_inr}
-          </div>
-          <div className="small muted">One-time · Full academic year</div>
-        </div>
+        <PriceTag priceInr={pack.price_inr} variant="stacked" suffix="No card required" />
       </div>
 
       <div className="coord-rule" style={{ margin: '20px 0' }} />
 
       <div className="grid-2" style={{ alignItems: 'start' }}>
-        {/* Left: Free Sample Question */}
+        {/* Left: Quick Concept Check */}
         <div className="surface-paper" style={{ padding: 18 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 10 }}>
             <span className="pill pill-amber" style={{ fontSize: '0.76rem' }}>
-              Free sample · 1 of {pack.question_count}
+              Quick Concept Check · 1 of {pack.question_count}
             </span>
             <span className="small muted">{q.concept_tag}</span>
           </div>
@@ -262,7 +258,7 @@ export function SpecimenPaywall({ pack }: SpecimenPaywallProps) {
               </Link>
             ) : (
               <button type="button" className="btn btn-primary" onClick={() => setModalOpen(true)}>
-                Unlock pack · ₹{pack.price_inr}
+                Unlock pack free
               </button>
             )}
           </div>
@@ -290,16 +286,15 @@ export function SpecimenPaywall({ pack }: SpecimenPaywallProps) {
           </div>
 
           <p className="small muted" style={{ marginTop: 10 }}>
-            One-time unlock with instant access to the auto-scored test, timestamped test report, and printable
-            solution PDFs.
+            Instant access to the auto-scored test, timestamped test report, and printable solution PDFs.
           </p>
 
-          <div className="surface-paper" style={{ padding: 14, marginTop: 14, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div className="surface-paper" style={{ padding: 14, marginTop: 14, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
             <div>
-              <div style={{ fontWeight: 600 }}>One-time chapter pack</div>
+              <div style={{ fontWeight: 600 }}>Chapter test pack</div>
               <div className="small muted">Auto-scored test + {pack.included_pdfs.length} printable PDFs</div>
             </div>
-            <div className="mono" style={{ fontSize: '1.2rem', fontWeight: 700 }}>₹{pack.price_inr}</div>
+            <PriceTag priceInr={pack.price_inr} variant="inline" />
           </div>
 
           <div style={{ marginTop: 20, display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
@@ -314,7 +309,7 @@ export function SpecimenPaywall({ pack }: SpecimenPaywallProps) {
                 setModalOpen(false);
               }}
             >
-              Unlock for ₹{pack.price_inr}
+              Unlock free now
             </button>
           </div>
         </div>
