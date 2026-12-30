@@ -166,23 +166,25 @@ export function SubwaySpine({ lessons, lens, compact = false }: SubwaySpineProps
           style={{
             opacity: lens === 'revise' ? 1 : 0.92,
             borderWidth: lens === 'revise' ? '1.5px' : '1px',
+            borderStyle: 'dashed',
+            borderColor: 'var(--express-purple)',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
             <span
               className={`station-node ${completedLessonIds.includes(oneShotLesson.id) ? 'completed' : ''}`}
-              style={{ ['--station-color' as string]: 'var(--express-amber)', flexShrink: 0 }}
+              style={{ ['--station-color' as string]: 'var(--express-purple)', flexShrink: 0 }}
             >
               {completedLessonIds.includes(oneShotLesson.id) ? (
                 <Check size={14} strokeWidth={2.8} />
               ) : (
-                <Zap size={14} color="var(--express-amber)" />
+                <Zap size={14} color="var(--express-purple)" />
               )}
             </span>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                <span className="express-rail-badge">
-                  One-shot revision · {oneShotLesson.code}
+                <span className="pill pill-express mono" style={{ fontSize: '0.72rem' }}>
+                  EXPRESS · {oneShotLesson.code}
                 </span>
                 <span className="mono" style={{ fontSize: '0.78rem', color: 'var(--ink-secondary)' }}>
                   {oneShotLesson.youtube_video_id ? formatDuration(oneShotLesson.duration_sec) : 'Coming soon'}

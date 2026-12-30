@@ -1100,11 +1100,12 @@ export function AccountPage() {
 
                 {entitlements.length === 0 ? (
                   <div className="surface-paper" style={{ padding: 20 }}>
-                    <div style={{ fontWeight: 600 }}>No paid test packs unlocked yet.</div>
+                    <div style={{ fontWeight: 600 }}>No chapter test packs unlocked yet.</div>
                     <p className="small muted" style={{ margin: '6px 0 14px', maxWidth: 520 }}>
-                      All lesson videos and Chapter 1 Study Kit PDFs below are free. Unlock a ₹79
-                      Chapter Test Pack whenever you want auto-scored tests, worked solution PDFs,
-                      and timestamped revision links.
+                      All lesson videos and Chapter 1 Study Kit PDFs below are free. Unlock a
+                      Chapter Test Pack (<s className="mono">₹79</s> Free for a limited time)
+                      whenever you want auto-scored tests, worked solution PDFs, and timestamped
+                      revision links.
                     </p>
                     <Link to="/tests" className="btn btn-sm btn-primary">
                       Explore test packs
@@ -1381,16 +1382,17 @@ export function AccountPage() {
                   }}
                 >
                   <div>
-                    <div style={{ fontWeight: 700, fontSize: '0.96rem' }}>Theme preference</div>
+                    <div style={{ fontWeight: 700, fontSize: '0.96rem' }}>Appearance</div>
                     <div className="small muted" style={{ marginTop: 4 }}>
-                      Choose Light, Dark, or follow your device System setting.
+                      Choose Bento (Day), Slate (Night), Notebook (paper grid), or follow your System setting.
                     </div>
                   </div>
                   <div className="segmented" role="group" aria-label="Appearance theme">
                     {(
                       [
-                        ['light', 'Light'],
-                        ['dark', 'Dark'],
+                        ['light', 'Bento'],
+                        ['dark', 'Slate'],
+                        ['paper', 'Notebook'],
                         ['light dark', 'System'],
                       ] as [ColorSchemePref, string][]
                     ).map(([val, label]) => (

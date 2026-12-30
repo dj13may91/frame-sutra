@@ -1,5 +1,6 @@
 import { ArrowRight, CheckCircle2, Layers, Play } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
+import { PriceTag } from '../components/PriceTag';
 import { SpecimenPaywall } from '../components/SpecimenPaywall';
 import { CHAPTERS, TEST_PACKS, getPackBySlug, pad2 } from '../data/seed';
 import { useStudy } from '../state/StudyContext';
@@ -61,14 +62,12 @@ export function TestsPage() {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-            <span className="mono pill pill-amber" style={{ fontWeight: 700 }}>
-              ₹79 / chapter
-            </span>
+            <PriceTag variant="badge" />
             <span className="small" style={{ fontWeight: 500 }}>
-              One-time unlock · Auto-scored test, worked solution &amp; mock PDFs, and lesson timestamp links
+              Auto-scored test, worked solution &amp; mock PDFs, and lesson timestamp links
             </span>
           </div>
-          <span className="small muted">Try the free sample question before unlocking.</span>
+          <span className="small muted">Try the Quick Concept Check before unlocking.</span>
         </div>
 
         <div style={{ display: 'grid', gap: 14 }}>
@@ -91,9 +90,7 @@ export function TestsPage() {
                         <span>Unlocked</span>
                       </span>
                     ) : (
-                      <span className="mono pill pill-amber" style={{ fontSize: '0.78rem' }}>
-                        ₹{pack.price_inr} one-time
-                      </span>
+                      <PriceTag priceInr={pack.price_inr} variant="badge" />
                     )}
                     <span className="small muted tabular">
                       {pack.question_count} questions · {pack.duration_min} min

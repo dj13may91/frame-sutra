@@ -2,6 +2,7 @@ import { Download, Eye, FileText, Lock, Play, Printer, ShieldCheck } from 'lucid
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { FoldedMindMap } from '../components/FoldedMindMap';
+import { HumanVerifiedBadge } from '../components/HumanVerifiedBadge';
 import { PdfViewerDialog, getDriveDownloadUrl } from '../components/PdfViewerDialog';
 import { SpecimenPaywall } from '../components/SpecimenPaywall';
 import { SubwaySpine, type PacingLens } from '../components/SubwaySpine';
@@ -109,40 +110,28 @@ export function ChapterHubPage() {
           }}
         >
           <div style={{ flex: '1 1 300px', minWidth: 0 }}>
-            <div className="eyebrow">
-              <span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+              <span className="pill pill-accent">
                 Class {course?.class_grade ?? 9} {course?.subject ?? 'Maths'} · Ch {pad2(chapter.number)}
               </span>
+              <span className="pill">NCERT Ganita Manjari · Pt I · Hinglish</span>
+              <HumanVerifiedBadge onOpenDetails={() => setReceiptOpen(true)} />
             </div>
 
-            <h1 className="page-title" style={{ marginTop: 6 }}>
+            <h1 className="page-title" style={{ marginTop: 10 }}>
               {chapter.title}
             </h1>
 
             {lessons.length > 0 && (
               <div style={{ marginTop: 12, maxWidth: 420 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', marginBottom: 6 }}>
-                  <span className="muted">Lessons watched</span>
-                  <span className="mono" style={{ fontWeight: 600 }}>
-                    {progress.watchedCount}/{progress.totalLiveCount} ({watchPct}%)
+                  <span className="muted">Your Learning Path</span>
+                  <span className="mono" style={{ fontWeight: 600, color: 'var(--track-emerald)' }}>
+                    {progress.watchedCount}/{progress.totalLiveCount} Done · {watchPct}%
                   </span>
                 </div>
-                <div
-                  style={{
-                    height: 6,
-                    borderRadius: 999,
-                    background: 'var(--bg-subtle)',
-                    overflow: 'hidden',
-                  }}
-                >
-                  <div
-                    style={{
-                      width: `${watchPct}%`,
-                      height: '100%',
-                      background: 'var(--track-emerald)',
-                      transition: 'width 200ms ease',
-                    }}
-                  />
+                <div className="fs-progress-track">
+                  <div className="fs-progress-fill" style={{ width: `${watchPct}%` }} />
                 </div>
               </div>
             )}
@@ -242,7 +231,7 @@ export function ChapterHubPage() {
                 Learn
               </button>
               <button type="button" aria-pressed={lens === 'revise'} onClick={() => setLens('revise')}>
-                Revise
+                Quick Revise
               </button>
             </div>
           )}
@@ -307,7 +296,7 @@ export function ChapterHubPage() {
                   marginBottom: 14,
                 }}
               >
-                <h2 className="section-title">Free notes &amp; worksheets</h2>
+                <h2 className="section-title">Free Study Kit</h2>
                 <span className="small muted">No sign-in required</span>
               </div>
 

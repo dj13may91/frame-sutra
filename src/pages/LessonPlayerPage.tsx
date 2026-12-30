@@ -10,9 +10,11 @@ import {
   Download,
   Eye,
   FileText,
+  Moon,
   Play,
   ShieldCheck,
   StickyNote,
+  Sun,
   Trash2,
 } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
@@ -107,6 +109,8 @@ export function LessonPlayerPage() {
     lessonNotes,
     addLessonNote,
     deleteLessonNote,
+    resolvedTheme,
+    toggleTheme,
   } = useStudy();
   const watchHistoryRef = useRef(watchHistory);
   watchHistoryRef.current = watchHistory;
@@ -310,6 +314,16 @@ export function LessonPlayerPage() {
               Ch {pad2(chapter.number)} · {chapter.title}
             </span>
           </Link>
+
+          <button
+            type="button"
+            className="player-theme-btn"
+            onClick={toggleTheme}
+            aria-label={resolvedTheme === 'dark' ? 'Switch to Bento Day theme' : 'Switch to Slate Night theme'}
+          >
+            {resolvedTheme === 'dark' ? <Sun size={14} aria-hidden="true" /> : <Moon size={14} aria-hidden="true" />}
+            <span>{resolvedTheme === 'dark' ? 'Day' : 'Night'}</span>
+          </button>
         </div>
 
         <div className="player-layout">

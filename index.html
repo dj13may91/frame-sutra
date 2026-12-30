@@ -3,14 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
     <script>
       try {
         var saved = localStorage.getItem('fs-color-scheme');
-        var mode = saved === 'dark' ? 'dark' : saved === 'light dark' ? 'system' : 'light';
+        var mode =
+          saved === 'dark'
+            ? 'dark'
+            : saved === 'paper'
+              ? 'paper'
+              : saved === 'light dark'
+                ? 'system'
+                : 'light';
         document.documentElement.setAttribute('data-theme', mode);
         var meta = document.querySelector('meta[name="color-scheme"]');
-        if (meta) meta.content = mode === 'system' ? 'light dark' : mode;
+        if (meta) {
+          meta.content = mode === 'system' ? 'light dark' : mode === 'dark' ? 'dark' : 'light';
+        }
       } catch (e) {}
     </script>
     <title>Frame Sutra — Class 9–10 NCERT Maths &amp; Science in Hinglish</title>
@@ -18,8 +27,8 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/brand/icon-192.png" />
-    <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F5F2EB" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#15181E" media="(prefers-color-scheme: dark)" />
     <meta
       name="description"
       content="Class 9–10 NCERT Maths & Science, chapter by chapter. Free Hinglish animated videos, printable notes, and tests that show you the exact second to rewatch."
@@ -27,7 +36,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
   </head>

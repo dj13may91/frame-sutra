@@ -90,16 +90,17 @@ export function TestRunnerPage() {
               Unlock this pack to take the timed auto-scored test and get a full test report with direct links to the
               exact lesson timestamps for any missed questions.
             </p>
-            <div style={{ display: 'flex', gap: 10, marginTop: 18, flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', gap: 10, marginTop: 18, flexWrap: 'wrap', alignItems: 'center' }}>
               <button
                 type="button"
                 className="btn btn-primary"
                 onClick={() => void unlockPack(pack.id)}
               >
-                Unlock pack · ₹{pack.price_inr}
+                <span>Unlock pack free</span>
+                <s className="mono" style={{ opacity: 0.72, fontSize: '0.82rem' }}>₹{pack.price_inr}</s>
               </button>
               <Link to={`/tests/${pack.slug}`} className="btn">
-                Try free sample first
+                Try Quick Concept Check first
               </Link>
             </div>
           </div>

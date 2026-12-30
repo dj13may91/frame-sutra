@@ -151,7 +151,10 @@ export function TrustPage() {
               <ul className="small muted" style={{ margin: '10px 0 0', paddingLeft: 18, display: 'grid', gap: 6 }}>
                 <li>No countdown urgency banners or fake scarcity timers.</li>
                 <li>No noisy public leaderboards—just private progress, forgiving streaks, and clear badges.</li>
-                <li>Try a free sample question before unlocking any ₹79 chapter test pack.</li>
+                <li>
+                  Try a Quick Concept Check before unlocking any chapter test pack (regularly{' '}
+                  <s className="mono">₹79</s>, free for a limited time).
+                </li>
               </ul>
             </section>
           </div>
@@ -170,8 +173,9 @@ export function TrustPage() {
                   are open without payment.
                 </li>
                 <li>
-                  <strong>One-time ₹79 chapter packs:</strong> Chapter test packs are one-time purchases valid for the
-                  full academic year—no subscriptions and no auto-renewals.
+                  <strong>Optional chapter test packs (regularly <s className="mono">₹79</s> · Free for a limited time):</strong>{' '}
+                  When paid checkout launches, chapter test packs will be one-time purchases valid for the full academic
+                  year—no subscriptions and no auto-renewals.
                 </li>
                 <li>
                   <strong>7-day fair refund (placeholder policy):</strong> If a pack was unlocked by mistake or isn&apos;t

@@ -328,7 +328,7 @@ function upsertHistory(prev: LastStudied[], entry: LastStudied): LastStudied[] {
   return [entry, ...filtered].slice(0, MAX_WATCH_HISTORY);
 }
 
-export type ColorSchemePref = 'light dark' | 'light' | 'dark';
+export type ColorSchemePref = 'light dark' | 'light' | 'dark' | 'paper';
 
 interface StudyContextValue {
   user: User | null;
@@ -383,7 +383,7 @@ function getSystemTheme(): 'light' | 'dark' {
 function readStoredScheme(): ColorSchemePref {
   try {
     const v = localStorage.getItem(THEME_KEY);
-    if (v === 'light' || v === 'dark' || v === 'light dark') return v;
+    if (v === 'light' || v === 'dark' || v === 'paper' || v === 'light dark') return v;
   } catch {
     // ignore storage restrictions
   }
@@ -391,10 +391,13 @@ function readStoredScheme(): ColorSchemePref {
 }
 
 function applySchemeMeta(pref: ColorSchemePref) {
-  const mode = pref === 'dark' ? 'dark' : pref === 'light dark' ? 'system' : 'light';
+  const mode =
+    pref === 'dark' ? 'dark' : pref === 'paper' ? 'paper' : pref === 'light dark' ? 'system' : 'light';
   document.documentElement.setAttribute('data-theme', mode);
   const meta = document.querySelector('meta[name="color-scheme"]');
-  if (meta) meta.setAttribute('content', pref);
+  if (meta) {
+    meta.setAttribute('content', pref === 'paper' ? 'light' : pref);
+  }
   try {
     localStorage.setItem(THEME_KEY, pref);
   } catch {
@@ -672,7 +675,11 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const resolvedTheme: 'light' | 'dark' =
-    colorScheme === 'light dark' ? systemTheme : colorScheme;
+    colorScheme === 'light dark'
+      ? systemTheme
+      : colorScheme === 'dark'
+        ? 'dark'
+        : 'light';
 
   const toggleTheme = () => {
     const target: 'light' | 'dark' = resolvedTheme === 'dark' ? 'light' : 'dark';

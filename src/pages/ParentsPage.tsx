@@ -8,7 +8,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Are all lesson videos and notes really free?',
-    a: 'All concept videos, one-shot revisions, and NCERT practice videos are free with no sign-up wall. Where published, chapter Mind Map and Worksheet PDFs are free too (Chapter 1 also includes a paid Worked Solutions PDF inside the test pack). Optional chapter test packs cost ₹79 one-time.',
+    a: 'All concept videos, one-shot revisions, and NCERT practice videos are free with no sign-up wall. Where published, chapter Mind Map and Worksheet PDFs are free too. Optional chapter test packs (regularly ₹79 one-time) are currently free for a limited time.',
   },
   {
     q: 'Are the teachers real faculty or animated guides?',
@@ -20,7 +20,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Is there any monthly subscription or auto-renewal?',
-    a: 'No. Chapter test packs are listed as a one-time ₹79 purchase with no subscription or auto-renewal. Final refund and payment terms will be published on the Terms & Privacy page before live checkout is turned on.',
+    a: 'No. Chapter test packs are regularly a one-time ₹79 purchase (currently free for a limited time) with no subscription or auto-renewal. Final refund and payment terms will be published on the Terms & Privacy page before paid checkout is turned on.',
   },
   {
     q: 'Do students need to create an account to start?',
@@ -50,13 +50,18 @@ export function ParentsPage() {
         <section aria-label="Pricing and weekly snapshot" style={{ marginBottom: 28 }}>
           <div className="grid-2" style={{ gap: 20, alignItems: 'start' }}>
             <div className="surface-card" style={{ padding: 20 }}>
-              <div style={{ fontWeight: 700, marginBottom: 10 }}>What is free vs ₹79</div>
+              <div style={{ fontWeight: 700, marginBottom: 10 }}>
+                What is free vs Test Pack (<s className="mono price-strike">₹79</s>{' '}
+                <span className="price-free-text">Free for a limited time</span>)
+              </div>
               <table className="compare-table">
                 <thead>
                   <tr>
                     <th>Feature</th>
                     <th>Free</th>
-                    <th>₹79 / ch</th>
+                    <th>
+                      <s className="mono price-strike">₹79</s> Free
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -171,10 +176,12 @@ export function ParentsPage() {
 
             <div className="diff-row">
               <div>
-                <div style={{ fontWeight: 700 }}>Free to learn. Pay only for tests &amp; solutions.</div>
-                <div className="small muted">All videos, plus mind maps and worksheets where published, are free. Optional test packs are ₹79 one-time, no subscription.</div>
+                <div style={{ fontWeight: 700 }}>Free to learn. Optional chapter tests free for a limited time.</div>
+                <div className="small muted">All videos, plus mind maps and worksheets where published, are free forever. Optional test packs (regularly ₹79 one-time) are currently free for a limited time, with no subscription.</div>
               </div>
-              <span className="pill pill-emerald">Free vs ₹79 one-time</span>
+              <span className="pill pill-emerald">
+                <s className="mono price-strike-on-pill">₹79</s> Free for a limited time
+              </span>
             </div>
 
             <div className="diff-row">
