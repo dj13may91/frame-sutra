@@ -1,0 +1,35 @@
+name: Sync YouTube Metadata & PDF Links
+
+on:
+  schedule:
+    - cron: '0 2 * * *' # Daily at 02:00 UTC (07:30 IST)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Sync live @framesutrastudy metadata & Drive PDF links
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_MOTIONPADHAI_REFRESH_TOKEN: ${{ secrets.YOUTUBE_MOTIONPADHAI_REFRESH_TOKEN }}
+        run: python3 scripts/sync_catalog_from_youtube.py
+      - name: Commit updated catalog if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet src/data/catalog.generated.json; then
+            git add src/data/catalog.generated.json
+            git commit -m "chore(catalog): auto-sync YouTube metadata and Drive PDF links"
+            git push
+          else
+            echo "Catalog already up to date."
+          fi

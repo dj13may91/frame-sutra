@@ -8,16 +8,30 @@ interface PdfViewerDialogProps {
 }
 
 export function extractDriveFileId(url: string): string | null {
-  const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+  const match = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) ?? url.match(/\/d\/([a-zA-Z0-9_-]+)/);
   return match ? match[1] : null;
 }
 
+export function extractDriveFolderId(url: string): string | null {
+  const match = url.match(/\/folders\/([a-zA-Z0-9_-]+)/);
+  return match ? match[1] : null;
+}
+
+export function isDriveFolderUrl(url: string): boolean {
+  return Boolean(extractDriveFolderId(url));
+}
+
 export function getDrivePreviewUrl(url: string): string {
+  const folderId = extractDriveFolderId(url);
+  if (folderId) {
+    return `https://drive.google.com/embeddedfolderview?id=${folderId}#list`;
+  }
   const id = extractDriveFileId(url);
   return id ? `https://drive.google.com/file/d/${id}/preview` : url;
 }
 
 export function getDriveDownloadUrl(url: string): string {
+  if (isDriveFolderUrl(url)) return url;
   const id = extractDriveFileId(url);
   return id ? `https://drive.google.com/uc?export=download&id=${id}` : url;
 }
@@ -31,6 +45,7 @@ export function PdfViewerDialog({ resource, onClose }: PdfViewerDialogProps) {
   );
   const [reloadToken, setReloadToken] = useState(0);
 
+  const isFolder = resource ? isDriveFolderUrl(resource.url) : false;
   const previewUrl = resource ? getDrivePreviewUrl(resource.url) : '';
   const downloadUrl = resource ? getDriveDownloadUrl(resource.url) : '';
 
@@ -159,22 +174,24 @@ export function PdfViewerDialog({ resource, onClose }: PdfViewerDialogProps) {
             </div>
 
             <div className="fs-pdf-dialog-actions">
-              <a
-                href={downloadUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-sm btn-emerald"
-              >
-                <Download size={14} aria-hidden="true" />
-                <span>Download PDF</span>
-              </a>
+              {!isFolder && (
+                <a
+                  href={downloadUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-sm btn-emerald"
+                >
+                  <Download size={14} aria-hidden="true" />
+                  <span>Download PDF</span>
+                </a>
+              )}
               <a
                 href={resource.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-sm"
+                className={`btn btn-sm ${isFolder ? 'btn-emerald' : ''}`}
               >
-                <span>Open in Drive</span>
+                <span>{isFolder ? 'Open Folder in Drive' : 'Open in Drive'}</span>
                 <ArrowUpRight size={14} aria-hidden="true" />
               </a>
               <button

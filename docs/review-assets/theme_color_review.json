@@ -1,0 +1,590 @@
+{
+  "generated_at": "2026-12-31T14:52:23Z",
+  "iterations": {
+    "iter1_visual_token_audit": {
+      "group_1_brand_social": {
+        "label": "Social Media Manager & Global Head of Content",
+        "model": "gemini-3-flash-preview",
+        "response": [
+          {
+            "group_takeaway": "The 'Notebook Paper' theme is the platform's visual signature, perfectly bridging traditional study habits with modern UI. While the 'Slate' dark mode offers high-end Gen-Z appeal, secondary contrast levels in the dark lesson player require sharpening for long-term focus.",
+            "personas": [
+              {
+                "id": "theme-soc-mgr",
+                "name": "Rhea Malhotra",
+                "role": "Social Media Manager",
+                "scores": {
+                  "bento_light": 8,
+                  "slate_dark": 10,
+                  "notebook_paper": 7,
+                  "color_harmony": 9,
+                  "contrast_accessibility": 7,
+                  "brand_memorability": 9
+                },
+                "what_works": [
+                  "The 'Instrument Serif' typography for 'Zero Ratta' creates a high-end creator vibe that looks incredible in Instagram Reels overlays.",
+                  "The Slate Dark theme (#15181e) feels premium and 'Pro,' which is exactly what Class 10 students want to show off on their desks."
+                ],
+                "what_clashes_or_fails": [
+                  "The --express-amber (#9a5706) on the beige background feels slightly muddy and lacks the 'pop' needed for high-energy social thumbnails.",
+                  "The --track-emerald-soft (#e3f5ee) badge in the footer is too low-contrast against the --bg-canvas (#f5f2eb) for clear visibility in compressed WhatsApp screenshots."
+                ],
+                "recommended_palette_tweaks": [
+                  {
+                    "token": "--track-emerald",
+                    "current": "#166c4c",
+                    "proposed": "#059669",
+                    "why": "Needs more saturation to stand out as a 'Verified' signal in mobile social feeds."
+                  },
+                  {
+                    "token": "--express-amber",
+                    "current": "#9a5706",
+                    "proposed": "#d97706",
+                    "why": "Current amber is too brown/earthy; a brighter gold feels more like a 'reward' or 'premium' feature."
+                  }
+                ],
+                "signup_theme_recommendation": "Present 'Midnight Slate' for the 'Night Owl' and 'Classic Bento' for the 'Day Dreamer' during onboarding.",
+                "quote": "The serif headers scream 'Premium Creator,' but we need those accent greens to punch through the noise of a compressed WhatsApp preview."
+              },
+              {
+                "id": "theme-content-head",
+                "name": "Marcus Vance",
+                "role": "Global Head of Content",
+                "scores": {
+                  "bento_light": 9,
+                  "slate_dark": 7,
+                  "notebook_paper": 10,
+                  "color_harmony": 9,
+                  "contrast_accessibility": 8,
+                  "brand_memorability": 8
+                },
+                "what_works": [
+                  "The 'Notebook Paper' theme is a masterclass in editorial skeuomorphism; the --blueprint-grid-color (rgba(22, 22, 28, 0.055)) provides structure without visual noise.",
+                  "Excellent use of --bg-canvas (#f5f2eb) in light mode; the warmth reduces eye strain compared to pure white #ffffff, supporting 60-minute study sessions."
+                ],
+                "what_clashes_or_fails": [
+                  "In Slate Dark, the border between the lesson sidebar (#1e232c) and the main canvas (#15181e) is nearly invisible, failing the 3:1 contrast ratio for UI boundaries.",
+                  "The --accent-primary-soft (#e8eefc) used for active timestamps in the player feels too 'SaaS-generic' compared to the sophisticated serif branding elsewhere."
+                ],
+                "recommended_palette_tweaks": [
+                  {
+                    "token": "--border-strong",
+                    "current": "#6e788b",
+                    "proposed": "#8b95a9",
+                    "why": "Increase visibility of card boundaries in dark mode to define the content hierarchy better."
+                  },
+                  {
+                    "token": "--bg-paper",
+                    "current": "#faf8f3",
+                    "proposed": "#fdfcf9",
+                    "why": "A slightly cleaner white for the card interiors will make the KaTeX math notation pop more against the warm canvas."
+                  }
+                ],
+                "signup_theme_recommendation": "Feature 'Focus Paper' as the default recommendation for 'Deep Work' and 'Slate' for 'Late Night Revision'.",
+                "quote": "The 'Notebook' theme is a triumph of skeuomorphic restraint, turning a digital interface into a focused, tactile academic environment."
+              }
+            ]
+          }
+        ]
+      },
+      "group_2_design_tools": {
+        "label": "Canva Head of Design & Figma Head of Design Systems",
+        "model": "gemini-3.5-flash-lite",
+        "response": {
+          "group_takeaway": "Frame Sutra demonstrates exceptional pedagogical clarity and typographic personality through its pairing of Plus Jakarta Sans and Instrument Serif, yet the design system suffers from subtle token drift, low border contrast in dark mode, and a lack of visual distinction between themes. To elevate the platform to world-class educational software standards, we must standardize token fallbacks, sharpen border boundaries, and introduce a cohesive theme picker at signup.",
+          "personas": [
+            {
+              "id": "theme-canva-head",
+              "name": "Sienna Brooks",
+              "role": "Head of Design (Canva)",
+              "scores": {
+                "bento_light": 8,
+                "slate_dark": 7,
+                "notebook_paper": 9,
+                "color_harmony": 8,
+                "contrast_accessibility": 7,
+                "brand_memorability": 9
+              },
+              "what_works": [
+                "The warm cream background (#f5f2eb in Bento Light and #faf9f5 in Notebook Paper) instantly differentiates Frame Sutra from sterile edtech platforms like Khan Academy or Byju's, creating a comforting, low-anxiety study environment.",
+                "The use of thematic pill badges (e.g., --track-emerald for verified items and --express-purple for One-Shot modules) gives students intuitive visual landmarks across chapters.",
+                "The Notebook Paper mode is a masterclass in nostalgic digital stationery, offering a tactile graph-paper feel that makes math feel approachable and handcrafted rather than clinical."
+              ],
+              "what_clashes_or_fails": [
+                "In Bento Light, the indigo primary accent button (--accent-primary: #2f4ec8) against the warm cream canvas creates a slight temperature clash between cold digital blue and warm vintage cream.",
+                "In Slate Dark, the badge backgrounds like --track-emerald-soft (#273e3d) and --express-purple-soft (#3b3046) lack sufficient contrast against the card surface (--bg-card: #1e232c), making status pills look muddy and unrefined.",
+                "The badge text for optional packs (e.g., #79 Free for a limited time) uses a mid-tone green that lacks punch against the light card background, reducing legibility for scanning students."
+              ],
+              "recommended_palette_tweaks": [
+                {
+                  "token": "--accent-primary",
+                  "current": "#2f4ec8",
+                  "proposed": "#243fb8",
+                  "why": "Deepen the indigo slightly to harmonize better with the warm cream paper undertones without losing accessibility."
+                },
+                {
+                  "token": "--track-emerald-soft",
+                  "current": "#273e3d",
+                  "proposed": "#1f3331",
+                  "why": "Increase saturation and contrast for dark mode success pills to ensure status readability on dark cards."
+                }
+              ],
+              "signup_theme_recommendation": "Present a 3-card visual swatch selector at signup named 'Classic Bento' (Warm light cream), 'Midnight Slate' (Deep focus dark), and 'Graph Notebook' (Grid paper stationery), featuring miniature UI preview cards so users can feel the personality instantly.",
+              "quote": "Education software shouldn't look like a tax form; Frame Sutra's paper and bento warmth make learning feel like opening a cherished notebook."
+            },
+            {
+              "id": "theme-figma-head",
+              "name": "Devon Park",
+              "role": "Head of Design Systems (Figma)",
+              "scores": {
+                "bento_light": 8,
+                "slate_dark": 6,
+                "notebook_paper": 8,
+                "color_harmony": 7,
+                "contrast_accessibility": 6,
+                "brand_memorability": 8
+              },
+              "what_works": [
+                "The robust token architecture utilizing CSS light-dark() in tokens.css ensures seamless native browser theme switching without heavy JavaScript wrappers.",
+                "Typography hierarchy is impeccably executed; the juxtaposition of Instrument Serif for high-impact editorial headings ('Visual Maths & Science, Zero Ratta') and Plus Jakarta Sans for UI controls establishes a distinct zine DNA.",
+                "Border radius rhythm (ranging from --radius-xs to --radius-lg) creates a friendly, tactile container language across all card modules."
+              ],
+              "what_clashes_or_fails": [
+                "The CSS shadow tokens rely on multi-value light-dark() declarations for `--shadow-card` and `--shadow-card-hover`. While modern browsers support this, it is notoriously fragile across older rendering engines and complicates variable overrides.",
+                "In Slate Dark, the border token `--border-hairline` (#333b48) on surface `--bg-card` (#1e232c) falls below WCAG non-text contrast thresholds in several card component boundaries, creating a washed-out, low-definition layout.",
+                "The blueprint/grid overlay variables (--blueprint-grid-color) are inconsistently applied across themes, leading to dead code declarations in non-paper modes."
+              ],
+              "recommended_palette_tweaks": [
+                {
+                  "token": "--border-hairline",
+                  "current": "#333b48",
+                  "proposed": "#3d4756",
+                  "why": "Boost dark mode hairline border contrast to meet WCAG 1.4.11 3:1 control boundary requirements against cards."
+                },
+                {
+                  "token": "--border-strong",
+                  "current": "#6e788b",
+                  "proposed": "#808d9e",
+                  "why": "Enhance dark mode interactive border definition for form inputs and focus states."
+                }
+              ],
+              "signup_theme_recommendation": "Expose theme selection as an explicit preference segment during onboarding using segmented control pills with live CSS custom property injection.",
+              "quote": "A design system lives and dies by its token parity; we need to harden our dark mode contrast ratios and clean up our shadow declarations."
+            }
+          ]
+        }
+      },
+      "group_3_ux_creative": {
+        "label": "Google Principal UX Architect & Creative Director",
+        "model": "gemini-3-flash-preview",
+        "response": {
+          "group_takeaway": "Frame Sutra's 'Notebook Paper' theme is a world-class brand differentiator that bridges digital learning with physical study habits. While the Bento Light theme offers superior warmth, the Slate Dark mode requires higher contrast for muted text to ensure accessibility on low-end Indian mobile displays.",
+          "personas": [
+            {
+              "id": "theme-google-ux",
+              "name": "Priya Krishnan",
+              "role": "Principal UX Architect (Google / Material Design)",
+              "scores": {
+                "bento_light": 9,
+                "slate_dark": 7,
+                "notebook_paper": 8,
+                "color_harmony": 9,
+                "contrast_accessibility": 7,
+                "brand_memorability": 8
+              },
+              "what_works": [
+                "The use of #f5f2eb (warm cream) instead of pure white reduces blue-light fatigue for long study sessions.",
+                "The Indigo accent (#2f4ec8) provides a professional, academic anchor that passes WCAG AA comfortably on light backgrounds."
+              ],
+              "what_clashes_or_fails": [
+                "Token --ink-muted (#a3acbd) on --bg-card (#1e232c) in Slate Dark hits only ~3.5:1 contrast, failing WCAG AA for small body text.",
+                "The --border-hairline (#dfd9cc) in Bento Light is too subtle for structural definition on budget 250-nit Android screens."
+              ],
+              "recommended_palette_tweaks": [
+                {
+                  "token": "--ink-muted",
+                  "current": "#a3acbd",
+                  "proposed": "#c4cbd8",
+                  "why": "Boosts contrast ratio for secondary metadata in dark mode to meet AA standards."
+                },
+                {
+                  "token": "--border-hairline",
+                  "current": "#dfd9cc",
+                  "proposed": "#d1cbb8",
+                  "why": "Ensures card boundaries are visible on low-contrast LCD panels common in the target demographic."
+                }
+              ],
+              "signup_theme_recommendation": "Present 'Daylight' (Bento) and 'Midnight' (Slate) as the primary choices, with a 'High Contrast' toggle for accessibility.",
+              "quote": "The warm canvas is an ergonomic win, but we cannot sacrifice the legibility of secondary metadata for the sake of a soft aesthetic."
+            },
+            {
+              "id": "theme-creative-dir",
+              "name": "Elena Rostova",
+              "role": "Creative Director (Duolingo / Apple HIG Specialist)",
+              "scores": {
+                "bento_light": 8,
+                "slate_dark": 8,
+                "notebook_paper": 10,
+                "color_harmony": 8,
+                "contrast_accessibility": 8,
+                "brand_memorability": 10
+              },
+              "what_works": [
+                "The 'Notebook Paper' grid background is a stroke of genius; it transforms a generic LMS into a tactile 'study desk' environment.",
+                "The pairing of 'Instrument Serif' for headings with 'Plus Jakarta Sans' creates a sophisticated 'Modern Textbook' vibe."
+              ],
+              "what_clashes_or_fails": [
+                "The --station-3 purple (#6843c4) feels slightly disconnected from the earthy, organic tones of the Bento canvas.",
+                "Shadows in light mode (--shadow-card) feel a bit 'heavy/digital' compared to the flat, tactile elegance of the Notebook mode."
+              ],
+              "recommended_palette_tweaks": [
+                {
+                  "token": "--accent-primary",
+                  "current": "#2f4ec8",
+                  "proposed": "#2644cc",
+                  "why": "A slightly deeper 'Ink Blue' would enhance the stationery/notebook metaphor."
+                },
+                {
+                  "token": "--blueprint-grid-color",
+                  "current": "rgba(22, 22, 28, 0.055)",
+                  "proposed": "rgba(38, 68, 204, 0.07)",
+                  "why": "Using a faint blue tint for the grid lines makes the 'Notebook' feel like authentic graph paper."
+                }
+              ],
+              "signup_theme_recommendation": "Lead with 'Classic Paper' (Notebook) as the signature brand experience, followed by 'Modern Light' and 'Night Mode'.",
+              "quote": "The Notebook Paper theme isn't just a skin; it's the brand's soul. It makes math feel like something you do, not just something you watch."
+            }
+          ]
+        }
+      }
+    },
+    "iter2_palette_refinement": {
+      "group_1_brand_social": {
+        "label": "Social Media Manager & Global Head of Content",
+        "model": "gemini-3-flash-preview",
+        "response": {
+          "group_takeaway": "Frame Sutra's visual identity successfully bridges the gap between traditional stationery and modern ed-tech, but requires a strategic boost in contrast and accent vibrancy to ensure accessibility and social media impact. The 'Notebook' aesthetic is the brand's soul and must be elevated from a niche setting to a core signup experience to maximize brand recall.",
+          "personas": [
+            {
+              "id": "theme-soc-mgr",
+              "name": "Rhea Malhotra",
+              "role": "Social Media Manager",
+              "scores": {
+                "bento_light": 9,
+                "slate_dark": 7,
+                "notebook_paper": 8,
+                "color_harmony": 8,
+                "contrast_accessibility": 6,
+                "brand_memorability": 10
+              },
+              "what_works": [
+                "The 'Bento Light' layout with its warm cream canvas creates a high-end 'lifestyle' aesthetic that stands out in cluttered Instagram feeds compared to generic blue SaaS apps.",
+                "The Instrument Serif headers provide an editorial 'premium' feel that makes YouTube thumbnails look like high-quality magazine covers."
+              ],
+              "what_clashes_or_fails": [
+                "The --express-purple-soft (#3b3046) in Slate Dark looks muddy and 'bruised' when compressed for WhatsApp status updates; it lacks the electric energy needed for 'One-Shot' revision hype.",
+                "The --accent-primary (#2f4ec8) feels too 'corporate blue' against the warm #fdfcf8 canvas; it lacks the 'Ink Blue' soul that would make the stationery metaphor feel authentic."
+              ],
+              "recommended_palette_tweaks": [
+                {
+                  "token": "--accent-primary",
+                  "current": "#2f4ec8",
+                  "proposed": "#3d5afe",
+                  "why": "Injects a more 'electric ink' vibrancy that pops on mobile screens and feels more Gen-Z than the current standard indigo."
+                },
+                {
+                  "token": "--express-purple",
+                  "current": "#6843c4",
+                  "proposed": "#8b5cf6",
+                  "why": "A brighter, more saturated violet ensures the 'One-Shot' revision badges are thumb-stopping in social media screen-recordings."
+                }
+              ],
+              "signup_theme_recommendation": "Present 'Bento Glow' (Light) and 'Midnight Pro' (Dark) as the primary choices, using a 'Visual Learner' vs 'Night Owl' naming convention to appeal to student archetypes.",
+              "quote": "If it doesn't look good in a 15-second Reel, it doesn't exist for our audience. Let's make that 'One-Shot' purple pop like a neon sign."
+            },
+            {
+              "id": "theme-content-head",
+              "name": "Marcus Vance",
+              "role": "Global Head of Content",
+              "scores": {
+                "bento_light": 7,
+                "slate_dark": 8,
+                "notebook_paper": 10,
+                "color_harmony": 9,
+                "contrast_accessibility": 7,
+                "brand_memorability": 9
+              },
+              "what_works": [
+                "The 'Notebook Paper' grid system is a masterstroke of pedagogical design, grounding abstract math in a familiar physical context that reduces cognitive load.",
+                "The typographic hierarchy between Plus Jakarta Sans for UI and Instrument Serif for concepts clearly separates 'the app' from 'the knowledge'."
+              ],
+              "what_clashes_or_fails": [
+                "In Slate Dark, the --ink-muted (#a3acbd) text on --bg-card (#1e232c) fails WCAG AA for secondary metadata, which is critical for long-form reading of lesson descriptions.",
+                "The --border-hairline (#dfd9cc) in Bento Light is too faint to define the 'Chapter Hub' path steps, making the learning journey feel structurally loose on lower-brightness tablets."
+              ],
+              "recommended_palette_tweaks": [
+                {
+                  "token": "--ink-muted",
+                  "current": "#a3acbd",
+                  "proposed": "#c4cbd8",
+                  "why": "Increases contrast for secondary text in dark mode to 4.5:1, ensuring accessibility for students studying in low-light environments."
+                },
+                {
+                  "token": "--border-hairline",
+                  "current": "#dfd9cc",
+                  "proposed": "#d1cbb8",
+                  "why": "Sharps the definition of the 'Bento' grid boundaries to maintain structural integrity on budget LCD displays."
+                }
+              ],
+              "signup_theme_recommendation": "Lead with 'Classic Notebook' (the signature grid-paper experience) to establish academic authority immediately, followed by 'Modern Slate' for focused night study.",
+              "quote": "Math is hard enough; the UI shouldn't be. We need the crispness of a fresh graph paper notebook with the accessibility of a modern OS."
+            }
+          ]
+        }
+      },
+      "group_2_design_tools": {
+        "label": "Canva Head of Design & Figma Head of Design Systems",
+        "model": "gemini-3-flash-preview",
+        "response": [
+          {
+            "group_takeaway": "Frame Sutra's 'Notebook Paper' aesthetic is a world-class brand differentiator that bridges digital learning with physical study habits, but the system requires sharper border definition and higher dark-mode contrast to ensure accessibility across India's diverse mobile hardware. We recommend a unified 'Ink Blue' primary accent to harmonize the warm stationery tones with the high-tech bento layout.",
+            "personas": [
+              {
+                "id": "theme-canva-head",
+                "name": "Sienna Brooks",
+                "role": "Head of Design (Canva)",
+                "scores": {
+                  "bento_light": 9,
+                  "slate_dark": 7,
+                  "notebook_paper": 10,
+                  "color_harmony": 8,
+                  "contrast_accessibility": 7,
+                  "brand_memorability": 10
+                },
+                "what_works": [
+                  "The 'Notebook Paper' grid (rgba(22, 22, 28, 0.055)) creates an immediate emotional connection to physical study habits.",
+                  "Instrument Serif headings provide a premium, editorial feel that elevates the platform above typical 'cheap' ed-tech apps."
+                ],
+                "what_clashes_or_fails": [
+                  "The cold digital indigo of --accent-primary (#2f4ec8) feels jarring against the warm, organic cream canvas (#fcfaf6).",
+                  "In Slate Dark, the emerald success pills (--track-emerald-soft: #273e3d) look muddy and lack the 'pop' needed for positive reinforcement."
+                ],
+                "recommended_palette_tweaks": [
+                  {
+                    "token": "--accent-primary",
+                    "current": "#2f4ec8",
+                    "proposed": "#243fb8",
+                    "why": "A deeper, slightly warmer 'Ink Blue' harmonizes better with the cream paper metaphor while maintaining high contrast."
+                  },
+                  {
+                    "token": "--track-emerald-soft",
+                    "current": "#273e3d",
+                    "proposed": "#1f3331",
+                    "why": "Increases saturation and contrast for dark-mode success states to ensure students feel the 'win' of a correct answer."
+                  }
+                ],
+                "signup_theme_recommendation": "Present three visual cards: 'Classic Bento' (Warm Light), 'Midnight Slate' (Deep Dark), and 'Graph Notebook' (Signature Brand). Default to Classic Bento for its high legibility.",
+                "quote": "Math shouldn't feel like a cold calculator; it should feel like a beautiful, living notebook where every stroke of 'Ink Blue' rewards the student's curiosity."
+              },
+              {
+                "id": "theme-figma-head",
+                "name": "Devon Park",
+                "role": "Head of Design Systems (Figma)",
+                "scores": {
+                  "bento_light": 8,
+                  "slate_dark": 6,
+                  "notebook_paper": 9,
+                  "color_harmony": 7,
+                  "contrast_accessibility": 6,
+                  "brand_memorability": 9
+                },
+                "what_works": [
+                  "Excellent use of Plus Jakarta Sans for UI density, keeping complex math lessons readable on small mobile viewports.",
+                  "The semantic layering of --bg-canvas vs --bg-card is logically sound, providing clear depth cues in the light theme."
+                ],
+                "what_clashes_or_fails": [
+                  "Dark mode border contrast is failing; --border-hairline (#333b48) on --bg-card (#1e232c) is nearly invisible on low-nit mobile screens.",
+                  "Secondary metadata text using --ink-muted (#a3acbd) in dark mode fails WCAG AA contrast (3.5:1), making lesson durations hard to read."
+                ],
+                "recommended_palette_tweaks": [
+                  {
+                    "token": "--border-hairline",
+                    "current": "#333b48",
+                    "proposed": "#3d4756",
+                    "why": "Boosts dark-mode structural definition to meet WCAG 1.4.11 non-text contrast requirements."
+                  },
+                  {
+                    "token": "--ink-muted",
+                    "current": "#a3acbd",
+                    "proposed": "#c4cbd8",
+                    "why": "Ensures secondary metadata is legible for students studying in low-light environments."
+                  }
+                ],
+                "signup_theme_recommendation": "Use a segmented control toggle with live CSS injection. Offer 'Daylight' (Bento), 'Midnight' (Slate), and 'Paper' (Notebook) as the three distinct system modes.",
+                "quote": "A design system is only as strong as its weakest border; by hardening the dark-mode tokens, we move from a 'skin' to a robust educational infrastructure."
+              }
+            ]
+          }
+        ]
+      },
+      "group_3_ux_creative": {
+        "label": "Google Principal UX Architect & Creative Director",
+        "model": "gemini-3-flash-preview",
+        "response": {
+          "group_takeaway": "Frame Sutra's visual identity successfully bridges the gap between digital precision and analog warmth through its 'Notebook' metaphor, but requires sharpened contrast for low-end mobile accessibility. The panel recommends a three-tier theme system at signup to maximize brand memorability and user comfort.",
+          "personas": [
+            {
+              "id": "theme-google-ux",
+              "name": "Priya Krishnan",
+              "role": "Principal UX Architect (Google / Material Design)",
+              "scores": {
+                "bento_light": 9,
+                "slate_dark": 7,
+                "notebook_paper": 8,
+                "color_harmony": 9,
+                "contrast_accessibility": 6,
+                "brand_memorability": 9
+              },
+              "what_works": [
+                "The use of Instrument Serif for headings provides a high-end editorial feel that aids cognitive chunking of complex math concepts.",
+                "The warm cream canvas in Bento Light reduces eye strain compared to pure white, aligning with modern reading-focused UX patterns."
+              ],
+              "what_clashes_or_fails": [
+                "In Slate Dark, --ink-muted (#a3acbd) on --bg-card (#1e232c) fails WCAG AA for secondary metadata, reaching only ~3.5:1 contrast.",
+                "The --border-hairline (#dfd9cc) in Bento Light is visually imperceptible on budget 250-nit LCD panels common in the target student demographic."
+              ],
+              "recommended_palette_tweaks": [
+                {
+                  "token": "--ink-muted",
+                  "current": "#a3acbd",
+                  "proposed": "#c4cbd8",
+                  "why": "Increases contrast for dark mode secondary text to meet AA standards for legibility on low-end mobile devices."
+                },
+                {
+                  "token": "--border-hairline",
+                  "current": "#dfd9cc",
+                  "proposed": "#d1cbb8",
+                  "why": "Ensures structural card boundaries are visible on low-contrast screens without sacrificing the soft aesthetic."
+                }
+              ],
+              "signup_theme_recommendation": "Present 'Daylight' (Bento) and 'Midnight' (Slate) as the primary choices, with a 'High Contrast' toggle to automatically adjust border and ink tokens for accessibility.",
+              "quote": "Accessibility isn't just a checklist; it's the difference between a student understanding a formula or squinting at it until they give up."
+            },
+            {
+              "id": "theme-creative-dir",
+              "name": "Elena Rostova",
+              "role": "Creative Director (Duolingo / Apple HIG Specialist)",
+              "scores": {
+                "bento_light": 9,
+                "slate_dark": 8,
+                "notebook_paper": 10,
+                "color_harmony": 8,
+                "contrast_accessibility": 7,
+                "brand_memorability": 10
+              },
+              "what_works": [
+                "The 'Notebook Paper' grid is a world-class brand differentiator that instantly communicates the platform's focus on active learning and practice.",
+                "The color-coded 'Chapter Path' in the Hub uses a sophisticated palette that feels educational yet modern, avoiding 'kiddy' primary colors."
+              ],
+              "what_clashes_or_fails": [
+                "The primary indigo (#2f4ec8) feels slightly too 'cold/digital' against the warm, organic cream of the Bento canvas.",
+                "The purple --station-3 (#6843c4) used for Express lessons is too vibrant and clashes with the earthy tones of the rest of the palette."
+              ],
+              "recommended_palette_tweaks": [
+                {
+                  "token": "--accent-primary",
+                  "current": "#2f4ec8",
+                  "proposed": "#2644cc",
+                  "why": "A deeper 'Ink Blue' better reinforces the stationery metaphor and provides a more sophisticated anchor for the brand."
+                },
+                {
+                  "token": "--blueprint-grid-color",
+                  "current": "rgba(22, 22, 28, 0.055)",
+                  "proposed": "rgba(38, 68, 204, 0.07)",
+                  "why": "Infusing the grid with a faint blue tint makes the 'Notebook' mode feel like authentic graph paper rather than a digital overlay."
+                }
+              ],
+              "signup_theme_recommendation": "Lead with 'Classic Paper' (Notebook) as the signature brand experience, followed by 'Modern Light' and 'Night Mode' to give students a sense of ownership over their study space.",
+              "quote": "The 'Notebook Paper' mode is your soul; don't hide it in the settings menu\u2014make it the hero of the onboarding experience."
+            }
+          ]
+        }
+      }
+    }
+  },
+  "audit_log": [
+    {
+      "tag": "theme_iter1_group_1_brand_social",
+      "model": "gemini-3-flash-preview",
+      "status": "ok",
+      "latency_ms": 10683
+    },
+    {
+      "tag": "theme_iter1_group_2_design_tools",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latency_ms": 5215
+    },
+    {
+      "tag": "theme_iter1_group_3_ux_creative",
+      "model": "gemini-3.1-flash-lite",
+      "status": "http_503",
+      "latency_ms": 5958
+    },
+    {
+      "tag": "theme_iter1_group_3_ux_creative",
+      "model": "gemini-3-flash-preview",
+      "status": "ok",
+      "latency_ms": 8893
+    },
+    {
+      "tag": "theme_iter2_group_1_brand_social",
+      "model": "gemini-3-flash-preview",
+      "status": "ok",
+      "latency_ms": 10927
+    },
+    {
+      "tag": "theme_iter2_group_2_design_tools",
+      "model": "gemini-3.5-flash-lite",
+      "status": "http_503",
+      "latency_ms": 1953
+    },
+    {
+      "tag": "theme_iter2_group_2_design_tools",
+      "model": "gemini-3-flash-preview",
+      "status": "ok",
+      "latency_ms": 9369
+    },
+    {
+      "tag": "theme_iter2_group_3_ux_creative",
+      "model": "gemini-3-flash-preview",
+      "status": "ok",
+      "latency_ms": 9476
+    },
+    {
+      "tag": "theme_iter3_synthesis",
+      "model": "gemini-3-flash-preview",
+      "status": "ok",
+      "latency_ms": 11303
+    }
+  ],
+  "synthesis": {
+    "model": "gemini-3-flash-preview",
+    "iter1_scores": {
+      "bento_light": 8.25,
+      "slate_dark": 7.0,
+      "notebook_paper": 8.75,
+      "color_harmony": 8.0,
+      "contrast_accessibility": 7.0,
+      "brand_memorability": 8.75
+    },
+    "iter2_scores": {
+      "bento_light": 8.5,
+      "slate_dark": 7.5,
+      "notebook_paper": 9.0,
+      "color_harmony": 8.5,
+      "contrast_accessibility": 6.5,
+      "brand_memorability": 9.5
+    }
+  }
+}

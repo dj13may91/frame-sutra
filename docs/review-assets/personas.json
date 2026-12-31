@@ -1,0 +1,250 @@
+{
+  "version": "1.0",
+  "project": "Frame Sutra",
+  "created_at": "2026-12-31",
+  "description": "Reusable 22-persona review panel for Frame Sutra UI/UX, metadata, retention, and product reviews.",
+  "personas": [
+    {
+      "id": "stu-boy-adv-1",
+      "group": "Class 9 Student (Intelligent Boy)",
+      "name": "Aarav Mehta",
+      "age": 14,
+      "city": "Pune",
+      "device": "Laptop + Wi-Fi",
+      "profile": "CBSE Class 9 topper aiming for 98%+ and Maths Olympiad. Fast reader, zero patience for marketing fluff or extra clicks. Uses YouTube at 1.5x and jumps directly to tough NCERT exercise timestamps.",
+      "goals": ["Jump straight to specific concepts/questions", "Revise fast before unit tests", "Access accurate NCERT 2026 PDFs & hard practice"],
+      "drop_off_triggers": ["Too many clicks before video plays", "Collapsed timestamp lists hiding exercise solutions", "Long marketing landing pages"]
+    },
+    {
+      "id": "stu-boy-adv-2",
+      "group": "Class 9 Student (Intelligent Boy)",
+      "name": "Kabir Sharma",
+      "age": 14,
+      "city": "Bengaluru",
+      "device": "Android Phone + Desktop",
+      "profile": "Self-taught CBSE Class 9 student who prefers visual explanations over tuition. Compares sites to Khan Academy & YouTube. Loves dark mode, keyboard shortcuts, and clean hierarchy.",
+      "goals": ["Browse Class -> Subject -> Chapter -> Lesson effortlessly", "Switch to dark mode easily", "Track chapter completion cleanly"],
+      "drop_off_triggers": ["Outdated chapter catalog compared to YouTube", "Hidden dark mode/settings", "Broken or outdated PDF links"]
+    },
+    {
+      "id": "stu-boy-str-1",
+      "group": "Class 9 Student (Little Struggling Boy)",
+      "name": "Rohan Verma",
+      "age": 14,
+      "city": "Lucknow",
+      "device": "Budget Android Phone on 4G",
+      "profile": "Scores 55–65% in Class 9 Maths. Gets anxious seeing dense walls of text or complicated dashboards. Needs simple Hinglish guidance and immediate video playback.",
+      "goals": ["Find his chapter fast and start watching", "See all lessons in order without hunting", "Download free practice worksheet to study offline"],
+      "drop_off_triggers": ["Overwhelming landing page with too many sections", "4 clicks to start a video", "Confusing tabs or hidden lesson lists"]
+    },
+    {
+      "id": "stu-boy-str-2",
+      "group": "Class 9 Student (Little Struggling Boy)",
+      "name": "Devansh Patel",
+      "age": 15,
+      "city": "Jaipur",
+      "device": "Shared Android Phone (late-night study)",
+      "profile": "Finds algebra and coordinates intimidating. Studies after dinner on a shared phone. Needs eye-friendly dark/warm theme option, clear lesson progression, and clickable timestamps for NCERT questions.",
+      "goals": ["Understand basics without feeling dumb", "Jump to exact NCERT question solutions", "Comfortable night-time reading"],
+      "drop_off_triggers": ["Bright glare with no obvious theme choice", "Hidden/collapsed lesson queue", "Academic jargon or cluttered home screen"]
+    },
+    {
+      "id": "stu-girl-adv-1",
+      "group": "Class 9 Student (Intelligent Girl)",
+      "name": "Ananya Iyer",
+      "age": 14,
+      "city": "Chennai",
+      "device": "iPad + Laptop",
+      "profile": "Highly organized CBSE Class 9 student who loves neat checklists, mind maps, and printable PDFs. Expects clean visual structure and complete syllabus visibility.",
+      "goals": ["Clear Class -> Subject -> Chapter -> Lesson map", "Always-visible lesson checklist & timestamps", "Up-to-date printable Mind Maps & Worksheets"],
+      "drop_off_triggers": ["Stale PDF links that don't match latest videos", "Missing published chapters that she saw on YouTube", "Cluttered promotional cards"]
+    },
+    {
+      "id": "stu-girl-adv-2",
+      "group": "Class 9 Student (Intelligent Girl)",
+      "name": "Meera Nair",
+      "age": 14,
+      "city": "Delhi NCR",
+      "device": "Android Phone + Laptop",
+      "profile": "Strong student who uses online lessons to double-check proofs and NCERT exercise steps. Values trust, speed, and zero friction when hopping between lessons.",
+      "goals": ["Quickly switch lessons inside a chapter", "Jump straight to specific theorem/exercise timestamps", "Test herself after finishing a chapter"],
+      "drop_off_triggers": ["Having to expand timestamps and lesson lists every time", "Too many clicks from home to player", "Outdated metadata"]
+    },
+    {
+      "id": "stu-girl-str-1",
+      "group": "Class 9 Student (Little Struggling Girl)",
+      "name": "Priya Yadav",
+      "age": 14,
+      "city": "Patna",
+      "device": "Mid-range Android Phone",
+      "profile": "Shy about asking doubts in school. Relies on Hinglish visual videos to build confidence. Easily intimidated by complex UIs or paywall badges.",
+      "goals": ["Feel welcomed and know exactly where to tap first", "Watch lessons without feeling pushed to pay", "Rewatch tough parts using clear timestamps"],
+      "drop_off_triggers": ["Busy landing page where she doesn't know what to click", "4-step navigation maze", "Unclear free vs paid labeling"]
+    },
+    {
+      "id": "stu-girl-str-2",
+      "group": "Class 9 Student (Little Struggling Girl)",
+      "name": "Sanya Gupta",
+      "age": 14,
+      "city": "Indore",
+      "device": "Android Phone",
+      "profile": "Struggles with visualising geometry and graphs. Arrives from YouTube before exams looking for one-shots and chapter worksheets. Drops off fast if navigation feels slow.",
+      "goals": ["Open chapter one-shot or lesson in 1–2 taps", "See every topic timestamp at a glance", "Get free PDFs immediately"],
+      "drop_off_triggers": ["Collapsed timestamp list showing only 4 items", "Collapsed lesson list", "Clicking through multiple intermediate screens"]
+    },
+    {
+      "id": "tch-school-1",
+      "group": "Teacher (CBSE School Teacher)",
+      "name": "Sunita Deshmukh",
+      "age": 47,
+      "city": "Pune",
+      "device": "Desktop + Android Phone",
+      "profile": "Senior CBSE Maths teacher with 20 years of experience. Verifies strict alignment with NCERT 2026 Ganita Manjari before recommending links on class WhatsApp groups.",
+      "goals": ["Verify full chapter/lesson coverage at a glance", "Share clean chapter/lesson links with students", "Confirm PDFs match current NCERT syllabus"],
+      "drop_off_triggers": ["Wrong chapter names/missing live chapters (e.g. Ch 3 mismatch)", "Outdated/broken PDF links", "Gimmicky coaching-style hype"]
+    },
+    {
+      "id": "tch-school-2",
+      "group": "Teacher (Tech-Savvy School Teacher)",
+      "name": "Rajesh Kulkarni",
+      "age": 36,
+      "city": "Hyderabad",
+      "device": "Classroom Smartboard + Laptop",
+      "profile": "Uses visual animations in class to explain concepts. Needs to jump directly to a specific timestamp (e.g., Distance Formula derivation or NCERT Q14) in under 10 seconds during a 40-min period.",
+      "goals": ["Fast Class -> Subject -> Chapter -> Lesson navigation", "Always-expanded timestamp list for instant classroom jumps", "Reliable full-screen video & dark/light board visibility"],
+      "drop_off_triggers": ["4 clicks to play a video", "Collapsed timestamps/lesson queue", "Extra modals blocking quick classroom projection"]
+    },
+    {
+      "id": "tch-coach-1",
+      "group": "Teacher (Coaching / Tuition Teacher)",
+      "name": "Vikramaditya Singh",
+      "age": 39,
+      "city": "Kanpur",
+      "device": "Laptop + Printer",
+      "profile": "Runs a local Class 9–10 Maths tuition batch of 35 students. Uses free worksheets and chapter tests for homework and revision.",
+      "goals": ["Find latest chapter PDFs & worksheets without broken links", "Assign specific lessons for absent students", "Track which chapters are live vs upcoming"],
+      "drop_off_triggers": ["Hardcoded outdated PDF links", "Inconsistent chapter list vs YouTube", "Hard-to-find printable PDFs"]
+    },
+    {
+      "id": "tch-coach-2",
+      "group": "Teacher (Online Educator)",
+      "name": "Neha Kapoor",
+      "age": 29,
+      "city": "Gurgaon",
+      "device": "MacBook + iPad",
+      "profile": "Modern online Maths educator focused on student engagement, visual pedagogy, and completion rates.",
+      "goals": ["Evaluate lesson flow and learning loop (Watch -> Notes -> Test)", "Check if weak students can self-navigate without friction", "Ensure seamless YouTube + web sync"],
+      "drop_off_triggers": ["High click friction killing study momentum", "Hiding the lesson playlist and timestamps behind toggles", "Cluttered homepage diluting the study path"]
+    },
+    {
+      "id": "par-urban-1",
+      "group": "Parent (Tech-Savvy Urban Parent)",
+      "name": "Deepak Joshi",
+      "age": 44,
+      "city": "Noida",
+      "device": "Laptop + iPhone",
+      "profile": "IT Manager and father of a Class 9 boy. Evaluates edtech platforms for distraction-free focus, transparent pricing, and verifiable progress.",
+      "goals": ["Ensure no ads/predatory upsells", "Verify real NCERT alignment and live content depth", "See clear student progress"],
+      "drop_off_triggers": ["Stale/inaccurate catalog numbers that erode trust", "Confusing homepage layout", "Broken PDF links"]
+    },
+    {
+      "id": "par-urban-2",
+      "group": "Parent (Involved Urban Parent)",
+      "name": "Kavita Menon",
+      "age": 41,
+      "city": "Kochi",
+      "device": "iPad + Android Phone",
+      "profile": "Architect and mother of a Class 9 girl. Cares deeply about visual calm, eye comfort (theme options), and whether her daughter enjoys studying on the site.",
+      "goals": ["Calm, uncluttered study interface", "Eye-friendly theme options visible during setup & settings", "Easy access to printable revision sheets"],
+      "drop_off_triggers": ["Visual clutter/too many cards on landing page", "Hidden accessibility/theme controls", "Too many clicks to reach actual learning"]
+    },
+    {
+      "id": "par-budget-1",
+      "group": "Parent (Budget-Conscious / Busy Parent)",
+      "name": "Ramesh Agarwal",
+      "age": 48,
+      "city": "Surat",
+      "device": "Android Phone",
+      "profile": "Small business owner, father of a Class 9 boy. Checks the link his son is using on WhatsApp. Wants instant clarity: is it free, is it NCERT, and can his son start studying right away?",
+      "goals": ["Immediate clarity on Class & Subject", "Confirm videos and PDFs are genuinely free", "Simple, trustworthy experience"],
+      "drop_off_triggers": ["Too much text/scroll on landing page", "Unclear navigation", "Feeling like a complicated paid app"]
+    },
+    {
+      "id": "par-budget-2",
+      "group": "Parent (Non-Tech Parent)",
+      "name": "Shobha Devi",
+      "age": 42,
+      "city": "Bhopal",
+      "device": "Entry-level Android Phone",
+      "profile": "Homemaker, mother of a Class 9 girl. Low tech comfort; helps her daughter open study links. Needs obvious labels, zero jargon, and minimal taps.",
+      "goals": ["Tap Class -> Subject -> Chapter -> Play without getting lost", "Open free worksheet PDFs easily", "No confusing popups"],
+      "drop_off_triggers": ["Multi-step mazes", "Hidden menus or icon-only buttons", "Broken links or outdated content"]
+    },
+    {
+      "id": "med-exec-1",
+      "group": "Media Executive",
+      "name": "Siddharth Rao",
+      "age": 40,
+      "city": "Mumbai",
+      "device": "MacBook + iPhone",
+      "profile": "VP of Content & Retention at a digital media/edtech network. Measures everything by Time-to-First-Play (TTFP), bounce rate in the first 8 seconds, session duration, and next-video autoplay/binge flow.",
+      "goals": ["Cut Time-to-First-Play from 4 clicks to 1–2 clicks", "Maximize lesson-to-lesson continuation", "Keep playlist & chapter markers always visible like YouTube/OTT"],
+      "drop_off_triggers": ["4 clicks to play a lesson (massive funnel bleed)", "Collapsed lesson queue killing binge/next-lesson clicks", "Bloated landing page pushing actual playable content below the fold"]
+    },
+    {
+      "id": "med-exec-2",
+      "group": "Media Executive",
+      "name": "Aditi Chatterjee",
+      "age": 37,
+      "city": "Kolkata",
+      "device": "Desktop + Mobile",
+      "profile": "Head of Digital Publishing & Video Strategy. Focuses on cross-platform brand consistency between YouTube (@framesutrastudy) and the web app, automated catalog freshness, and audience trust.",
+      "goals": ["100% metadata parity with YouTube channel (@framesutrastudy)", "Automated PDF/resource sync so web never lags behind YouTube", "Clear editorial hierarchy (Class -> Subject -> Chapter -> Lesson)"],
+      "drop_off_triggers": ["Old handle @motionpadhai still in UI", "Web showing 2 chapters while YouTube has 10+ live chapters/one-shots", "Manual hardcoded PDF links going stale"]
+    },
+    {
+      "id": "ux-arch-1",
+      "group": "UI/UX Architect",
+      "name": "Rohan Malhotra",
+      "age": 35,
+      "city": "Bengaluru",
+      "device": "Large Monitor + Mobile Emulation",
+      "profile": "Principal Product Designer specializing in EdTech IA and conversion flows. Ruthlessly eliminates redundant chrome, unnecessary intermediate pages, and high click-depth.",
+      "goals": ["Clean Class -> Subject -> Chapter -> Lesson progressive hierarchy with 1–2 click direct play", "Always-expanded critical study panels (Lessons + Timestamps) with smart responsive layout", "Zero redundant sections on landing page"],
+      "drop_off_triggers": ["Landing page acting as a long SaaS brochure instead of a study launcher", "4-click play funnel (Home -> Browse -> Chapter -> Player -> Facade Play)", "Hiding primary navigation tools (lessons & timestamps) inside collapsed accordions"]
+    },
+    {
+      "id": "ux-arch-2",
+      "group": "UI/UX Architect",
+      "name": "Tanvi Kulkarni",
+      "age": 32,
+      "city": "Pune",
+      "device": "Desktop + Mobile + Accessibility Tools",
+      "profile": "Staff Design Systems & Accessibility Architect. Focuses on visual hierarchy, scannability, theme ergonomics, onboarding discoverability, and zero-friction settings.",
+      "goals": ["Surface theme preference clearly at signup/onboarding AND in Settings", "Maintain clean contrast & typography across default and dark themes", "Ensure always-expanded lists remain scannable on 390px mobile without endless scroll"],
+      "drop_off_triggers": ["Users not knowing dark/light/warm theme exists", "Settings buried too deep", "Long ungrouped lists without visual rhythm on mobile"]
+    },
+    {
+      "id": "soc-head-1",
+      "group": "Social Media Head",
+      "name": "Karan Kapoor",
+      "age": 31,
+      "city": "Delhi",
+      "device": "iPhone + Android + Desktop",
+      "profile": "Head of Social Growth & YouTube-to-Web Funnels. Thinks about a 14-year-old tapping a link in a YouTube Short or video description and deciding in 3 seconds whether to stay or hit Back.",
+      "goals": ["Instant recognition & zero-friction entry from YouTube Shorts/videos", "Direct deep-links to chapters/lessons/PDFs that actually work", "High shareability on WhatsApp/Instagram"],
+      "drop_off_triggers": ["Landing page looks like a long brochure instead of immediate lessons", "Mismatch between YouTube (@framesutrastudy) and website branding/catalog", "4 taps to watch a lesson when YouTube plays in 1 tap"]
+    },
+    {
+      "id": "soc-head-2",
+      "group": "Social Media Head",
+      "name": "Ishita Banerjee",
+      "age": 28,
+      "city": "Mumbai",
+      "device": "Smartphone-first",
+      "profile": "Creator Community & Gen-Z Growth Lead. Evaluates emotional hook, Hinglish relatability, aesthetic 'likeness', and what makes students bookmark a site and tell their friends.",
+      "goals": ["Make the app feel modern, friendly, and effortless (not textbook-boring)", "Highlight One-Shots, free PDFs, and quick timestamp jumps as killer features", "Encourage return visits via personalized theme + resume + exam hooks"],
+      "drop_off_triggers": ["Dry, overly corporate landing page", "Outdated PDFs causing angry comments on YouTube", "Burying the best features (timestamps, mind maps, dark mode)"]
+    }
+  ]
+}

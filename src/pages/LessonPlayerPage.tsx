@@ -4,8 +4,6 @@ import {
   ArrowUpRight,
   Check,
   CheckCircle2,
-  ChevronDown,
-  ChevronUp,
   Clock,
   Download,
   Eye,
@@ -67,13 +65,12 @@ export function LessonPlayerPage() {
   const freeResources = RESOURCES.filter((r) => r.chapter_id === chapter.id && r.access_tier === 'free');
 
   const initialSec = Number(searchParams.get('t') ?? 0) || 0;
+  const initialAutoplay = searchParams.get('autoplay') === '1';
   const [seekSec, setSeekSec] = useState<number>(initialSec);
-  const [shouldAutoplay, setShouldAutoplay] = useState(false);
-  const [playerActive, setPlayerActive] = useState<boolean>(initialSec > 0);
+  const [shouldAutoplay, setShouldAutoplay] = useState<boolean>(initialAutoplay);
+  const [playerActive, setPlayerActive] = useState<boolean>(initialSec > 0 || initialAutoplay);
   const [playerError, setPlayerError] = useState<'error' | 'timeout' | null>(null);
   const [activeTab, setActiveTab] = useState<DetailTab>('bookmarks');
-  const [showAllTimestamps, setShowAllTimestamps] = useState(false);
-  const [queueOpen, setQueueOpen] = useState(false);
   const [viewerResource, setViewerResource] = useState<Resource | null>(null);
 
   const [noteTimeInput, setNoteTimeInput] = useState<string>(() => formatDuration(initialSec));
@@ -124,17 +121,7 @@ export function LessonPlayerPage() {
     [lessonNotes, lesson.slug]
   );
 
-  const hasMoreTimestamps = lesson.chapters_json.length > 4;
-  const visibleTimestamps = useMemo(() => {
-    const marks = lesson.chapters_json;
-    if (showAllTimestamps || marks.length <= 4) return marks;
-    const firstFour = marks.slice(0, 4);
-    const activeMark = marks.find((m) => m.time_sec === seekSec);
-    if (!activeMark || firstFour.some((m) => m.time_sec === seekSec)) {
-      return firstFour;
-    }
-    return [...firstFour, activeMark];
-  }, [lesson.chapters_json, showAllTimestamps, seekSec]);
+  const visibleTimestamps = lesson.chapters_json;
 
   // Strictly derived from lessons.order_index
   const currentIdx = chapterLessons.findIndex((l) => l.id === lesson.id);
@@ -142,13 +129,13 @@ export function LessonPlayerPage() {
     currentIdx >= 0 && currentIdx < chapterLessons.length - 1 ? chapterLessons[currentIdx + 1] : null;
   const hasLiveNext = Boolean(nextLesson && nextLesson.youtube_video_id);
 
-  // Reset autoplay, error, and facade whenever navigating to a different lesson (unless ?t > 0)
+  // Reset autoplay, error, and facade whenever navigating to a different lesson
   useEffect(() => {
     const t = Number(searchParams.get('t') ?? 0) || 0;
-    setShouldAutoplay(false);
-    setPlayerActive(t > 0);
+    const auto = searchParams.get('autoplay') === '1';
+    setShouldAutoplay(auto);
+    setPlayerActive(t > 0 || auto);
     setPlayerError(null);
-    setShowAllTimestamps(false);
     setNoteTimeInput(formatDuration(t));
     setNoteError(null);
   }, [lesson.slug]);
@@ -716,23 +703,6 @@ export function LessonPlayerPage() {
                         );
                       })}
                     </div>
-
-                    {hasMoreTimestamps && (
-                      <button
-                        type="button"
-                        className="btn btn-sm btn-ghost"
-                        aria-expanded={showAllTimestamps}
-                        onClick={() => setShowAllTimestamps((prev) => !prev)}
-                        style={{ justifySelf: 'start' }}
-                      >
-                        <span>{showAllTimestamps ? 'Show fewer' : 'Show all'}</span>
-                        {showAllTimestamps ? (
-                          <ChevronUp size={14} aria-hidden="true" />
-                        ) : (
-                          <ChevronDown size={14} aria-hidden="true" />
-                        )}
-                      </button>
-                    )}
                   </div>
                 )}
 
@@ -1063,13 +1033,17 @@ export function LessonPlayerPage() {
             </div>
           </div>
 
-          {/* Right: Collapsible Chapter Queue */}
-          <aside className="surface-card player-sidebar">
-            <button
-              type="button"
-              className="player-sidebar-toggle"
-              aria-expanded={queueOpen}
-              onClick={() => setQueueOpen((o) => !o)}
+          {/* Right: Always-Expanded Chapter Lesson List */}
+          <aside className="surface-card player-sidebar" aria-label={`Chapter ${pad2(chapter.number)} lessons`}>
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                gap: 10,
+                padding: '14px 16px 10px',
+                borderBottom: '1px solid var(--border-hairline)',
+              }}
             >
               <div style={{ minWidth: 0, textAlign: 'left' }}>
                 <div className="eyebrow">Chapter {pad2(chapter.number)} lessons</div>
@@ -1077,46 +1051,42 @@ export function LessonPlayerPage() {
                   {chapterLessons.length} lessons
                 </div>
               </div>
-              {queueOpen ? (
-                <ChevronUp size={16} aria-hidden="true" style={{ flexShrink: 0 }} />
-              ) : (
-                <ChevronDown size={16} aria-hidden="true" style={{ flexShrink: 0 }} />
-              )}
-            </button>
+              <span className="mono small" style={{ color: 'var(--track-emerald)', fontWeight: 700 }}>
+                {chapterLessons.filter((l) => completedLessonIds.includes(l.id)).length}/{chapterLessons.length} done
+              </span>
+            </div>
 
-            {queueOpen && (
-              <div className="player-lesson-list">
-                {chapterLessons.map((item) => {
-                  const active = item.id === lesson.id;
-                  const done = completedLessonIds.includes(item.id);
-                  const upcoming = !item.youtube_video_id;
+            <div className="player-lesson-list">
+              {chapterLessons.map((item) => {
+                const active = item.id === lesson.id;
+                const done = completedLessonIds.includes(item.id);
+                const upcoming = !item.youtube_video_id;
 
-                  return (
-                    <Link
-                      key={item.id}
-                      to={upcoming ? '#' : `/watch/${item.slug}`}
-                      aria-current={active ? 'page' : undefined}
-                      onClick={(e) => {
-                        if (upcoming) e.preventDefault();
-                      }}
-                      className={`player-lesson-row${active ? ' is-active' : ''}${upcoming ? ' is-upcoming' : ''}`}
+                return (
+                  <Link
+                    key={item.id}
+                    to={upcoming ? '#' : `/watch/${item.slug}?autoplay=1`}
+                    aria-current={active ? 'page' : undefined}
+                    onClick={(e) => {
+                      if (upcoming) e.preventDefault();
+                    }}
+                    className={`player-lesson-row${active ? ' is-active' : ''}${upcoming ? ' is-upcoming' : ''}`}
+                  >
+                    <span
+                      className={`mono player-lesson-badge${done ? ' is-done' : ''}${active && !done ? ' is-active' : ''}`}
                     >
-                      <span
-                        className={`mono player-lesson-badge${done ? ' is-done' : ''}${active && !done ? ' is-active' : ''}`}
-                      >
-                        {done ? <Check size={13} strokeWidth={2.8} /> : item.code}
-                      </span>
-                      <div className="player-lesson-meta">
-                        <div className="player-lesson-title">{item.title}</div>
-                        <div className="mono player-lesson-duration">
-                          {upcoming ? 'Coming soon' : formatDuration(item.duration_sec)}
-                        </div>
+                      {done ? <Check size={13} strokeWidth={2.8} /> : item.code}
+                    </span>
+                    <div className="player-lesson-meta">
+                      <div className="player-lesson-title">{item.title}</div>
+                      <div className="mono player-lesson-duration">
+                        {upcoming ? 'Coming soon' : formatDuration(item.duration_sec)}
                       </div>
-                    </Link>
-                  );
-                })}
-              </div>
-            )}
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
           </aside>
         </div>
 

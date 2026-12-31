@@ -1,0 +1,166 @@
+{
+  "captured_at": "2026-12-31T14:51:26Z",
+  "base_url": "http://127.0.0.1:4173",
+  "screenshots": [
+    {
+      "name": "01_home_desktop",
+      "route": "/",
+      "viewport": "1440x900",
+      "theme": "light",
+      "full_page": true,
+      "file": "docs/review-assets/screenshots/01_home_desktop.png",
+      "title": "Frame Sutra \u2014 Class 9\u201310 NCERT Maths & Science in Hinglish",
+      "bytes": 308009
+    },
+    {
+      "name": "01_home_mobile",
+      "route": "/",
+      "viewport": "390x844",
+      "theme": "light",
+      "full_page": true,
+      "file": "docs/review-assets/screenshots/01_home_mobile.png",
+      "title": "Frame Sutra \u2014 Class 9\u201310 NCERT Maths & Science in Hinglish",
+      "bytes": 305011
+    },
+    {
+      "name": "02_classes_desktop",
+      "route": "/classes",
+      "viewport": "1440x900",
+      "theme": "light",
+      "full_page": true,
+      "file": "docs/review-assets/screenshots/02_classes_desktop.png",
+      "title": "Frame Sutra \u2014 Class 9\u201310 NCERT Maths & Science in Hinglish",
+      "bytes": 135720
+    },
+    {
+      "name": "02_classes_mobile",
+      "route": "/classes",
+      "viewport": "390x844",
+      "theme": "light",
+      "full_page": true,
+      "file": "docs/review-assets/screenshots/02_classes_mobile.png",
+      "title": "Frame Sutra \u2014 Class 9\u201310 NCERT Maths & Science in Hinglish",
+      "bytes": 122485
+    },
+    {
+      "name": "03_chapter_hub_desktop",
+      "route": "/chapter/orienting-yourself-coordinates",
+      "viewport": "1440x900",
+      "theme": "light",
+      "full_page": true,
+      "file": "docs/review-assets/screenshots/03_chapter_hub_desktop.png",
+      "title": "Frame Sutra \u2014 Class 9\u201310 NCERT Maths & Science in Hinglish",
+      "bytes": 146647
+    },
+    {
+      "name": "03_chapter_hub_mobile",
+      "route": "/chapter/orienting-yourself-coordinates",
+      "viewport": "390x844",
+      "theme": "light",
+      "full_page": true,
+      "file": "docs/review-assets/screenshots/03_chapter_hub_mobile.png",
+      "title": "Frame Sutra \u2014 Class 9\u201310 NCERT Maths & Science in Hinglish",
+      "bytes": 148487
+    },
+    {
+      "name": "04_chapter_notes_desktop",
+      "route": "/chapter/orienting-yourself-coordinates?tab=notes",
+      "viewport": "1440x900",
+      "theme": "light",
+      "full_page": true,
+      "file": "docs/review-assets/screenshots/04_chapter_notes_desktop.png",
+      "title": "Frame Sutra \u2014 Class 9\u201310 NCERT Maths & Science in Hinglish",
+      "bytes": 187038
+    },
+    {
+      "name": "05_lesson_player_desktop",
+      "route": "/watch/ch01-l01-why-coordinates",
+      "viewport": "1440x900",
+      "theme": "light",
+      "full_page": true,
+      "file": "docs/review-assets/screenshots/05_lesson_player_desktop.png",
+      "title": "Frame Sutra \u2014 Class 9\u201310 NCERT Maths & Science in Hinglish",
+      "bytes": 428047
+    },
+    {
+      "name": "05_lesson_player_mobile",
+      "route": "/watch/ch01-l01-why-coordinates",
+      "viewport": "390x844",
+      "theme": "light",
+      "full_page": true,
+      "file": "docs/review-assets/screenshots/05_lesson_player_mobile.png",
+      "title": "Frame Sutra \u2014 Class 9\u201310 NCERT Maths & Science in Hinglish",
+      "bytes": 194238
+    },
+    {
+      "name": "06_tests_desktop",
+      "route": "/tests",
+      "viewport": "1440x900",
+      "theme": "light",
+      "full_page": true,
+      "file": "docs/review-assets/screenshots/06_tests_desktop.png",
+      "title": "Frame Sutra \u2014 Class 9\u201310 NCERT Maths & Science in Hinglish",
+      "bytes": 99490
+    },
+    {
+      "name": "07_account_settings_desktop",
+      "route": "/account?tab=settings",
+      "viewport": "1440x900",
+      "theme": "light",
+      "full_page": true,
+      "file": "docs/review-assets/screenshots/07_account_settings_desktop.png",
+      "title": "Frame Sutra \u2014 Class 9\u201310 NCERT Maths & Science in Hinglish",
+      "bytes": 66269
+    },
+    {
+      "name": "08_parents_desktop",
+      "route": "/parents",
+      "viewport": "1440x900",
+      "theme": "light",
+      "full_page": true,
+      "file": "docs/review-assets/screenshots/08_parents_desktop.png",
+      "title": "Frame Sutra \u2014 Class 9\u201310 NCERT Maths & Science in Hinglish",
+      "bytes": 255995
+    },
+    {
+      "name": "09_home_dark_desktop",
+      "route": "/",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "full_page": true,
+      "file": "docs/review-assets/screenshots/09_home_dark_desktop.png",
+      "title": "Frame Sutra \u2014 Class 9\u201310 NCERT Maths & Science in Hinglish",
+      "bytes": 310426
+    },
+    {
+      "name": "10_lesson_player_dark_desktop",
+      "route": "/watch/ch01-l01-why-coordinates",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "full_page": false,
+      "file": "docs/review-assets/screenshots/10_lesson_player_dark_desktop.png",
+      "title": "Frame Sutra \u2014 Class 9\u201310 NCERT Maths & Science in Hinglish",
+      "bytes": 388549
+    },
+    {
+      "name": "12_home_paper_desktop",
+      "route": "/",
+      "viewport": "1440x900",
+      "theme": "paper",
+      "full_page": true,
+      "file": "docs/review-assets/screenshots/12_home_paper_desktop.png",
+      "title": "Frame Sutra \u2014 Class 9\u201310 NCERT Maths & Science in Hinglish",
+      "bytes": 325115
+    },
+    {
+      "name": "13_lesson_player_paper_desktop",
+      "route": "/watch/ch01-l01-why-coordinates",
+      "viewport": "1440x900",
+      "theme": "paper",
+      "full_page": false,
+      "file": "docs/review-assets/screenshots/13_lesson_player_paper_desktop.png",
+      "title": "Frame Sutra \u2014 Class 9\u201310 NCERT Maths & Science in Hinglish",
+      "bytes": 400407
+    }
+  ]
+}

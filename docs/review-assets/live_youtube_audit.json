@@ -1,0 +1,482 @@
+{
+  "channel": {
+    "title": "Frame Sutra",
+    "customUrl": "@framesutrastudy",
+    "statistics": {
+      "viewCount": "750",
+      "subscriberCount": "10",
+      "hiddenSubscriberCount": false,
+      "videoCount": "42"
+    }
+  },
+  "publicPlaylists": [
+    {
+      "id": "PLUcvxrOC4m9c",
+      "title": "CH10 - Class 10 Maths - Circles - Full chapter",
+      "itemCount": 7
+    },
+    {
+      "id": "PLRDD88uSsnHg",
+      "title": "CH09 - Class 10 Maths - Some Applications of Trigonometry - Full chapter",
+      "itemCount": 7
+    },
+    {
+      "id": "PLCG9eirCOp_8",
+      "title": "CH08 - Class 10 Maths - Introduction to Trigonometry - Full chapter",
+      "itemCount": 10
+    },
+    {
+      "id": "PLfQli45mJWZs",
+      "title": "CH07 - Class 10 Maths - Coordinate Geometry - Full chapter",
+      "itemCount": 7
+    },
+    {
+      "id": "PLIqUHCOcGkwU",
+      "title": "CH06 - Class 10 Maths - Triangles - Full chapter",
+      "itemCount": 9
+    },
+    {
+      "id": "PLf3hmranjCz4",
+      "title": "CH05 - Class 10 Maths - Arithmetic Progressions - Full chapter",
+      "itemCount": 9
+    },
+    {
+      "id": "PLAnMA4kioM4g",
+      "title": "CH04 - Class 10 Maths - Quadratic Equations - Full chapter",
+      "itemCount": 6
+    },
+    {
+      "id": "PLGHeisAv2hUE",
+      "title": "CH03 - Class 10 Maths - Pair of Linear Equations in Two Variables - Full chapter",
+      "itemCount": 7
+    },
+    {
+      "id": "PLSdXyECjFoI8",
+      "title": "CH02 - Class 10 Maths - Polynomials - Full chapter",
+      "itemCount": 7
+    },
+    {
+      "id": "PLWVb6sI3OhWE",
+      "title": "CH01 - Class 10 Maths - Real Numbers - Full chapter",
+      "itemCount": 7
+    },
+    {
+      "id": "PLSRUyUsMJfWU",
+      "title": "Class 9 Maths All Chapters One-Shot Revision | Ganita Manjari",
+      "itemCount": 16
+    },
+    {
+      "id": "PLMC5ZCMlmbrE",
+      "title": "class 9 ch05 shorts",
+      "itemCount": 12
+    },
+    {
+      "id": "PLPEHUF9n4jjE",
+      "title": "class 9 ch04 shorts",
+      "itemCount": 12
+    },
+    {
+      "id": "PLVB6Ubx8-KOA",
+      "title": "class 9 ch 3 shorts The World of Numbers",
+      "itemCount": 12
+    },
+    {
+      "id": "PLXhnRflpN5bU",
+      "title": "Class 9 Maths Ch 14: Surface Area & Volume | NCERT Ganita Manjari",
+      "itemCount": 11
+    },
+    {
+      "id": "PLDDm6GW7jOZM",
+      "title": "Class 9 Maths Ch 13: Linear Equations (2 Vars) | NCERT Ganita Manjari",
+      "itemCount": 13
+    },
+    {
+      "id": "PLbEm1BZwbE9g",
+      "title": "Class 9 Maths Ch 12: Quadrilaterals | NCERT Ganita Manjari",
+      "itemCount": 13
+    },
+    {
+      "id": "PLBcAuWKiLjao",
+      "title": "Class 9 Maths Ch 11: World of Algorithms | NCERT Ganita Manjari",
+      "itemCount": 7
+    },
+    {
+      "id": "PLL5zorq-R3dY",
+      "title": "Class 9 Maths Ch 10: Understanding Data | NCERT Ganita Manjari",
+      "itemCount": 9
+    },
+    {
+      "id": "PLQsDnuN0QF2M",
+      "title": "Class 9 Maths Ch 9: Propositions & Converses | NCERT Ganita Manjari",
+      "itemCount": 6
+    },
+    {
+      "id": "PLI90K0-ZsRys",
+      "title": "Class 9 Maths Ch 8: Sequences & Progressions | NCERT Ganita Manjari",
+      "itemCount": 11
+    },
+    {
+      "id": "PLZsOpr2ADU6I",
+      "title": "Class 9 Maths Ch 7: Probability | NCERT Ganita Manjari",
+      "itemCount": 9
+    },
+    {
+      "id": "PLLTnlKdPCXEM",
+      "title": "Class 9 Maths Ch 6: Perimeter & Area | Ganita Manjari",
+      "itemCount": 13
+    },
+    {
+      "id": "PLcZX31fGVtn4",
+      "title": "Class 9 Maths Ch 5: Circles | Ganita Manjari",
+      "itemCount": 14
+    },
+    {
+      "id": "PLJd_013yZ21U",
+      "title": "Class 9 Maths Ch 1 Shorts | Coordinates | Ganita Manjari",
+      "itemCount": 2
+    },
+    {
+      "id": "PLfryhd4_VTUk",
+      "title": "Class 9 Maths Ch 2 Shorts | Linear Polynomials | Ganita Manjari",
+      "itemCount": 9
+    },
+    {
+      "id": "PLMOya07f-KmM",
+      "title": "Class 9 Maths Ch 4: Algebraic Identities | Ganita Manjari",
+      "itemCount": 13
+    },
+    {
+      "id": "PLXF4oZN5GAkc",
+      "title": "Class 9 Maths Chapter 1: Orienting Yourself (Coordinate Geometry) | NCERT Ganita Manjari",
+      "itemCount": 8
+    },
+    {
+      "id": "PLOQxFWpNQeM0",
+      "title": "Class 9 Maths Chapter 3: The World of Numbers | Ganita Manjari",
+      "itemCount": 13
+    },
+    {
+      "id": "PLU3ueREOTC1g",
+      "title": "Class 9 Maths Chapter 2: Introduction to Linear Polynomials | Ganita Manjari",
+      "itemCount": 10
+    }
+  ],
+  "totalUniqueUploadsFetched": 311,
+  "publicVideoCount": 40,
+  "publicVideos": [
+    {
+      "videoId": "EKeTOUzYp7c",
+      "title": "Class 9 Maths Ch 10 One-Shot | Understanding Data",
+      "publishedAt": "2026-12-31T08:30:03Z",
+      "driveUrls": [
+        "https://drive.google.com/drive/folders/1XIKNTKSxd7DrjJ4MEF9W4LAJPKgg1VRy"
+      ]
+    },
+    {
+      "videoId": "oOyqtnn1aJM",
+      "title": "Class 9 Maths Ch 11 One-Shot | World of Algorithms",
+      "publishedAt": "2026-12-31T04:30:33Z",
+      "driveUrls": [
+        "https://drive.google.com/drive/folders/1k0aZne0aNzlHGW1C431u3Sm8qu4Zea0l"
+      ]
+    },
+    {
+      "videoId": "YzWLc064Vw4",
+      "title": "Class 9 Maths Ch 13 One-Shot | Linear Equations (2 Vars)",
+      "publishedAt": "2026-12-30T12:00:20Z",
+      "driveUrls": [
+        "https://drive.google.com/drive/folders/190T3woTCVqnTjsyFoewZpC7sJvpz715s"
+      ]
+    },
+    {
+      "videoId": "qVdMbmxuwS8",
+      "title": "Class 9 Ch 5 Circles One-Shot | Ganita Manjari",
+      "publishedAt": "2026-12-31T12:00:02Z",
+      "driveUrls": [
+        "https://drive.google.com/file/d/1J1GAAOD4HYv0wYF319Df_ArQb10itLp3/view?usp=drive_link",
+        "https://drive.google.com/file/d/1K_1rKvLUyGjaL4MVrTaeWbkJlOguw-tr/view?usp=drive_link",
+        "https://drive.google.com/file/d/1UM_5Ib9gD4Ro458HOTFqQAkEa6xIWgiY/view?usp=drive_link"
+      ]
+    },
+    {
+      "videoId": "39pDCGl7nH0",
+      "title": "Class 9 Maths Ch 9 One-Shot | Propositions & Converses",
+      "publishedAt": "2026-12-30T15:00:34Z",
+      "driveUrls": [
+        "https://drive.google.com/drive/folders/1a0bLjb1nQ2-49dteqx12QDp7VI4DXRnH"
+      ]
+    },
+    {
+      "videoId": "8M8l9frCfWA",
+      "title": "Class 9 Maths Ch 14 One-Shot | Surface Area & Volume",
+      "publishedAt": "2026-12-30T08:30:07Z",
+      "driveUrls": [
+        "https://drive.google.com/drive/folders/1O2qGumN5zLmECFnRj2QJkfmlKIdPdXDv"
+      ]
+    },
+    {
+      "videoId": "5u807gCbMjw",
+      "title": "Class 9 Maths Ch 12 One-Shot | Quadrilaterals",
+      "publishedAt": "2026-12-30T04:30:31Z",
+      "driveUrls": [
+        "https://drive.google.com/drive/folders/1lliWKF5s_e55pm_kvKgSkuUj_oHkKNNU"
+      ]
+    },
+    {
+      "videoId": "Y2O8tOStr34",
+      "title": "Add 12 times, or one line? | Class 9 Maths in Hinglish #shorts",
+      "publishedAt": "2026-12-29T14:30:09Z",
+      "driveUrls": []
+    },
+    {
+      "videoId": "FD3LDS4z9ow",
+      "title": "Convert Repeating Decimals to p/q (0.999\u2026=1) | Class 9 Maths Ch 3 L10",
+      "publishedAt": "2026-12-30T14:00:12Z",
+      "driveUrls": [
+        "https://drive.google.com/drive/folders/1YZDcHH67z04B4vj6ktrqyNbP40NoLhrq"
+      ]
+    },
+    {
+      "videoId": "H-cbYaf04To",
+      "title": "Terminating & Repeating Decimals | Class 9 Maths Ch 3 L09",
+      "publishedAt": "2026-12-30T10:30:08Z",
+      "driveUrls": [
+        "https://drive.google.com/drive/folders/1YZDcHH67z04B4vj6ktrqyNbP40NoLhrq"
+      ]
+    },
+    {
+      "videoId": "qW_jc3m40Tw",
+      "title": "Root 2 on Number Line, PI & Real Numbers | Class 9 Maths Ch 3 L08",
+      "publishedAt": "2026-12-29T14:00:11Z",
+      "driveUrls": [
+        "https://drive.google.com/drive/folders/1YZDcHH67z04B4vj6ktrqyNbP40NoLhrq"
+      ]
+    },
+    {
+      "videoId": "plr95G-hmaY",
+      "title": "Irrational Numbers: Why root 2 is not a Fraction | Class 9 Maths Ch 3 L07",
+      "publishedAt": "2026-12-29T10:30:15Z",
+      "driveUrls": [
+        "https://drive.google.com/drive/folders/1YZDcHH67z04B4vj6ktrqyNbP40NoLhrq"
+      ]
+    },
+    {
+      "videoId": "8Orq7ZIjLp4",
+      "title": "Find Rational Numbers Between Two (Density) | Class 9 Maths Ch 3 L06",
+      "publishedAt": "2026-12-28T14:00:12Z",
+      "driveUrls": [
+        "https://drive.google.com/drive/folders/1YZDcHH67z04B4vj6ktrqyNbP40NoLhrq"
+      ]
+    },
+    {
+      "videoId": "Fu_BPdEjxpU",
+      "title": "Distance Between Two Points | Class 9 Maths #shorts",
+      "publishedAt": "2026-12-28T12:30:12Z",
+      "driveUrls": [
+        "https://drive.google.com/drive/folders/1qGCvyA0OzhHPI_kMOIelAWv40-uGjKW6"
+      ]
+    },
+    {
+      "videoId": "cFxITVGU29I",
+      "title": "Number Line & Absolute Value | Class 9 Maths Ch 3 L05",
+      "publishedAt": "2026-12-28T10:30:26Z",
+      "driveUrls": [
+        "https://drive.google.com/drive/folders/1YZDcHH67z04B4vj6ktrqyNbP40NoLhrq"
+      ]
+    },
+    {
+      "videoId": "g7SymcmJinU",
+      "title": "Arithmetic with Rational Numbers & Laws | Class 9 Maths Ch 3 L04",
+      "publishedAt": "2026-12-27T14:00:30Z",
+      "driveUrls": [
+        "https://drive.google.com/drive/folders/1YZDcHH67z04B4vj6ktrqyNbP40NoLhrq"
+      ]
+    },
+    {
+      "videoId": "_pGisrRJkBo",
+      "title": "4 Quadrants & Point Signs Trick | Class 9 Maths #shorts",
+      "publishedAt": "2026-12-27T12:30:24Z",
+      "driveUrls": [
+        "https://drive.google.com/drive/folders/1qGCvyA0OzhHPI_kMOIelAWv40-uGjKW6"
+      ]
+    },
+    {
+      "videoId": "aCC8Cy0hFYw",
+      "title": "Rational Numbers & Equivalent Forms | Class 9 Maths Ch 3 L03",
+      "publishedAt": "2026-12-27T10:30:23Z",
+      "driveUrls": [
+        "https://drive.google.com/drive/folders/1YZDcHH67z04B4vj6ktrqyNbP40NoLhrq"
+      ]
+    },
+    {
+      "videoId": "X4yLjgvD54I",
+      "title": "Integers & Brahmagupta's Rules | Class 9 Maths Ch 3 L02",
+      "publishedAt": "2026-12-26T14:00:22Z",
+      "driveUrls": [
+        "https://drive.google.com/drive/folders/1YZDcHH67z04B4vj6ktrqyNbP40NoLhrq"
+      ]
+    },
+    {
+      "videoId": "B_Ej7Kq-0G8",
+      "title": "Counting, Place Value & Birth of Zero | Class 9 Maths Ch 3 L01",
+      "publishedAt": "2026-12-26T10:30:33Z",
+      "driveUrls": [
+        "https://drive.google.com/drive/folders/1YZDcHH67z04B4vj6ktrqyNbP40NoLhrq"
+      ]
+    },
+    {
+      "videoId": "JyK3jSVITJE",
+      "title": "Can Every Length Be a Fraction? Irrational Numbers | Class 9 Maths #shorts",
+      "publishedAt": "2026-12-26T05:00:39Z",
+      "driveUrls": []
+    },
+    {
+      "videoId": "obEeeoOGl1Y",
+      "title": "Linear Polynomials Practice & Solutions | Class 9 Maths Ch 2 L09",
+      "publishedAt": "2026-12-26T03:30:27Z",
+      "driveUrls": [
+        "https://drive.google.com/drive/folders/189YhVCrVFVoqqWjsmphkmr9WLLBjnVjC"
+      ]
+    },
+    {
+      "videoId": "bxmY2T9RGAQ",
+      "title": "Slope Signs, y-Intercept & Parallel Lines | Class 9 Maths Ch 2 L07",
+      "publishedAt": "2026-12-26T03:30:25Z",
+      "driveUrls": [
+        "https://drive.google.com/drive/folders/189YhVCrVFVoqqWjsmphkmr9WLLBjnVjC"
+      ]
+    },
+    {
+      "videoId": "dfilqQSp5VY",
+      "title": "Linear Polynomials Quick Test Intro | Class 9 Maths Ch 2 L10",
+      "publishedAt": "2026-12-26T03:30:07Z",
+      "driveUrls": [
+        "https://drive.google.com/drive/folders/189YhVCrVFVoqqWjsmphkmr9WLLBjnVjC"
+      ]
+    },
+    {
+      "videoId": "dWS6OwiQtjc",
+      "title": "Plotting a Line & Slope (y = ax + b) | Class 9 Maths Ch 2 L06",
+      "publishedAt": "2026-12-25T06:24:12Z",
+      "driveUrls": [
+        "https://drive.google.com/drive/folders/189YhVCrVFVoqqWjsmphkmr9WLLBjnVjC"
+      ]
+    },
+    {
+      "videoId": "elcYNk6X6tU",
+      "title": "How to Find a & b in y = ax + b | Class 9 Maths Ch 2 L05",
+      "publishedAt": "2026-12-25T04:00:35Z",
+      "driveUrls": [
+        "https://drive.google.com/drive/folders/189YhVCrVFVoqqWjsmphkmr9WLLBjnVjC"
+      ]
+    },
+    {
+      "videoId": "_vFIYSKaVPQ",
+      "title": "Linear Growth & Linear Decay | Class 9 Maths Ch 2 L04",
+      "publishedAt": "2026-12-24T14:00:38Z",
+      "driveUrls": [
+        "https://drive.google.com/drive/folders/189YhVCrVFVoqqWjsmphkmr9WLLBjnVjC"
+      ]
+    },
+    {
+      "videoId": "ulxueBDsX50",
+      "title": "Class 9 Ch 2 Linear Polynomials One-Shot | Ganita Manjari",
+      "publishedAt": "2026-12-24T09:30:27Z",
+      "driveUrls": [
+        "https://drive.google.com/drive/folders/189YhVCrVFVoqqWjsmphkmr9WLLBjnVjC"
+      ]
+    },
+    {
+      "videoId": "NnVmU3ATuLo",
+      "title": "Linear Patterns & the nth Term | Class 9 Maths Ch 2 L03",
+      "publishedAt": "2026-12-24T09:15:32Z",
+      "driveUrls": [
+        "https://drive.google.com/drive/folders/189YhVCrVFVoqqWjsmphkmr9WLLBjnVjC"
+      ]
+    },
+    {
+      "videoId": "EDg6AfRjoYk",
+      "title": "Solve This \u20b9750 Linear Equation in Seconds | Class 9 Maths Chapter 2 - Polynomials in Hinglish",
+      "publishedAt": "2026-12-23T08:00:12Z",
+      "driveUrls": []
+    },
+    {
+      "videoId": "EbzX8Fic1gU",
+      "title": "From Expressions to Polynomials | Class 9 Maths Ch 2 L01",
+      "publishedAt": "2026-12-22T10:05:24Z",
+      "driveUrls": [
+        "https://drive.google.com/drive/folders/189YhVCrVFVoqqWjsmphkmr9WLLBjnVjC"
+      ]
+    },
+    {
+      "videoId": "hMCImjDZJZ4",
+      "title": "Coordinates Practice Questions & Solutions | Class 9 Maths Ch 1 L07",
+      "publishedAt": "2026-12-20T07:15:29Z",
+      "driveUrls": [
+        "https://drive.google.com/drive/folders/1qGCvyA0OzhHPI_kMOIelAWv40-uGjKW6"
+      ]
+    },
+    {
+      "videoId": "HX0rbuoIcaE",
+      "title": "Reflection Keeps Lengths the Same | Class 9 Maths Ch 1 L05",
+      "publishedAt": "2026-12-20T07:15:27Z",
+      "driveUrls": [
+        "https://drive.google.com/drive/folders/1qGCvyA0OzhHPI_kMOIelAWv40-uGjKW6"
+      ]
+    },
+    {
+      "videoId": "6asHw4zC1Sw",
+      "title": "Class 9 Ch 1 Coordinates One-Shot | Ganita Manjari",
+      "publishedAt": "2026-12-20T07:15:16Z",
+      "driveUrls": [
+        "https://drive.google.com/drive/folders/1qGCvyA0OzhHPI_kMOIelAWv40-uGjKW6"
+      ]
+    },
+    {
+      "videoId": "M2t3YBKdkiQ",
+      "title": "Quadrants & Coordinates of Any Point | Class 9 Maths Ch 1 L03",
+      "publishedAt": "2026-12-20T07:15:15Z",
+      "driveUrls": [
+        "https://drive.google.com/drive/folders/1qGCvyA0OzhHPI_kMOIelAWv40-uGjKW6"
+      ]
+    },
+    {
+      "videoId": "l-UTLp-JBAM",
+      "title": "Coordinates Quick Practice & Test Intro | Class 9 Maths Ch 1 L08",
+      "publishedAt": "2026-12-20T07:15:06Z",
+      "driveUrls": [
+        "https://drive.google.com/drive/folders/1qGCvyA0OzhHPI_kMOIelAWv40-uGjKW6"
+      ]
+    },
+    {
+      "videoId": "BBMECeCzVq4",
+      "title": "Distance Formula Between Two Points | Class 9 Maths Ch 1 L04",
+      "publishedAt": "2026-12-20T07:15:04Z",
+      "driveUrls": [
+        "https://drive.google.com/drive/folders/1qGCvyA0OzhHPI_kMOIelAWv40-uGjKW6"
+      ]
+    },
+    {
+      "videoId": "86s08AS0kgg",
+      "title": "Axes, Origin & Points on the Axes | Class 9 Maths Ch 1 L02",
+      "publishedAt": "2026-12-20T07:10:27Z",
+      "driveUrls": [
+        "https://drive.google.com/drive/folders/1qGCvyA0OzhHPI_kMOIelAWv40-uGjKW6"
+      ]
+    },
+    {
+      "videoId": "BgO6ih5os_A",
+      "title": "Why Do We Need Coordinates? Grid Basics | Class 9 Maths Ch 1 L01",
+      "publishedAt": "2026-12-20T07:10:06Z",
+      "driveUrls": [
+        "https://drive.google.com/drive/folders/1qGCvyA0OzhHPI_kMOIelAWv40-uGjKW6"
+      ]
+    },
+    {
+      "videoId": "G4KTxps0MxY",
+      "title": "Ganita Manjari Part 1 | Class 9 Maths in Hinglish #shorts #ncert #ganitamanjariclass9",
+      "publishedAt": "2026-12-18T15:15:11Z",
+      "driveUrls": []
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "version": "1.0",
+  "project": "Frame Sutra",
+  "created_at": "2026-12-31",
+  "description": "Reusable 6-persona Design, Theme, Color & Visual Craft review panel for Frame Sutra.",
+  "personas": [
+    {
+      "id": "theme-soc-mgr",
+      "role": "Social Media Manager",
+      "name": "Rhea Malhotra",
+      "org_lens": "High-growth Gen-Z Indian Creator & EdTech Social Channels (YouTube Shorts, Instagram Reels, WhatsApp)",
+      "focus": [
+        "Thumb-stopping visual appeal when screenshots or screen-recordings are shared on Instagram/YouTube/WhatsApp",
+        "Color cohesion between @framesutrastudy YouTube thumbnails and the web app",
+        "Youthful energy without looking childish or cheap",
+        "Dark vs Light shareability and perceived brand coolness for 14-16 year olds"
+      ],
+      "pet_peeves": [
+        "Drab, overly corporate or muddy beige palettes that look dull in Reels/screenshots",
+        "Weak contrast on badges/pills when compressed by WhatsApp/Instagram",
+        "Generic blue-on-white SaaS templates with zero brand personality"
+      ]
+    },
+    {
+      "id": "theme-content-head",
+      "role": "Global Head of Content",
+      "name": "Marcus Vance",
+      "org_lens": "Global Editorial & Educational Publishing (NYT / Economist / Khan Academy editorial rigor)",
+      "focus": [
+        "Long-form reading comfort during 45–60 minute maths study sessions",
+        "Visual hierarchy between primary lesson content, math notation/KaTeX, timestamps, and secondary UI chrome",
+        "Editorial trust & gravitas (warmth + academic authority without textbook boredom)",
+        "Cross-theme consistency so math formulas, diagrams, and PDF previews stay crisp"
+      ],
+      "pet_peeves": [
+        "Noisy competing accent colors pulling eyes away from the video and formulas",
+        "Harsh pure-white glare or low-contrast muted gray text on long reading lists",
+        "Decorative badges overpowering actual chapter titles and lesson steps"
+      ]
+    },
+    {
+      "id": "theme-canva-head",
+      "role": "Head of Design (Canva)",
+      "name": "Sienna Brooks",
+      "org_lens": "Canva — Democratized Visual Design, Approachable Color Harmony & Delightful Templates",
+      "focus": [
+        "Color harmony, warmth, and emotional approachability for anxious/struggling students",
+        "Making theme selection at signup feel genuinely fun, clear, and instant (visual swatch cards)",
+        "Balance between primary accent (Indigo), semantic success (Emerald), highlight (Amber), and One-Shot (Purple)",
+        "Clean surface layering (canvas vs paper vs elevated cards) without muddy borders"
+      ],
+      "pet_peeves": [
+        "Too many saturated accent hues fighting on the same screen (rainbow pill soup)",
+        "Clashing warm-cream backgrounds with cold-blue buttons",
+        "Uninviting or invisible theme pickers"
+      ]
+    },
+    {
+      "id": "theme-figma-head",
+      "role": "Head of Design Systems (Figma)",
+      "name": "Devon Park",
+      "org_lens": "Figma — Semantic Token Architecture, Multi-Theme Parity & Craft Precision",
+      "focus": [
+        "Design token hygiene in tokens.css (light-dark() parity, semantic naming, elevation, border contrast)",
+        "Evaluating all 3 themes (Bento Light, Slate Dark, Notebook Paper) for system coherence and unnecessary drift",
+        "Micro-contrast between --bg-canvas, --bg-paper, --bg-card, --bg-subtle, and --border-hairline",
+        "Typography pairing (Plus Jakarta Sans + Instrument Serif + JetBrains Mono) and density rhythm"
+      ],
+      "pet_peeves": [
+        "Broken or non-standard CSS syntax (e.g., invalid light-dark() multi-shadow values)",
+        "Dark mode feeling like an afterthought with muddy surfaces or harsh elevation",
+        "Maintaining 3 themes when 2–3 sharper, better-differentiated presets would be cleaner"
+      ]
+    },
+    {
+      "id": "theme-google-ux",
+      "role": "Principal UX Architect (Google / Material Design)",
+      "name": "Priya Krishnan",
+      "org_lens": "Google Material Design 3 — Perceptual Color Science, WCAG Accessibility & Low-End Android Ergonomics",
+      "focus": [
+        "WCAG AA/AAA text & UI control contrast ratios across Bento Light, Slate Dark, and Notebook Paper",
+        "Real-world legibility on budget ₹10,000 Android LCD screens in bright daylight AND dim bedrooms",
+        "Dark-mode halation prevention (avoiding pure #000/#fff glare, ensuring soft tonal surfaces)",
+        "Color-blind safety (protanopia/deuteranopia) across Indigo, Emerald, Amber, Purple, and Danger tokens"
+      ],
+      "pet_peeves": [
+        "Sub-4.5:1 muted text or pastel pills failing contrast on budget displays",
+        "Relying on color alone without shape/icon reinforcement for lesson status",
+        "Inconsistent focus rings or invisible hairline borders in dark mode"
+      ]
+    },
+    {
+      "id": "theme-creative-dir",
+      "role": "Creative Director (Duolingo / Apple HIG Specialist)",
+      "name": "Elena Rostova",
+      "org_lens": "Iconic Consumer Learning Apps (Duolingo warmth + Apple HIG tactile restraint)",
+      "focus": [
+        "Signature brand color memorability — what color combination makes someone recognize Frame Sutra in 0.5 seconds?",
+        "Emotional resonance of the default theme vs Night Slate vs Notebook Paper",
+        "How avatar/cast illustrations, progress bars, and math plots harmonize with the UI palette",
+        "Curating the exact 2–3 signup themes students will genuinely love choosing"
+      ],
+      "pet_peeves": [
+        "Safe, forgettable color palettes that look like every generic Notion/Linear clone",
+        "Disjointed visual mood between the brand mark, cast artwork, and UI accent colors",
+        "Hidden tactile delight (like Notebook Paper mode) that nobody ever discovers"
+      ]
+    }
+  ]
+}
