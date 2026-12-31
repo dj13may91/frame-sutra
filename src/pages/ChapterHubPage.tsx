@@ -270,6 +270,7 @@ export function ChapterHubPage() {
           tabIndex={activeTab === 'lessons' ? 0 : -1}
           hidden={activeTab !== 'lessons'}
           className="print-tab-panel"
+          style={{ display: activeTab === 'lessons' ? 'grid' : undefined, gap: 18 }}
         >
           {lessons.length > 0 ? (
             <SubwaySpine lessons={lessons} lens={lens} />
@@ -281,6 +282,71 @@ export function ChapterHubPage() {
               </p>
             </div>
           )}
+
+          {/* Chapter Study Toolkit — Quick Jumps to Mind Map, Free PDFs & Chapter Test */}
+          <div className="grid-3 no-print">
+            <button
+              type="button"
+              className="surface-card"
+              onClick={() => selectTab('mindmap')}
+              style={{
+                padding: 18,
+                textAlign: 'left',
+                display: 'grid',
+                gap: 6,
+                cursor: 'pointer',
+                alignContent: 'start',
+              }}
+            >
+              <span className="eyebrow" style={{ color: 'var(--express-purple)' }}>Active Recall</span>
+              <strong style={{ fontSize: '0.98rem', color: 'var(--ink-primary)' }}>Interactive Mind Map</strong>
+              <span className="small muted">
+                Hide formulas to test yourself and jump straight to any concept timestamp.
+              </span>
+            </button>
+
+            <button
+              type="button"
+              className="surface-card"
+              onClick={() => selectTab('notes')}
+              style={{
+                padding: 18,
+                textAlign: 'left',
+                display: 'grid',
+                gap: 6,
+                cursor: 'pointer',
+                alignContent: 'start',
+              }}
+            >
+              <span className="eyebrow" style={{ color: 'var(--track-emerald)' }}>Free Downloads</span>
+              <strong style={{ fontSize: '0.98rem', color: 'var(--ink-primary)' }}>
+                Study Kit ({freeResources.length} PDF{freeResources.length === 1 ? '' : 's'})
+              </strong>
+              <span className="small muted">
+                Printable chapter mind maps, NCERT notes, and practice worksheets — zero login.
+              </span>
+            </button>
+
+            <button
+              type="button"
+              className="surface-card"
+              onClick={() => selectTab('test')}
+              style={{
+                padding: 18,
+                textAlign: 'left',
+                display: 'grid',
+                gap: 6,
+                cursor: 'pointer',
+                alignContent: 'start',
+              }}
+            >
+              <span className="eyebrow" style={{ color: 'var(--express-amber)' }}>Targeted Revision</span>
+              <strong style={{ fontSize: '0.98rem', color: 'var(--ink-primary)' }}>Chapter Check &amp; Test</strong>
+              <span className="small muted">
+                Pinpoint weak concepts in 5 mins and rewatch only the exact seconds you missed.
+              </span>
+            </button>
+          </div>
         </section>
 
         {/* Tab 2: Interactive Mind Map (first-class active recall tab) */}

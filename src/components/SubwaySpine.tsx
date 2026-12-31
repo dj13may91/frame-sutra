@@ -1,4 +1,4 @@
-import { BookOpen, Check, ChevronRight, FileText, Play, Zap } from 'lucide-react';
+import { BookOpen, Check, Clock, FileText, Play, Zap } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { formatDuration } from '../data/seed';
 import { useStudy } from '../state/StudyContext';
@@ -13,239 +13,266 @@ interface SubwaySpineProps {
 }
 
 function getChapterPathTitle(chapterId?: string): string {
-  if (chapterId === 'ch-01') return 'Chapter 1 path · Coordinates';
-  if (chapterId === 'ch-02') return 'Chapter 2 path · Linear polynomials';
-  return 'Chapter path';
+  if (chapterId === 'ch-01') return 'Chapter 1 · Coordinate Geometry Syllabus';
+  if (chapterId === 'ch-02') return 'Chapter 2 · Linear Polynomials Syllabus';
+  if (chapterId === 'ch-03') return 'Chapter 3 · The World of Numbers Syllabus';
+  return 'Chapter Lesson Syllabus';
 }
 
-export function SubwaySpine({ lessons, lens, compact = false }: SubwaySpineProps) {
+export function SubwaySpine({ lessons, lens }: SubwaySpineProps) {
   const { completedLessonIds, lastStudied } = useStudy();
 
-  // Core lessons: L01-L05, L07 (Practice), L08 (Free PDFs)
-  // One-shot revision branch: L06
   const coreLessons = lessons.filter((l) => l.kind !== 'revision');
   const oneShotLesson = lessons.find((l) => l.kind === 'revision');
 
   const clearedCoreCount = coreLessons.filter((s) => completedLessonIds.includes(s.id)).length;
   const totalCleared =
     clearedCoreCount + (oneShotLesson && completedLessonIds.includes(oneShotLesson.id) ? 1 : 0);
-
-  const coreProgressRatio =
-    coreLessons.length > 1
-      ? Math.min(1, clearedCoreCount / coreLessons.length)
-      : coreLessons.length === 1 && clearedCoreCount === 1
-      ? 1
-      : 0;
+  const progressPct = lessons.length ? Math.round((totalCleared / lessons.length) * 100) : 0;
 
   const pathTitle = getChapterPathTitle(lessons[0]?.chapter_id);
 
-  const isHighlighted = (l: Lesson) => {
-    if (lens === 'learn') {
-      return l.kind === 'lesson' || l.kind === 'practice';
-    }
-    return l.kind === 'revision' || l.kind === 'short';
-  };
-
-  return (
-    <div className="spine-shell">
-      {/* Chapter path banner */}
-      <div className="spine-transit-banner">
-        <div className="spine-transit-banner-left">
-          <span className="spine-line-badge">
-            <BookOpen size={14} aria-hidden="true" />
-            <span>{pathTitle}</span>
-          </span>
-          <span className="pill pill-accent mono" style={{ fontSize: '0.72rem' }}>
-            {lens === 'learn' ? 'Learn: L01–L05 → L07' : 'Revise: L06 → L08 → Test'}
-          </span>
-        </div>
-        <div className="spine-transit-banner-right mono">
-          <span>
-            {totalCleared}/{lessons.length} lessons done
-          </span>
-          <span className="spine-banner-meter" aria-hidden="true">
-            <span
-              className="spine-banner-meter-fill"
-              style={{ width: `${lessons.length ? Math.round((totalCleared / lessons.length) * 100) : 0}%` }}
-            />
-          </span>
+  const oneShotCard = oneShotLesson ? (
+    <Link
+      to={oneShotLesson.youtube_video_id ? `/watch/${oneShotLesson.slug}?autoplay=1` : '#'}
+      onClick={(e) => {
+        if (!oneShotLesson.youtube_video_id) e.preventDefault();
+      }}
+      className="express-branch express-branch-link"
+      style={{
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        flexWrap: 'wrap',
+        gap: 14,
+        padding: '16px 20px',
+        borderRadius: 'var(--radius-md)',
+        border: '1px solid color-mix(in srgb, var(--express-purple) 34%, var(--border-hairline))',
+        background: 'color-mix(in srgb, var(--express-purple-soft) 55%, var(--bg-card))',
+      }}
+    >
+      <div style={{ display: 'flex', alignItems: 'center', gap: 14, flex: '1 1 280px', minWidth: 0 }}>
+        <span
+          style={{
+            width: 40,
+            height: 40,
+            borderRadius: 12,
+            background: 'var(--express-purple-soft)',
+            color: 'var(--express-purple)',
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            flexShrink: 0,
+          }}
+        >
+          <Zap size={18} aria-hidden="true" />
+        </span>
+        <div style={{ minWidth: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            <span className="pill pill-purple mono" style={{ fontSize: '0.72rem' }}>
+              ONE-SHOT EXPRESS · {oneShotLesson.code}
+            </span>
+            <span className="mono small muted" style={{ fontSize: '0.78rem' }}>
+              {formatDuration(oneShotLesson.duration_sec)}
+              {oneShotLesson.chapters_json.length > 0
+                ? ` · ${oneShotLesson.chapters_json.length} timestamps`
+                : ''}
+            </span>
+          </div>
+          <div style={{ fontWeight: 700, fontSize: '1rem', marginTop: 4, color: 'var(--ink-primary)' }}>
+            {oneShotLesson.title}
+          </div>
+          <div className="small muted" style={{ marginTop: 2 }}>
+            Complete chapter revision in a single fast pass — ideal before unit tests &amp; exams.
+          </div>
         </div>
       </div>
 
-      {/* Main Lesson Path */}
+      <span className="btn btn-sm btn-primary" style={{ pointerEvents: 'none', flexShrink: 0 }}>
+        <Play size={13} aria-hidden="true" />
+        <span>Watch One-Shot</span>
+      </span>
+    </Link>
+  ) : null;
+
+  return (
+    <div className="surface-card" style={{ padding: '20px 22px', display: 'grid', gap: 18 }}>
+      {/* Header Progress Strip */}
       <div
-        className="spine-desktop-rail"
         style={{
-          ['--spine-cols' as string]: String(Math.max(1, Math.min(coreLessons.length, 7))),
-          ['--rail-progress' as string]: String(coreProgressRatio),
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: 12,
+          paddingBottom: 14,
+          borderBottom: '1px solid var(--border-hairline)',
         }}
       >
-        <div className="spine-rail-track" aria-hidden="true">
-          <div className="spine-rail-fill" />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+          <BookOpen size={16} color="var(--accent-primary)" aria-hidden="true" />
+          <span style={{ fontWeight: 700, fontSize: '1rem', color: 'var(--ink-primary)' }}>
+            {pathTitle}
+          </span>
+          <span className="small muted">· Quick ~10-min single-topic lessons</span>
         </div>
 
-        {coreLessons.map((lesson, idx) => {
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <span className="mono small" style={{ color: 'var(--ink-muted)', fontWeight: 600 }}>
+            {totalCleared}/{lessons.length} done ({progressPct}%)
+          </span>
+          <div
+            style={{
+              width: 96,
+              height: 6,
+              borderRadius: 999,
+              background: 'var(--bg-subtle)',
+              overflow: 'hidden',
+            }}
+            aria-hidden="true"
+          >
+            <div
+              style={{
+                width: `${progressPct}%`,
+                height: '100%',
+                background: 'var(--track-emerald)',
+                borderRadius: 999,
+              }}
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* In Quick Revise mode, surface One-Shot Express right at the top */}
+      {lens === 'revise' && oneShotCard}
+
+      {/* Full-Width Vertical Scannable Lesson Syllabus (Zero Squished Columns, Zero Dead Space) */}
+      <div role="list" aria-label="Chapter lessons" style={{ display: 'grid', gap: 8 }}>
+        {coreLessons.map((lesson) => {
           const done = completedLessonIds.includes(lesson.id);
           const isCurrent = lastStudied?.lesson_slug === lesson.slug;
-          const active = isHighlighted(lesson);
-          const isTerminal = lesson.kind === 'short';
           const isUpcoming = !lesson.youtube_video_id;
-          const hasNext = idx < coreLessons.length - 1;
+          const isShort = lesson.kind === 'short';
+          const kindLabel =
+            lesson.kind === 'practice'
+              ? 'Practice & NCERT Solutions'
+              : lesson.kind === 'short'
+                ? 'Quick Study Kit Guide'
+                : 'Concept Lesson';
 
           return (
             <Link
               key={lesson.id}
-              to={isUpcoming ? '#' : `/watch/${lesson.slug}`}
+              role="listitem"
+              to={isUpcoming ? '#' : `/watch/${lesson.slug}?autoplay=1`}
               onClick={(e) => {
                 if (isUpcoming) e.preventDefault();
               }}
-              className={`spine-station ${active ? '' : 'dimmed'} ${isCurrent ? 'active-station' : ''}`.trim()}
               style={{
-                ['--station-color' as string]: lesson.station_color_var,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 14,
+                padding: '13px 16px',
+                borderRadius: 'var(--radius-sm)',
+                border: isCurrent
+                  ? '1.5px solid var(--accent-primary)'
+                  : '1px solid var(--border-hairline)',
+                background: isCurrent
+                  ? 'color-mix(in srgb, var(--accent-primary-soft) 45%, var(--bg-card))'
+                  : 'var(--bg-paper)',
+                textDecoration: 'none',
+                color: 'inherit',
+                opacity: isUpcoming ? 0.62 : 1,
                 cursor: isUpcoming ? 'default' : 'pointer',
+                transition: 'border-color 140ms ease, background-color 140ms ease, transform 140ms ease',
               }}
             >
-              <div className="spine-station-node-row">
+              <div style={{ display: 'flex', alignItems: 'center', gap: 14, minWidth: 0, flex: 1 }}>
                 <span
-                  className={`station-node ${done ? 'completed' : ''} ${isTerminal ? 'terminal' : ''} ${isCurrent ? 'active-ring' : ''}`.trim()}
-                >
-                  {done ? <Check size={14} strokeWidth={2.8} /> : isTerminal ? <FileText size={14} /> : lesson.code}
-                </span>
-
-                {isCurrent && !compact && (
-                  <span className="pill pill-accent mono" style={{ fontSize: '0.68rem', padding: '2px 6px' }}>
-                    Next
-                  </span>
-                )}
-
-                {hasNext && (
-                  <ChevronRight
-                    size={13}
-                    aria-hidden="true"
-                    className={`spine-connector-tick ${done ? 'cleared' : ''}`}
-                  />
-                )}
-              </div>
-
-              <div style={{ minWidth: 0, flex: 1 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4, flexWrap: 'wrap' }}>
-                  <span className="station-code-plaque mono">{lesson.code}</span>
-                  <span className="mono" style={{ fontSize: '0.76rem', color: 'var(--ink-muted)' }}>
-                    {isUpcoming ? 'Soon' : formatDuration(lesson.duration_sec)}
-                  </span>
-                </div>
-                <div
+                  className="mono"
                   style={{
-                    fontSize: '0.9rem',
-                    fontWeight: 600,
-                    lineHeight: 1.32,
-                    color: 'var(--ink-primary)',
+                    minWidth: 42,
+                    height: 36,
+                    padding: '0 8px',
+                    borderRadius: 10,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontSize: '0.78rem',
+                    fontWeight: 700,
+                    flexShrink: 0,
+                    background: done
+                      ? 'var(--track-emerald-soft)'
+                      : isCurrent
+                        ? 'var(--accent-fill)'
+                        : 'var(--bg-subtle)',
+                    color: done
+                      ? 'var(--track-emerald)'
+                      : isCurrent
+                        ? 'var(--on-accent)'
+                        : 'var(--ink-secondary)',
                   }}
                 >
-                  {lesson.title}
-                </div>
-                {!compact && (
-                  <div style={{ fontSize: '0.78rem', color: 'var(--ink-muted)', marginTop: 4 }}>
-                    {lesson.kind === 'practice'
-                      ? 'Practice lesson'
-                      : lesson.kind === 'short'
-                      ? 'Free PDFs'
-                      : 'Core lesson'}
+                  {done ? <Check size={16} strokeWidth={2.6} /> : isShort ? <FileText size={15} /> : lesson.code}
+                </span>
+
+                <div style={{ minWidth: 0, flex: 1 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                    <span style={{ fontWeight: 700, fontSize: '0.96rem', color: 'var(--ink-primary)' }}>
+                      {lesson.title}
+                    </span>
+                    {isCurrent && (
+                      <span className="pill pill-accent mono" style={{ fontSize: '0.68rem' }}>
+                        Resume
+                      </span>
+                    )}
                   </div>
-                )}
+                  <div
+                    className="small muted"
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 10,
+                      flexWrap: 'wrap',
+                      marginTop: 3,
+                      fontSize: '0.8rem',
+                    }}
+                  >
+                    <span>{kindLabel}</span>
+                    {!isUpcoming && (
+                      <span className="mono" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                        <Clock size={12} aria-hidden="true" />
+                        <span>{formatDuration(lesson.duration_sec)}</span>
+                      </span>
+                    )}
+                    {lesson.chapters_json.length > 0 && (
+                      <span className="mono">{lesson.chapters_json.length} clickable timestamps</span>
+                    )}
+                  </div>
+                </div>
               </div>
+
+              <span
+                className={`btn btn-sm ${isUpcoming ? 'btn-ghost' : isCurrent ? 'btn-primary' : ''}`}
+                style={{ flexShrink: 0, pointerEvents: 'none' }}
+              >
+                {isUpcoming ? (
+                  <span>Soon</span>
+                ) : (
+                  <>
+                    <Play size={13} aria-hidden="true" />
+                    <span>{done ? 'Rewatch' : isCurrent ? 'Resume' : 'Play'}</span>
+                  </>
+                )}
+              </span>
             </Link>
           );
         })}
       </div>
 
-      {/* One-Shot Revision Branch (L06) */}
-      {oneShotLesson &&
-        (oneShotLesson.youtube_video_id ? (
-          <Link
-            to={`/watch/${oneShotLesson.slug}?autoplay=1`}
-            className="spine-express-branch express-branch-link"
-            style={{
-              opacity: lens === 'revise' ? 1 : 0.96,
-              borderWidth: lens === 'revise' ? '1.5px' : '1px',
-              borderStyle: 'dashed',
-              borderColor: 'var(--express-purple)',
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
-              <span
-                className={`station-node ${completedLessonIds.includes(oneShotLesson.id) ? 'completed' : ''}`}
-                style={{ ['--station-color' as string]: 'var(--express-purple)', flexShrink: 0 }}
-              >
-                {completedLessonIds.includes(oneShotLesson.id) ? (
-                  <Check size={14} strokeWidth={2.8} />
-                ) : (
-                  <Zap size={14} color="var(--express-purple)" />
-                )}
-              </span>
-              <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                  <span className="pill pill-express mono" style={{ fontSize: '0.72rem' }}>
-                    EXPRESS · {oneShotLesson.code}
-                  </span>
-                  <span className="mono" style={{ fontSize: '0.78rem', color: 'var(--ink-secondary)' }}>
-                    {formatDuration(oneShotLesson.duration_sec)}
-                  </span>
-                </div>
-                <div style={{ fontWeight: 600, fontSize: '0.96rem', marginTop: 4 }}>
-                  {oneShotLesson.title}
-                </div>
-                <div style={{ fontSize: '0.84rem', color: 'var(--ink-secondary)' }}>
-                  Covers L01–L05 in one pass for quick pre-exam revision.
-                </div>
-              </div>
-            </div>
-
-            <span className="btn btn-sm" style={{ pointerEvents: 'none', flexShrink: 0 }}>
-              <Play size={13} aria-hidden="true" />
-              <span>Watch one-shot</span>
-            </span>
-          </Link>
-        ) : (
-          <div
-            className="spine-express-branch"
-            style={{
-              opacity: lens === 'revise' ? 1 : 0.92,
-              borderWidth: lens === 'revise' ? '1.5px' : '1px',
-              borderStyle: 'dashed',
-              borderColor: 'var(--express-purple)',
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
-              <span
-                className="station-node"
-                style={{ ['--station-color' as string]: 'var(--express-purple)', flexShrink: 0 }}
-              >
-                <Zap size={14} color="var(--express-purple)" />
-              </span>
-              <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                  <span className="pill pill-express mono" style={{ fontSize: '0.72rem' }}>
-                    EXPRESS · {oneShotLesson.code}
-                  </span>
-                  <span className="mono" style={{ fontSize: '0.78rem', color: 'var(--ink-secondary)' }}>
-                    Coming soon
-                  </span>
-                </div>
-                <div style={{ fontWeight: 600, fontSize: '0.96rem', marginTop: 4 }}>
-                  {oneShotLesson.title}
-                </div>
-                <div style={{ fontSize: '0.84rem', color: 'var(--ink-secondary)' }}>
-                  Covers L01–L05 in one pass for quick pre-exam revision.
-                </div>
-              </div>
-            </div>
-
-            <span className="pill" style={{ fontSize: '0.78rem' }}>
-              Publishing soon
-            </span>
-          </div>
-        ))}
+      {/* In Learn mode, place One-Shot Express right below the core syllabus */}
+      {lens === 'learn' && oneShotCard}
     </div>
   );
 }
