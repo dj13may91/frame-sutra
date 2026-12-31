@@ -23,65 +23,65 @@
   color-scheme: light dark;
 }
 
-/* Base Daylight Linen (light) & Cinema Slate (dark) via light-dark() */
+/* Base Clean Light (#F8FAFC) & True Midnight Dark (#09090B) via light-dark() */
 :root {
-  /* Surfaces — Daylight Linen (low-glare light) & OLED Cinema Slate (dark) */
-  --bg-canvas: light-dark(#f9f7f2, #121417);
-  --bg-paper: light-dark(#fdfcf9, #181b20);
-  --bg-card: light-dark(#ffffff, #1e2227);
-  --bg-glass: light-dark(rgba(249, 247, 242, 0.92), rgba(18, 20, 23, 0.9));
-  --bg-subtle: light-dark(#f0efea, #262b32);
-  --bg-inset: light-dark(#e7e5de, #0d0f12);
+  /* Surfaces — Crisp Cloud White (light) & True Midnight Obsidian (dark) */
+  --bg-canvas: light-dark(#f8fafc, #09090b);
+  --bg-paper: light-dark(#ffffff, #111114);
+  --bg-card: light-dark(#ffffff, #141417);
+  --bg-glass: light-dark(rgba(248, 250, 252, 0.92), rgba(9, 9, 11, 0.9));
+  --bg-subtle: light-dark(#f1f5f9, #1f1f23);
+  --bg-inset: light-dark(#e2e8f0, #18181b);
   --bg-skylight: none;
-  --surface-highlight: light-dark(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.04));
+  --surface-highlight: light-dark(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.04));
 
-  /* Ink — High-legibility daylight & OLED dark contrast */
-  --ink-primary: light-dark(#1a1c1e, #f3f4f6);
-  --ink-secondary: light-dark(#374151, #d1d5db);
-  --ink-muted: light-dark(#4b5563, #9ca3af);
-  --ink-inverse: light-dark(#ffffff, #121417);
+  /* Ink — Crisp high-contrast slate & zinc */
+  --ink-primary: light-dark(#0f172a, #f8fafc);
+  --ink-secondary: light-dark(#334155, #d4d4d8);
+  --ink-muted: light-dark(#475569, #a1a1aa);
+  --ink-inverse: light-dark(#ffffff, #09090b);
 
-  /* Borders — Fortified for budget ₹10K LCD legibility in daylight */
-  --border-hairline: light-dark(#d1d5db, #374151);
-  --border-strong: light-dark(#9ca3af, #6b7280);
-  --rule-tick: light-dark(rgba(26, 28, 30, 0.14), rgba(243, 244, 246, 0.16));
+  /* Borders — Clean neutral hairlines */
+  --border-hairline: light-dark(#e2e8f0, #27272a);
+  --border-strong: light-dark(#cbd5e1, #3f3f46);
+  --rule-tick: light-dark(rgba(15, 23, 42, 0.12), rgba(248, 250, 252, 0.14));
 
-  /* Primary Accent — Calm Studio Emerald (organic, eye-comfortable, WCAG AA) */
-  --accent-primary: light-dark(#047857, #34d399);
-  --accent-fill: light-dark(#059669, #34d399);
-  --accent-fill-hover: light-dark(#047857, #6ee7b7);
-  --on-accent: light-dark(#ffffff, #0a1f18);
-  --accent-primary-soft: light-dark(#d1fae5, #064e3b);
-  --accent-primary-ink: light-dark(#065f46, #a7f3d0);
+  /* Primary Accent — Refined Royal Blue (strictly for primary CTAs & active states) */
+  --accent-primary: light-dark(#2563eb, #60a5fa);
+  --accent-fill: light-dark(#2563eb, #3b82f6);
+  --accent-fill-hover: light-dark(#1d4ed8, #2563eb);
+  --on-accent: light-dark(#ffffff, #ffffff);
+  --accent-primary-soft: light-dark(#eff6ff, #172554);
+  --accent-primary-ink: light-dark(#1d4ed8, #93c5fd);
 
-  /* Progress / Verified / Free — Track Emerald */
-  --track-emerald: light-dark(#059669, #34d399);
-  --on-success: light-dark(#ffffff, #0a1f18);
-  --track-emerald-soft: light-dark(#d1fae5, #064e3b);
+  /* Progress / Completed Checkmarks ONLY — Emerald */
+  --track-emerald: light-dark(#059669, #10b981);
+  --on-success: light-dark(#ffffff, #052e16);
+  --track-emerald-soft: light-dark(#ecfdf5, #064e3b);
 
   /* Amber / Attention / Targeted Revision */
   --express-amber: light-dark(#b45309, #f59e0b);
-  --express-amber-soft: light-dark(#fef3c7, #3b2a12);
+  --express-amber-soft: light-dark(#fffbeb, #2e2009);
 
-  /* Express / One-Shot / Mind Map — Soft Studio Violet */
-  --express-purple: light-dark(#6d28d9, #a78bfa);
-  --express-purple-soft: light-dark(#ede9fe, #2b2144);
+  /* Express / One-Shot / Mind Map — Subtle Indigo-Violet */
+  --express-purple: light-dark(#6366f1, #a5b4fc);
+  --express-purple-soft: light-dark(#eef2ff, #1e1b4b);
 
   /* Feedback / Danger */
-  --danger: light-dark(#b91c1c, #f87171);
-  --danger-soft: light-dark(#fee2e2, #3b1d20);
+  --danger: light-dark(#dc2626, #f87171);
+  --danger-soft: light-dark(#fef2f2, #3b1518);
 
   /* Zine DNA & Scoped Coordinate Grid */
-  --zine-ink: light-dark(#1a1c1e, #e5e7eb);
-  --plot-grid: light-dark(rgba(26, 28, 30, 0.12), rgba(243, 244, 246, 0.12));
+  --zine-ink: light-dark(#0f172a, #e4e4e7);
+  --plot-grid: light-dark(rgba(15, 23, 42, 0.08), rgba(248, 250, 252, 0.08));
 
   /* Per-lesson color rhythm (L01-L08) */
-  --station-1: light-dark(#059669, #34d399);
-  --station-2: light-dark(#0d9488, #2dd4bf);
-  --station-3: light-dark(#6d28d9, #a78bfa);
-  --station-4: light-dark(#047857, #34d399);
-  --station-5: light-dark(#0284c7, #38bdf8);
-  --station-6: light-dark(#6d28d9, #a78bfa);
+  --station-1: light-dark(#2563eb, #60a5fa);
+  --station-2: light-dark(#0284c7, #38bdf8);
+  --station-3: light-dark(#6366f1, #a5b4fc);
+  --station-4: light-dark(#2563eb, #60a5fa);
+  --station-5: light-dark(#0d9488, #2dd4bf);
+  --station-6: light-dark(#6366f1, #a5b4fc);
   --station-7: light-dark(#059669, #34d399);
   --station-8: light-dark(#b45309, #f59e0b);
 
@@ -93,17 +93,17 @@
   /* Geometry */
   --radius-xs: 6px;
   --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
   --radius-pill: 999px;
 
   /* Elevation */
-  --shadow-card: 0 1px 2px rgba(26, 28, 30, 0.04), 0 6px 18px -12px rgba(26, 28, 30, 0.08);
-  --shadow-card-hover: 0 6px 16px rgba(26, 28, 30, 0.08), 0 14px 28px -14px rgba(26, 28, 30, 0.14);
-  --shadow-modal: 0 24px 60px -16px rgba(26, 28, 30, 0.24);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px -6px rgba(15, 23, 42, 0.06);
+  --shadow-card-hover: 0 4px 12px rgba(15, 23, 42, 0.08), 0 12px 24px -10px rgba(15, 23, 42, 0.12);
+  --shadow-modal: 0 24px 60px -16px rgba(15, 23, 42, 0.24);
 
   /* Tactile Paper (used only in Notebook mode) */
-  --paper-margin-rule: rgba(198, 79, 64, 0.3);
+  --paper-margin-rule: rgba(198, 79, 64, 0.28);
   --paper-noise-opacity: 0;
   --blueprint-grid-color: transparent;
   --shadow-paper-layered: var(--shadow-card);
@@ -115,56 +115,56 @@
   --target-size: 24px;
 }
 
-/* Cinema Slate dark refinements + explicit dark elevation */
+/* True Midnight Dark refinements + explicit dark elevation */
 :root[data-theme="dark"] {
   --radius-md: 14px;
   --radius-sm: 9px;
-  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.36), 0 12px 26px -14px rgba(0, 0, 0, 0.56);
-  --shadow-card-hover: 0 6px 16px rgba(0, 0, 0, 0.48), 0 18px 34px -16px rgba(0, 0, 0, 0.68);
-  --shadow-modal: 0 24px 60px -16px rgba(0, 0, 0, 0.76);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 20px -12px rgba(0, 0, 0, 0.6);
+  --shadow-card-hover: 0 4px 14px rgba(0, 0, 0, 0.5), 0 14px 28px -12px rgba(0, 0, 0, 0.72);
+  --shadow-modal: 0 24px 60px -16px rgba(0, 0, 0, 0.8);
 }
 
 @media (prefers-color-scheme: dark) {
   :root[data-theme="system"] {
     --radius-md: 14px;
     --radius-sm: 9px;
-    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.36), 0 12px 26px -14px rgba(0, 0, 0, 0.56);
-    --shadow-card-hover: 0 6px 16px rgba(0, 0, 0, 0.48), 0 18px 34px -16px rgba(0, 0, 0, 0.68);
-    --shadow-modal: 0 24px 60px -16px rgba(0, 0, 0, 0.76);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 20px -12px rgba(0, 0, 0, 0.6);
+    --shadow-card-hover: 0 4px 14px rgba(0, 0, 0, 0.5), 0 14px 28px -12px rgba(0, 0, 0, 0.72);
+    --shadow-modal: 0 24px 60px -16px rgba(0, 0, 0, 0.8);
   }
 }
 
-/* Graph Notebook Mode (Signature Paper Grid — available at Signup & Settings) */
+/* Warm Paper Mode (Signature Notebook Grid — optional in Settings) */
 :root[data-theme="paper"] {
-  --bg-canvas: #faf8f3;
+  --bg-canvas: #faf9f6;
   --bg-paper: #ffffff;
   --bg-card: #ffffff;
-  --bg-glass: rgba(250, 248, 243, 0.92);
-  --bg-subtle: #f1efe7;
-  --bg-inset: #e8e5da;
-  --ink-primary: #1a1c1e;
-  --ink-secondary: #374151;
-  --ink-muted: #4b5563;
-  --accent-primary: #047857;
-  --accent-fill: #059669;
-  --accent-fill-hover: #047857;
+  --bg-glass: rgba(250, 249, 246, 0.92);
+  --bg-subtle: #f3f1ec;
+  --bg-inset: #e8e5dd;
+  --ink-primary: #18181b;
+  --ink-secondary: #3f3f46;
+  --ink-muted: #52525b;
+  --accent-primary: #2563eb;
+  --accent-fill: #2563eb;
+  --accent-fill-hover: #1d4ed8;
   --on-accent: #ffffff;
-  --accent-primary-soft: #d1fae5;
-  --accent-primary-ink: #065f46;
+  --accent-primary-soft: #eff6ff;
+  --accent-primary-ink: #1d4ed8;
   --track-emerald: #059669;
-  --track-emerald-soft: #d1fae5;
+  --track-emerald-soft: #ecfdf5;
   --express-amber: #b45309;
-  --express-amber-soft: #fef3c7;
-  --express-purple: #6d28d9;
-  --express-purple-soft: #ede9fe;
-  --border-hairline: #d1d5db;
-  --border-strong: #9ca3af;
+  --express-amber-soft: #fffbeb;
+  --express-purple: #6366f1;
+  --express-purple-soft: #eef2ff;
+  --border-hairline: #e4e4e7;
+  --border-strong: #a1a1aa;
   --radius-md: 10px;
   --radius-sm: 8px;
   --shadow-card: none;
-  --shadow-card-hover: 0 2px 8px rgba(26, 28, 30, 0.08);
+  --shadow-card-hover: 0 2px 8px rgba(24, 24, 27, 0.08);
   --shadow-paper-layered: none;
-  --blueprint-grid-color: rgba(5, 150, 105, 0.07);
+  --blueprint-grid-color: rgba(37, 99, 235, 0.06);
 }
 
 @media (pointer: coarse) {

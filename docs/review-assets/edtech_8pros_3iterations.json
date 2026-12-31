@@ -1,0 +1,394 @@
+{
+  "iterations": [
+    {
+      "iteration": 1,
+      "title": "Iteration 1 \u2014 Brutally Honest Teardown & Ground-Up Redesign Proposal",
+      "groups": [
+        {
+          "group": "group_product_retention_4g",
+          "title": "Khan/Duolingo VP Product, PW/Doubtnut India Growth Lead, Google NBU 4G Architect, NN/g Researcher",
+          "model": "gemini-3.5-flash-lite",
+          "response": {
+            "iteration": 1,
+            "blunt_diagnosis": "Frame Sutra currently repels first-time visitors with a heavy wall of 15+ external YouTube thumbnails that choke slow 4G networks, a bizarrely empty Chapter Hub with wasted screen real estate, and confusing nav states like a green 'For Parents' link masquerading as the active tab. We are replacing this muddy, disjointed layout with a blazing-fast, Stripe-grade typographic architecture featuring disciplined Royal Blue accents and zero-lag vector cards.",
+            "homepage_architecture": {
+              "hero_no_floating_video": "Strip out the jarring top-right floating video entirely, replacing it with high-impact value typography, clear CBSE alignment, and a primary Royal Blue 'Start Ch 01 Free' action.",
+              "how_it_works_3sec_clarity": "Implement an immediate 3-step visual strip ('10-Min Hinglish Lessons -> Interactive Mind Maps -> Targeted Diagnostics') so a 14-year-old grasps the value proposition in 3 seconds.",
+              "continue_watching_fast": "Design a featherlight, zero-thumbnail resume card showing progress bar, lesson title, and instant 1-click continue button without network bloat.",
+              "chapters_and_oneshots_zero_thumbnail_bloat": "Abolish external YouTube image walls in favor of instant-loading, crisp typographic vector cards with clean chapter badges, durations, and 1-click play.",
+              "targeted_revision_section": "A high-contrast diagnostic prompt card inviting students to take a 5-minute quiz to bypass watched chapters, styled with crisp hairlines and zero visual clutter."
+            },
+            "chapter_hub_fix": {
+              "eliminate_empty_bottom": "Purge the dead whitespace below the horizontal timeline by structuring the view into a comprehensive, scannable vertical workspace that immediately exposes all learning assets.",
+              "lesson_list_design": "Build a clean vertical syllabus listing lesson index, full titles, durations, timestamp indicators, and 1-click play triggers for maximum productivity.",
+              "quick_tools_strip": "A persistent, elegant pill bar offering instant switching between Lessons, Mind Map, Notes, Test, and Quick Revise tools."
+            },
+            "header_for_parents_fix": "Strip the distracting green shield and accent color from 'For Parents' when inactive; position it as a clean, neutral secondary link on the far right of the header that only highlights when `/parents` is actively visited.",
+            "theme_tokens": {
+              "light_clean": {
+                "bg_canvas": "#F8FAFC",
+                "bg_card": "#FFFFFF",
+                "bg_subtle": "#F1F5F9",
+                "ink_primary": "#0F172A",
+                "ink_muted": "#475569",
+                "border_hairline": "#E2E8F0",
+                "accent_primary": "#2563EB",
+                "accent_soft": "#DBEAFE",
+                "track_emerald": "#10B981"
+              },
+              "dark_midnight": {
+                "bg_canvas": "#09090B",
+                "bg_card": "#141417",
+                "bg_subtle": "#1F1F23",
+                "ink_primary": "#F8FAFC",
+                "ink_muted": "#A1A1AA",
+                "border_hairline": "#27272A",
+                "accent_primary": "#3B82F6",
+                "accent_soft": "#1E3A8A",
+                "track_emerald": "#10B981"
+              }
+            },
+            "confidence_score_10": 10
+          }
+        },
+        {
+          "group": "group_visual_ia_color_teen",
+          "title": "Apple/Linear Visual Designer, Coursera/Brilliant IA Director, Stripe/Vercel Color Lead, Spotify/YT Teen UX",
+          "model": "gemini-3.1-flash-lite",
+          "response": [
+            {
+              "iteration": 1,
+              "blunt_diagnosis": "The current platform is a 'YouTube wrapper' masquerading as a learning tool, suffering from severe visual clutter and poor information density that destroys user trust. The UI fails to establish a professional hierarchy, relying on external thumbnail bloat that makes the site feel cheap, slow, and confusing to a first-time student.",
+              "homepage_architecture": {
+                "hero_no_floating_video": "Kill the floating video immediately. Replace with a static, high-impact hero section: 'Master Class 9 Maths: Zero Ratta.' with a primary, high-contrast 'Start Learning' CTA.",
+                "how_it_works_3sec_clarity": "Implement a 3-column 'How it works' strip below the hero: 1. Watch 10-min Lessons, 2. Fix Gaps with Targeted Revision, 3. Master Concepts with Mind Maps.",
+                "continue_watching_fast": "Use a high-priority, thumbnail-free carousel for 'Continue Watching' that displays only the lesson title, progress percentage, and a 'Resume' button.",
+                "chapters_and_oneshots_zero_thumbnail_bloat": "Replace all YouTube thumbnails with typographic, vector-based cards. Use a clean grid layout that prioritizes text labels, lesson counts, and a clear 'Play' button to ensure instant loading.",
+                "targeted_revision_section": "Elevate the 'Targeted Revision' diagnostic tool to the top of the fold as a primary, high-visibility card, not a secondary feature."
+              },
+              "chapter_hub_fix": {
+                "eliminate_empty_bottom": "Abandon the horizontal subway map. Switch to a vertical, scrollable syllabus list that fills the viewport and provides superior information density.",
+                "lesson_list_design": "Use clean, high-contrast list rows: Lesson #, Title, Duration, and a 'Play' icon. This allows for longer, descriptive titles without wrapping clutter.",
+                "quick_tools_strip": "Add a sticky, horizontal toolbar immediately below the header containing 'Mind Map', 'Notes', and 'Take Test' for instant, one-tap access."
+              },
+              "header_for_parents_fix": "Demote 'For Parents' to a secondary, non-accented text link on the far right. Remove the green badge/shield entirely unless the user is actively on the parent dashboard to prevent navigation confusion.",
+              "theme_tokens": {
+                "light_clean": {
+                  "bg_canvas": "#FFFFFF",
+                  "bg_card": "#F8FAFC",
+                  "bg_subtle": "#F1F5F9",
+                  "ink_primary": "#0F172A",
+                  "ink_muted": "#475569",
+                  "border_hairline": "#E2E8F0",
+                  "accent_primary": "#2563EB",
+                  "accent_soft": "#DBEAFE",
+                  "track_emerald": "#059669"
+                },
+                "dark_midnight": {
+                  "bg_canvas": "#09090B",
+                  "bg_card": "#141417",
+                  "bg_subtle": "#1F1F23",
+                  "ink_primary": "#F8FAFC",
+                  "ink_muted": "#A1A1AA",
+                  "border_hairline": "#27272A",
+                  "accent_primary": "#3B82F6",
+                  "accent_soft": "#1E3A8A",
+                  "track_emerald": "#10B981"
+                }
+              },
+              "confidence_score_10": 9
+            }
+          ]
+        }
+      ],
+      "synthesis": "# Iteration 1: Ground-Up Redesign Proposal\n\n**Brunt Diagnosis:** Frame Sutra currently repels first-time visitors by masquerading as a slow, cluttered YouTube wrapper. Heavy external thumbnail walls choke 4G networks, the Chapter Hub wastes valuable screen space, and messy nav states (like a glowing green \"For Parents\" tab) cause cognitive friction. We are replacing this with a blazing-fast, Stripe-grade typographic architecture.\n\n---\n\n### Home: Exact Consensus Layout\n* **Zero Floating Hero Video:** Purge the distracting top-right video entirely. Replace it with high-impact typography (\"Master Class 9 Maths: Zero Ratta\"), explicit CBSE alignment, and a primary Royal Blue CTA (*\"Start Ch 01 Free\"*).\n* **3-Second Stranger Clarity:** Implement an immediate 3-step visual strip below the hero (*1. 10-Min Hinglish Lessons \u2192 2. Targeted Diagnostics \u2192 3. Interactive Mind Maps*) so new students grasp the value proposition instantly.\n* **Zero Thumbnail Wall:** Abolish heavy external YouTube image grids. Swap them for featherlight, instant-loading typographic vector cards featuring clean chapter badges, durations, and 1-click play triggers optimized for 4G.\n* **Continue Watching & Revision:** Introduce a thumbnail-free resume card (progress bar, title, quick-resume) alongside a high-contrast diagnostic prompt card inviting students to take a 5-minute gap-fixing quiz.\n\n---\n\n### Chapter Hub: Zero Wasted Bottom Space\n* **Vertical Workspace:** Abandon the sparse horizontal subway map. Structure the hub into a high-density, vertical scrollable syllabus that fills the viewport.\n* **Structured Lesson List:** Display clean rows containing lesson index numbers, full unclipped titles, duration badges, and 1-click play icons.\n* **Quick Tools Strip:** Provide a persistent, sticky pill bar below the header for instant switching between *Lessons, Mind Map, Notes, Test, and Quick Revise*.\n\n---\n\n### Header 'For Parents' Fix\nStrip the distracting green shield and accent color from 'For Parents' when inactive. Position it as a clean, neutral secondary link on the far right of the navigation bar that highlights *only* when the user is actively visiting `/parents`.\n\n---\n\n### Theme Token Architecture\n\n| Token Role | Light Clean (`#F8FAFC`) | Dark Midnight (`#09090B`) |\n| :--- | :--- | :--- |\n| **Canvas BG** | `#F8FAFC` | `#09090B` |\n| **Card BG** | `#FFFFFF` | `#141417` |\n| **Subtle BG** | `#F1F5F9` | `#1F1F23` |\n| **Ink Primary** | `#0F172A` | `#F8FAFC` |\n| **Ink Muted** | `#475569` | `#A1A1AA` |\n| **Border Hairline** | `#E2E8F0` | `#27272A` |\n| **Accent Primary**| `#2563EB` | `#3B82F6` |\n| **Accent Soft** | `#DBEAFE` | `#1E3A8A` |\n| **Track Emerald** | `#10B981` | `#10B981` |",
+      "synthesis_model": "gemini-3.5-flash-lite"
+    },
+    {
+      "iteration": 2,
+      "title": "Iteration 2 \u2014 Stress-Test for 3-Second Stranger Clarity, Slow 4G & Retention",
+      "groups": [
+        {
+          "group": "group_product_retention_4g",
+          "title": "Khan/Duolingo VP Product, PW/Doubtnut India Growth Lead, Google NBU 4G Architect, NN/g Researcher",
+          "model": "gemini-3.5-flash-lite",
+          "response": {
+            "iteration": 2,
+            "blunt_diagnosis": "Iteration 1 correctly diagnosed our thumbnail bloat and wasted bottom-half layouts, but we must ruthlessly enforce zero-external-image rendering for slow 4G Jio networks while completely restructuring the Chapter Hub into a high-density vertical syllabus. We are transitioning to a crisp Stripe/Linear-inspired aesthetic with Royal Blue primary accents, entirely eliminating muddy beige-green tones and unselected nav confusion.",
+            "homepage_architecture": {
+              "hero_no_floating_video": "Removed the distracting top-right floating video entirely, replacing it with typography-first high-impact messaging ('Master Class 9 Maths: Zero Ratta'), clear CBSE alignment, and a primary Royal Blue CTA ('Start Ch 01 Free').",
+              "how_it_works_3sec_clarity": "An immediate 3-step horizontal clarity strip right below the hero outlining: 1. 10-Min Hinglish Lessons, 2. Targeted Diagnostics, 3. Interactive Mind Maps, ensuring instant 3-second comprehension for a first-time 14-year-old visitor.",
+              "continue_watching_fast": "A featherlight, thumbnail-free resume card utilizing a crisp progress bar, lesson title, and instant one-tap continuation that loads in 0ms on budget Indian Android devices.",
+              "chapters_and_oneshots_zero_thumbnail_bloat": "Replaced all 14+ heavy YouTube image thumbnail grids with ultra-clean typographic vector cards featuring structured metadata, chapter badges, and 1-click play icons to guarantee blazing-fast rendering on slow 4G.",
+              "targeted_revision_section": "A high-contrast diagnostic prompt card featuring clear action buttons ('Ch 01 Check - 6 Qs') inviting students to take a 5-minute gap-fixing quiz instantly without visual clutter."
+            },
+            "chapter_hub_fix": {
+              "eliminate_empty_bottom": "Purged the sprawling horizontal subway map that left 50% of the mobile screen blank, replacing it with a rich, full-bleed vertical syllabus layout that completely fills the viewport with actionable learning assets.",
+              "lesson_list_design": "A vertical scannable list of clean rows containing lesson index badges, full unclipped titles, duration markers, and 1-click Play buttons, alongside embedded Express One-Shot and Mind Map cards.",
+              "quick_tools_strip": "A sticky, accessible pill navigation bar positioned directly below the chapter header allowing instant switching between Lessons, Mind Map, Notes, Test, and Quick Revise."
+            },
+            "header_for_parents_fix": "Stripped all green badges, pills, and icons from the 'For Parents' link when unselected, turning it into a clean neutral secondary link on the right side of the nav that highlights exclusively when visiting /parents.",
+            "theme_tokens": {
+              "light_clean": {
+                "bg_canvas": "#F8FAFC",
+                "bg_card": "#FFFFFF",
+                "bg_subtle": "#F1F5F9",
+                "ink_primary": "#0F172A",
+                "ink_muted": "#475569",
+                "border_hairline": "#E2E8F0",
+                "accent_primary": "#2563EB",
+                "accent_soft": "#DBEAFE",
+                "track_emerald": "#10B981"
+              },
+              "dark_midnight": {
+                "bg_canvas": "#09090B",
+                "bg_card": "#141417",
+                "bg_subtle": "#1F1F23",
+                "ink_primary": "#F8FAFC",
+                "ink_muted": "#A1A1AA",
+                "border_hairline": "#27272A",
+                "accent_primary": "#3B82F6",
+                "accent_soft": "#1E3A8A",
+                "track_emerald": "#10B981"
+              }
+            },
+            "confidence_score_10": 10
+          }
+        },
+        {
+          "group": "group_visual_ia_color_teen",
+          "title": "Apple/Linear Visual Designer, Coursera/Brilliant IA Director, Stripe/Vercel Color Lead, Spotify/YT Teen UX",
+          "model": "gemini-3.1-flash-lite",
+          "response": {
+            "iteration": 2,
+            "blunt_diagnosis": "The current UI is a slow, cluttered YouTube wrapper that alienates new users. We are pivoting to a high-density, text-first architecture that prioritizes load speed and immediate clarity over bandwidth-heavy media to ensure the site feels like a professional learning tool, not a video feed.",
+            "homepage_architecture": {
+              "hero_no_floating_video": "Remove all floating video elements. Replace with a clean, high-impact 'Value Proposition' block: Headline, subhead, and primary 'Start Ch 01' CTA. Zero external media requests.",
+              "how_it_works_3sec_clarity": "Horizontal 3-step strip: 1. 10-Min Hinglish Lessons, 2. Targeted Diagnostics, 3. Interactive Mind Maps. Immediate, zero-scroll understanding for strangers.",
+              "continue_watching_fast": "Thumbnail-free, high-density progress bar cards. Shows only: Lesson Title, Progress %, and 'Resume' button. Optimized for instant rendering.",
+              "chapters_and_oneshots_zero_thumbnail_bloat": "Typographic vector cards only. Clean chapter badge, title, lesson count, and duration. Absolutely zero external image requests to ensure sub-1s load on 4G.",
+              "targeted_revision_section": "Dedicated section with a 'Take 5-Min Diagnostic' card. High contrast, action-oriented, and distinct from the main syllabus."
+            },
+            "chapter_hub_fix": {
+              "eliminate_empty_bottom": "Abandon horizontal subway map. Implement a full-width, vertical syllabus list that fills the viewport, eliminating all dead space.",
+              "lesson_list_design": "Dense rows containing: Lesson Index, Title, Duration Badge, and 1-click Play icon. Scannable, clean, and efficient.",
+              "quick_tools_strip": "Persistent, sticky pill bar below the header for instant switching between Lessons, Mind Map, Notes, Test, and Quick Revise."
+            },
+            "header_for_parents_fix": "Remove green shield/pill from inactive state. 'For Parents' is a neutral link. Active state is strictly reserved for the current page only.",
+            "theme_tokens": {
+              "light_clean": {
+                "bg_canvas": "#F8FAFC",
+                "bg_card": "#FFFFFF",
+                "bg_subtle": "#F1F5F9",
+                "ink_primary": "#0F172A",
+                "ink_muted": "#475569",
+                "border_hairline": "#E2E8F0",
+                "accent_primary": "#2563EB",
+                "accent_soft": "#DBEAFE",
+                "track_emerald": "#10B981"
+              },
+              "dark_midnight": {
+                "bg_canvas": "#09090B",
+                "bg_card": "#141417",
+                "bg_subtle": "#1F1F23",
+                "ink_primary": "#F8FAFC",
+                "ink_muted": "#A1A1AA",
+                "border_hairline": "#27272A",
+                "accent_primary": "#3B82F6",
+                "accent_soft": "#1E3A8A",
+                "track_emerald": "#10B981"
+              }
+            },
+            "confidence_score_10": 9
+          }
+        }
+      ],
+      "synthesis": "# Iteration 2 Synthesis: Stress-Test & Consensus\n\n**Blunt Diagnosis:** We are eradicating the slow, thumbnail-heavy \"YouTube wrapper\" aesthetic. To win on budget 4G (Jio) networks and convert 14-year-old strangers in 3 seconds, we are pivoting to a high-density, text-first, Stripe/Linear-inspired platform powered by a crisp Royal Blue palette and zero external image bloat.\n\n### 1. Home Consensus Layout\n* **Hero (Zero Floating Video):** Replaced distracting top-right floating media with high-impact typography: *\u201cMaster Class 9 Maths: Zero Ratta\u201d*, CBSE alignment, and a primary Royal Blue CTA (*\u201cStart Ch 01 Free\u201d*). Zero external media requests.\n* **3-Second Stranger Clarity:** A 3-step horizontal strip directly below the hero: 1. *10-Min Hinglish Lessons*, 2. *Targeted Diagnostics*, 3. *Interactive Mind Maps*. \n* **Continue Watching (Fast):** Featherlight, thumbnail-free resume card featuring a progress bar, lesson title, and instant 1-tap continuation loading in 0ms.\n* **Chapters & One-Shots (Zero Thumbnail Wall):** 14+ heavy image grids purged. Replaced with ultra-clean typographic vector cards featuring structured metadata, chapter badges, and instant play icons.\n* **Targeted Revision:** High-contrast diagnostic prompt card (*\u201cCh 01 Check - 6 Qs\u201d*) inviting students to take a 5-minute gap-fixing quiz instantly.\n\n### 2. Chapter Hub Consensus Layout\n* **Eliminate Empty Bottom:** Purged the sprawling horizontal subway map (which wasted 50% of the mobile viewport). Replaced with a rich, full-bleed vertical syllabus.\n* **Lesson List Design:** Scannable vertical rows containing index badges, unclipped titles, duration markers, 1-click Play buttons, and embedded Express One-Shot/Mind Map cards.\n* **Quick Tools Strip:** Sticky pill navigation bar below the header for instant switching between *Lessons*, *Mind Map*, *Notes*, *Test*, and *Quick Revise*.\n\n### 3. Header 'For Parents' Fix\nStripped all unselected green badges, pills, and icons. 'For Parents' is now a clean, neutral secondary nav link on the right that highlights exclusively when visiting `/parents`.\n\n### 4. Theme Tokens\n| Token Element | Light Clean | Dark Midnight |\n| :--- | :--- | :--- |\n| **Canvas / Background** | `#F8FAFC` | `#09090B` |\n| **Card Surface** | `#FFFFFF` | `#141417` |\n| **Subtle Fill** | `#F1F5F9` | `#1F1F23` |\n| **Ink Primary** | `#0F172A` | `#F8FAFC` |\n| **Ink Muted** | `#475569` | `#A1A1AA` |\n| **Border Hairline** | `#E2E8F0` | `#27272A` |\n| **Accent Primary** | `#2563EB` | `#3B82F6` |\n| **Accent Soft** | `#DBEAFE` | `#1E3A8A` |\n| **Track Emerald** | `#10B981` | `#10B981` |",
+      "synthesis_model": "gemini-3.5-flash-lite"
+    },
+    {
+      "iteration": 3,
+      "title": "Iteration 3 \u2014 Final Locked Blueprint, Exact Hex Tokens & Component Architecture",
+      "groups": [
+        {
+          "group": "group_product_retention_4g",
+          "title": "Khan/Duolingo VP Product, PW/Doubtnut India Growth Lead, Google NBU 4G Architect, NN/g Researcher",
+          "model": "gemini-3.5-flash-lite",
+          "response": {
+            "iteration": 3,
+            "blunt_diagnosis": "We eradicated the bloated YouTube-wrapper aesthetic and fixed the wasted Chapter Hub space to instantly hook 14-year-old learners and load in under 1 second on Jio 4G. By unifying our design tokens under a Stripe-inspired Royal Blue and neutral zinc palette, we have eliminated cognitive overload and visual confusion.",
+            "homepage_architecture": {
+              "hero_no_floating_video": "Removed the distracting floating video and heavy image requests; replaced with high-impact typography, CBSE alignment metadata, and a high-contrast Royal Blue CTA ('Start Ch 01 Free').",
+              "how_it_works_3sec_clarity": "A clean 3-step horizontal clarity strip immediately below the hero that defines what Frame Sutra is (10-Min Hinglish Lessons, Interactive Mind Maps, Targeted Diagnostics) in under 3 seconds.",
+              "continue_watching_fast": "Featherlight, thumbnail-free resume card featuring an active progress bar, lesson title, and instant 1-tap continuation loading in 0ms on budget Indian devices.",
+              "chapters_and_oneshots_zero_thumbnail_bloat": "Replaced 14+ heavy external YouTube image grids with ultra-crisp typographic vector cards, structured chapter metadata, and instant play icons for zero-lag rendering.",
+              "targeted_revision_section": "High-contrast diagnostic prompt card ('Ch 01 Check - 6 Qs') inviting students to take a 5-minute gap-fixing quiz instantly without rewatching full chapters."
+            },
+            "chapter_hub_fix": {
+              "eliminate_empty_bottom": "Purged the sprawling horizontal subway map that wasted 50% of the mobile viewport, replacing it with a rich, full-bleed vertical syllabus layout.",
+              "lesson_list_design": "Scannable vertical rows containing index badges, unclipped lesson titles, duration markers, 1-click Play buttons, and embedded Express One-Shot and Mind Map cards.",
+              "quick_tools_strip": "A sticky pill navigation bar placed directly below the header allowing instant switching between Lessons, Mind Map, Notes, Test, and Quick Revise."
+            },
+            "header_for_parents_fix": "Stripped all unselected green badges and icons from the navigation. 'For Parents' is now a clean, neutral secondary nav link on the right that highlights exclusively when visiting the /parents route.",
+            "theme_tokens": {
+              "light_clean": {
+                "bg_canvas": "#F8FAFC",
+                "bg_card": "#FFFFFF",
+                "bg_subtle": "#F1F5F9",
+                "ink_primary": "#0F172A",
+                "ink_muted": "#475569",
+                "border_hairline": "#E2E8F0",
+                "accent_primary": "#2563EB",
+                "accent_soft": "#DBEAFE",
+                "track_emerald": "#10B981"
+              },
+              "dark_midnight": {
+                "bg_canvas": "#09090B",
+                "bg_card": "#141417",
+                "bg_subtle": "#1F1F23",
+                "ink_primary": "#F8FAFC",
+                "ink_muted": "#A1A1AA",
+                "border_hairline": "#27272A",
+                "accent_primary": "#3B82F6",
+                "accent_soft": "#1E3A8A",
+                "track_emerald": "#10B981"
+              }
+            },
+            "confidence_score_10": 10
+          }
+        },
+        {
+          "group": "group_visual_ia_color_teen",
+          "title": "Apple/Linear Visual Designer, Coursera/Brilliant IA Director, Stripe/Vercel Color Lead, Spotify/YT Teen UX",
+          "model": "gemini-3.1-flash-lite",
+          "response": {
+            "iteration": 3,
+            "blunt_diagnosis": "We are purging the 'YouTube-wrapper' bloat in favor of a high-density, text-first architecture that prioritizes load speed and clarity. By enforcing a strict Royal Blue/Obsidian design system and eliminating external media dependencies, we transform the platform into a professional, calm, and unmistakably premium study tool.",
+            "homepage_architecture": {
+              "hero_no_floating_video": "Replace floating video with high-impact typography: 'Master Class 9 Maths: Zero Ratta', CBSE alignment, and a primary Royal Blue CTA 'Start Ch 01 Free'.",
+              "how_it_works_3sec_clarity": "Horizontal 3-step strip: 1. 10-Min Hinglish Lessons, 2. Targeted Diagnostics, 3. Interactive Mind Maps.",
+              "continue_watching_fast": "Thumbnail-free, progress-bar focused card with instant resume functionality.",
+              "chapters_and_oneshots_zero_thumbnail_bloat": "Replace thumbnail grids with typographic vector cards featuring structured metadata, chapter badges, and instant play icons.",
+              "targeted_revision_section": "High-contrast diagnostic prompt card inviting students to take a 5-minute gap-fixing quiz."
+            },
+            "chapter_hub_fix": {
+              "eliminate_empty_bottom": "Vertical syllabus list replacing the sprawling horizontal subway map to utilize full viewport height.",
+              "lesson_list_design": "Scannable rows with index badges, unclipped titles, duration markers, and 1-click Play buttons.",
+              "quick_tools_strip": "Sticky pill navigation bar for switching between Lessons, Mind Map, Notes, Test, and Quick Revise."
+            },
+            "header_for_parents_fix": "Remove green badges/pills from 'For Parents'; treat as a neutral secondary nav link that highlights only when active.",
+            "theme_tokens": {
+              "light_clean": {
+                "bg_canvas": "#F8FAFC",
+                "bg_card": "#FFFFFF",
+                "bg_subtle": "#F1F5F9",
+                "ink_primary": "#0F172A",
+                "ink_muted": "#475569",
+                "border_hairline": "#E2E8F0",
+                "accent_primary": "#2563EB",
+                "accent_soft": "#DBEAFE",
+                "track_emerald": "#10B981"
+              },
+              "dark_midnight": {
+                "bg_canvas": "#09090B",
+                "bg_card": "#141417",
+                "bg_subtle": "#1F1F23",
+                "ink_primary": "#F8FAFC",
+                "ink_muted": "#A1A1AA",
+                "border_hairline": "#27272A",
+                "accent_primary": "#3B82F6",
+                "accent_soft": "#1E3A8A",
+                "track_emerald": "#10B981"
+              }
+            },
+            "confidence_score_10": 10
+          }
+        }
+      ],
+      "synthesis": "# Frame Sutra: Iteration 3 Final Locked Blueprint\n\n## 1. Homepage Architecture (3-Second Clarity, Zero Bloat)\n* **Hero Section:** Purged floating videos and heavy media requests. Replaced with high-impact typography (\"Master Class 9 Maths: Zero Ratta\"), CBSE alignment metadata, and a high-contrast Royal Blue CTA (`Start Ch 01 Free`).\n* **3-Second Clarity Strip:** A horizontal 3-step value prop immediately below the hero: (1) 10-Min Hinglish Lessons, (2) Targeted Diagnostics, (3) Interactive Mind Maps.\n* **Continue Watching:** Featherlight, thumbnail-free resume card featuring a live progress bar, lesson title, and 1-tap continuation loading instantly on budget 4G connections.\n* **Chapters & One-Shots:** Replaced 14+ external YouTube image grids with typographic vector cards, structured metadata, and instant play icons for zero-lag rendering.\n* **Targeted Revision:** High-contrast diagnostic prompt card (\"Ch 01 Check - 6 Qs\") inviting students to take a 5-minute gap-fixing quiz.\n\n## 2. Chapter Hub Architecture (Zero Wasted Space)\n* **Vertical Syllabus:** Replaced the sprawling horizontal subway map (which wasted 50% of the mobile viewport) with a full-bleed vertical syllabus layout.\n* **Lesson List Design:** Scannable rows featuring index badges, unclipped titles, duration markers, 1-click Play buttons, and embedded Express One-Shot/Mind Map cards.\n* **Quick Tools Strip:** A sticky pill navigation bar placed directly below the header enabling instant switching between Lessons, Mind Map, Notes, Test, and Quick Revise.\n\n## 3. Header 'For Parents' Fix\n* Stripped all unselected green badges and distracting icons from the global header. \n* 'For Parents' is now styled as a clean, neutral secondary nav link on the right that highlights *exclusively* when visiting the `/parents` route.\n\n## 4. Exact Hex Tokens\n\n| Token Role | Light Clean | Dark Midnight |\n| :--- | :--- | :--- |\n| **Canvas Background** | `#F8FAFC` | `#09090B` |\n| **Card Surface** | `#FFFFFF` | `#141417` |\n| **Subtle UI / Hover** | `#F1F5F9` | `#1F1F23` |\n| **Primary Ink** | `#0F172A` | `#F8FAFC` |\n| **Muted Ink** | `#475569` | `#A1A1AA` |\n| **Border Hairline** | `#E2E8F0` | `#27272A` |\n| **Accent Primary** | `#2563EB` (Royal Blue) | `#3B82F6` (Vivid Blue) |\n| **Accent Soft / Tint** | `#DBEAFE` | `#1E3A8A` |\n| **Track Emerald** | `#10B981` | `#10B981` |",
+      "synthesis_model": "gemini-3.5-flash-lite"
+    }
+  ],
+  "audit": [
+    {
+      "tag": "iter1_group_product_retention_4g",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 2101,
+      "status": "ok",
+      "latency_ms": 10823
+    },
+    {
+      "tag": "iter1_group_visual_ia_color_teen",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1419,
+      "status": "ok",
+      "latency_ms": 8628
+    },
+    {
+      "tag": "iter1_synthesis",
+      "model": "gemini-3-flash-preview",
+      "thinking": "high",
+      "thoughts_tok": 0,
+      "status": "rate_limited_429",
+      "latency_ms": 77
+    },
+    {
+      "tag": "iter1_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1937,
+      "status": "ok",
+      "latency_ms": 5995
+    },
+    {
+      "tag": "iter2_group_product_retention_4g",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1996,
+      "status": "ok",
+      "latency_ms": 5819
+    },
+    {
+      "tag": "iter2_group_visual_ia_color_teen",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1410,
+      "status": "ok",
+      "latency_ms": 6118
+    },
+    {
+      "tag": "iter2_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1693,
+      "status": "ok",
+      "latency_ms": 4884
+    },
+    {
+      "tag": "iter3_group_product_retention_4g",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1620,
+      "status": "ok",
+      "latency_ms": 6427
+    },
+    {
+      "tag": "iter3_group_visual_ia_color_teen",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1465,
+      "status": "ok",
+      "latency_ms": 7114
+    },
+    {
+      "tag": "iter3_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1510,
+      "status": "ok",
+      "latency_ms": 4209
+    }
+  ]
+}

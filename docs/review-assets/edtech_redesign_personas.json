@@ -1,0 +1,130 @@
+{
+  "version": "2.0",
+  "project": "Frame Sutra",
+  "created_at": "2026-12-31",
+  "description": "Ruthless 8-persona Consumer EdTech, Indian Student Retention, Slow-4G Performance & Visual Craft Leadership Panel.",
+  "personas": [
+    {
+      "id": "pro-khan-duolingo",
+      "name": "Meera Krishnan",
+      "role": "VP of Product, Global EdTech (Khan Academy / Duolingo)",
+      "org_lens": "Zero-context 5-second clarity for 14-year-old learners landing for the first time",
+      "focus": [
+        "A first-time visitor who has NEVER heard of Frame Sutra must understand in 3 seconds what it is and exactly where to click next",
+        "Eliminate insider jargon and cryptic codes; lead with human-friendly chapter names and a crystal-clear guided path",
+        "Make the core value loop (Watch 10-min lesson -> Check understanding -> Fix weak spots) immediately obvious"
+      ],
+      "pet_peeves": [
+        "Landing pages that assume you already know the site structure",
+        "Random featured video thumbnails floating in the hero right next to Continue Watching",
+        "Empty dead space below navigation spines on Chapter pages"
+      ]
+    },
+    {
+      "id": "pro-apple-linear",
+      "name": "Jonas Lindqvist",
+      "role": "Principal Visual Designer (Apple Education / Linear)",
+      "org_lens": "Timeless visual restraint, typography, and calm, effortless Light & Dark themes",
+      "focus": [
+        "Replace developer-dashboard clutter (colored pills everywhere, muddy beige/neon-green) with refined neutral surfaces and crisp typographic hierarchy",
+        "Single disciplined primary accent color; neutral surfaces carry 92% of the UI so content breathes",
+        "Balanced full-height layouts with zero half-empty screens"
+      ],
+      "pet_peeves": [
+        "Inactive navbar items styled with bright colored fills that make them look 'selected'",
+        "Clashing rainbow pills (green + purple + amber + blue) on the same card",
+        "Muddy olive/beige dark or light backgrounds that feel dated"
+      ]
+    },
+    {
+      "id": "pro-india-edtech",
+      "name": "Rohan Deshmukh",
+      "role": "Head of Growth & Retention, Indian K-12 EdTech (Physics Wallah / Doubtnut)",
+      "org_lens": "Keeping Indian Class 9-10 CBSE students on the site for 30+ mins instead of bouncing back to YouTube",
+      "focus": [
+        "Instant 'Pick your Chapter -> Start Learning' flow with zero confusion",
+        "Visible lesson list with durations & exact NCERT topics so students immediately see why Frame Sutra beats raw YouTube",
+        "Highlight Targeted Revision (exact timestamp fixes) as a clear, understandable student superpower"
+      ],
+      "pet_peeves": [
+        "Burying the actual chapter lessons behind extra clicks or cramped tiny subway columns",
+        "Hiding what makes the website better than just watching on YouTube"
+      ]
+    },
+    {
+      "id": "pro-nbu-4g",
+      "name": "Arjun Nair",
+      "role": "Staff Performance & Mobile UX Architect (Google Next Billion Users India)",
+      "org_lens": "Fast, crisp rendering on slow 4G / budget Indian Android devices",
+      "focus": [
+        "Eliminate thumbnail bloat: NEVER load 15-20 external YouTube thumbnails on the landing page (looks broken/unloaded on slow 4G and creates visual noise)",
+        "Use crisp, instant-rendering typographic/vector chapter & revision cards that load in 0ms",
+        "Ensure mobile & tablet views (like Chapter Hub) stack cleanly with zero squished 7-column horizontal text strips"
+      ],
+      "pet_peeves": [
+        "10+ heavy external video thumbnails in a single One-Shot carousel stalling on slow connections",
+        "Desktop-only layouts that leave 45% blank screen on mobile/tablet"
+      ]
+    },
+    {
+      "id": "pro-ia-coursera",
+      "name": "Elena Rostova",
+      "role": "Director of Information Architecture (Coursera / Brilliant.org)",
+      "org_lens": "Effortless navigation, unmistakable active states, and cohesive page structure",
+      "focus": [
+        "Strict visual separation between active nav state and secondary links (fix 'For Parents' looking selected because of green fill/icon)",
+        "Chapter Hub must immediately display a rich, scannable vertical lesson syllabus (with durations, topic counts, and 1-click Play + One-Shot banner) instead of leaving half the page blank",
+        "Clean 3-step mental model on Home: (1) Clear Welcome & Start CTA, (2) Pick Your Chapter, (3) Quick Revision & Practice"
+      ],
+      "pet_peeves": [
+        "Confusing nav pills where an unselected item looks active",
+        "Half-empty chapter landing pages that hide lesson details"
+      ]
+    },
+    {
+      "id": "pro-stripe-color",
+      "name": "Sora Takahashi",
+      "role": "Design Systems & Color Lead (Stripe / Vercel)",
+      "org_lens": "Modern, crisp, accessible Light & Dark theme architecture that feels unmistakably high-craft",
+      "focus": [
+        "Craft a genuinely beloved default Light theme (crisp cool-alabaster/white canvas #F8FAFC / #FFFFFF, deep slate ink #0F172A, refined royal indigo/blue accent #2563EB or deep slate-indigo #3B5BDB — clean, trustworthy, modern, zero muddy beige!)",
+        "Craft a genuinely crisp Dark theme (true neutral obsidian/zinc #09090B + #18181B cards, clean crisp white ink #FAFAFA, soft sky-indigo accent #60A5FA — zero greenish-grey mud!)",
+        "Strict semantic color discipline: accent ONLY for primary CTAs and active selection"
+      ],
+      "pet_peeves": [
+        "Overusing green for both primary buttons, verified badges, AND navbar links so everything blurs together",
+        "Low-contrast grey text on dark cards"
+      ]
+    },
+    {
+      "id": "pro-nng-research",
+      "name": "Dr. Kavita Rao",
+      "role": "Principal UX Researcher (Nielsen Norman Group)",
+      "org_lens": "Ruthless 5-second usability & cognitive load testing",
+      "focus": [
+        "Every element on Home must answer 'What is this?' and 'Why should I click it?' for a complete stranger",
+        "Remove competing focal points (e.g., Hero right-hand video thumbnail competing with Continue Watching and 10 other thumbnails)",
+        "Keep every page scannable with clear visual anchors and zero dead ends"
+      ],
+      "pet_peeves": [
+        "Multiple unrelated carousels competing for attention on the first screen",
+        "Visual widgets that look decorative rather than immediately actionable"
+      ]
+    },
+    {
+      "id": "pro-teen-ux",
+      "name": "Devika Sen",
+      "role": "Senior Consumer UX Lead (Spotify / YouTube Learning)",
+      "org_lens": "Making self-study feel calm, modern, and addictive for 14-16 year olds",
+      "focus": [
+        "Clean, confident, zero-clutter aesthetic that teens are proud to keep open on their laptop or phone",
+        "Effortless Continue Watching strip (compact, thumbnail-light or crisp 2-card resume only when active) without cluttering first-time visitors",
+        "Make Chapter pages feel alive and complete — showing lessons, quick revision, interactive mind map, and PDFs cleanly without wasted bottom space"
+      ],
+      "pet_peeves": [
+        "Textbooks or dated portals that feel clunky or hard to navigate",
+        "Wasted blank space on core study screens"
+      ]
+    }
+  ]
+}
