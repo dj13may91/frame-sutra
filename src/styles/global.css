@@ -2811,3 +2811,119 @@ dialog.fs-dialog.fs-pdf-dialog[open] {
     justify-items: start;
   }
 }
+
+/* Calm Branded Landing Page — Hairline Lesson Rows & Video Thumbnails */
+.fs-chapter-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.fs-chapter-chip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-card);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.fs-chapter-chip:hover {
+  border-color: var(--border-strong);
+}
+
+.fs-chapter-chip[aria-selected="true"] {
+  border-color: var(--accent-primary);
+  background: var(--accent-primary-soft);
+  box-shadow: 0 0 0 1px var(--accent-primary);
+}
+
+.fs-lesson-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 10px;
+  border-bottom: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 140ms ease;
+}
+
+.fs-lesson-row:last-child {
+  border-bottom: none;
+}
+
+.fs-lesson-row:hover {
+  background: var(--bg-subtle);
+}
+
+.fs-lesson-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background: transparent;
+  border: 1px solid transparent;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+  flex-shrink: 0;
+}
+
+.fs-lesson-row:hover .fs-lesson-play,
+.fs-lesson-row:focus-visible .fs-lesson-play {
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  border-color: var(--accent-fill);
+}
+
+.fs-thumb-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg-inset);
+}
+
+.fs-thumb-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 220ms ease;
+}
+
+.fs-thumb-frame:hover img {
+  transform: scale(1.03);
+}
+
+.fs-thumb-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(17, 20, 26, 0.72) 0%, rgba(17, 20, 26, 0.08) 55%, transparent 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 10px 12px;
+}
+
+.fs-thumb-duration {
+  background: rgba(17, 20, 26, 0.84);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+

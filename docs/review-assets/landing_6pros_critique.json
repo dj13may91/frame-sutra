@@ -1,0 +1,140 @@
+{
+  "groups": {
+    "group_brand_content_canva": {
+      "label": "Social Media Manager, Global Head of Content, Canva Head of Design",
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "group_verdict": "The current interface functions like a rigid bureaucratic form and a legacy file directory rather than an inspiring, frictionless learning platform. To fix this, we must eradicate the step-number wizard chrome, replace the noisy repetition of identical pill buttons with clean typographic hierarchy, and elevate brand presence alongside a prominent 'Continue Watching' hero.",
+        "personas": [
+          {
+            "id": "theme-soc-mgr",
+            "name": "Rhea Malhotra",
+            "role": "Social Media Manager",
+            "kill_step_numbers": true,
+            "why_it_looks_busy": [
+              "11 crammed vertical chapter cards featuring redundant purple 'One-Shot' pills creating severe visual clutter",
+              "8 identical shouting solid-blue 'Play' buttons stacked vertically like a legacy corporate training portal",
+              "Sterile light-gray borders and rigid step headers that kill any Gen-Z aesthetic appeal for Reels or WhatsApp study groups"
+            ],
+            "branding_and_continue_watching_fix": "Inject high-contrast brand personality with a sleek dark-mode header banner, a glowing gradient brand accent, and a prominent 'Continue Watching' hero card with a rich video thumbnail preview so returning students jump straight back into action.",
+            "proposed_landing_layout": "1) Top Brand Header + dynamic 'Continue Watching' hero card, 2) Horizontal scrollable chapter pills or clean 2-column grid instead of an 11-row spreadsheet, 3) Episode row with subtle ghost play buttons that light up on hover, keeping it strictly 1-2 clicks.",
+            "quote": "This looks less like a cool study hub and more like an old government tax portal\u2014nobody is screenshotting this for their study group."
+          },
+          {
+            "id": "theme-content-head",
+            "name": "Marcus Vance",
+            "role": "Global Head of Content",
+            "kill_step_numbers": true,
+            "why_it_looks_busy": [
+              "Overwhelming numerical wizard headers (3. Pick a Chapter, 4. Lessons) treating learning like filling out a tax form",
+              "Repetitive metadata noise (0/8, 0/11, '8 quick topics') crowding out the actual editorial value of the math concepts",
+              "Heavy nested card containment boxing in text and making long study sessions visually fatiguing"
+            ],
+            "branding_and_continue_watching_fix": "Establish editorial authority with a clean typographic hierarchy, a warm scholarly accent color, and an unmissable 'Continue Watching / Next Up' module at the top that respects student momentum.",
+            "proposed_landing_layout": "1) Top hero featuring Continue Watching & quick status banner, 2) Editorial chapter selector tabbed into 'Core Syllabus' and 'One-Shot Revisions', 3) Clean lesson list featuring clear typographic hierarchy and minimal inline action triggers instead of aggressive block buttons.",
+            "quote": "Students need calm cognitive focus, not a frantic spreadsheet of eleven identical chapters shouting for attention all at once."
+          },
+          {
+            "id": "theme-canva-head",
+            "name": "Sienna Brooks",
+            "role": "Head of Design (Canva)",
+            "kill_step_numbers": true,
+            "why_it_looks_busy": [
+              "A chaotic rainbow pill soup of purple 'One-Shot' badges, blue 'Play' buttons, and green 'Done' indicators fighting for optical weight",
+              "Repetitive heavy black outlines on every single chapter card creating a harsh, compartmentalized grid",
+              "Lack of visual breathability or whitespace, reducing a rich learning experience to a sterile file directory"
+            ],
+            "branding_and_continue_watching_fix": "Bring approachable color harmony using a cohesive indigo primary palette, soft surface elevation instead of harsh borders, and a delightful, prominent 'Continue Watching' card with a warm preview thumbnail.",
+            "proposed_landing_layout": "1) Hero banner with brand logomark and 'Continue Watching' card, 2) Minimalist chapter selector with soft card backgrounds, 3) Episode rows featuring clean text alignment and an elegant ghost-to-solid play button on hover for a 1-click experience.",
+            "quote": "We need to trade this sterile box-factory layout for warm, frictionless surface layering that actually welcomes students in."
+          }
+        ]
+      }
+    },
+    "group_figma_google_creative": {
+      "label": "Figma Head of Design Systems, Google UX Architect, Creative Director",
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "group_verdict": "The current interface is a sterile, spreadsheet-like directory that prioritizes structural hierarchy over the learning experience. It needs to pivot from 'listing files' to 'guiding a journey' by removing redundant UI chrome and elevating the content itself.",
+        "personas": [
+          {
+            "id": "theme-figma-head",
+            "name": "Devon Park",
+            "role": "Head of Design Systems (Figma)",
+            "kill_step_numbers": true,
+            "why_it_looks_busy": [
+              "The 'One-Shot' purple pill repetition creates visual stutter and noise.",
+              "Nested border-radius containers (card-in-card) create a 'Russian Doll' effect that kills negative space.",
+              "Uniform 'Play' buttons create excessive high-contrast noise that prevents scanning."
+            ],
+            "branding_and_continue_watching_fix": "Replace the header with a 'Resume Learning' hero card that uses a high-fidelity thumbnail of the last video. Replace repetitive pills with semantic, low-contrast status indicators (e.g., a subtle progress ring).",
+            "proposed_landing_layout": "Hero: 'Continue Watching' card (large, contextual). Mid: 'Chapter Carousel' (horizontal scroll) to replace the vertical list. Lesson List: Replace 8 blue buttons with a single 'Play' icon on hover or a subtle ghost button to reduce visual weight.",
+            "quote": "You are designing a library catalog, not a learning experience; stop treating the UI like a database schema."
+          },
+          {
+            "id": "theme-google-ux",
+            "name": "Priya Krishnan",
+            "role": "Principal UX Architect (Google / Material Design)",
+            "kill_step_numbers": true,
+            "why_it_looks_busy": [
+              "Numbered labels add unnecessary cognitive tax without aiding navigation.",
+              "The 11-row vertical stack is overwhelming and forces a 'scan-and-scroll' fatigue.",
+              "The 'Play' buttons are identical in shape and color, forcing the eye to process 8 identical visual triggers instead of the lesson content."
+            ],
+            "branding_and_continue_watching_fix": "Move 'Continue Watching' to the primary hero position. Use shape and iconography (not just color pills) to indicate status, ensuring accessibility for color-blind users.",
+            "proposed_landing_layout": "Top: 'Resume Learning' hero. Mid: 'Course Map' (visual progress). Bottom: 'Quick Access' (only the next 3 lessons visible). Move the full chapter list to a dedicated 'Hub' page to keep the landing page focused on the immediate next step.",
+            "quote": "Cognitive load is the enemy of retention; stop asking the user to parse a spreadsheet when they should be parsing a curriculum."
+          },
+          {
+            "id": "theme-creative-dir",
+            "name": "Elena Rostova",
+            "role": "Creative Director (Duolingo / Apple HIG Specialist)",
+            "kill_step_numbers": true,
+            "why_it_looks_busy": [
+              "It looks like a database admin panel, completely devoid of brand personality.",
+              "The 'One-Shot' pills are generic UI noise that adds zero value.",
+              "The lack of imagery or typography hierarchy makes the content feel like a chore rather than a discovery."
+            ],
+            "branding_and_continue_watching_fix": "Introduce a 'Frame Sutra' signature style\u2014warm, tactile, and human. 'Continue Watching' should be a visual hook with a progress bar, not a button. Use typography hierarchy to make the Chapter Title the hero, not the list of lessons.",
+            "proposed_landing_layout": "Hero: 'Frame Sutra' branded welcome with a 'Resume' CTA. Body: 'Chapter Cards' with rich thumbnails/diagrams, not just text. Use a 'Play' icon overlay on the thumbnail, not a button list, to create an immersive, cinematic feel.",
+            "quote": "This isn't a product; it's a filing cabinet. If your landing page doesn't make me want to learn, you've already failed."
+          }
+        ]
+      }
+    }
+  },
+  "audit": [
+    {
+      "tag": "group_brand_content_canva",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1605,
+      "status": "ok",
+      "latency_ms": 7633
+    },
+    {
+      "tag": "group_figma_google_creative",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1539,
+      "status": "ok",
+      "latency_ms": 8625
+    },
+    {
+      "tag": "landing_6pros_synthesis",
+      "model": "gemini-3-flash-preview",
+      "thinking": "high",
+      "thoughts_tok": 0,
+      "status": "rate_limited_429",
+      "latency_ms": 63
+    },
+    {
+      "tag": "landing_6pros_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1116,
+      "status": "ok",
+      "latency_ms": 8398
+    }
+  ]
+}
