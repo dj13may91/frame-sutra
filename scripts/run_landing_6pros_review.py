@@ -22,7 +22,9 @@ from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 ASSETS_DIR = REPO_ROOT / "docs" / "review-assets"
-SHOT_PATH = Path("/home/antigravity/upload/b5f8f2c0-811e-428f-a81e-caa141d3f496/image.png")
+SHOT_PATH = Path(
+    os.environ.get("LANDING_SCREENSHOT", str(ASSETS_DIR / "screenshots" / "01_home_desktop.png"))
+)
 
 PRIMARY_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3-flash-preview"]
 FALLBACK_MODELS = ["gemini-3.6-flash", "gemini-3.8-flash", "gemma-4-26b-a4b-it"]
