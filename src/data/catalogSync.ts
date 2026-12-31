@@ -91,7 +91,10 @@ export function mergeSyncedChapters(baseChapters: Chapter[]): Chapter[] {
   );
 }
 
-export function mergeSyncedLessons(baseLessons: Lesson[]): Lesson[] {
+export function mergeSyncedLessons(
+  baseLessons: Lesson[],
+  syncedLessons: SyncedLesson[] = syncedCatalog.lessons as SyncedLesson[]
+): Lesson[] {
   const merged: Lesson[] = baseLessons.map((l) => ({ ...l }));
 
   const byVideoId = new Map<string, number>();
@@ -101,40 +104,46 @@ export function mergeSyncedLessons(baseLessons: Lesson[]): Lesson[] {
     byChapterCode.set(`${l.chapter_id}::${l.code.toUpperCase()}`, idx);
   });
 
-  for (const sl of syncedCatalog.lessons as SyncedLesson[]) {
+  for (const sl of syncedLessons) {
     const keyCode = `${sl.chapter_id}::${sl.code.toUpperCase()}`;
     const existingIdx = byVideoId.get(sl.youtube_video_id) ?? byChapterCode.get(keyCode);
 
     if (existingIdx !== undefined) {
       const cur = merged[existingIdx];
+      const nextVideoId = sl.youtube_video_id || cur.youtube_video_id;
       merged[existingIdx] = {
         ...cur,
-        youtube_video_id: sl.youtube_video_id || cur.youtube_video_id,
+        youtube_video_id: nextVideoId,
         duration_sec: sl.duration_sec > 0 ? sl.duration_sec : cur.duration_sec,
         chapters_json:
           sl.chapters_json.length > cur.chapters_json.length ? sl.chapters_json : cur.chapters_json,
       };
+      if (nextVideoId) byVideoId.set(nextVideoId, existingIdx);
+      byChapterCode.set(keyCode, existingIdx);
     } else {
       const stationIdx = Math.max(0, sl.order_index - 1) % STATION_VARS.length;
-      merged.push({
-        id: sl.id,
-        chapter_id: sl.chapter_id,
-        slug: sl.slug,
-        code: sl.code,
-        order_index: sl.order_index,
-        title: sl.title,
-        duration_sec: sl.duration_sec,
-        youtube_video_id: sl.youtube_video_id,
-        kind: sl.kind === 'oneshot' ? 'revision' : sl.kind,
-        station_color_var: STATION_VARS[stationIdx],
-        concepts: [],
-        summary: `Live Hinglish visual lesson from ${CHANNEL_META.handle}.`,
-        verified_by_note: `Synced automatically from ${CHANNEL_META.handle} · Timestamps from YouTube description.`,
-        chapters_json:
-          sl.chapters_json.length > 0
-            ? sl.chapters_json
-            : [{ time_sec: 0, label: sl.title }],
-      });
+      const newIdx =
+        merged.push({
+          id: sl.id,
+          chapter_id: sl.chapter_id,
+          slug: sl.slug,
+          code: sl.code,
+          order_index: sl.order_index,
+          title: sl.title,
+          duration_sec: sl.duration_sec,
+          youtube_video_id: sl.youtube_video_id,
+          kind: sl.kind === 'oneshot' ? 'revision' : sl.kind,
+          station_color_var: STATION_VARS[stationIdx],
+          concepts: [],
+          summary: `Live Hinglish visual lesson from ${CHANNEL_META.handle}.`,
+          verified_by_note: `Synced automatically from ${CHANNEL_META.handle} · Timestamps from YouTube description.`,
+          chapters_json:
+            sl.chapters_json.length > 0
+              ? sl.chapters_json
+              : [{ time_sec: 0, label: sl.title }],
+        }) - 1;
+      if (sl.youtube_video_id) byVideoId.set(sl.youtube_video_id, newIdx);
+      byChapterCode.set(keyCode, newIdx);
     }
   }
 
@@ -143,14 +152,26 @@ export function mergeSyncedLessons(baseLessons: Lesson[]): Lesson[] {
   );
 }
 
-export function mergeSyncedResources(baseResources: Resource[]): Resource[] {
-  const synced = syncedCatalog.resources as SyncedResource[];
-  const syncedChapterIds = new Set(synced.map((r) => r.chapter_id));
-
-  // Keep paid resources & fallback free resources only for chapters without live synced Drive links
-  const retained = baseResources.filter(
-    (r) => r.access_tier === 'paid' || !syncedChapterIds.has(r.chapter_id)
+export function mergeSyncedResources(
+  baseResources: Resource[],
+  syncedResources: SyncedResource[] = syncedCatalog.resources as SyncedResource[]
+): Resource[] {
+  // A live Google Drive folder kit supersedes all legacy hardcoded individual free PDFs for that chapter.
+  // If a chapter only has individual synced file link(s), only supersede matching (chapter_id, type) entries.
+  const chaptersWithFolderKit = new Set(
+    syncedResources
+      .filter((r) => r.url.includes('/drive/folders/'))
+      .map((r) => r.chapter_id)
+  );
+  const syncedChapterTypes = new Set(
+    syncedResources.map((r) => `${r.chapter_id}::${r.type}`)
   );
 
-  return [...synced, ...retained];
+  const retained = baseResources.filter((r) => {
+    if (r.access_tier === 'paid') return true;
+    if (chaptersWithFolderKit.has(r.chapter_id)) return false;
+    return !syncedChapterTypes.has(`${r.chapter_id}::${r.type}`);
+  });
+
+  return [...syncedResources, ...retained];
 }
