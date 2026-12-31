@@ -142,7 +142,9 @@ function sanitizeStudyPlan(raw: unknown): StudyPlan | null {
     board: p.board === 'State Board' || p.board === 'ICSE' ? p.board : 'CBSE',
     subjects:
       Array.isArray(p.subjects) && p.subjects.length > 0
-        ? (p.subjects.filter((s) => s === 'Maths' || s === 'Science') as ('Maths' | 'Science')[])
+        ? (p.subjects.filter(
+            (s) => s === 'Maths' || s === 'Science' || s === 'SST' || s === 'English'
+          ) as StudyPlan['subjects'])
         : ['Maths'],
     examGoal:
       p.examGoal === 'Unit test' || p.examGoal === 'Half-yearly' || p.examGoal === 'Annual / Board'

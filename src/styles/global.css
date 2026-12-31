@@ -2927,3 +2927,67 @@ dialog.fs-dialog.fs-pdf-dialog[open] {
   border-radius: 6px;
 }
 
+.fs-hero-grid {
+  align-items: start;
+}
+
+.fs-continue-rail {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+}
+
+.fs-subject-rail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.fs-subject-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.fs-subject-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-card);
+  color: var(--ink-secondary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.fs-subject-tab:hover {
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+}
+
+.fs-subject-tab[aria-selected="true"] {
+  border-color: var(--accent-primary);
+  background: var(--accent-primary-soft);
+  color: var(--accent-primary-ink);
+}
+
+.express-branch-link {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.express-branch-link:hover {
+  transform: translateY(-2px);
+  border-color: var(--express-purple);
+  box-shadow: var(--shadow-card-hover);
+}
+
+

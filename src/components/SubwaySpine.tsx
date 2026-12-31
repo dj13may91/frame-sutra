@@ -160,57 +160,92 @@ export function SubwaySpine({ lessons, lens, compact = false }: SubwaySpineProps
       </div>
 
       {/* One-Shot Revision Branch (L06) */}
-      {oneShotLesson && (
-        <div
-          className="spine-express-branch"
-          style={{
-            opacity: lens === 'revise' ? 1 : 0.92,
-            borderWidth: lens === 'revise' ? '1.5px' : '1px',
-            borderStyle: 'dashed',
-            borderColor: 'var(--express-purple)',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
-            <span
-              className={`station-node ${completedLessonIds.includes(oneShotLesson.id) ? 'completed' : ''}`}
-              style={{ ['--station-color' as string]: 'var(--express-purple)', flexShrink: 0 }}
-            >
-              {completedLessonIds.includes(oneShotLesson.id) ? (
-                <Check size={14} strokeWidth={2.8} />
-              ) : (
-                <Zap size={14} color="var(--express-purple)" />
-              )}
-            </span>
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                <span className="pill pill-express mono" style={{ fontSize: '0.72rem' }}>
-                  EXPRESS · {oneShotLesson.code}
-                </span>
-                <span className="mono" style={{ fontSize: '0.78rem', color: 'var(--ink-secondary)' }}>
-                  {oneShotLesson.youtube_video_id ? formatDuration(oneShotLesson.duration_sec) : 'Coming soon'}
-                </span>
-              </div>
-              <div style={{ fontWeight: 600, fontSize: '0.96rem', marginTop: 4 }}>
-                {oneShotLesson.title}
-              </div>
-              <div style={{ fontSize: '0.84rem', color: 'var(--ink-secondary)' }}>
-                Covers L01–L05 in one pass for quick pre-exam revision.
+      {oneShotLesson &&
+        (oneShotLesson.youtube_video_id ? (
+          <Link
+            to={`/watch/${oneShotLesson.slug}?autoplay=1`}
+            className="spine-express-branch express-branch-link"
+            style={{
+              opacity: lens === 'revise' ? 1 : 0.96,
+              borderWidth: lens === 'revise' ? '1.5px' : '1px',
+              borderStyle: 'dashed',
+              borderColor: 'var(--express-purple)',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
+              <span
+                className={`station-node ${completedLessonIds.includes(oneShotLesson.id) ? 'completed' : ''}`}
+                style={{ ['--station-color' as string]: 'var(--express-purple)', flexShrink: 0 }}
+              >
+                {completedLessonIds.includes(oneShotLesson.id) ? (
+                  <Check size={14} strokeWidth={2.8} />
+                ) : (
+                  <Zap size={14} color="var(--express-purple)" />
+                )}
+              </span>
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                  <span className="pill pill-express mono" style={{ fontSize: '0.72rem' }}>
+                    EXPRESS · {oneShotLesson.code}
+                  </span>
+                  <span className="mono" style={{ fontSize: '0.78rem', color: 'var(--ink-secondary)' }}>
+                    {formatDuration(oneShotLesson.duration_sec)}
+                  </span>
+                </div>
+                <div style={{ fontWeight: 600, fontSize: '0.96rem', marginTop: 4 }}>
+                  {oneShotLesson.title}
+                </div>
+                <div style={{ fontSize: '0.84rem', color: 'var(--ink-secondary)' }}>
+                  Covers L01–L05 in one pass for quick pre-exam revision.
+                </div>
               </div>
             </div>
-          </div>
 
-          {oneShotLesson.youtube_video_id ? (
-            <Link to={`/watch/${oneShotLesson.slug}`} className="btn btn-sm">
+            <span className="btn btn-sm" style={{ pointerEvents: 'none', flexShrink: 0 }}>
               <Play size={13} aria-hidden="true" />
               <span>Watch one-shot</span>
-            </Link>
-          ) : (
+            </span>
+          </Link>
+        ) : (
+          <div
+            className="spine-express-branch"
+            style={{
+              opacity: lens === 'revise' ? 1 : 0.92,
+              borderWidth: lens === 'revise' ? '1.5px' : '1px',
+              borderStyle: 'dashed',
+              borderColor: 'var(--express-purple)',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
+              <span
+                className="station-node"
+                style={{ ['--station-color' as string]: 'var(--express-purple)', flexShrink: 0 }}
+              >
+                <Zap size={14} color="var(--express-purple)" />
+              </span>
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                  <span className="pill pill-express mono" style={{ fontSize: '0.72rem' }}>
+                    EXPRESS · {oneShotLesson.code}
+                  </span>
+                  <span className="mono" style={{ fontSize: '0.78rem', color: 'var(--ink-secondary)' }}>
+                    Coming soon
+                  </span>
+                </div>
+                <div style={{ fontWeight: 600, fontSize: '0.96rem', marginTop: 4 }}>
+                  {oneShotLesson.title}
+                </div>
+                <div style={{ fontSize: '0.84rem', color: 'var(--ink-secondary)' }}>
+                  Covers L01–L05 in one pass for quick pre-exam revision.
+                </div>
+              </div>
+            </div>
+
             <span className="pill" style={{ fontSize: '0.78rem' }}>
               Publishing soon
             </span>
-          )}
-        </div>
-      )}
+          </div>
+        ))}
     </div>
   );
 }

@@ -97,7 +97,10 @@ export function mergeSyncedChapters(baseChapters: Chapter[]): Chapter[] {
   }
 
   return Array.from(byId.values()).sort(
-    (a, b) => a.course_id.localeCompare(b.course_id) || a.number - b.number
+    (a, b) =>
+      Number(b.is_published) - Number(a.is_published) ||
+      a.course_id.localeCompare(b.course_id) ||
+      a.number - b.number
   );
 }
 

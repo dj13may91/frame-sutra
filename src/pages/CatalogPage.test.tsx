@@ -132,6 +132,6 @@ describe('CatalogPage', () => {
 
     // Class 10 has no published chapters -> shows Coming soon
     fireEvent.click(screen.getByRole('button', { name: 'Class 10' }));
-    expect(screen.getByText(/Class 10 — Coming soon/i)).not.toBeNull();
+    expect(screen.getByText(/Class 10 Maths — Coming soon/i)).not.toBeNull();
   });
 });

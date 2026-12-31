@@ -21,11 +21,11 @@ import { useStudy } from '../state/StudyContext';
 import type { Resource } from '../types/schema';
 import { computeChapterProgress, computeConceptMastery } from '../utils/learning';
 
-type HubTab = 'lessons' | 'notes' | 'test';
-const HUB_TABS: readonly HubTab[] = ['lessons', 'notes', 'test'];
+type HubTab = 'lessons' | 'mindmap' | 'notes' | 'test';
+const HUB_TABS: readonly HubTab[] = ['lessons', 'mindmap', 'notes', 'test'];
 
 function resolveHubTab(raw: string | null): HubTab {
-  if (raw === 'notes' || raw === 'test') return raw;
+  if (raw === 'mindmap' || raw === 'notes' || raw === 'test') return raw;
   return 'lessons';
 }
 
@@ -197,6 +197,20 @@ export function ChapterHubPage() {
             </button>
             <button
               ref={(el) => {
+                tabRefs.current.mindmap = el;
+              }}
+              id="chapter-tab-mindmap"
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'mindmap'}
+              aria-controls="chapter-panel-mindmap"
+              tabIndex={activeTab === 'mindmap' ? 0 : -1}
+              onClick={() => selectTab('mindmap')}
+            >
+              Mind Map
+            </button>
+            <button
+              ref={(el) => {
                 tabRefs.current.notes = el;
               }}
               id="chapter-tab-notes"
@@ -236,7 +250,7 @@ export function ChapterHubPage() {
             </div>
           )}
 
-          {activeTab === 'notes' && (
+          {(activeTab === 'notes' || activeTab === 'mindmap') && (
             <button
               type="button"
               className="btn btn-sm btn-ghost no-print"
@@ -269,13 +283,13 @@ export function ChapterHubPage() {
           )}
         </section>
 
-        {/* Tab 2: Notes (Mind Map + PDFs — kept mounted to preserve state and print) */}
+        {/* Tab 2: Interactive Mind Map (first-class active recall tab) */}
         <section
-          id="chapter-panel-notes"
+          id="chapter-panel-mindmap"
           role="tabpanel"
-          aria-labelledby="chapter-tab-notes"
-          tabIndex={activeTab === 'notes' ? 0 : -1}
-          hidden={activeTab !== 'notes'}
+          aria-labelledby="chapter-tab-mindmap"
+          tabIndex={activeTab === 'mindmap' ? 0 : -1}
+          hidden={activeTab !== 'mindmap'}
           className="print-tab-panel"
         >
           <FoldedMindMap
@@ -284,6 +298,17 @@ export function ChapterHubPage() {
             chapterNumber={chapter.number}
             onOpenPdf={setViewerResource}
           />
+        </section>
+
+        {/* Tab 3: Notes & Study Kit PDFs */}
+        <section
+          id="chapter-panel-notes"
+          role="tabpanel"
+          aria-labelledby="chapter-tab-notes"
+          tabIndex={activeTab === 'notes' ? 0 : -1}
+          hidden={activeTab !== 'notes'}
+          className="print-tab-panel"
+        >
 
             <div style={{ marginBottom: 24 }}>
               <div
