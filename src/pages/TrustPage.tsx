@@ -14,7 +14,7 @@ export function TrustPage() {
 
   return (
     <main className="page">
-      <div className="container" style={{ maxWidth: 840 }}>
+      <div className="container">
         <div className="eyebrow">
           <ShieldCheck size={14} color="var(--track-emerald)" aria-hidden="true" />
           <span>Frame Sutra · About &amp; Trust</span>

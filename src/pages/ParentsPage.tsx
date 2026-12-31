@@ -38,7 +38,7 @@ const FAQ_ITEMS = [
 export function ParentsPage() {
   return (
     <main className="page">
-      <div className="container" style={{ display: 'grid', gap: 24, maxWidth: 960 }}>
+      <div className="container" style={{ display: 'grid', gap: 24 }}>
         {/* Clean Header */}
         <section style={{ display: 'grid', gap: 8 }}>
           <div className="eyebrow">
