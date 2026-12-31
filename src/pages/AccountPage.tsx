@@ -115,7 +115,6 @@ export function AccountPage() {
     signIn,
     signOutUser,
     completedLessonIds,
-    lastStudied,
     watchHistory,
     studyPlan,
     lessonNotes,
@@ -526,52 +525,9 @@ export function AccountPage() {
               tabIndex={0}
               style={{ display: 'grid', gap: 20 }}
             >
-              <div className="grid-2">
-                <div className="surface-card" style={{ padding: 20 }}>
-                  <div className="eyebrow">Continue watching</div>
-                  {lastStudied ? (
-                    <>
-                      <div
-                        className="mono"
-                        style={{ fontSize: '1.35rem', fontWeight: 700, marginTop: 10 }}
-                      >
-                        {lastStudied.code} · {formatDuration(lastStudied.time_sec)}
-                      </div>
-                      <p className="small muted" style={{ margin: '6px 0 12px' }}>
-                        Pick up right where you stopped.
-                      </p>
-                      <Link
-                        to={`/watch/${lastStudied.lesson_slug}?t=${lastStudied.time_sec}`}
-                        className="btn btn-sm btn-primary no-print"
-                      >
-                        <Play size={13} aria-hidden="true" />
-                        <span>Resume lesson</span>
-                      </Link>
-                    </>
-                  ) : (
-                    <>
-                      <div style={{ fontSize: '1.1rem', fontWeight: 700, marginTop: 10 }}>
-                        No lessons watched yet
-                      </div>
-                      <p className="small muted" style={{ margin: '6px 0 12px' }}>
-                        Start Chapter 1 to track where you stopped across sessions.
-                      </p>
-                      {firstLesson && (
-                        <Link
-                          to={`/watch/${firstLesson.slug}`}
-                          className="btn btn-sm btn-primary no-print"
-                        >
-                          <Play size={13} aria-hidden="true" />
-                          <span>Start Chapter 1</span>
-                        </Link>
-                      )}
-                    </>
-                  )}
-                </div>
-
-                {/* Honest Watched · Practised · Tested breakdown */}
-                <div className="surface-card" style={{ padding: 20 }}>
-                  <div className="eyebrow">Watched · Practised · Tested</div>
+              {/* Honest Watched · Practised · Tested breakdown (Continue Watching lives on HomePage carousel) */}
+              <div className="surface-card" style={{ padding: 22 }}>
+                <div className="eyebrow">Watched · Practised · Tested</div>
                   <div style={{ display: 'grid', gap: 16, marginTop: 12 }}>
                     {activeChapters.map((ch) => {
                       const progress = computeChapterProgress(
@@ -657,7 +613,6 @@ export function AccountPage() {
                     })}
                   </div>
                 </div>
-              </div>
 
               {/* Weak topics to rewatch + Live Weekly Parent Report */}
               {(weakTopics.length > 0 || completedLiveCount > 0 || attempts.length > 0) && (

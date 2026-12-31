@@ -3,25 +3,28 @@ import {
   Bell,
   BellRing,
   Brain,
-  Check,
   CheckCircle2,
-  Clock,
   FileText,
   Flame,
   Moon,
   Notebook,
   Play,
   Search,
+  ShieldCheck,
   Sun,
+  Target,
+  Zap,
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { OttRail } from '../components/OttRail';
 import { PdfViewerDialog } from '../components/PdfViewerDialog';
 import {
   CHAPTERS,
   COURSES,
   LESSONS,
   RESOURCES,
+  TEST_PACKS,
   formatDuration,
   getLessonBySlug,
   getLessonsForChapter,
@@ -35,7 +38,6 @@ interface HomePageProps {
   onOpenJump?: () => void;
 }
 
-type HubView = 'chapters' | 'oneshots';
 const ALL_SUBJECTS: readonly SubjectName[] = ['Maths', 'Science', 'SST', 'English'];
 const MINDMAP_CHAPTER_IDS = new Set(['ch-01', 'ch-02']);
 
@@ -44,6 +46,7 @@ export function HomePage({ onOpenJump }: HomePageProps) {
     user,
     watchHistory,
     completedLessonIds,
+    weakTopics,
     studyPlan,
     setOnboardingOpen,
     streakDays,
@@ -55,9 +58,7 @@ export function HomePage({ onOpenJump }: HomePageProps) {
 
   const [selectedGrade, setSelectedGrade] = useState<9 | 10>(studyPlan?.classGrade ?? 9);
   const [selectedSubject, setSelectedSubject] = useState<SubjectName>('Maths');
-  const [hubView, setHubView] = useState<HubView>('chapters');
   const [viewerResource, setViewerResource] = useState<Resource | null>(null);
-  const [pdfMenuOpen, setPdfMenuOpen] = useState(false);
 
   useEffect(() => {
     if (studyPlan?.classGrade) {
@@ -65,7 +66,7 @@ export function HomePage({ onOpenJump }: HomePageProps) {
     }
   }, [studyPlan?.classGrade]);
 
-  // Multi-subject Continue Watching items (up to 4 most recent lessons)
+  // Single Source of Truth for Continue Watching (left-right horizontal OTT carousel on Home ONLY)
   const continueItems = useMemo(() => {
     return watchHistory
       .map((entry) => {
@@ -79,13 +80,12 @@ export function HomePage({ onOpenJump }: HomePageProps) {
           : lesson.duration_sec > 0
             ? Math.min(96, Math.max(8, Math.round((entry.time_sec / lesson.duration_sec) * 100)))
             : 10;
-        return { entry, lesson, chapter, course, isDone, pct };
+        const remainingSec = Math.max(0, lesson.duration_sec - entry.time_sec);
+        return { entry, lesson, chapter, course, isDone, pct, remainingSec };
       })
       .filter((item): item is NonNullable<typeof item> => item !== null)
-      .slice(0, 4);
+      .slice(0, 12);
   }, [watchHistory, completedLessonIds]);
-
-  const activeContinue = continueItems[0] ?? null;
 
   const activeCourse = useMemo(
     () =>
@@ -109,7 +109,7 @@ export function HomePage({ onOpenJump }: HomePageProps) {
     [courseChapters]
   );
 
-  // Full multi-lesson chapters (2+ live lessons) vs single-video One-Shot revisions
+  // Full multi-lesson chapters vs single-video One-Shot revisions
   const fullChapters = useMemo(
     () =>
       publishedChapters.filter(
@@ -132,72 +132,32 @@ export function HomePage({ onOpenJump }: HomePageProps) {
       .filter((item): item is NonNullable<typeof item> => item !== null);
   }, [publishedChapters]);
 
-  const [selectedChapterId, setSelectedChapterId] = useState<string>(
-    () => activeContinue?.chapter?.id ?? fullChapters[0]?.id ?? publishedChapters[0]?.id ?? CHAPTERS[0].id
-  );
+  // Diagnostic quick-launchers for Targeted Revision Spotlight
+  const diagnosticTests = useMemo(() => {
+    return TEST_PACKS.map((pack) => {
+      const chapter = CHAPTERS.find((c) => c.id === pack.chapter_id);
+      if (!chapter || !chapter.is_published) return null;
+      return { pack, chapter };
+    })
+      .filter((x): x is NonNullable<typeof x> => x !== null)
+      .slice(0, 3);
+  }, []);
 
-  useEffect(() => {
-    const pool = fullChapters.length > 0 ? fullChapters : publishedChapters;
-    if (pool.length === 0) return;
-    if (!pool.some((ch) => ch.id === selectedChapterId)) {
-      setSelectedChapterId(pool[0].id);
-    }
-  }, [fullChapters, publishedChapters, selectedChapterId]);
-
-  const activeChapter =
-    fullChapters.find((ch) => ch.id === selectedChapterId) ??
-    fullChapters[0] ??
-    publishedChapters[0] ??
-    null;
-
-  const activeLiveLessons = useMemo(
-    () =>
-      activeChapter
-        ? getLessonsForChapter(activeChapter.id).filter((l) => Boolean(l.youtube_video_id))
-        : [],
-    [activeChapter]
-  );
-
-  const avgMinutes = useMemo(() => {
-    const timed = activeLiveLessons.filter((l) => l.duration_sec > 0);
-    if (timed.length === 0) return 10;
-    return Math.max(
-      1,
-      Math.round(timed.reduce((sum, l) => sum + l.duration_sec, 0) / timed.length / 60)
+  // Featured Hero Lesson:
+  // If user has Continue Watching items, Hero spotlights the next unstarted chapter/lesson (zero duplication!)
+  // If user is brand new, Hero spotlights Ch 01 L01 as the 1-click starter.
+  const heroStarterLesson = useMemo(() => {
+    const ch1First = LESSONS.find((l) => l.chapter_id === 'ch-01' && Boolean(l.youtube_video_id));
+    if (continueItems.length === 0) return ch1First ?? LESSONS[0];
+    const watchedSlugs = new Set(continueItems.map((c) => c.lesson.slug));
+    const nextFresh = LESSONS.find(
+      (l) => Boolean(l.youtube_video_id) && !watchedSlugs.has(l.slug) && !completedLessonIds.includes(l.id)
     );
-  }, [activeLiveLessons]);
+    return nextFresh ?? ch1First ?? LESSONS[0];
+  }, [continueItems, completedLessonIds]);
 
-  const activeChapterPdfs = useMemo(
-    () =>
-      activeChapter
-        ? RESOURCES.filter((r) => r.chapter_id === activeChapter.id && r.access_tier === 'free')
-        : [],
-    [activeChapter]
-  );
-
-  const activeChapterProgress = useMemo(
-    () =>
-      activeChapter
-        ? computeChapterProgress(activeChapter.id, completedLessonIds, attempts)
-        : null,
-    [activeChapter, completedLessonIds, attempts]
-  );
-
-  // Featured Hero Lesson (Continue Watching or Start Ch 01 L01)
-  const heroLesson =
-    activeContinue?.lesson ??
-    LESSONS.find((l) => l.chapter_id === 'ch-01' && Boolean(l.youtube_video_id)) ??
-    LESSONS[0];
   const heroChapter =
-    activeContinue?.chapter ?? CHAPTERS.find((c) => c.id === heroLesson.chapter_id) ?? CHAPTERS[0];
-  const heroChapterProgress = computeChapterProgress(heroChapter.id, completedLessonIds, attempts);
-  const heroPct =
-    heroChapterProgress.totalLiveCount > 0
-      ? Math.round((heroChapterProgress.watchedCount / heroChapterProgress.totalLiveCount) * 100)
-      : 0;
-  const heroWatchUrl = activeContinue
-    ? `/watch/${activeContinue.entry.lesson_slug}?t=${Math.floor(activeContinue.entry.time_sec)}&autoplay=1`
-    : `/watch/${heroLesson.slug}?autoplay=1`;
+    CHAPTERS.find((c) => c.id === heroStarterLesson.chapter_id) ?? CHAPTERS[0];
 
   const firstName = user?.displayName?.split(/\s+/)[0];
   const themeLabel =
@@ -207,24 +167,14 @@ export function HomePage({ onOpenJump }: HomePageProps) {
 
   return (
     <main className="page">
-      <div className="container" style={{ display: 'grid', gap: 24 }}>
-        {/* 1. Compact Brand + Featured Lesson Hero (align-items: start — zero wasted whitespace) */}
-        <section className="fs-hero-grid" aria-label="Frame Sutra welcome and featured lesson">
-          {/* Left: Compact Brand Card */}
-          <div className="surface-card" style={{ padding: 24, display: 'grid', gap: 16 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-              <img
-                src="/brand/frame-sutra-icon.webp"
-                alt=""
-                width={32}
-                height={32}
-                style={{ borderRadius: 8 }}
-              />
-              <span style={{ fontWeight: 800, fontSize: '1.05rem', letterSpacing: '-0.02em' }}>
-                Frame Sutra
-              </span>
+      <div className="container" style={{ display: 'grid', gap: 30 }}>
+        {/* 1. Calm OTT Hero Billboard (Single Focus — Zero Duplicate Continue Watching) */}
+        <section className="ott-hero-billboard" aria-label="Frame Sutra featured spotlight">
+          <div style={{ display: 'grid', gap: 14 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
               <span className="pill pill-emerald" style={{ fontWeight: 700, fontSize: '0.75rem' }}>
-                Free Forever · NCERT 2026
+                <CheckCircle2 size={12} aria-hidden="true" />
+                <span>Free Forever · NCERT 2026</span>
               </span>
               {streakDays > 0 && (
                 <span className="pill pill-amber" style={{ fontSize: '0.75rem' }}>
@@ -241,21 +191,32 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                   : 'Visual NCERT Maths, Zero Ratta.'}
               </h1>
               <p className="muted" style={{ margin: 0, maxWidth: '50ch', fontSize: '0.96rem', lineHeight: 1.55 }}>
-                Short ~10-minute Hinglish classroom lessons — one topic at a time — with interactive
-                Mind Maps, free auto-synced chapter PDFs, and exact NCERT exercise timestamps.
+                Short ~10-minute Hinglish classroom episodes, interactive Mind Maps, free chapter
+                PDFs, and 1-click Targeted Revision straight to exact video timestamps.
               </p>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginTop: 2 }}>
+              <Link
+                to={`/watch/${heroStarterLesson.slug}?autoplay=1`}
+                className="btn btn-primary"
+              >
+                <Play size={15} aria-hidden="true" />
+                <span>
+                  {continueItems.length > 0
+                    ? `Watch Next · Ch ${pad2(heroChapter.number)} ${heroStarterLesson.code}`
+                    : `Start Ch ${pad2(heroChapter.number)} Free`}
+                </span>
+              </Link>
               {onOpenJump && (
                 <button
                   type="button"
-                  className="btn btn-sm"
+                  className="btn"
                   onClick={onOpenJump}
                   aria-label="Search lessons, topics, and PDFs"
                 >
                   <Search size={14} aria-hidden="true" />
-                  <span>Search topics…</span>
+                  <span>Search</span>
                   <kbd className="mono" style={{ fontSize: '0.72rem', opacity: 0.7 }}>
                     ⌘K
                   </kbd>
@@ -263,148 +224,168 @@ export function HomePage({ onOpenJump }: HomePageProps) {
               )}
               <button
                 type="button"
-                className="btn btn-sm"
+                className="btn btn-ghost"
                 onClick={() => setOnboardingOpen(true)}
-                style={{
-                  borderColor: 'var(--accent-primary)',
-                  background: 'var(--accent-primary-soft)',
-                  color: 'var(--accent-primary-ink)',
-                  fontWeight: 600,
-                }}
+                aria-label="Change theme or study plan"
               >
                 <ThemeIcon size={14} aria-hidden="true" />
-                <span>Theme: {themeLabel} · Plan</span>
+                <span>{themeLabel}</span>
               </button>
             </div>
-
-            {/* Verified Syllabus Audit Footer Strip */}
-            <div
-              className="small muted"
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                flexWrap: 'wrap',
-                gap: 8,
-                paddingTop: 12,
-                borderTop: '1px solid var(--border-hairline)',
-                fontSize: '0.8rem',
-              }}
-            >
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                <CheckCircle2 size={14} color="var(--track-emerald)" aria-hidden="true" />
-                <span>Human-verified against NCERT Ganita Manjari 2026</span>
-              </span>
-              <span className="mono" style={{ fontWeight: 600 }}>
-                4 Subjects · Class 9 &amp; 10
-              </span>
-            </div>
           </div>
 
-          {/* Right: Featured Start / Latest Video Card */}
-          <div className="surface-card" style={{ padding: 20, display: 'grid', gap: 12 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-              <span className="eyebrow" style={{ color: 'var(--accent-primary)' }}>
-                {activeContinue ? 'Up Next · Continue' : `Start Here · Ch ${pad2(heroChapter.number)}`}
-              </span>
-              <span className="mono small" style={{ color: 'var(--track-emerald)', fontWeight: 700 }}>
-                {heroChapterProgress.watchedCount}/{heroChapterProgress.totalLiveCount} Done · {heroPct}%
+          {/* Right: Clean 16:9 Featured Episode Poster (Never duplicates Continue Watching) */}
+          <Link
+            to={`/watch/${heroStarterLesson.slug}?autoplay=1`}
+            className="fs-thumb-frame"
+            style={{ borderRadius: 'var(--radius-md)' }}
+            aria-label={`Play ${heroStarterLesson.title}`}
+          >
+            <img
+              src={`https://i.ytimg.com/vi/${heroStarterLesson.youtube_video_id}/hqdefault.jpg`}
+              alt={heroStarterLesson.title}
+              loading="eager"
+            />
+            <div className="fs-thumb-scrim">
+              <div style={{ display: 'grid', gap: 2 }}>
+                <span className="mono" style={{ color: '#d1fae5', fontSize: '0.74rem', fontWeight: 700 }}>
+                  {continueItems.length > 0 ? 'UP NEXT FOR YOU' : 'FEATURED LESSON'} · Ch {pad2(heroChapter.number)} · {heroStarterLesson.code}
+                </span>
+                <span style={{ color: '#ffffff', fontWeight: 700, fontSize: '0.96rem', lineHeight: 1.25 }}>
+                  {heroStarterLesson.title}
+                </span>
+              </div>
+              <span className="mono fs-thumb-duration">
+                {formatDuration(heroStarterLesson.duration_sec)}
               </span>
             </div>
-
-            <Link to={heroWatchUrl} className="fs-thumb-frame" aria-label={`Play ${heroLesson.title}`}>
-              <img
-                src={`https://i.ytimg.com/vi/${heroLesson.youtube_video_id}/hqdefault.jpg`}
-                alt={heroLesson.title}
-                loading="eager"
-              />
-              <div className="fs-thumb-scrim">
-                <span className="mono" style={{ color: '#ffffff', fontSize: '0.78rem', fontWeight: 700 }}>
-                  Ch {pad2(heroChapter.number)} · {heroLesson.code}
-                </span>
-                <span className="mono fs-thumb-duration">
-                  {formatDuration(heroLesson.duration_sec)}
-                </span>
-              </div>
-            </Link>
-
-            <div style={{ display: 'grid', gap: 8 }}>
-              <div>
-                <h2 className="section-title" style={{ margin: 0, fontSize: '1.05rem' }}>
-                  {heroLesson.title}
-                </h2>
-                <div className="small muted" style={{ marginTop: 2 }}>
-                  {activeContinue
-                    ? `Paused at ${formatDuration(activeContinue.entry.time_sec)} · ${heroChapter.title}`
-                    : `${heroChapter.title} · ${heroLesson.chapters_json.length} clickable timestamps`}
-                </div>
-              </div>
-
-              <div className="fs-progress-track" aria-label="Chapter progress">
-                <div className="fs-progress-fill" style={{ width: `${heroPct}%` }} />
-              </div>
-
-              <Link to={heroWatchUrl} className="btn btn-primary" style={{ width: '100%' }}>
-                <Play size={15} aria-hidden="true" />
-                <span>
-                  {activeContinue
-                    ? `Resume ${heroLesson.code} · ${formatDuration(activeContinue.entry.time_sec)}`
-                    : `Start ${heroLesson.code} Free`}
-                </span>
-              </Link>
-            </div>
-          </div>
+          </Link>
         </section>
 
-        {/* 2. Dedicated Multi-Subject Continue Watching Row (shows when student has watched lessons) */}
+        {/* 2. Continue Watching — Exclusive Horizontal Left-Right OTT Carousel (No Separate Page) */}
         {continueItems.length > 0 && (
-          <section aria-label="Continue watching across subjects" style={{ display: 'grid', gap: 10 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-              <span className="eyebrow">Continue Watching</span>
-              <Link to="/account?tab=progress" className="small" style={{ color: 'var(--accent-primary)', fontWeight: 600 }}>
-                Full watch history →
-              </Link>
+          <section aria-label="Continue watching" style={{ display: 'grid', gap: 12 }}>
+            <div className="ott-section-head">
+              <h2 className="ott-section-title">Continue Watching</h2>
+              <span className="small muted">Swipe or scroll to pick up right where you stopped</span>
             </div>
 
-            <div className="fs-continue-rail">
-              {continueItems.map(({ entry, lesson, chapter, course, pct }) => (
+            <OttRail ariaLabel="Continue watching lessons">
+              {continueItems.map(({ entry, lesson, chapter, course, pct, remainingSec }) => (
                 <Link
                   key={entry.lesson_slug}
                   to={`/watch/${entry.lesson_slug}?t=${Math.floor(entry.time_sec)}&autoplay=1`}
-                  className="surface-card"
-                  style={{ padding: 14, display: 'grid', gap: 8, textDecoration: 'none', color: 'inherit' }}
+                  className="ott-card"
                 >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
-                    <span className="mono pill pill-accent" style={{ fontSize: '0.7rem' }}>
-                      {course?.subject ?? 'Maths'} · Ch {pad2(chapter?.number ?? 1)} · {lesson.code}
-                    </span>
-                    <span className="mono small muted" style={{ fontSize: '0.74rem' }}>
-                      {formatDuration(entry.time_sec)} / {formatDuration(lesson.duration_sec)}
-                    </span>
+                  <div className="ott-card-thumb">
+                    <img
+                      src={`https://i.ytimg.com/vi/${lesson.youtube_video_id}/hqdefault.jpg`}
+                      alt={lesson.title}
+                      loading="lazy"
+                    />
+                    <div className="ott-card-play-badge" aria-hidden="true">
+                      <span className="ott-card-play-circle">
+                        <Play size={18} fill="currentColor" />
+                      </span>
+                    </div>
+                    <div className="fs-thumb-scrim" style={{ padding: '6px 10px 10px' }}>
+                      <span className="mono" style={{ color: '#ffffff', fontSize: '0.72rem', fontWeight: 700 }}>
+                        {course?.subject ?? 'Maths'} · Ch {pad2(chapter?.number ?? 1)} · {lesson.code}
+                      </span>
+                      <span className="mono fs-thumb-duration">
+                        {remainingSec > 30 ? `${Math.ceil(remainingSec / 60)}m left` : 'Almost done'}
+                      </span>
+                    </div>
+                    <div className="ott-card-progress" aria-hidden="true">
+                      <div className="ott-card-progress-fill" style={{ width: `${pct}%` }} />
+                    </div>
                   </div>
-                  <div style={{ fontWeight: 600, fontSize: '0.92rem', lineHeight: 1.3 }}>
-                    {lesson.title}
-                  </div>
-                  <div className="fs-progress-track">
-                    <div className="fs-progress-fill" style={{ width: `${pct}%` }} />
+                  <div className="ott-card-body">
+                    <h3 className="ott-card-title">{lesson.title}</h3>
+                    <div className="mono small muted" style={{ fontSize: '0.74rem' }}>
+                      Paused at {formatDuration(entry.time_sec)} / {formatDuration(lesson.duration_sec)}
+                    </div>
                   </div>
                 </Link>
               ))}
-            </div>
+            </OttRail>
           </section>
         )}
 
-        {/* 3. Single-Line 4-Subject Navigation Rail + Class Switch */}
-        <section aria-label="Curriculum hub" style={{ display: 'grid', gap: 16 }}>
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              flexWrap: 'wrap',
-              gap: 12,
-            }}
-          >
+        {/* 3. Targeted Revision Spotlight — Core Signature Feature Front & Center */}
+        <section className="ott-spotlight" aria-label="Targeted revision spotlight">
+          <div className="ott-section-head">
+            <div style={{ display: 'grid', gap: 4 }}>
+              <div className="eyebrow" style={{ color: 'var(--express-amber)' }}>
+                <Target size={14} aria-hidden="true" />
+                <span>Targeted Revision · Signature Feature</span>
+              </div>
+              <h2 className="ott-section-title" style={{ fontSize: '1.22rem' }}>
+                {weakTopics.length > 0
+                  ? `${weakTopics.length} weak concept${weakTopics.length === 1 ? '' : 's'} ready for 2-minute timestamp fixes`
+                  : 'Don’t rewatch whole chapters — jump straight to the exact second you missed'}
+              </h2>
+              <p className="small muted" style={{ margin: 0, maxWidth: '68ch' }}>
+                {weakTopics.length > 0
+                  ? 'Based on your recent test answers, jump directly to the exact video timestamp that fixes each weak spot.'
+                  : 'Take a quick 5-minute NCERT chapter check. Frame Sutra pinpoints your exact weak concepts and drops you at the exact video second to fix them.'}
+              </p>
+            </div>
+            <Link to="/tests" className="btn btn-sm btn-primary">
+              <Zap size={14} aria-hidden="true" />
+              <span>{weakTopics.length > 0 ? 'All Chapter Tests' : 'Try 5-Min Diagnostic'}</span>
+            </Link>
+          </div>
+
+          {weakTopics.length > 0 ? (
+            <OttRail ariaLabel="Targeted revision weak topics">
+              {weakTopics.map((w) => (
+                <Link
+                  key={w.id}
+                  to={`/watch/${w.lesson_slug}?t=${Math.floor(w.time_sec)}&autoplay=1`}
+                  className="ott-card"
+                  style={{ flex: '0 0 272px', padding: 14, gap: 8 }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                    <span className="pill pill-amber mono" style={{ fontSize: '0.72rem' }}>
+                      Missed {w.miss_count}×
+                    </span>
+                    <span className="mono small" style={{ color: 'var(--accent-primary)', fontWeight: 700 }}>
+                      Jump @ {formatDuration(w.time_sec)}
+                    </span>
+                  </div>
+                  <div style={{ fontWeight: 700, fontSize: '0.94rem', color: 'var(--ink-primary)' }}>
+                    {w.concept_tag}
+                  </div>
+                  <div className="small muted" style={{ fontSize: '0.8rem' }}>
+                    {w.lesson_title || w.lesson_slug}
+                  </div>
+                </Link>
+              ))}
+            </OttRail>
+          ) : (
+            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+              {diagnosticTests.map(({ pack, chapter }) => (
+                <Link
+                  key={pack.id}
+                  to={`/test/${pack.slug}`}
+                  className="btn btn-sm"
+                  style={{ background: 'var(--bg-card)' }}
+                >
+                  <Target size={13} color="var(--express-amber)" aria-hidden="true" />
+                  <span>
+                    Ch {pad2(chapter.number)} Check · {pack.question_count} Qs
+                  </span>
+                  <ArrowRight size={13} aria-hidden="true" />
+                </Link>
+              ))}
+            </div>
+          )}
+        </section>
+
+        {/* 4. Browse by Subject — Calm OTT Horizontal Chapter Poster Rail (No 15-Row Text Wall) */}
+        <section aria-label="Browse chapters by subject" style={{ display: 'grid', gap: 14 }}>
+          <div className="ott-section-head">
             <div className="fs-subject-rail" role="tablist" aria-label="Subjects">
               {ALL_SUBJECTS.map((sub) => {
                 const subCourse = COURSES.find((c) => c.class_grade === selectedGrade && c.subject === sub);
@@ -418,17 +399,13 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                     role="tab"
                     aria-selected={selectedSubject === sub}
                     className="fs-subject-tab"
-                    onClick={() => {
-                      setSelectedSubject(sub);
-                      setPdfMenuOpen(false);
-                    }}
+                    onClick={() => setSelectedSubject(sub)}
                   >
                     <span>{sub}</span>
                     <span
                       className="mono"
                       style={{
                         fontSize: '0.72rem',
-                        opacity: liveChCount > 0 ? 0.9 : 0.65,
                         color: liveChCount > 0 ? 'var(--track-emerald)' : 'var(--ink-muted)',
                       }}
                     >
@@ -456,372 +433,231 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                   Class 10
                 </button>
               </div>
-
               <Link
                 to={`/class-${selectedGrade}/${selectedSubject.toLowerCase()}`}
                 className="small"
                 style={{ fontWeight: 700, color: 'var(--accent-primary)', whiteSpace: 'nowrap' }}
               >
-                View all {courseChapters.length} {selectedSubject} chapters →
+                All {courseChapters.length} {selectedSubject} chapters →
               </Link>
             </div>
           </div>
 
           {publishedChapters.length === 0 ? (
-            <div className="surface-card" style={{ padding: 24, display: 'grid', gap: 14 }}>
-              <div>
-                <span className="pill">Coming Soon · Class {selectedGrade} {selectedSubject}</span>
-                <h2 className="section-title" style={{ margin: '8px 0 4px' }}>
-                  {activeCourse.title}
-                </h2>
-                <p className="small muted" style={{ margin: 0, maxWidth: '60ch' }}>
-                  {activeCourse.subtitle}. Tap <strong>Notify me</strong> on any chapter below to get alerted when it launches.
-                </p>
-              </div>
-
-              {upcomingChapters.length > 0 && (
-                <div style={{ display: 'grid', gap: 4 }}>
-                  {upcomingChapters.map((ch) => {
-                    const notified = notifyChapterIds.includes(ch.id);
-                    return (
-                      <div
-                        key={ch.id}
-                        style={{
-                          display: 'flex',
-                          justifyContent: 'space-between',
-                          alignItems: 'center',
-                          flexWrap: 'wrap',
-                          gap: 10,
-                          padding: '10px 0',
-                          borderTop: '1px solid var(--border-hairline)',
-                        }}
-                      >
-                        <div>
-                          <span className="mono pill pill-accent" style={{ fontSize: '0.72rem', marginRight: 8 }}>
-                            Ch {pad2(ch.number)}
-                          </span>
-                          <strong style={{ fontSize: '0.94rem' }}>{ch.title}</strong>
-                          <div className="small muted" style={{ marginTop: 2 }}>{ch.summary}</div>
-                        </div>
-                        <button
-                          type="button"
-                          className={`btn btn-sm ${notified ? 'btn-emerald' : ''}`}
-                          onClick={() => toggleNotifyChapter(ch.id)}
-                          aria-pressed={notified}
-                        >
-                          {notified ? <BellRing size={13} aria-hidden="true" /> : <Bell size={13} aria-hidden="true" />}
-                          <span>{notified ? 'Notified ✓' : 'Notify me'}</span>
-                        </button>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-
-              <div>
-                <button
-                  type="button"
-                  className="btn btn-primary btn-sm"
-                  onClick={() => {
-                    setSelectedGrade(9);
-                    setSelectedSubject('Maths');
-                  }}
-                >
-                  Explore Class 9 Maths (11 Live Chapters)
-                </button>
-              </div>
-            </div>
-          ) : (
-            <div style={{ display: 'grid', gap: 16 }}>
-              {/* Format Toggle (Full Chapters vs One-Shot Revisions) */}
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
-                <div className="segmented" role="tablist" aria-label="Study format">
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={hubView === 'chapters'}
-                    onClick={() => setHubView('chapters')}
+            <OttRail ariaLabel={`Upcoming Class ${selectedGrade} ${selectedSubject} chapters`}>
+              {upcomingChapters.map((ch) => {
+                const notified = notifyChapterIds.includes(ch.id);
+                return (
+                  <article
+                    key={ch.id}
+                    className="ott-card"
+                    style={{ padding: 16, gap: 10, justifyContent: 'space-between' }}
                   >
-                    Full Chapters ({fullChapters.length})
-                  </button>
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={hubView === 'oneshots'}
-                    onClick={() => setHubView('oneshots')}
-                  >
-                    One-Shot Revisions ({oneShotItems.length})
-                  </button>
-                </div>
-                <span className="small muted">
-                  {activeCourse.board_edition}
-                </span>
-              </div>
-
-              {hubView === 'chapters' ? (
-                <div style={{ display: 'grid', gap: 16 }}>
-                  {/* Horizontal Full Chapter Selector Strip */}
-                  <div className="fs-chapter-strip" role="listbox" aria-label="Full chapters">
-                    {fullChapters.map((ch) => {
-                      const selected = activeChapter?.id === ch.id;
-                      const chProg = computeChapterProgress(ch.id, completedLessonIds, attempts);
-                      return (
-                        <button
-                          key={ch.id}
-                          type="button"
-                          role="option"
-                          aria-selected={selected}
-                          className="fs-chapter-chip"
-                          onClick={() => {
-                            setSelectedChapterId(ch.id);
-                            setPdfMenuOpen(false);
-                          }}
-                        >
-                          <div style={{ minWidth: 0 }}>
-                            <div className="mono small" style={{ color: 'var(--accent-primary)', fontWeight: 700 }}>
-                              Ch {pad2(ch.number)} · {chProg.totalLiveCount} topics
-                            </div>
-                            <div style={{ fontWeight: 700, fontSize: '0.96rem', marginTop: 2 }}>
-                              {ch.title}
-                            </div>
-                          </div>
-                          <span className="mono small" style={{ color: 'var(--track-emerald)', fontWeight: 700, flexShrink: 0 }}>
-                            {chProg.watchedCount}/{chProg.totalLiveCount}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  {/* Single Calm Surface for Always-Expanded Lessons + Mind Map & Study Kit Actions */}
-                  {activeChapter && (
-                    <div className="surface-card paper-notebook" style={{ padding: '22px 24px', display: 'grid', gap: 16 }}>
-                      <div
-                        style={{
-                          display: 'flex',
-                          justifyContent: 'space-between',
-                          alignItems: 'flex-start',
-                          flexWrap: 'wrap',
-                          gap: 14,
-                          paddingBottom: 14,
-                          borderBottom: '1px solid var(--border-hairline)',
-                        }}
-                      >
-                        <div style={{ display: 'grid', gap: 4, flex: '1 1 320px' }}>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                            <span className="mono small" style={{ color: 'var(--accent-primary)', fontWeight: 700 }}>
-                              Chapter {pad2(activeChapter.number)}
-                            </span>
-                            <span className="small muted">·</span>
-                            <span className="small muted" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                              <Clock size={13} aria-hidden="true" />
-                              <span>Quick ~{avgMinutes}-min lessons · 1 topic at a time</span>
-                            </span>
-                          </div>
-                          <h2 className="section-title" style={{ margin: 0, fontSize: '1.28rem' }}>
-                            {activeChapter.title}
-                          </h2>
-                          <p className="small muted" style={{ margin: 0, maxWidth: '68ch' }}>
-                            {activeChapter.summary}
-                          </p>
-                        </div>
-
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                          {MINDMAP_CHAPTER_IDS.has(activeChapter.id) && (
-                            <Link
-                              to={`/chapter/${activeChapter.slug}?tab=mindmap`}
-                              className="btn btn-sm"
-                              style={{
-                                borderColor: 'var(--express-purple)',
-                                background: 'var(--express-purple-soft)',
-                                color: 'var(--express-purple)',
-                                fontWeight: 700,
-                              }}
-                            >
-                              <Brain size={14} aria-hidden="true" />
-                              <span>Interactive Mind Map</span>
-                            </Link>
-                          )}
-                          {activeChapterPdfs.length === 1 && (
-                            <button
-                              type="button"
-                              className="btn btn-sm btn-emerald"
-                              onClick={() => setViewerResource(activeChapterPdfs[0])}
-                            >
-                              <FileText size={14} aria-hidden="true" />
-                              <span>Free Study Kit (PDFs)</span>
-                            </button>
-                          )}
-                          {activeChapterPdfs.length > 1 && (
-                            <button
-                              type="button"
-                              className="btn btn-sm btn-emerald"
-                              aria-expanded={pdfMenuOpen}
-                              onClick={() => setPdfMenuOpen((o) => !o)}
-                            >
-                              <FileText size={14} aria-hidden="true" />
-                              <span>Free Study Kit ({activeChapterPdfs.length} PDFs)</span>
-                            </button>
-                          )}
-                          <Link to={`/chapter/${activeChapter.slug}`} className="btn btn-sm">
-                            <span>Chapter hub &amp; test</span>
-                            <ArrowRight size={14} aria-hidden="true" />
-                          </Link>
-                        </div>
+                    <div style={{ display: 'grid', gap: 6 }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <span className="mono pill pill-accent" style={{ fontSize: '0.72rem' }}>
+                          Ch {pad2(ch.number)}
+                        </span>
+                        <span className="small muted">Coming Soon</span>
                       </div>
-
-                      {activeChapterPdfs.length > 1 && pdfMenuOpen && (
-                        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                          {activeChapterPdfs.map((pdf) => (
-                            <button
-                              key={pdf.id}
-                              type="button"
-                              className="btn btn-sm"
-                              onClick={() => setViewerResource(pdf)}
-                            >
-                              <FileText size={13} aria-hidden="true" />
-                              <span>{pdf.title.replace(/^Chapter \d+\s*·?\s*/i, '')}</span>
-                            </button>
-                          ))}
-                        </div>
-                      )}
-
-                      {/* Clean Hairline Lesson Rows */}
-                      <div role="list" aria-label={`Lessons in ${activeChapter.title}`}>
-                        {activeLiveLessons.map((lesson) => {
-                          const done = completedLessonIds.includes(lesson.id);
-                          const isOneShot = lesson.kind === 'revision';
-                          return (
-                            <Link
-                              key={lesson.id}
-                              role="listitem"
-                              to={`/watch/${lesson.slug}?autoplay=1`}
-                              className="fs-lesson-row"
-                            >
-                              <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
-                                <span
-                                  className="mono"
-                                  style={{
-                                    minWidth: 36,
-                                    height: 28,
-                                    padding: '0 8px',
-                                    borderRadius: 8,
-                                    display: 'inline-flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'center',
-                                    fontSize: '0.76rem',
-                                    fontWeight: 700,
-                                    background: done
-                                      ? 'var(--track-emerald-soft)'
-                                      : isOneShot
-                                        ? 'var(--express-purple-soft)'
-                                        : 'var(--bg-subtle)',
-                                    color: done
-                                      ? 'var(--track-emerald)'
-                                      : isOneShot
-                                        ? 'var(--express-purple)'
-                                        : 'var(--ink-secondary)',
-                                    flexShrink: 0,
-                                  }}
-                                >
-                                  {done ? <Check size={14} strokeWidth={2.8} /> : lesson.code}
-                                </span>
-                                <div style={{ minWidth: 0 }}>
-                                  <div style={{ fontWeight: 600, fontSize: '0.96rem' }}>{lesson.title}</div>
-                                  <div className="mono small muted" style={{ fontSize: '0.78rem', marginTop: 1 }}>
-                                    {formatDuration(lesson.duration_sec)}
-                                    {lesson.chapters_json.length > 0
-                                      ? ` · ${lesson.chapters_json.length} timestamps`
-                                      : ''}
-                                    {isOneShot ? ' · Full Chapter Revision' : ''}
-                                  </div>
-                                </div>
-                              </div>
-
-                              <span className="fs-lesson-play">
-                                <Play size={13} aria-hidden="true" />
-                                <span>{done ? 'Rewatch' : 'Play'}</span>
-                              </span>
-                            </Link>
-                          );
-                        })}
-                      </div>
-
-                      {activeChapterProgress && (
-                        <div className="small muted" style={{ paddingTop: 6, borderTop: '1px solid var(--border-hairline)' }}>
-                          Progress: <strong className="mono">{activeChapterProgress.watchedCount}/{activeChapterProgress.totalLiveCount}</strong> lessons watched
-                        </div>
-                      )}
+                      <h3 className="ott-card-title">{ch.title}</h3>
+                      <p className="small muted" style={{ margin: 0, lineHeight: 1.45 }}>
+                        {ch.summary}
+                      </p>
                     </div>
-                  )}
-                </div>
-              ) : (
-                /* Visual One-Shot Revisions Grid */
-                <div
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fill, minmax(275px, 1fr))',
-                    gap: 16,
-                  }}
-                >
-                  {oneShotItems.map(({ chapter, lesson, pdfs }) => (
-                    <article
-                      key={lesson.id}
-                      className="surface-card"
-                      style={{ padding: 14, display: 'grid', gap: 10, alignContent: 'space-between' }}
+                    <button
+                      type="button"
+                      className={`btn btn-sm ${notified ? 'btn-emerald' : ''}`}
+                      onClick={() => toggleNotifyChapter(ch.id)}
+                      aria-pressed={notified}
+                      style={{ width: '100%' }}
                     >
-                      <div style={{ display: 'grid', gap: 10 }}>
-                        <Link to={`/watch/${lesson.slug}?autoplay=1`} className="fs-thumb-frame">
-                          <img
-                            src={`https://i.ytimg.com/vi/${lesson.youtube_video_id}/hqdefault.jpg`}
-                            alt={lesson.title}
-                            loading="lazy"
-                          />
-                          <div className="fs-thumb-scrim">
-                            <span className="mono" style={{ color: '#ffffff', fontSize: '0.76rem', fontWeight: 700 }}>
-                              Ch {pad2(chapter.number)} · One-Shot
-                            </span>
-                            <span className="mono fs-thumb-duration">
-                              {formatDuration(lesson.duration_sec)}
-                            </span>
-                          </div>
-                        </Link>
+                      {notified ? <BellRing size={13} aria-hidden="true" /> : <Bell size={13} aria-hidden="true" />}
+                      <span>{notified ? 'Notified ✓' : 'Notify me on launch'}</span>
+                    </button>
+                  </article>
+                );
+              })}
+            </OttRail>
+          ) : (
+            <OttRail ariaLabel={`Class ${selectedGrade} ${selectedSubject} full chapters`}>
+              {(fullChapters.length > 0 ? fullChapters : publishedChapters).map((ch) => {
+                const liveLessons = getLessonsForChapter(ch.id).filter((l) => Boolean(l.youtube_video_id));
+                const posterLesson = liveLessons[0];
+                const prog = computeChapterProgress(ch.id, completedLessonIds, attempts);
+                const pct =
+                  prog.totalLiveCount > 0
+                    ? Math.round((prog.watchedCount / prog.totalLiveCount) * 100)
+                    : 0;
+                const chPdfs = RESOURCES.filter((r) => r.chapter_id === ch.id && r.access_tier === 'free');
+                const hasMindMap = MINDMAP_CHAPTER_IDS.has(ch.id);
 
-                        <div>
-                          <h3 style={{ margin: 0, fontSize: '0.98rem', fontWeight: 700, lineHeight: 1.3 }}>
-                            {chapter.title}
-                          </h3>
-                          <div className="small muted" style={{ marginTop: 3 }}>
-                            {lesson.chapters_json.length > 0
-                              ? `${lesson.chapters_json.length} clickable timestamps`
-                              : 'Complete chapter revision'}
-                          </div>
-                        </div>
+                return (
+                  <article key={ch.id} className="ott-card ott-card-wide">
+                    <Link to={`/chapter/${ch.slug}`} className="ott-card-thumb" aria-label={`Open ${ch.title}`}>
+                      {posterLesson?.youtube_video_id && (
+                        <img
+                          src={`https://i.ytimg.com/vi/${posterLesson.youtube_video_id}/hqdefault.jpg`}
+                          alt={ch.title}
+                          loading="lazy"
+                        />
+                      )}
+                      <div className="ott-card-play-badge" aria-hidden="true">
+                        <span className="ott-card-play-circle">
+                          <Play size={18} fill="currentColor" />
+                        </span>
                       </div>
+                      <div className="fs-thumb-scrim" style={{ padding: '6px 10px 10px' }}>
+                        <span className="mono" style={{ color: '#ffffff', fontSize: '0.74rem', fontWeight: 700 }}>
+                          Chapter {pad2(ch.number)} · {liveLessons.length} lessons
+                        </span>
+                        <span className="mono fs-thumb-duration">
+                          {prog.watchedCount}/{prog.totalLiveCount} done
+                        </span>
+                      </div>
+                      {pct > 0 && (
+                        <div className="ott-card-progress" aria-hidden="true">
+                          <div className="ott-card-progress-fill" style={{ width: `${pct}%` }} />
+                        </div>
+                      )}
+                    </Link>
 
-                      <div style={{ display: 'flex', gap: 8, alignItems: 'center', justifyContent: 'space-between' }}>
-                        <Link to={`/watch/${lesson.slug}?autoplay=1`} className="btn btn-sm btn-primary" style={{ flex: 1 }}>
-                          <Play size={13} aria-hidden="true" />
-                          <span>Watch One-Shot</span>
+                    <div className="ott-card-body" style={{ gap: 10 }}>
+                      <Link to={`/chapter/${ch.slug}`} style={{ textDecoration: 'none', color: 'inherit' }}>
+                        <h3 className="ott-card-title">{ch.title}</h3>
+                        <div className="small muted" style={{ marginTop: 3, fontSize: '0.8rem' }}>
+                          Quick ~10-min lessons · 1 topic at a time
+                        </div>
+                      </Link>
+
+                      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 'auto' }}>
+                        <Link to={`/chapter/${ch.slug}`} className="btn btn-sm btn-primary" style={{ flex: 1 }}>
+                          <Play size={12} aria-hidden="true" />
+                          <span>Open Chapter</span>
                         </Link>
-                        {pdfs.length > 0 && (
+                        {hasMindMap && (
+                          <Link
+                            to={`/chapter/${ch.slug}?tab=mindmap`}
+                            className="btn btn-sm"
+                            title="Interactive Mind Map"
+                            style={{
+                              borderColor: 'var(--express-purple)',
+                              color: 'var(--express-purple)',
+                              background: 'var(--express-purple-soft)',
+                            }}
+                          >
+                            <Brain size={13} aria-hidden="true" />
+                            <span>Map</span>
+                          </Link>
+                        )}
+                        {chPdfs.length > 0 && (
                           <button
                             type="button"
                             className="btn btn-sm"
-                            onClick={() => setViewerResource(pdfs[0])}
-                            title="Open free chapter PDFs"
+                            title="Free Study Kit PDFs"
+                            onClick={() => setViewerResource(chPdfs[0])}
                           >
                             <FileText size={13} aria-hidden="true" />
-                            <span>PDFs</span>
+                            <span>PDF</span>
                           </button>
                         )}
                       </div>
-                    </article>
-                  ))}
-                </div>
-              )}
-            </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </OttRail>
           )}
+        </section>
+
+        {/* 5. One-Shot Express Revisions — Horizontal OTT Carousel */}
+        {oneShotItems.length > 0 && (
+          <section aria-label="One-shot express revisions" style={{ display: 'grid', gap: 12 }}>
+            <div className="ott-section-head">
+              <div>
+                <h2 className="ott-section-title">One-Shot Express Revisions</h2>
+                <span className="small muted">Full NCERT chapter revision in a single ~12-min video</span>
+              </div>
+              <Link
+                to={`/class-${selectedGrade}/${selectedSubject.toLowerCase()}`}
+                className="small"
+                style={{ fontWeight: 700, color: 'var(--accent-primary)' }}
+              >
+                See all →
+              </Link>
+            </div>
+
+            <OttRail ariaLabel="One-shot chapter revisions">
+              {oneShotItems.map(({ chapter, lesson }) => (
+                <Link
+                  key={lesson.id}
+                  to={`/watch/${lesson.slug}?autoplay=1`}
+                  className="ott-card"
+                >
+                  <div className="ott-card-thumb">
+                    <img
+                      src={`https://i.ytimg.com/vi/${lesson.youtube_video_id}/hqdefault.jpg`}
+                      alt={chapter.title}
+                      loading="lazy"
+                    />
+                    <div className="ott-card-play-badge" aria-hidden="true">
+                      <span className="ott-card-play-circle">
+                        <Play size={18} fill="currentColor" />
+                      </span>
+                    </div>
+                    <div className="fs-thumb-scrim" style={{ padding: '6px 10px 10px' }}>
+                      <span className="mono" style={{ color: '#ffffff', fontSize: '0.72rem', fontWeight: 700 }}>
+                        Ch {pad2(chapter.number)} · One-Shot
+                      </span>
+                      <span className="mono fs-thumb-duration">
+                        {formatDuration(lesson.duration_sec)}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="ott-card-body">
+                    <h3 className="ott-card-title">{chapter.title}</h3>
+                    <div className="small muted" style={{ fontSize: '0.78rem' }}>
+                      {lesson.chapters_json.length > 0
+                        ? `${lesson.chapters_json.length} clickable timestamps`
+                        : 'Complete chapter revision'}
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </OttRail>
+          </section>
+        )}
+
+        {/* 6. Highlighted For Parents Trust Strip */}
+        <section
+          className="surface-card"
+          aria-label="For parents overview"
+          style={{
+            padding: '18px 24px',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: 14,
+            background: 'color-mix(in srgb, var(--accent-primary-soft) 40%, var(--bg-card))',
+            borderColor: 'color-mix(in srgb, var(--accent-primary) 28%, var(--border-hairline))',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, flex: '1 1 320px' }}>
+            <ShieldCheck size={24} color="var(--track-emerald)" aria-hidden="true" style={{ flexShrink: 0 }} />
+            <div>
+              <div style={{ fontWeight: 700, fontSize: '0.96rem', color: 'var(--ink-primary)' }}>
+                Built for calm, distraction-free Indian Class 9 &amp; 10 study
+              </div>
+              <div className="small muted">
+                Zero ads · Zero sales calls · Exact 2026 NCERT alignment · 30-second Weekly Parent Summary
+              </div>
+            </div>
+          </div>
+          <Link to="/parents" className="btn btn-sm btn-primary">
+            <ShieldCheck size={14} aria-hidden="true" />
+            <span>For Parents →</span>
+          </Link>
         </section>
 
         <PdfViewerDialog resource={viewerResource} onClose={() => setViewerResource(null)} />

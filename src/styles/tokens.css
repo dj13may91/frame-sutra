@@ -23,67 +23,67 @@
   color-scheme: light dark;
 }
 
-/* Base Bento (light) & Slate (dark) via light-dark() */
+/* Base Daylight Linen (light) & Cinema Slate (dark) via light-dark() */
 :root {
-  /* Surfaces — Soft Warm Alabaster (light) & Deep Slate (dark) */
-  --bg-canvas: light-dark(#f8f8f6, #15181e);
-  --bg-paper: light-dark(#fcfcfb, #1a1f28);
-  --bg-card: light-dark(#ffffff, #1e232c);
-  --bg-glass: light-dark(rgba(248, 248, 246, 0.9), rgba(21, 24, 30, 0.88));
-  --bg-subtle: light-dark(#f0efe9, #262c37);
-  --bg-inset: light-dark(#e9e8e1, #11141a);
+  /* Surfaces — Daylight Linen (low-glare light) & OLED Cinema Slate (dark) */
+  --bg-canvas: light-dark(#f9f7f2, #121417);
+  --bg-paper: light-dark(#fdfcf9, #181b20);
+  --bg-card: light-dark(#ffffff, #1e2227);
+  --bg-glass: light-dark(rgba(249, 247, 242, 0.92), rgba(18, 20, 23, 0.9));
+  --bg-subtle: light-dark(#f0efea, #262b32);
+  --bg-inset: light-dark(#e7e5de, #0d0f12);
   --bg-skylight: none;
-  --surface-highlight: light-dark(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.04));
+  --surface-highlight: light-dark(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.04));
 
-  /* Ink */
-  --ink-primary: light-dark(#181820, #f2f4f7);
-  --ink-secondary: light-dark(#444652, #d3dae6);
-  --ink-muted: light-dark(#555661, #c4cbd8);
-  --ink-inverse: light-dark(#ffffff, #11141a);
+  /* Ink — High-legibility daylight & OLED dark contrast */
+  --ink-primary: light-dark(#1a1c1e, #f3f4f6);
+  --ink-secondary: light-dark(#374151, #d1d5db);
+  --ink-muted: light-dark(#4b5563, #9ca3af);
+  --ink-inverse: light-dark(#ffffff, #121417);
 
-  /* Borders (WCAG 1.4.11 3:1 control boundaries & budget-LCD visibility) */
-  --border-hairline: light-dark(#d1cbb8, #3d4756);
-  --border-strong: light-dark(#8a8479, #6e788b);
-  --rule-tick: light-dark(rgba(24, 24, 32, 0.16), rgba(242, 244, 247, 0.18));
+  /* Borders — Fortified for budget ₹10K LCD legibility in daylight */
+  --border-hairline: light-dark(#d1d5db, #374151);
+  --border-strong: light-dark(#9ca3af, #6b7280);
+  --rule-tick: light-dark(rgba(26, 28, 30, 0.14), rgba(243, 244, 246, 0.16));
 
-  /* Primary Accent — Ink Blue (harmonizes with warm Bento canvas) */
-  --accent-primary: light-dark(#2644cc, #7fa3ff);
-  --accent-fill: light-dark(#2644cc, #7fa3ff);
-  --accent-fill-hover: light-dark(#1e37a8, #9bb7ff);
-  --on-accent: light-dark(#ffffff, #11141a);
-  --accent-primary-soft: light-dark(#e6ecfd, #26334d);
-  --accent-primary-ink: light-dark(#1e37a8, #a7c0ff);
+  /* Primary Accent — Calm Studio Emerald (organic, eye-comfortable, WCAG AA) */
+  --accent-primary: light-dark(#047857, #34d399);
+  --accent-fill: light-dark(#059669, #34d399);
+  --accent-fill-hover: light-dark(#047857, #6ee7b7);
+  --on-accent: light-dark(#ffffff, #0a1f18);
+  --accent-primary-soft: light-dark(#d1fae5, #064e3b);
+  --accent-primary-ink: light-dark(#065f46, #a7f3d0);
 
-  /* Progress / Verified / Free — Forest Green */
-  --track-emerald: light-dark(#166c4c, #6fd1ac);
-  --on-success: light-dark(#ffffff, #11141a);
-  --track-emerald-soft: light-dark(#e3f5ee, #1f3331);
+  /* Progress / Verified / Free — Track Emerald */
+  --track-emerald: light-dark(#059669, #34d399);
+  --on-success: light-dark(#ffffff, #0a1f18);
+  --track-emerald-soft: light-dark(#d1fae5, #064e3b);
 
-  /* Amber / Attention */
-  --express-amber: light-dark(#9a5706, #f0b865);
-  --express-amber-soft: light-dark(#fef3df, #3e382d);
+  /* Amber / Attention / Targeted Revision */
+  --express-amber: light-dark(#b45309, #f59e0b);
+  --express-amber-soft: light-dark(#fef3c7, #3b2a12);
 
-  /* Express / One-Shot — Vibrant Violet (pop + contrast-safe) */
-  --express-purple: light-dark(#6d42d8, #a78bfa);
-  --express-purple-soft: light-dark(#f1ecfc, #312647);
+  /* Express / One-Shot / Mind Map — Soft Studio Violet */
+  --express-purple: light-dark(#6d28d9, #a78bfa);
+  --express-purple-soft: light-dark(#ede9fe, #2b2144);
 
   /* Feedback / Danger */
-  --danger: light-dark(#b42318, #f28b82);
-  --danger-soft: light-dark(#feeceb, #3e2e32);
+  --danger: light-dark(#b91c1c, #f87171);
+  --danger-soft: light-dark(#fee2e2, #3b1d20);
 
   /* Zine DNA & Scoped Coordinate Grid */
-  --zine-ink: light-dark(#181822, #e6ebf5);
-  --plot-grid: light-dark(rgba(24, 24, 32, 0.14), rgba(242, 244, 247, 0.13));
+  --zine-ink: light-dark(#1a1c1e, #e5e7eb);
+  --plot-grid: light-dark(rgba(26, 28, 30, 0.12), rgba(243, 244, 246, 0.12));
 
   /* Per-lesson color rhythm (L01-L08) */
-  --station-1: light-dark(#2644cc, #7fa3ff);
-  --station-2: light-dark(#166c4c, #6fd1ac);
-  --station-3: light-dark(#6d42d8, #a78bfa);
-  --station-4: light-dark(#2644cc, #7fa3ff);
-  --station-5: light-dark(#3b5998, #93c5fd);
-  --station-6: light-dark(#6d42d8, #a78bfa);
-  --station-7: light-dark(#166c4c, #6fd1ac);
-  --station-8: light-dark(#9a5706, #f0b865);
+  --station-1: light-dark(#059669, #34d399);
+  --station-2: light-dark(#0d9488, #2dd4bf);
+  --station-3: light-dark(#6d28d9, #a78bfa);
+  --station-4: light-dark(#047857, #34d399);
+  --station-5: light-dark(#0284c7, #38bdf8);
+  --station-6: light-dark(#6d28d9, #a78bfa);
+  --station-7: light-dark(#059669, #34d399);
+  --station-8: light-dark(#b45309, #f59e0b);
 
   /* Typography */
   --font-sans: 'Plus Jakarta Sans', 'Anek Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -97,13 +97,13 @@
   --radius-lg: 20px;
   --radius-pill: 999px;
 
-  /* Elevation (explicit light defaults; dark overrides below — avoids invalid light-dark() shadow syntax) */
-  --shadow-card: 0 1px 2px rgba(24, 24, 32, 0.04), 0 6px 18px -12px rgba(24, 24, 32, 0.09);
-  --shadow-card-hover: 0 4px 10px rgba(24, 24, 32, 0.07), 0 12px 26px -14px rgba(24, 24, 32, 0.14);
-  --shadow-modal: 0 24px 60px -16px rgba(24, 24, 32, 0.24);
+  /* Elevation */
+  --shadow-card: 0 1px 2px rgba(26, 28, 30, 0.04), 0 6px 18px -12px rgba(26, 28, 30, 0.08);
+  --shadow-card-hover: 0 6px 16px rgba(26, 28, 30, 0.08), 0 14px 28px -14px rgba(26, 28, 30, 0.14);
+  --shadow-modal: 0 24px 60px -16px rgba(26, 28, 30, 0.24);
 
   /* Tactile Paper (used only in Notebook mode) */
-  --paper-margin-rule: rgba(198, 79, 64, 0.34);
+  --paper-margin-rule: rgba(198, 79, 64, 0.3);
   --paper-noise-opacity: 0;
   --blueprint-grid-color: transparent;
   --shadow-paper-layered: var(--shadow-card);
@@ -115,56 +115,56 @@
   --target-size: 24px;
 }
 
-/* Slate dark refinements + explicit dark elevation */
+/* Cinema Slate dark refinements + explicit dark elevation */
 :root[data-theme="dark"] {
   --radius-md: 14px;
   --radius-sm: 9px;
-  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.32), 0 12px 26px -14px rgba(0, 0, 0, 0.5);
-  --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.42), 0 16px 32px -16px rgba(0, 0, 0, 0.6);
-  --shadow-modal: 0 24px 60px -16px rgba(0, 0, 0, 0.72);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.36), 0 12px 26px -14px rgba(0, 0, 0, 0.56);
+  --shadow-card-hover: 0 6px 16px rgba(0, 0, 0, 0.48), 0 18px 34px -16px rgba(0, 0, 0, 0.68);
+  --shadow-modal: 0 24px 60px -16px rgba(0, 0, 0, 0.76);
 }
 
 @media (prefers-color-scheme: dark) {
   :root[data-theme="system"] {
     --radius-md: 14px;
     --radius-sm: 9px;
-    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.32), 0 12px 26px -14px rgba(0, 0, 0, 0.5);
-    --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.42), 0 16px 32px -16px rgba(0, 0, 0, 0.6);
-    --shadow-modal: 0 24px 60px -16px rgba(0, 0, 0, 0.72);
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.36), 0 12px 26px -14px rgba(0, 0, 0, 0.56);
+    --shadow-card-hover: 0 6px 16px rgba(0, 0, 0, 0.48), 0 18px 34px -16px rgba(0, 0, 0, 0.68);
+    --shadow-modal: 0 24px 60px -16px rgba(0, 0, 0, 0.76);
   }
 }
 
 /* Graph Notebook Mode (Signature Paper Grid — available at Signup & Settings) */
 :root[data-theme="paper"] {
-  --bg-canvas: #faf9f5;
+  --bg-canvas: #faf8f3;
   --bg-paper: #ffffff;
   --bg-card: #ffffff;
-  --bg-glass: rgba(250, 249, 245, 0.92);
-  --bg-subtle: #f2f0e8;
-  --bg-inset: #eae7dd;
-  --ink-primary: #16161c;
-  --ink-secondary: #3e404a;
-  --ink-muted: #4e505b;
-  --accent-primary: #2644cc;
-  --accent-fill: #2644cc;
-  --accent-fill-hover: #1e37a8;
+  --bg-glass: rgba(250, 248, 243, 0.92);
+  --bg-subtle: #f1efe7;
+  --bg-inset: #e8e5da;
+  --ink-primary: #1a1c1e;
+  --ink-secondary: #374151;
+  --ink-muted: #4b5563;
+  --accent-primary: #047857;
+  --accent-fill: #059669;
+  --accent-fill-hover: #047857;
   --on-accent: #ffffff;
-  --accent-primary-soft: #e6ecfd;
-  --accent-primary-ink: #1e37a8;
-  --track-emerald: #156244;
-  --track-emerald-soft: #e2f3ec;
-  --express-amber: #925205;
-  --express-amber-soft: #fdf2dc;
-  --express-purple: #6d42d8;
-  --express-purple-soft: #efeafd;
-  --border-hairline: #c9c6ba;
-  --border-strong: #7d7a70;
+  --accent-primary-soft: #d1fae5;
+  --accent-primary-ink: #065f46;
+  --track-emerald: #059669;
+  --track-emerald-soft: #d1fae5;
+  --express-amber: #b45309;
+  --express-amber-soft: #fef3c7;
+  --express-purple: #6d28d9;
+  --express-purple-soft: #ede9fe;
+  --border-hairline: #d1d5db;
+  --border-strong: #9ca3af;
   --radius-md: 10px;
   --radius-sm: 8px;
   --shadow-card: none;
-  --shadow-card-hover: 0 2px 6px rgba(22, 22, 28, 0.08);
+  --shadow-card-hover: 0 2px 8px rgba(26, 28, 30, 0.08);
   --shadow-paper-layered: none;
-  --blueprint-grid-color: rgba(38, 68, 204, 0.07);
+  --blueprint-grid-color: rgba(5, 150, 105, 0.07);
 }
 
 @media (pointer: coarse) {

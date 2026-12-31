@@ -11,6 +11,7 @@ import {
   Notebook,
   Search,
   Settings,
+  ShieldCheck,
   SlidersHorizontal,
   Sun,
   User,
@@ -344,9 +345,10 @@ export function Header({ onOpenJump }: HeaderProps) {
             </NavLink>
             <NavLink
               to="/parents"
-              className={({ isActive }) => `nav-pill-link ${isActive ? 'active' : ''}`}
+              className={({ isActive }) => `nav-parents-pill ${isActive ? 'active' : ''}`}
             >
-              For Parents
+              <ShieldCheck size={14} aria-hidden="true" />
+              <span>For Parents</span>
             </NavLink>
             <NavLink
               to="/about"

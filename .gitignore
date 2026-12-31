@@ -26,6 +26,9 @@ dist-ssr
 # Local binary UI review screenshots (manifest & capture script stay tracked)
 docs/review-assets/screenshots/*.png
 docs/review-assets/screenshots-4sub/*.png
+docs/review-assets/screenshots-ott/*.png
+docs/review-assets/ott-references/*.png
+docs/review-assets/ott-references/*.jpg
 
 __pycache__/
 *.pyc
