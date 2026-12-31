@@ -37,35 +37,35 @@
 
   /* Ink */
   --ink-primary: light-dark(#181820, #f2f4f7);
-  --ink-secondary: light-dark(#444652, #c4cbd8);
-  --ink-muted: light-dark(#555661, #a3acbd);
+  --ink-secondary: light-dark(#444652, #d3dae6);
+  --ink-muted: light-dark(#555661, #c4cbd8);
   --ink-inverse: light-dark(#ffffff, #11141a);
 
-  /* Borders (WCAG 1.4.11 3:1 control boundaries on --border-strong) */
-  --border-hairline: light-dark(#dfd9cc, #333b48);
+  /* Borders (WCAG 1.4.11 3:1 control boundaries & budget-LCD visibility) */
+  --border-hairline: light-dark(#d1cbb8, #3d4756);
   --border-strong: light-dark(#8a8479, #6e788b);
   --rule-tick: light-dark(rgba(24, 24, 32, 0.16), rgba(242, 244, 247, 0.18));
 
-  /* Primary Accent — Indigo Blue */
-  --accent-primary: light-dark(#2f4ec8, #7fa3ff);
-  --accent-fill: light-dark(#2f4ec8, #7fa3ff);
-  --accent-fill-hover: light-dark(#243fa8, #9bb7ff);
+  /* Primary Accent — Ink Blue (harmonizes with warm Bento canvas) */
+  --accent-primary: light-dark(#2644cc, #7fa3ff);
+  --accent-fill: light-dark(#2644cc, #7fa3ff);
+  --accent-fill-hover: light-dark(#1e37a8, #9bb7ff);
   --on-accent: light-dark(#ffffff, #11141a);
-  --accent-primary-soft: light-dark(#e8eefc, #2b364e);
-  --accent-primary-ink: light-dark(#253fa6, #a7c0ff);
+  --accent-primary-soft: light-dark(#e6ecfd, #26334d);
+  --accent-primary-ink: light-dark(#1e37a8, #a7c0ff);
 
   /* Progress / Verified / Free — Forest Green */
   --track-emerald: light-dark(#166c4c, #6fd1ac);
   --on-success: light-dark(#ffffff, #11141a);
-  --track-emerald-soft: light-dark(#e3f5ee, #273e3d);
+  --track-emerald-soft: light-dark(#e3f5ee, #1f3331);
 
   /* Amber / Attention */
   --express-amber: light-dark(#9a5706, #f0b865);
   --express-amber-soft: light-dark(#fef3df, #3e382d);
 
-  /* Express / One-Shot — Purple (protanopia-safe in Slate) */
-  --express-purple: light-dark(#6843c4, #e3a0f2);
-  --express-purple-soft: light-dark(#f1ecfc, #3b3046);
+  /* Express / One-Shot — Vibrant Violet (pop + contrast-safe) */
+  --express-purple: light-dark(#6d42d8, #a78bfa);
+  --express-purple-soft: light-dark(#f1ecfc, #312647);
 
   /* Feedback / Danger */
   --danger: light-dark(#b42318, #f28b82);
@@ -76,12 +76,12 @@
   --plot-grid: light-dark(rgba(24, 24, 32, 0.14), rgba(242, 244, 247, 0.13));
 
   /* Per-lesson color rhythm (L01-L08) */
-  --station-1: light-dark(#2f4ec8, #7fa3ff);
+  --station-1: light-dark(#2644cc, #7fa3ff);
   --station-2: light-dark(#166c4c, #6fd1ac);
-  --station-3: light-dark(#6843c4, #e3a0f2);
-  --station-4: light-dark(#2f4ec8, #7fa3ff);
+  --station-3: light-dark(#6d42d8, #a78bfa);
+  --station-4: light-dark(#2644cc, #7fa3ff);
   --station-5: light-dark(#3b5998, #93c5fd);
-  --station-6: light-dark(#6843c4, #e3a0f2);
+  --station-6: light-dark(#6d42d8, #a78bfa);
   --station-7: light-dark(#166c4c, #6fd1ac);
   --station-8: light-dark(#9a5706, #f0b865);
 
@@ -97,19 +97,10 @@
   --radius-lg: 20px;
   --radius-pill: 999px;
 
-  /* Elevation */
-  --shadow-card: light-dark(
-    0 1px 2px rgba(24, 24, 32, 0.04), 0 6px 18px -12px rgba(24, 24, 32, 0.09),
-    0 1px 3px rgba(0, 0, 0, 0.32), 0 12px 26px -14px rgba(0, 0, 0, 0.5)
-  );
-  --shadow-card-hover: light-dark(
-    0 4px 10px rgba(24, 24, 32, 0.07), 0 12px 26px -14px rgba(24, 24, 32, 0.14),
-    0 4px 12px rgba(0, 0, 0, 0.42), 0 16px 32px -16px rgba(0, 0, 0, 0.6)
-  );
-  --shadow-modal: light-dark(
-    0 24px 60px -16px rgba(24, 24, 32, 0.24),
-    0 24px 60px -16px rgba(0, 0, 0, 0.72)
-  );
+  /* Elevation (explicit light defaults; dark overrides below — avoids invalid light-dark() shadow syntax) */
+  --shadow-card: 0 1px 2px rgba(24, 24, 32, 0.04), 0 6px 18px -12px rgba(24, 24, 32, 0.09);
+  --shadow-card-hover: 0 4px 10px rgba(24, 24, 32, 0.07), 0 12px 26px -14px rgba(24, 24, 32, 0.14);
+  --shadow-modal: 0 24px 60px -16px rgba(24, 24, 32, 0.24);
 
   /* Tactile Paper (used only in Notebook mode) */
   --paper-margin-rule: rgba(198, 79, 64, 0.34);
@@ -124,13 +115,26 @@
   --target-size: 24px;
 }
 
-/* Slate dark radius refinements */
+/* Slate dark refinements + explicit dark elevation */
 :root[data-theme="dark"] {
   --radius-md: 14px;
   --radius-sm: 9px;
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.32), 0 12px 26px -14px rgba(0, 0, 0, 0.5);
+  --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.42), 0 16px 32px -16px rgba(0, 0, 0, 0.6);
+  --shadow-modal: 0 24px 60px -16px rgba(0, 0, 0, 0.72);
 }
 
-/* Notebook Mode (Crisp Paper — Account → Appearance only) */
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    --radius-md: 14px;
+    --radius-sm: 9px;
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.32), 0 12px 26px -14px rgba(0, 0, 0, 0.5);
+    --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.42), 0 16px 32px -16px rgba(0, 0, 0, 0.6);
+    --shadow-modal: 0 24px 60px -16px rgba(0, 0, 0, 0.72);
+  }
+}
+
+/* Graph Notebook Mode (Signature Paper Grid — available at Signup & Settings) */
 :root[data-theme="paper"] {
   --bg-canvas: #faf9f5;
   --bg-paper: #ffffff;
@@ -151,7 +155,7 @@
   --track-emerald-soft: #e2f3ec;
   --express-amber: #925205;
   --express-amber-soft: #fdf2dc;
-  --express-purple: #5c38c7;
+  --express-purple: #6d42d8;
   --express-purple-soft: #efeafd;
   --border-hairline: #c9c6ba;
   --border-strong: #7d7a70;
@@ -160,7 +164,7 @@
   --shadow-card: none;
   --shadow-card-hover: 0 2px 6px rgba(22, 22, 28, 0.08);
   --shadow-paper-layered: none;
-  --blueprint-grid-color: rgba(22, 22, 28, 0.055);
+  --blueprint-grid-color: rgba(38, 68, 204, 0.07);
 }
 
 @media (pointer: coarse) {

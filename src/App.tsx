@@ -126,13 +126,13 @@ function AppShell() {
             <Link to="/legal/terms">Terms</Link>
             <Link to="/account">Profile</Link>
             <a
-              href="https://www.youtube.com/@motionpadhai"
+              href="https://www.youtube.com/@framesutrastudy"
               target="_blank"
               rel="noopener noreferrer"
               className="mono"
               style={{ fontSize: '0.82rem' }}
             >
-              @motionpadhai ↗
+              @framesutrastudy ↗
             </a>
           </div>
         </div>

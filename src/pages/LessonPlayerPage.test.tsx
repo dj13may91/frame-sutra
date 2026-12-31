@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, render, screen } from '@testing-library/react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { LESSONS } from '../data/seed';
@@ -63,40 +63,33 @@ describe('LessonPlayerPage', () => {
     );
   }
 
-  it('collapses lesson queue, removes duplicate top Prev/Next, and caps timestamps at 4 with Show all', () => {
-    renderLesson('?t=0');
+  it('always expands lesson queue and all timestamps without Show all collapse, and activates player on ?autoplay=1', () => {
+    renderLesson('?autoplay=1');
 
     // No duplicate top Prev / Next controls
     expect(screen.queryByRole('link', { name: /^Prev / })).toBeNull();
     expect(screen.queryByRole('link', { name: /^Next / })).toBeNull();
 
-    // Queue starts collapsed
-    const queueToggle = screen.getByRole('button', { name: /lessons/i });
-    expect(queueToggle.getAttribute('aria-expanded')).toBe('false');
+    // Lesson queue is always expanded (no collapsed toggle)
+    expect(screen.getByRole('complementary', { name: /lessons/i })).not.toBeNull();
 
-    // Timestamps tab is visible by default, capped at 4 + "Show all"
-    const showAllBtn = screen.getByRole('button', { name: 'Show all' });
-    expect(showAllBtn.getAttribute('aria-expanded')).toBe('false');
-    expect(screen.queryByText(richLesson.chapters_json[4].label)).toBeNull();
-
-    fireEvent.click(showAllBtn);
+    // All timestamps are visible immediately (5th timestamp shown, no "Show all" cap)
+    expect(screen.queryByRole('button', { name: 'Show all' })).toBeNull();
     expect(screen.getByText(richLesson.chapters_json[4].label)).not.toBeNull();
-    expect(screen.getByRole('button', { name: 'Show fewer' })).not.toBeNull();
+
+    // Player is activated immediately on ?autoplay=1
+    expect(screen.getByTestId('mock-yt-player')).not.toBeNull();
   });
 
-  it('keeps active timestamp visible when collapsed, and clears fallback error on onReady', () => {
+  it('shows all timestamps on deep-linked ?t= and clears fallback error on onReady', () => {
     const fifthMark = richLesson.chapters_json[4];
     renderLesson(`?t=${fifthMark.time_sec}`);
 
-    // Active 5th mark stays visible even though list is collapsed to first 4 + active
+    // 5th mark is immediately visible without expanding
     expect(screen.getByText(fifthMark.label)).not.toBeNull();
 
     // Fallback bar hidden until onError fires
     expect(screen.queryByText(/Open on YouTube/i)).toBeNull();
-
-    fireEvent.click(screen.getByRole('button', { name: 'Show all' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Show fewer' }));
-    expect(screen.getByText(fifthMark.label)).not.toBeNull();
 
     // Emit player error -> fallback bar appears
     expect(ytCallbacks.onError).toBeDefined();
@@ -110,6 +103,6 @@ describe('LessonPlayerPage', () => {
     act(() => {
       ytCallbacks.onReady?.();
     });
-    expect(screen.queryByRole('link', { name: /Open on YouTube/i })).toBeNull();
+    expect(screen.queryByText(/Open on YouTube/i)).toBeNull();
   });
 });

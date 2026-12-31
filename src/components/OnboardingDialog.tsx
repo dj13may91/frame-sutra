@@ -1,11 +1,59 @@
-import { Check, Sparkles, X } from 'lucide-react';
+import { Check, Moon, Notebook, Sparkles, Sun, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { useStudy, type StudyPlan } from '../state/StudyContext';
+import { useStudy, type ColorSchemePref, type StudyPlan } from '../state/StudyContext';
 
 const EXAM_MONTHS = ['Jan 2027', 'Feb 2027', 'Mar 2027', 'Apr 2027', 'Sep 2027', 'Feb 2028'];
 
+const THEME_PRESETS: {
+  value: ColorSchemePref;
+  label: string;
+  tagline: string;
+  bg: string;
+  card: string;
+  accent: string;
+  ink: string;
+  grid?: boolean;
+}[] = [
+  {
+    value: 'light',
+    label: 'Bento Daylight',
+    tagline: 'Warm cream (Default)',
+    bg: '#f5f2eb',
+    card: '#ffffff',
+    accent: '#2644cc',
+    ink: '#181820',
+  },
+  {
+    value: 'dark',
+    label: 'Midnight Slate',
+    tagline: 'Easy on eyes at night',
+    bg: '#15181e',
+    card: '#1e232c',
+    accent: '#7fa3ff',
+    ink: '#f2f4f7',
+  },
+  {
+    value: 'paper',
+    label: 'Graph Notebook',
+    tagline: 'Crisp study paper grid',
+    bg: '#faf9f5',
+    card: '#ffffff',
+    accent: '#2644cc',
+    ink: '#16161c',
+    grid: true,
+  },
+];
+
 export function OnboardingDialog() {
-  const { onboardingOpen, setOnboardingOpen, studyPlan, saveStudyPlan, user } = useStudy();
+  const {
+    onboardingOpen,
+    setOnboardingOpen,
+    studyPlan,
+    saveStudyPlan,
+    user,
+    colorScheme,
+    setExplicitTheme,
+  } = useStudy();
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   const [classGrade, setClassGrade] = useState<9 | 10>(studyPlan?.classGrade ?? 9);
@@ -88,7 +136,7 @@ export function OnboardingDialog() {
               {firstName ? `Welcome, ${firstName}!` : 'Set up your study plan'}
             </h2>
             <p className="small muted" style={{ margin: 0 }}>
-              Tell us your class and exam target so we show the right chapters and revision plan first.
+              Tell us your class, exam target, and reading theme so Frame Sutra feels built for you.
             </p>
           </div>
           <button
@@ -207,6 +255,92 @@ export function OnboardingDialog() {
                 {lang}
               </button>
             ))}
+          </div>
+        </div>
+
+        {/* Study Environment / Theme Picker */}
+        <div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8, marginBottom: 8, flexWrap: 'wrap' }}>
+            <span className="small" style={{ fontWeight: 600 }}>
+              Choose your study theme
+            </span>
+            <span className="small muted" style={{ fontSize: '0.78rem' }}>
+              You can change this anytime in Profile → Settings
+            </span>
+          </div>
+          <div
+            role="group"
+            aria-label="Choose study theme"
+            style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(145px, 1fr))', gap: 10 }}
+          >
+            {THEME_PRESETS.map((opt) => {
+              const selected =
+                colorScheme === opt.value || (opt.value === 'light' && colorScheme === 'light dark');
+              return (
+                <button
+                  key={opt.value}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => setExplicitTheme(opt.value)}
+                  style={{
+                    display: 'grid',
+                    gap: 8,
+                    padding: 10,
+                    textAlign: 'left',
+                    borderRadius: 'var(--radius-sm)',
+                    border: `2px solid ${selected ? 'var(--accent-primary)' : 'var(--border-hairline)'}`,
+                    background: 'var(--bg-paper)',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <div
+                    aria-hidden="true"
+                    style={{
+                      height: 36,
+                      borderRadius: 6,
+                      backgroundColor: opt.bg,
+                      backgroundImage: opt.grid
+                        ? 'linear-gradient(to right, rgba(38,68,204,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(38,68,204,0.12) 1px, transparent 1px)'
+                        : undefined,
+                      backgroundSize: opt.grid ? '10px 10px' : undefined,
+                      border: '1px solid rgba(128,128,128,0.22)',
+                      padding: 6,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                    }}
+                  >
+                    <span
+                      style={{
+                        width: 28,
+                        height: 8,
+                        borderRadius: 4,
+                        background: opt.accent,
+                        display: 'inline-block',
+                      }}
+                    />
+                    <span style={{ color: opt.ink, display: 'inline-flex' }}>
+                      {opt.value === 'dark' ? (
+                        <Moon size={13} />
+                      ) : opt.value === 'paper' ? (
+                        <Notebook size={13} />
+                      ) : (
+                        <Sun size={13} />
+                      )}
+                    </span>
+                  </div>
+                  <div>
+                    <div style={{ fontWeight: 700, fontSize: '0.84rem', display: 'flex', alignItems: 'center', gap: 5 }}>
+                      <span>{opt.label}</span>
+                      {selected && <Check size={13} color="var(--accent-primary)" aria-hidden="true" />}
+                    </div>
+                    <div className="muted" style={{ fontSize: '0.74rem' }}>
+                      {opt.tagline}
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
           </div>
         </div>
 

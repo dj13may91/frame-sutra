@@ -1,0 +1,3535 @@
+{
+  "generated_at": "2026-12-31T13:55:07Z",
+  "persona_count": 22,
+  "iterations": {
+    "iter1_current_ui_audit": {
+      "num": 1,
+      "title": "Iteration 1: Current UI Visual Audit & Drop-Off Triggers",
+      "cohorts": {
+        "cohort_1_topper_students": {
+          "cohort_label": "Class 9 Topper Students (2 Boys, 2 Girls)",
+          "model_used": "gemini-3-flash-preview",
+          "response": {
+            "cohort_takeaway": "The visual clarity and 'Zero Ratta' promise are highly appealing, but the '4-click' friction to start a lesson and collapsed navigation panels are major dealbreakers for high-intent toppers. They demand an immediate shift from a marketing-heavy landing page to a functional 'Study Launcher' with always-expanded timestamps and dark mode.",
+            "personas": [
+              {
+                "id": "stu-boy-adv-1",
+                "name": "Aarav Mehta",
+                "top_like": "NCERT Exercise badges in timestamps",
+                "likes": [
+                  "Visual proof approach for Distance Formula",
+                  "Human-verified badge adds trust",
+                  "Clean, non-distracting player UI"
+                ],
+                "top_drop_off": "Collapsed timestamps hiding exercise solutions",
+                "drop_offs": [
+                  "Clicking 'Show all' every time I need a specific exercise",
+                  "Too much scrolling past marketing cards on Home",
+                  "Stale 'Coming Soon' labels for chapters already on YT"
+                ],
+                "scores": {
+                  "ease_of_viewing": 6,
+                  "likeness": 7,
+                  "retention_likelihood": 5
+                },
+                "top_recommendation": "Expand all timestamps by default and move NCERT exercise links to the top.",
+                "needs": [
+                  "Instant access to exercise timestamps",
+                  "Latest NCERT 2026 syllabus sync"
+                ],
+                "wants": [
+                  "1.5x/2x playback speed memory",
+                  "Keyboard shortcuts for seeking"
+                ],
+                "might_want_nmt": [
+                  "Direct 'Jump to Exercise' search bar"
+                ],
+                "quote": "Sir, visual toh badhiya hai, but why hide the timestamps? I don't want to click 'Show More' 50 times a day just to find Exercise 1.1."
+              },
+              {
+                "id": "stu-boy-adv-2",
+                "name": "Kabir Sharma",
+                "top_like": "Clean hierarchy in Chapter Hub",
+                "likes": [
+                  "Progress tracking dots on the chapter path",
+                  "Hinglish instruction style",
+                  "One-shot revision cards"
+                ],
+                "top_drop_off": "Missing Dark Mode during onboarding",
+                "drop_offs": [
+                  "4 clicks to play a video is too slow compared to YT",
+                  "Stale metadata (Ch 3 is already live on YT but says 'Coming Soon' here)",
+                  "Hardcoded PDF links that feel outdated"
+                ],
+                "scores": {
+                  "ease_of_viewing": 5,
+                  "likeness": 8,
+                  "retention_likelihood": 6
+                },
+                "top_recommendation": "Add a Theme Picker to the first signup screen and reduce clicks to play to max 2.",
+                "needs": [
+                  "Dark Mode / Night Slate theme",
+                  "Automatic sync with YouTube playlist updates"
+                ],
+                "wants": [
+                  "PiP (Picture-in-Picture) mode support",
+                  "Search that actually finds lesson topics"
+                ],
+                "might_want_nmt": [
+                  "VS Code style command palette (Cmd+K) for jumping between chapters"
+                ],
+                "quote": "Bhai, 4 clicks to play? YouTube is faster. And please, onboarding mein hi Dark Mode de do, my eyes are burning at night."
+              },
+              {
+                "id": "stu-girl-adv-1",
+                "name": "Ananya Iyer",
+                "top_like": "Chapter Path visualization (L01 to L07)",
+                "likes": [
+                  "Mind Map & Worksheet PDFs mentioned upfront",
+                  "Clear 'Learn' vs 'Quick Revise' tabs",
+                  "Aesthetic 'Paper Light' theme"
+                ],
+                "top_drop_off": "Inconsistent PDF links and missing chapters",
+                "drop_offs": [
+                  "PDF links pointing to old Drive files instead of folders",
+                  "Chapter 3 showing as 'Coming Soon' when I need it now",
+                  "Marketing 'Test Pack' cards taking up too much space"
+                ],
+                "scores": {
+                  "ease_of_viewing": 7,
+                  "likeness": 8,
+                  "retention_likelihood": 7
+                },
+                "top_recommendation": "Replace hardcoded PDF links with dynamic Google Drive folder sync.",
+                "needs": [
+                  "Complete syllabus visibility",
+                  "Accurate, printable Mind Maps"
+                ],
+                "wants": [
+                  "A 'Download All PDFs for Chapter' button",
+                  "Checklist for NCERT examples"
+                ],
+                "might_want_nmt": [
+                  "Digital 'Sticker' rewards for finishing a chapter path"
+                ],
+                "quote": "The chapter path is so cute and organized! But please update the PDFs, current links are a bit messy and don't match the new videos."
+              },
+              {
+                "id": "stu-girl-adv-2",
+                "name": "Meera Nair",
+                "top_like": "Visual proof snippets on the Home page",
+                "likes": [
+                  "Quick Concept Check questions",
+                  "Hinglish 'Zero Ratta' branding",
+                  "Mobile-friendly lesson player layout"
+                ],
+                "top_drop_off": "Collapsed 'Chapter Lessons' queue during playback",
+                "drop_offs": [
+                  "Having to open a drawer to switch to the next lesson",
+                  "Home page feels like a brochure, not a study app",
+                  "No easy way to see what's 'Live' vs 'Upcoming'"
+                ],
+                "scores": {
+                  "ease_of_viewing": 5,
+                  "likeness": 7,
+                  "retention_likelihood": 4
+                },
+                "top_recommendation": "Keep the Lesson Queue always expanded on the right (Desktop) or below (Mobile).",
+                "needs": [
+                  "Frictionless lesson switching",
+                  "Instant 'Resume' button on Home"
+                ],
+                "wants": [
+                  "Personal notes section that saves to my profile",
+                  "Direct 'Ask a Doubt' link to YT comments"
+                ],
+                "might_want_nmt": [
+                  "Floating 'Formula Sheet' overlay while watching"
+                ],
+                "quote": "I love the 'Zero Ratta' vibe, but don't make me work so hard to find the next video. Keep the lesson list open!"
+              }
+            ]
+          }
+        },
+        "cohort_2_struggling_students": {
+          "cohort_label": "Class 9 Struggling Students (2 Boys, 2 Girls)",
+          "model_used": "gemini-3.5-flash-lite",
+          "response": {
+            "cohort_takeaway": "As Class 9 struggling students relying on 4G mobile phones, we are immediately overwhelmed by the 5-part brochure landing page and the annoying 4-click journey required just to watch a basic math lesson. We demand a clean, instant study launcher that lets us hit play in 1-2 taps with all timestamps and chapter lessons permanently expanded right in front of us.",
+            "personas": [
+              {
+                "id": "stu-boy-str-1",
+                "name": "Rohan Verma",
+                "top_like": "The clean Hinglish video player and clear NCERT chapter labels on the home page.",
+                "likes": [
+                  "Friendly Hinglish audio and visual coordinate graphs in the preview",
+                  "Clear mention that core lessons and PDFs are free forever"
+                ],
+                "top_drop_off": "Having to scroll past 5 heavy marketing cards and click 4 times just to start a video.",
+                "drop_offs": [
+                  "Too much brochure text before getting to actual lessons",
+                  "Collapsed lesson drawer hiding the rest of Chapter 1",
+                  "Slow navigation on mobile 4G network"
+                ],
+                "scores": {
+                  "ease_of_viewing": 5,
+                  "likeness": 6,
+                  "retention_likelihood": 5
+                },
+                "top_recommendation": "Remove the heavy marketing landing page and put the chapter lessons directly on the home screen so I can play in 1 click.",
+                "needs": [
+                  "1-click video playback from home",
+                  "Always-expanded lesson list",
+                  "Free PDF download link"
+                ],
+                "wants": [
+                  "Data saver mode for 4G",
+                  "Quick revision checklist"
+                ],
+                "might_want_nmt": [
+                  "WhatsApp share button for doubt sharing with friends"
+                ],
+                "quote": "Bhai, mujhe itna lamba home page padhna hi nahi hai. Seedha video chalao na yaar, 4 baar click kyu karwa rahe ho?"
+              },
+              {
+                "id": "stu-boy-str-2",
+                "name": "Devansh Patel",
+                "top_like": "The warm paper background and night/dark mode toggle option.",
+                "likes": [
+                  "Night mode option for late-night studying on a shared phone",
+                  "Timestamps for exact NCERT questions"
+                ],
+                "top_drop_off": "Collapsed timestamps and hidden lesson queues that require clicking 'Show more' while studying late at night.",
+                "drop_offs": [
+                  "Timestamps cut off after 4 items by default",
+                  "Chapter queue hidden behind a collapsed drawer",
+                  "No theme choice during initial signup"
+                ],
+                "scores": {
+                  "ease_of_viewing": 6,
+                  "likeness": 5,
+                  "retention_likelihood": 6
+                },
+                "top_recommendation": "Never hide timestamps or lesson queues behind default collapses \u2014 show everything fully expanded right away.",
+                "needs": [
+                  "Dark/warm night mode accessible immediately",
+                  "Always-visible full timestamp list",
+                  "Direct NCERT exercise links"
+                ],
+                "wants": [
+                  "Auto-resume last watched timestamp",
+                  "Offline PDF sync"
+                ],
+                "might_want_nmt": [
+                  "Sleep timer for late night video sessions"
+                ],
+                "quote": "Raat ko 11 baje phone milta hai padhne ke liye. Timestamp hidden honge toh main exercise kaise dhoondhunga jaldi?"
+              },
+              {
+                "id": "stu-girl-str-1",
+                "name": "Priya Yadav",
+                "top_like": "The reassuring 'Zero Ratta' and 'Human-verified' trust badges.",
+                "likes": [
+                  "Hinglish language style makes math less scary",
+                  "Clear labeling showing what is free vs optional test pack"
+                ],
+                "top_drop_off": "Feeling lost on a busy landing page and worrying I might accidentally click a paid button.",
+                "drop_offs": [
+                  "Confused by too many buttons on the home screen",
+                  "4-step maze to reach the actual lesson player",
+                  "Stale or hardcoded PDF links that sometimes don't load"
+                ],
+                "scores": {
+                  "ease_of_viewing": 5,
+                  "likeness": 6,
+                  "retention_likelihood": 5
+                },
+                "top_recommendation": "Simplify the home screen to just Class 9 Maths chapters so I don't feel intimidated when I open the app.",
+                "needs": [
+                  "Clear free content indicators without paywall anxiety",
+                  "Simple 1-tap navigation to lessons",
+                  "Friendly Hinglish guidance"
+                ],
+                "wants": [
+                  "Step-by-step formula summary sheet",
+                  "Voice search for doubts"
+                ],
+                "might_want_nmt": [
+                  "Encouraging congratulatory badge on finishing L01"
+                ],
+                "quote": "Mujhe samajh nahi aata pehle kahan tap karu. Home page pe itne saare boxes hain ki main darr ke band kar deti hu."
+              },
+              {
+                "id": "stu-girl-str-2",
+                "name": "Sanya Gupta",
+                "top_like": "The One-Shot revision section and instant chapter test prep summaries.",
+                "likes": [
+                  "One-shot video option for quick pre-exam revision",
+                  "Coordinate geometry visual proofs that make graphs easy to visualise"
+                ],
+                "top_drop_off": "Slow navigation loops and collapsed timestamp lists when I am in a hurry before school exams.",
+                "drop_offs": [
+                  "Having to click through Chapter Hub just to watch a lesson",
+                  "Timestamp list hiding most topics behind a 'Show all' dropdown",
+                  "Outdated PDF links pointing to old Google Drive files"
+                ],
+                "scores": {
+                  "ease_of_viewing": 5,
+                  "likeness": 7,
+                  "retention_likelihood": 6
+                },
+                "top_recommendation": "Sync YouTube metadata automatically and make all chapter lesson queues visible instantly without extra clicks.",
+                "needs": [
+                  "Instant access to Chapter One-Shots",
+                  "All timestamps visible without clicking 'Show more'",
+                  "Live updated Google Drive PDF folders"
+                ],
+                "wants": [
+                  "Downloadable mind maps for geometry",
+                  "Quick quiz mode"
+                ],
+                "might_want_nmt": [
+                  "Exam countdown timer widget"
+                ],
+                "quote": "Exam se ek din pehle mere paas time nahi hai 4 clicks karne ka. Mujhe direct one-shot aur saare timestamps ek nazar me chahiye!"
+              }
+            ]
+          }
+        },
+        "cohort_3_teachers": {
+          "cohort_label": "Teachers (2 School, 2 Coaching/Online)",
+          "model_used": "gemini-3.1-flash-lite",
+          "response": {
+            "cohort_takeaway": "The current UI is too 'brochure-heavy' and hides critical study tools behind clicks, which frustrates educators who need instant access to content. The consensus is to prioritize a 'Study-First' layout where lesson lists, timestamps, and updated resources are always visible and accessible in 1-2 clicks.",
+            "personas": [
+              {
+                "id": "tch-school-1",
+                "name": "Sunita Deshmukh",
+                "top_like": "The 'Human-verified' and NCERT syllabus alignment badges.",
+                "likes": [
+                  "Clean, professional layout",
+                  "Clear distinction between free lessons and optional tests",
+                  "Focus on NCERT Ganita Manjari"
+                ],
+                "top_drop_off": "Broken or outdated PDF links.",
+                "drop_offs": [
+                  "Hardcoded links that don't match the latest NCERT updates",
+                  "Confusing branding (still seeing @motionpadhai)",
+                  "Too much marketing fluff on the home page"
+                ],
+                "scores": {
+                  "ease_of_viewing": 6,
+                  "likeness": 7,
+                  "retention_likelihood": 5
+                },
+                "top_recommendation": "Sync PDF resources to Google Drive folders so links never break and always show the latest documents.",
+                "needs": [
+                  "Accurate NCERT-aligned content",
+                  "Reliable, non-broken PDF links",
+                  "Clear chapter-to-syllabus mapping"
+                ],
+                "wants": [
+                  "Print-friendly worksheets",
+                  "Teacher-focused dashboard"
+                ],
+                "might_want_nmt": [
+                  "A 'Share to WhatsApp' button for specific chapters"
+                ],
+                "quote": "Beta, if the PDF link is broken or the chapter name is wrong, parents will immediately complain to me. Keep it simple and accurate."
+              },
+              {
+                "id": "tch-school-2",
+                "name": "Rajesh Kulkarni",
+                "top_like": "The visual grid-based geometry lessons.",
+                "likes": [
+                  "High-quality animations",
+                  "Logical lesson sequencing",
+                  "Desktop-friendly interface"
+                ],
+                "top_drop_off": "Too many clicks to start a video.",
+                "drop_offs": [
+                  "4-click journey to start a lesson",
+                  "Collapsed timestamps hiding the exact moment I need in class",
+                  "Marketing blocks taking up screen space"
+                ],
+                "scores": {
+                  "ease_of_viewing": 4,
+                  "likeness": 6,
+                  "retention_likelihood": 4
+                },
+                "top_recommendation": "Make the lesson player launch in 1 click and keep the timestamp list fully expanded at all times.",
+                "needs": [
+                  "Instant video playback",
+                  "Always-visible timestamps",
+                  "Full-screen optimization"
+                ],
+                "wants": [
+                  "Keyboard shortcuts for playback",
+                  "Dark mode toggle in the player"
+                ],
+                "might_want_nmt": [
+                  "A 'Laser Pointer' mode for the video player"
+                ],
+                "quote": "I have 40 minutes in class. If I have to click 4 times just to show a 10-minute video, I'll just go back to YouTube directly."
+              },
+              {
+                "id": "tch-coach-1",
+                "name": "Vikramaditya Singh",
+                "top_like": "The 'Free Forever' model for lessons and worksheets.",
+                "likes": [
+                  "No forced subscriptions",
+                  "Structured chapter hubs",
+                  "One-shot revision videos"
+                ],
+                "top_drop_off": "Inconsistency between the website catalog and YouTube uploads.",
+                "drop_offs": [
+                  "Website missing chapters that are already on YouTube",
+                  "Hard-to-find printable resources",
+                  "Cluttered homepage"
+                ],
+                "scores": {
+                  "ease_of_viewing": 5,
+                  "likeness": 8,
+                  "retention_likelihood": 6
+                },
+                "top_recommendation": "Automate the catalog sync so the website always reflects the latest YouTube content immediately.",
+                "needs": [
+                  "Printable PDFs for homework",
+                  "Up-to-date chapter lists",
+                  "Simple navigation for students"
+                ],
+                "wants": [
+                  "Bulk download for chapter resources",
+                  "Progress tracking for my students"
+                ],
+                "might_want_nmt": [
+                  "A 'Print All' button for a full chapter's worksheets"
+                ],
+                "quote": "Mere coaching ke bacchon ko simple chahiye. Website par wahi dikhna chahiye jo YouTube par hai, warna wo confuse ho jaate hain."
+              },
+              {
+                "id": "tch-coach-2",
+                "name": "Neha Kapoor",
+                "top_like": "The 'Wrong answer? We link you to the exact second' feature.",
+                "likes": [
+                  "Smart pedagogical flow",
+                  "Visual-first approach",
+                  "Clean, modern aesthetic"
+                ],
+                "top_drop_off": "Hiding the lesson queue behind a collapse toggle.",
+                "drop_offs": [
+                  "Hidden navigation drawers",
+                  "Marketing-heavy landing page",
+                  "Lack of theme customization at start"
+                ],
+                "scores": {
+                  "ease_of_viewing": 7,
+                  "likeness": 9,
+                  "retention_likelihood": 7
+                },
+                "top_recommendation": "Kill the brochure sections on the homepage and replace them with a direct, 1-click 'Study Launcher' for the student's current class.",
+                "needs": [
+                  "High student engagement",
+                  "Intuitive UX for self-study",
+                  "Seamless cross-device experience"
+                ],
+                "wants": [
+                  "Dark mode by default for night study",
+                  "Gamified progress streaks"
+                ],
+                "might_want_nmt": [
+                  "In-video interactive polls"
+                ],
+                "quote": "The content is gold, but the UI is fighting against the student. Get rid of the marketing fluff and let them get straight to the learning."
+              }
+            ]
+          }
+        },
+        "cohort_4_parents": {
+          "cohort_label": "Parents (2 Urban/Tech, 2 Budget/Non-Tech)",
+          "model_used": "gemini-3.6-flash",
+          "response": {
+            "cohort_takeaway": "Parents love the distraction-free aesthetic, zero-ads promise, and clear NCERT alignment, but are frustrated by the 4-click barrier to start learning and hidden mobile navigation. They strongly support the redesign plan to make the homepage a 1-click study launcher, keep chapter queues always expanded, and sync live YouTube/Drive content automatically.",
+            "personas": [
+              {
+                "id": "par-urban-1",
+                "name": "Deepak Joshi",
+                "top_like": "Transparent 'Free Forever vs Optional Test Pack' breakdown and human-verification tags against NCERT Ganita Manjari.",
+                "likes": [
+                  "Explicit verification badge against latest NCERT 2026 syllabus",
+                  "Clear pricing transparency with zero hidden subscriptions",
+                  "Distraction-free YouTube player embed without sidebar recommendations"
+                ],
+                "top_drop_off": "Mismatched metadata and stale footer handle (@motionpadhai vs @framesutrastudy) combined with a 4-click playback funnel.",
+                "drop_offs": [
+                  "Having to click through 4 screens (Home -> Browse -> Hub -> Player facade) just to play a single video",
+                  "Outdated catalog metadata showing only Ch 1-2 online when YouTube channel has 30+ playlists",
+                  "Hardcoded file links to old Drive files instead of live sync folders"
+                ],
+                "scores": {
+                  "ease_of_viewing": 7,
+                  "likeness": 8,
+                  "retention_likelihood": 6
+                },
+                "top_recommendation": "Implement automatic API catalog sync from YouTube Data API and cut the video playback entry flow to a maximum of 2 clicks.",
+                "needs": [
+                  "Instant live sync of all YouTube chapters and Drive PDF folders",
+                  "1-click study launcher on the home screen"
+                ],
+                "wants": [
+                  "Parent analytics dashboard showing completed video minutes and quiz scores",
+                  "Direct export of chapter completion certificates"
+                ],
+                "might_want_nmt": [
+                  "Automated weekly WhatsApp study summary sent to parent phone"
+                ],
+                "quote": "If my son clicks a study link, the video should play instantly. Four clicks through marketing boxes feels like an old edtech sales funnel, not a crisp utility."
+              },
+              {
+                "id": "par-urban-2",
+                "name": "Kavita Menon",
+                "top_like": "Warm paper visual theme and clean typographic hierarchy that feels calm and encouraging for students.",
+                "likes": [
+                  "Soothing paper light color scheme that reduces digital eye fatigue",
+                  "Bite-sized lesson durations (9-12 minutes) ideal for attention spans",
+                  "Clean, clutter-free reading environment around video player"
+                ],
+                "top_drop_off": "Marketing clutter on the homepage fold and dark mode hidden deep inside account settings.",
+                "drop_offs": [
+                  "Having to scroll past 5 marketing sections on mobile to find Class 9 chapter list",
+                  "Dark theme missing during onboarding preview\u2014my daughter studies late at night and needs dark mode upfront",
+                  "Collapsed timestamps ('Show all') hiding key exercise markers on smaller screens"
+                ],
+                "scores": {
+                  "ease_of_viewing": 6,
+                  "likeness": 8,
+                  "retention_likelihood": 7
+                },
+                "top_recommendation": "Add dark/light theme choice directly into the onboarding dialog and keep lesson queues and timestamps permanently expanded.",
+                "needs": [
+                  "Appearance theme toggle inside onboarding",
+                  "Always-expanded chapter lesson drawer on lesson player"
+                ],
+                "wants": [
+                  "High-contrast printable PDF mind maps for quick exam revision",
+                  "Eye-care night prompt for late study sessions"
+                ],
+                "might_want_nmt": [
+                  "One-click 'Print Full Chapter Kit' button that bundles mind maps & practice sheets"
+                ],
+                "quote": "The warm paper design is lovely, but don't hide dark mode in account settings. Let kids pick their theme during onboarding so late-night study isn't blinding."
+              },
+              {
+                "id": "par-budget-1",
+                "name": "Ramesh Agarwal",
+                "top_like": "Bold 'Zero Ratta' promise and explicit \u20b90 price badge for all core video lessons and study kit PDFs.",
+                "likes": [
+                  "Clear 'Free Forever' card showing zero cost for core YouTube videos and PDFs",
+                  "Hinglish language clarity for formulas and real-world examples",
+                  "Direct WhatsApp doubt link option near the player"
+                ],
+                "top_drop_off": "Overwhelming text cards on mobile homepage before reaching the actual lesson list.",
+                "drop_offs": [
+                  "Confusing homepage layout on small phone screens with too many feature strips",
+                  "Risk of clicking onto YouTube and getting lost in recommendations if links break",
+                  "Multiple taps required to check if a topic has free notes available"
+                ],
+                "scores": {
+                  "ease_of_viewing": 6,
+                  "likeness": 7,
+                  "retention_likelihood": 6
+                },
+                "top_recommendation": "Simplify mobile landing page to a direct Class 9 / Class 10 selector card at the top with immediate video play buttons.",
+                "needs": [
+                  "Clear 1-tap Class 9 / Class 10 subject selector on mobile header",
+                  "Instant access to free PDF notes without login friction"
+                ],
+                "wants": [
+                  "Low-data mode / lightweight PDF download options",
+                  "Quick WhatsApp share button for chapter links"
+                ],
+                "might_want_nmt": [
+                  "Offline-friendly bundle downloader for weak 4G internet areas"
+                ],
+                "quote": "Pehle page pe hi Class 9 Maths open hona chahiye. Bacche ko 4-bar click karke andar nahi bhejna padega, direct video start ho jaye toh best hai."
+              },
+              {
+                "id": "par-budget-2",
+                "name": "Shobha Devi",
+                "top_like": "Simple Hinglish wording and clear 'Human-verified' trust badge that reassures her it follows NCERT.",
+                "likes": [
+                  "Large readable fonts and simple Hinglish text ('Zero Ratta')",
+                  "No pop-up ads or confusing timer countdowns",
+                  "Green checkmarks showing what is free forever"
+                ],
+                "top_drop_off": "Dropdown menus that hide lessons and timestamps, making her think videos are missing.",
+                "drop_offs": [
+                  "Collapsed 'Chapter 01 lessons (8 lessons)' dropdown on mobile where she can't see L02 or L03",
+                  "'Show all' toggle under timestamps that obscures exercise links",
+                  "Small icon-only buttons that are hard to tap on entry-level phones"
+                ],
+                "scores": {
+                  "ease_of_viewing": 5,
+                  "likeness": 8,
+                  "retention_likelihood": 6
+                },
+                "top_recommendation": "Remove all collapsed accordions on mobile so all chapter lessons and timestamps are immediately visible in a clean list.",
+                "needs": [
+                  "Always-visible lesson list on mobile player without hidden drop-downs",
+                  "Big labelled tap targets for 'Watch Video' and 'Open Notes'"
+                ],
+                "wants": [
+                  "Hindi/Hinglish audio toggle indicators",
+                  "Simple step-by-step guidance on how to download practice worksheets"
+                ],
+                "might_want_nmt": [
+                  "Voice search button on homepage ('Class 9 Chapter 1 video dikhao')"
+                ],
+                "quote": "Mobile pe saare lessons seedhe dikhne chahiye. Dropdown button dabana mushkil hota hai, sab samne khula hoga toh beti aaram se padh legi."
+              }
+            ]
+          }
+        },
+        "cohort_5_media_social": {
+          "cohort_label": "Media Executives (2) & Social Media Heads (2)",
+          "model_used": "gemini-3-flash-preview",
+          "response": {
+            "cohort_takeaway": "The current UI prioritizes marketing brochure-ware over immediate content access, creating a high-friction '4-click' path to playback that contradicts the speed of YouTube. To retain the @framesutrastudy audience, the platform must pivot to a 'Study Launcher' model with automated metadata parity and always-expanded navigation.",
+            "personas": [
+              {
+                "id": "med-exec-1",
+                "name": "Siddharth Rao",
+                "top_like": "Visual Proof Preview",
+                "likes": [
+                  "Zero Ratta branding is a strong hook",
+                  "Clean 2-column desktop player layout",
+                  "Clear 'Human-verified' trust signals"
+                ],
+                "top_drop_off": "4-Click Time-to-First-Play (TTFP)",
+                "drop_offs": [
+                  "4 clicks to play a lesson is a funnel disaster",
+                  "Collapsed lesson queue kills the binge-watching flow",
+                  "Marketing cards push the actual product below the fold"
+                ],
+                "scores": {
+                  "ease_of_viewing": 5,
+                  "likeness": 7,
+                  "retention_likelihood": 4
+                },
+                "top_recommendation": "Flatten the homepage into a 'Study Launcher' where L01 is 1-click away.",
+                "needs": [
+                  "1-click Resume Lesson pill",
+                  "Always-expanded lesson sidebar"
+                ],
+                "wants": [
+                  "Autoplay next lesson",
+                  "Streak tracking in the header"
+                ],
+                "might_want_nmt": [
+                  "Picture-in-Picture support for multitasking"
+                ],
+                "quote": "In digital media, every extra click is a 20% drop in retention. 4 clicks to play? You're bleeding users before the first frame."
+              },
+              {
+                "id": "med-exec-2",
+                "name": "Aditi Chatterjee",
+                "top_like": "NCERT Exercise Badges",
+                "likes": [
+                  "Hinglish language positioning",
+                  "Structured chapter-lesson hierarchy",
+                  "Compact timestamp rows"
+                ],
+                "top_drop_off": "Stale Metadata Mismatch",
+                "drop_offs": [
+                  "Old @motionpadhai handle creates brand confusion",
+                  "Website only shows 2 chapters while YT has 10+",
+                  "Hardcoded PDF links that will inevitably break"
+                ],
+                "scores": {
+                  "ease_of_viewing": 6,
+                  "likeness": 6,
+                  "retention_likelihood": 5
+                },
+                "top_recommendation": "Automate catalog sync via YouTube API to ensure 1:1 parity.",
+                "needs": [
+                  "Live YouTube metadata sync",
+                  "Dynamic Google Drive folder links"
+                ],
+                "wants": [
+                  "Class 10 content visibility",
+                  "Editorial 'One-Shot' highlights"
+                ],
+                "might_want_nmt": [
+                  "Automatic 'New Video' badge on synced chapters"
+                ],
+                "quote": "If the website feels 'behind' the YouTube channel, you lose editorial authority. Parity is not optional; it's the product."
+              },
+              {
+                "id": "soc-head-1",
+                "name": "Karan Kapoor",
+                "top_like": "Quick Concept Check",
+                "likes": [
+                  "Mobile-responsive player controls",
+                  "Direct 'Ask a doubt on YouTube' link",
+                  "Search bar with \u2318K shortcut"
+                ],
+                "top_drop_off": "Brochure-heavy Landing Page",
+                "drop_offs": [
+                  "Students from Shorts will bounce before finding the chapters",
+                  "Hidden 'Night Mode' in the settings menu",
+                  "Collapsed timestamps hide the most useful navigation"
+                ],
+                "scores": {
+                  "ease_of_viewing": 4,
+                  "likeness": 7,
+                  "retention_likelihood": 3
+                },
+                "top_recommendation": "Move the Chapter Rail to the top fold and expand all timestamps.",
+                "needs": [
+                  "Instant chapter access on mobile",
+                  "Deep-linkable lesson URLs"
+                ],
+                "wants": [
+                  "WhatsApp share button for specific timestamps",
+                  "Dark mode toggle on the player"
+                ],
+                "might_want_nmt": [
+                  "Shorts-style 'Quick Tip' vertical video rail"
+                ],
+                "quote": "A kid coming from a YouTube link wants to study, not read a sales pitch about 'Free Forever' vs 'Test Pack'."
+              },
+              {
+                "id": "soc-head-2",
+                "name": "Ishita Banerjee",
+                "top_like": "Paper Light Aesthetic",
+                "likes": [
+                  "Warm, non-intimidating color palette",
+                  "Hinglish lesson titles",
+                  "Mind map and PDF focus"
+                ],
+                "top_drop_off": "Textbook-style Friction",
+                "drop_offs": [
+                  "Hiding the 'Night' mode during onboarding",
+                  "Manual PDF links that feel 'old school' and buggy",
+                  "Lack of personality in the lesson queue"
+                ],
+                "scores": {
+                  "ease_of_viewing": 6,
+                  "likeness": 8,
+                  "retention_likelihood": 6
+                },
+                "top_recommendation": "Add a visual Theme Picker to onboarding and fix the PDF links.",
+                "needs": [
+                  "Theme preference at signup",
+                  "Reliable PDF folder access"
+                ],
+                "wants": [
+                  "Avatar-led instruction highlights",
+                  "More 'Hinglish' conversational UI copy"
+                ],
+                "might_want_nmt": [
+                  "Customizable 'Study Vibes' (Lo-fi background audio)"
+                ],
+                "quote": "The 'Paper' look is total vibes, but the UX feels like a 2010s LMS. Let's make it feel as fast as Instagram."
+              }
+            ]
+          }
+        },
+        "cohort_6_ux_architects": {
+          "cohort_label": "UI/UX Architects (2)",
+          "model_used": "gemini-3-flash-preview",
+          "response": {
+            "cohort_takeaway": "The current UI prioritizes marketing over utility, creating a high-friction 4-click path to content. Architects demand a flattened hierarchy where critical study tools like timestamps and lesson queues are always expanded and immediately accessible.",
+            "personas": [
+              {
+                "id": "ux-arch-1",
+                "name": "Rohan Malhotra",
+                "top_like": "The 'Zero Ratta' value proposition and clean, warm-paper aesthetic.",
+                "likes": [
+                  "Minimalist typography that feels academic yet modern",
+                  "Clear progress tracking bars on chapter cards",
+                  "The 'Human-verified' trust signals throughout the UI"
+                ],
+                "top_drop_off": "4-click friction to reach video playback.",
+                "drop_offs": [
+                  "Home -> Browse -> Chapter Hub -> Player -> Facade Play is a conversion killer",
+                  "Landing page is too brochure-heavy; it should be a functional study launcher",
+                  "Hardcoded 'Coming Soon' sections that don't reflect live YouTube availability"
+                ],
+                "scores": {
+                  "ease_of_viewing": 7,
+                  "likeness": 6,
+                  "retention_likelihood": 4
+                },
+                "top_recommendation": "Flatten the IA: Replace the marketing home page with a direct Class/Subject/Chapter/Lesson selector that plays video in 1-2 clicks.",
+                "needs": [
+                  "1-click 'Resume' functionality for returning users",
+                  "Direct-play buttons on chapter cards"
+                ],
+                "wants": [
+                  "Dynamic metadata sync from YouTube API to replace hardcoded seed data",
+                  "Search (Cmd+K) that indexes lessons directly, not just chapters"
+                ],
+                "might_want_nmt": [
+                  "A 'Focus Mode' that hides the header and footer during playback"
+                ],
+                "quote": "Bhai, why are we making students work so hard to find a video? If I'm coming from YouTube, I want to play, not read a brochure. 4 clicks is 3 clicks too many."
+              },
+              {
+                "id": "ux-arch-2",
+                "name": "Tanvi Kulkarni",
+                "top_like": "The Night/Light toggle position and the clean mobile player layout.",
+                "likes": [
+                  "The 'Quick Concept Check' interactive component on the home page",
+                  "Consistent use of NCERT-specific terminology (Ganita Manjari)",
+                  "Mobile-first responsive design of the lesson player"
+                ],
+                "top_drop_off": "Hiding critical navigation (timestamps/queue) behind collapsed toggles.",
+                "drop_offs": [
+                  "Timestamps defaulting to 'Show more' hides the primary study navigation",
+                  "Theme selection is buried in settings instead of being part of onboarding",
+                  "The lesson queue (sidebar) being closed by default on desktop"
+                ],
+                "scores": {
+                  "ease_of_viewing": 6,
+                  "likeness": 7,
+                  "retention_likelihood": 5
+                },
+                "top_recommendation": "Set 'showAllTimestamps' and 'queueOpen' to true by default; these are utility tools, not secondary content.",
+                "needs": [
+                  "Theme picker (Light/Dark/System) in the OnboardingDialog",
+                  "Always-expanded timestamp list with NCERT exercise badges"
+                ],
+                "wants": [
+                  "Automatic PDF link updates pulled from YouTube descriptions",
+                  "Better scannability for long lesson lists on mobile (390px)"
+                ],
+                "might_want_nmt": [
+                  "A 'Paper' theme that mimics the texture of an actual NCERT textbook"
+                ],
+                "quote": "This is a study tool, not a blog. Why are we hiding the timestamps? Students use those to find specific NCERT exercises\u2014they should never be collapsed."
+              }
+            ]
+          }
+        }
+      }
+    },
+    "iter2_redesign_plan_critique": {
+      "num": 2,
+      "title": "Iteration 2: Critique of Proposed Redesign & Auto-Sync Plan",
+      "cohorts": {
+        "cohort_1_topper_students": {
+          "cohort_label": "Class 9 Topper Students (2 Boys, 2 Girls)",
+          "model_used": "gemini-3.5-flash-lite",
+          "response": {
+            "cohort_takeaway": "Class 9 topper students strongly endorse flattening the UI into a 1-click Study Launcher with always-expanded timestamps and automatic catalog sync, but warn that embedded Google Drive folder views must load instantly without iframe sluggishness.",
+            "personas": [
+              {
+                "id": "stu-boy-adv-1",
+                "name": "Aarav Mehta",
+                "top_like": "Always-expanded timestamp list directly below the video with NCERT exercise badges.",
+                "likes": [
+                  "1-click playback straight to the lesson without marketing fluff",
+                  "NCERT exercise badges visible instantly in timestamps",
+                  "Automated YouTube sync ensuring no missing chapters"
+                ],
+                "top_drop_off": "Google Drive folder embeds that open slow or look clunky on mobile/tablet browsers.",
+                "drop_offs": [
+                  "Slow-loading external Google Drive folder previews",
+                  "Accidentally hitting a collapsed menu during fast revision",
+                  "Excessive scrolling if the chapter rail is too tall"
+                ],
+                "scores": {
+                  "ease_of_viewing": 9,
+                  "likeness": 9,
+                  "retention_likelihood": 10
+                },
+                "top_recommendation": "Ensure Drive folder previews open as clean modal cards with direct single-file download buttons instead of heavy inline iframes.",
+                "needs": [
+                  "Always-visible timestamp list with exercise numbers",
+                  "1-click playback from home screen",
+                  "Direct link to latest NCERT 2026 practice PDFs"
+                ],
+                "wants": [
+                  "1.5x speed persistence across sessions",
+                  "Keyboard shortcut 'M' to toggle mind map",
+                  "Quick copy button for timestamps"
+                ],
+                "might_want_nmt": [
+                  "A floating PiP (Picture-in-Picture) mode while reading the revision sheet",
+                  "Auto-bookmarking the exact second I stopped watching"
+                ],
+                "quote": "Bhai, landing page se marketing hatao aur seedha L01 play button do. Aur timestamps kabhi mat chupao, mujhe direct exercise 1.2 par jump karna padta hai!"
+              },
+              {
+                "id": "stu-boy-adv-2",
+                "name": "Kabir Sharma",
+                "top_like": "Theme picker at onboarding and instant dark mode support.",
+                "likes": [
+                  "Visual appearance picker right during signup",
+                  "Always-expanded chapter lesson sidebar on desktop",
+                  "Clean hierarchy matching YouTube playlist structure"
+                ],
+                "top_drop_off": "Stale metadata mismatch where site chapters lag behind YouTube uploads.",
+                "drop_offs": [
+                  "Hidden theme toggles deep in account settings",
+                  "Clunky transitions when switching between chapters",
+                  "Mismatched video IDs or broken playlist links"
+                ],
+                "scores": {
+                  "ease_of_viewing": 10,
+                  "likeness": 9,
+                  "retention_likelihood": 9
+                },
+                "top_recommendation": "Keep the theme switcher accessible in the top header bar alongside search, not just in onboarding and settings.",
+                "needs": [
+                  "Dark mode available on first load",
+                  "Up-to-date catalog matching @framesutrastudy",
+                  "Keyboard shortcut \u2318K for instant search"
+                ],
+                "wants": [
+                  "Custom accent colors for dark mode",
+                  "Sync progress across laptop and phone via Google Sign-In"
+                ],
+                "might_want_nmt": [
+                  "A sleek 'Focus Mode' that hides all sidebars except the video and current timestamp"
+                ],
+                "quote": "Dark mode onboarding mein hona hi chahiye. Raat ko 11 baje white screen khulte hi aankhein jal jaati hain!"
+              },
+              {
+                "id": "stu-girl-adv-1",
+                "name": "Ananya Iyer",
+                "top_like": "Unified inline hierarchy selector (Class -> Subject -> Chapter -> Lesson) with 0-click default.",
+                "likes": [
+                  "Always-expanded lesson checklist showing completion ticks",
+                  "Automatic metadata sync pulling correct Google Drive folder links",
+                  "Clean warm-paper aesthetic that feels organized and structured"
+                ],
+                "top_drop_off": "Disorganized PDF links that don't match the specific video lesson being watched.",
+                "drop_offs": [
+                  "Broken or outdated PDF links in the study kit",
+                  "Cluttered homepage brochure text distracting from studies",
+                  "Hidden progress indicators"
+                ],
+                "scores": {
+                  "ease_of_viewing": 10,
+                  "likeness": 10,
+                  "retention_likelihood": 10
+                },
+                "top_recommendation": "Make sure each lesson player page has a direct 'Download Chapter PDF' button right next to the video title.",
+                "needs": [
+                  "Printable mind maps and worksheets per chapter",
+                  "Always-visible lesson queue on the right sidebar",
+                  "Human-verified syllabus alignment tags"
+                ],
+                "wants": [
+                  "Print-friendly checklist format for revision notes",
+                  "Chapter-wise formula sheets"
+                ],
+                "might_want_nmt": [
+                  "A digital tick-off progress tracker that generates a weekly study report card"
+                ],
+                "quote": "Mujhe sab kuch ek nazar mein chahiye \u2014 chapter list, lesson progress, aur notes PDFs. Extra clicks bilkul pasand nahi."
+              },
+              {
+                "id": "stu-girl-adv-2",
+                "name": "Meera Nair",
+                "top_like": "Flattened landing page replacing marketing sections with a direct Study Launcher.",
+                "likes": [
+                  "1-click play flow from the chapter card",
+                  "Always-expanded timestamps with theorem proofs highlighted",
+                  "Zero ads and clean distraction-free layout"
+                ],
+                "top_drop_off": "Having to click multiple times just to switch between lessons in a chapter.",
+                "drop_offs": [
+                  "Collapsed lesson drawers hiding upcoming topics",
+                  "Slow page loads when fetching dynamic YouTube data",
+                  "Confusing navigation between tests and lessons"
+                ],
+                "scores": {
+                  "ease_of_viewing": 9,
+                  "likeness": 9,
+                  "retention_likelihood": 9
+                },
+                "top_recommendation": "Ensure the right-hand lesson sidebar on desktop is sticky and lets me jump to any lesson instantly without reloading the page.",
+                "needs": [
+                  "Fast lesson switching inside the player",
+                  "Clear duration indicators on every lesson card",
+                  "Instant access to chapter test prep"
+                ],
+                "wants": [
+                  "Audio summary transcripts for quick revision",
+                  "Bookmark feature for difficult geometry theorems"
+                ],
+                "might_want_nmt": [
+                  "An AI quick-doubt button attached to each timestamp checkpoint"
+                ],
+                "quote": "School exam se pehle time kam hota hai. Agar video chalane mein 4 click lagenge toh main seedha YouTube par chali jaungi."
+              }
+            ]
+          }
+        },
+        "cohort_2_struggling_students": {
+          "cohort_label": "Class 9 Struggling Students (2 Boys, 2 Girls)",
+          "model_used": "gemini-3.1-flash-lite",
+          "response": {
+            "cohort_takeaway": "The students are relieved by the move to a 1-click 'Study Launcher' and the permanent expansion of navigation tools, as these remove the anxiety of getting lost in a complex app. They insist that the 'One-Shot' and 'Worksheet' buttons must be as prominent as the video player to ensure they don't waste time hunting for exam prep materials.",
+            "personas": [
+              {
+                "id": "stu-boy-str-1",
+                "name": "Rohan Verma",
+                "top_like": "The 1-click 'Study Launcher' replacing the long marketing scroll.",
+                "likes": [
+                  "No more 4-click maze",
+                  "Instant access to chapter lessons",
+                  "Clean layout"
+                ],
+                "top_drop_off": "If the 'One-Shot' or 'Worksheet' links are buried under menus.",
+                "drop_offs": [
+                  "Too much text on screen",
+                  "Hidden links",
+                  "Slow loading pages"
+                ],
+                "scores": {
+                  "ease_of_viewing": 9,
+                  "likeness": 10,
+                  "retention_likelihood": 9
+                },
+                "top_recommendation": "Put the 'Download Worksheet' button right next to the 'Play' button so I don't have to search for it.",
+                "needs": [
+                  "1-tap play",
+                  "Clear labels",
+                  "Free PDFs"
+                ],
+                "wants": [
+                  "One-Shot revision button on the home screen",
+                  "Offline download status"
+                ],
+                "might_want_nmt": [
+                  "A 'Last Watched' progress bar that shows exactly where I left off"
+                ],
+                "quote": "Bhai, finally! Ab itna scroll nahi karna padega, bas click karo aur padhai shuru."
+              },
+              {
+                "id": "stu-boy-str-2",
+                "name": "Devansh Patel",
+                "top_like": "Theme picker during onboarding.",
+                "likes": [
+                  "Dark mode access",
+                  "Always-expanded timestamps",
+                  "No hidden queues"
+                ],
+                "top_drop_off": "If the dark mode isn't truly 'eye-friendly' or has high-contrast glare.",
+                "drop_offs": [
+                  "Bright white backgrounds at night",
+                  "Collapsed lesson lists",
+                  "Small text"
+                ],
+                "scores": {
+                  "ease_of_viewing": 10,
+                  "likeness": 9,
+                  "retention_likelihood": 9
+                },
+                "top_recommendation": "Make sure the dark mode is a deep slate color, not just grey, so it doesn't hurt my eyes at night.",
+                "needs": [
+                  "Dark mode",
+                  "Always-expanded timestamps",
+                  "Clear NCERT question links"
+                ],
+                "wants": [
+                  "Warm-light mode for reading PDFs",
+                  "Auto-resume video"
+                ],
+                "might_want_nmt": [
+                  "A 'Study Timer' to track how long I've been watching"
+                ],
+                "quote": "Raat ko padhte waqt aankhon mein dard hota hai, dark mode pehle hi mil jaye toh best hai."
+              },
+              {
+                "id": "stu-girl-str-1",
+                "name": "Priya Yadav",
+                "top_like": "The simplified 'Study Launcher' that doesn't feel like a sales pitch.",
+                "likes": [
+                  "No paywall anxiety",
+                  "Simple navigation",
+                  "Human-verified trust"
+                ],
+                "top_drop_off": "If the UI feels too 'techy' or intimidating.",
+                "drop_offs": [
+                  "Complex menus",
+                  "Hidden buttons",
+                  "Too many technical terms"
+                ],
+                "scores": {
+                  "ease_of_viewing": 9,
+                  "likeness": 10,
+                  "retention_likelihood": 8
+                },
+                "top_recommendation": "Keep the language very simple and make sure the 'Free' badge is always visible so I don't worry about money.",
+                "needs": [
+                  "Simple Hinglish",
+                  "No hidden costs",
+                  "Easy-to-find lessons"
+                ],
+                "wants": [
+                  "Confidence-building messages",
+                  "Easy way to rewatch clips"
+                ],
+                "might_want_nmt": [
+                  "A 'Doubts' button that links to the most common questions"
+                ],
+                "quote": "Mujhe dar lagta hai ki kahin paise na maange, par yahan sab clear hai, ye bahut accha hai."
+              },
+              {
+                "id": "stu-girl-str-2",
+                "name": "Sanya Gupta",
+                "top_like": "Automatic metadata sync ensuring all YouTube videos are listed.",
+                "likes": [
+                  "Always-expanded lesson list",
+                  "Fast access to PDFs",
+                  "No more broken links"
+                ],
+                "top_drop_off": "If the Drive folder view is clunky or takes too long to load on 4G.",
+                "drop_offs": [
+                  "Slow loading PDFs",
+                  "Hidden timestamps",
+                  "Multi-click navigation"
+                ],
+                "scores": {
+                  "ease_of_viewing": 8,
+                  "likeness": 9,
+                  "retention_likelihood": 10
+                },
+                "top_recommendation": "Ensure the Drive folder opens quickly; don't make me click through 3 folders to get the file.",
+                "needs": [
+                  "Fast PDF access",
+                  "One-Shot videos",
+                  "Full timestamp visibility"
+                ],
+                "wants": [
+                  "Direct download button for PDFs",
+                  "Chapter progress tracker"
+                ],
+                "might_want_nmt": [
+                  "A 'Quick Revision' checklist for each chapter"
+                ],
+                "quote": "Exam ke time pe time waste nahi hona chahiye, direct PDF aur One-Shot mil jaye toh bas maza aa jaye."
+              }
+            ]
+          }
+        },
+        "cohort_3_teachers": {
+          "cohort_label": "Teachers (2 School, 2 Coaching/Online)",
+          "model_used": "gemini-3-flash-preview",
+          "response": {
+            "cohort_takeaway": "Teachers strongly endorse the shift from a marketing brochure to a high-utility 'Study Launcher' with always-expanded navigation. The automated sync of YouTube metadata and Drive PDFs is viewed as the single most important fix for maintaining classroom trust and syllabus accuracy.",
+            "personas": [
+              {
+                "id": "tch-school-1",
+                "name": "Sunita Deshmukh",
+                "top_like": "Automated PDF sync with NCERT 2026 Ganita Manjari",
+                "likes": [
+                  "Removal of stale @motionpadhai links",
+                  "Human-verified badge remaining prominent",
+                  "Direct Class 9/10 selector on the home fold"
+                ],
+                "top_drop_off": "Messy or raw Google Drive folder UI",
+                "drop_offs": [
+                  "Redirecting students to a raw Drive list instead of a clean embedded preview",
+                  "Missing 'Last Updated' date on PDFs",
+                  "Inconsistent chapter naming between YouTube and the Web UI"
+                ],
+                "scores": {
+                  "ease_of_viewing": 9,
+                  "likeness": 9,
+                  "retention_likelihood": 10
+                },
+                "top_recommendation": "Use a custom-styled grid or list view for the Drive folder contents so it feels like part of the app, not an external link.",
+                "needs": [
+                  "Accurate NCERT 2026 alignment",
+                  "Clean, printable PDF worksheets",
+                  "Clear chapter-wise categorization"
+                ],
+                "wants": [
+                  "A 'Share to WhatsApp' button for specific lessons",
+                  "A 'Download All' button for the chapter kit"
+                ],
+                "might_want_nmt": [
+                  "A 'Teacher's Guide' PDF with lesson plan suggestions"
+                ],
+                "quote": "Agar PDF link hamesha updated rahegi aur broken nahi hogi, toh main aankh band karke students ko recommend karungi."
+              },
+              {
+                "id": "tch-school-2",
+                "name": "Rajesh Kulkarni",
+                "top_like": "1-click play from the homepage Study Launcher",
+                "likes": [
+                  "Always-expanded timestamps for classroom jumps",
+                  "Theme picker during onboarding for smartboard visibility",
+                  "Sticky lesson queue on the right side of the desktop player"
+                ],
+                "top_drop_off": "Hidden or collapsed navigation during playback",
+                "drop_offs": [
+                  "Having to click 'Show more' to find a specific NCERT exercise",
+                  "Small touch targets for timestamps on mobile",
+                  "Marketing cards pushing the study content below the fold"
+                ],
+                "scores": {
+                  "ease_of_viewing": 10,
+                  "likeness": 9,
+                  "retention_likelihood": 9
+                },
+                "top_recommendation": "Ensure the 'Dark/Light' toggle is accessible directly on the video player page for instant classroom lighting adjustments.",
+                "needs": [
+                  "Instant video playback",
+                  "Visible NCERT exercise badges in timestamps",
+                  "High-contrast UI for projectors"
+                ],
+                "wants": [
+                  "Keyboard shortcuts for seeking (J/K/L)",
+                  "Picture-in-picture mode for the video"
+                ],
+                "might_want_nmt": [
+                  "A 'Classroom Mode' that hides the header/footer for cleaner projection"
+                ],
+                "quote": "Classroom mein 40 minutes hi milte hain; 4 clicks to play was too much. This 1-click launcher is exactly what I need."
+              },
+              {
+                "id": "tch-coach-1",
+                "name": "Vikramaditya Singh",
+                "top_like": "Always-expanded Chapter Lesson List with completion ticks",
+                "likes": [
+                  "Zero-signup required for Free Study Kit PDFs",
+                  "Syncing One-Shot revision videos automatically",
+                  "Clear pricing transparency for the Test Pack"
+                ],
+                "top_drop_off": "Difficulty printing from a mobile Drive preview",
+                "drop_offs": [
+                  "Drive folder links that require a Google login to view",
+                  "Mismatched video titles between YouTube and the site",
+                  "Lack of a 'Print' button on the main Notes tab"
+                ],
+                "scores": {
+                  "ease_of_viewing": 8,
+                  "likeness": 9,
+                  "retention_likelihood": 8
+                },
+                "top_recommendation": "Add a prominent 'Print Chapter Kit' button that opens a single, merged PDF of the Mind Map and Worksheet.",
+                "needs": [
+                  "Print-friendly PDF layouts",
+                  "Reliable lesson sequencing",
+                  "Clear 'Coming Soon' indicators for upcoming chapters"
+                ],
+                "wants": [
+                  "A way to bookmark specific timestamps for revision",
+                  "Offline viewing support"
+                ],
+                "might_want_nmt": [
+                  "QR codes on the printed PDFs that link back to the specific video lesson"
+                ],
+                "quote": "Homework dene ke liye mujhe bas ek clean list chahiye. Syncing with Drive is a great move for keeping content fresh."
+              },
+              {
+                "id": "tch-coach-2",
+                "name": "Neha Kapoor",
+                "top_like": "Flattened IA (Information Architecture) for better study momentum",
+                "likes": [
+                  "Theme preference selection at signup",
+                  "Automatic metadata parity with YouTube",
+                  "Removal of the heavy brochure landing page"
+                ],
+                "top_drop_off": "Lack of visual progress indicators on the launcher",
+                "drop_offs": [
+                  "Not knowing which lesson I watched last",
+                  "Static 'Coming Soon' cards that don't update when a video goes live",
+                  "Small font sizes in the always-expanded timestamp list"
+                ],
+                "scores": {
+                  "ease_of_viewing": 9,
+                  "likeness": 10,
+                  "retention_likelihood": 10
+                },
+                "top_recommendation": "Add a 'Resume Studying' pill or 'Last Watched' badge at the top of the Study Launcher to bring students back instantly.",
+                "needs": [
+                  "Low-friction navigation",
+                  "Visual feedback on progress",
+                  "Mobile-responsive lesson queues"
+                ],
+                "wants": [
+                  "A 'New' badge on chapters synced in the last 24 hours",
+                  "Interactive 'Quick Concept Check' results saved to profile"
+                ],
+                "might_want_nmt": [
+                  "A 'Study Streak' gamification element to encourage daily use"
+                ],
+                "quote": "The 'Study Launcher' approach respects the student's time. It feels like a tool now, not just a website."
+              }
+            ]
+          }
+        },
+        "cohort_4_parents": {
+          "cohort_label": "Parents (2 Urban/Tech, 2 Budget/Non-Tech)",
+          "model_used": "gemini-3.5-flash-lite",
+          "response": {
+            "cohort_takeaway": "As parents, we overwhelmingly endorse flattening the homepage into a 1-click study launcher and automating metadata sync so our children waste zero time fighting clutter or dead links. However, we insist that Drive folder previews must open cleanly inside the app without jarring redirects that confuse less tech-savvy kids.",
+            "personas": [
+              {
+                "id": "par-urban-1",
+                "name": "Deepak Joshi",
+                "top_like": "Automated YouTube and Drive catalog sync that eliminates stale metadata and broken links.",
+                "likes": [
+                  "Automated YouTube and Drive catalog sync that eliminates stale metadata and broken links.",
+                  "Clear separation of 'Free Forever' resources from optional test packs.",
+                  "Professional IT-grade transparency regarding NCERT 2026 alignment."
+                ],
+                "top_drop_off": "External Google Drive folder links opening in a new tab instead of a seamless embedded preview.",
+                "drop_offs": [
+                  "External Google Drive folder links opening in a new tab instead of a seamless embedded preview.",
+                  "Potential metadata sync lag if YouTube API rate limits fail.",
+                  "Hidden secondary links if the footer isn't clean."
+                ],
+                "scores": {
+                  "ease_of_viewing": 9,
+                  "likeness": 9,
+                  "retention_likelihood": 10
+                },
+                "top_recommendation": "Ensure Google Drive folder previews render within an in-app modal or clean file list grid so users never leave the Frame Sutra domain.",
+                "needs": [
+                  "Strict zero-ad and zero-upsell guarantee during core study flows",
+                  "Absolute parity between published YouTube chapters and website catalog",
+                  "Verifiable NCERT syllabus alignment"
+                ],
+                "wants": [
+                  "Automated parent weekly progress digest email",
+                  "Clear storage usage indicator for downloaded PDFs"
+                ],
+                "might_want_nmt": [
+                  "A one-click verification badge showing exact timestamp alignment with the latest textbook edition"
+                ],
+                "quote": "As an IT manager, syncing the catalog directly via API is the only way to prevent dead links. Just make sure those Drive folder previews don't bounce my son out to Google Drive!"
+              },
+              {
+                "id": "par-urban-2",
+                "name": "Kavita Menon",
+                "top_like": "Visual theme picker in onboarding and always-expanded timestamps for eye comfort and reduced friction.",
+                "likes": [
+                  "Visual theme picker in onboarding and always-expanded timestamps for eye comfort and reduced friction.",
+                  "Calm, warm-paper aesthetic that reduces screen fatigue during evening study sessions.",
+                  "Instant access to printable revision sheets and mind maps."
+                ],
+                "top_drop_off": "Cluttered landing page brochures hiding the core study materials below the fold.",
+                "drop_offs": [
+                  "Cluttered landing page brochures hiding the core study materials below the fold.",
+                  "Forgetting to apply dark mode during late-night study sessions.",
+                  "Too many taps to reach printable PDFs."
+                ],
+                "scores": {
+                  "ease_of_viewing": 10,
+                  "likeness": 9,
+                  "retention_likelihood": 9
+                },
+                "top_recommendation": "Keep the onboarding theme picker extremely visual with instant live preview cards so students can select paper light or night slate in one tap.",
+                "needs": [
+                  "Calm, uncluttered interface with zero flashy marketing animations",
+                  "Easy access to eye-friendly dark/night mode during setup",
+                  "Direct access to printable chapter PDFs"
+                ],
+                "wants": [
+                  "Quick toggle for font size in notes",
+                  "One-click print styling for revision mind maps"
+                ],
+                "might_want_nmt": [
+                  "A 'Study Ambient' sound or distraction blocker toggle for iPad users"
+                ],
+                "quote": "Putting the theme picker right in onboarding is brilliant. My daughter studies late at night, and having night slate mode instantly accessible saves her eyes without digging through settings."
+              },
+              {
+                "id": "par-budget-1",
+                "name": "Ramesh Agarwal",
+                "top_like": "Instant 1-click chapter launch from the homepage without scrolling past marketing fluff.",
+                "likes": [
+                  "Instant 1-click chapter launch from the homepage without scrolling past marketing fluff.",
+                  "Crystal clear \u20b90 price badge for all core video lessons and worksheets.",
+                  "Mobile-first simplicity that works smoothly on mid-range Android phones."
+                ],
+                "top_drop_off": "Any unexpected paywall or confusing modal when clicking a chapter test or worksheet.",
+                "drop_offs": [
+                  "Any unexpected paywall or confusing modal when clicking a chapter test or worksheet.",
+                  "Too much vertical scrolling on mobile phones to find Class 9 Maths.",
+                  "Complex navigation menus with hidden sub-options."
+                ],
+                "scores": {
+                  "ease_of_viewing": 9,
+                  "likeness": 10,
+                  "retention_likelihood": 9
+                },
+                "top_recommendation": "Lock the mobile homepage to a clean Class 9 / Class 10 selector card at the very top so my son can start studying in one tap from WhatsApp links.",
+                "needs": [
+                  "Immediate clarity on Class, Subject, and Chapter upon opening the link",
+                  "Absolute proof that core videos and PDFs are genuinely free",
+                  "Fast loading times on standard 4G mobile connections"
+                ],
+                "wants": [
+                  "WhatsApp share button for chapters to send directly to study groups",
+                  "Data-saver toggle for video quality"
+                ],
+                "might_want_nmt": [
+                  "An offline PDF download bundle button for weak-network areas"
+                ],
+                "quote": "When my son opens the link on WhatsApp, he wants to see Class 9 Maths immediately. Removing all those brochure cards from the homepage makes it fast and foolproof."
+              },
+              {
+                "id": "par-budget-2",
+                "name": "Shobha Devi",
+                "top_like": "Big, obvious buttons for classes and chapters with zero confusing jargon or hidden menus.",
+                "likes": [
+                  "Big, obvious buttons for classes and chapters with zero confusing jargon or hidden menus.",
+                  "Reassuring 'Human-verified' and 'NCERT aligned' trust badges.",
+                  "Always-expanded timestamps that show her daughter exactly where each exercise is."
+                ],
+                "top_drop_off": "Collapsed dropdown menus or icon-only buttons that make her think a lesson or PDF is missing.",
+                "drop_offs": [
+                  "Collapsed dropdown menus or icon-only buttons that make her think a lesson or PDF is missing.",
+                  "Accidentally tapping a paid test pack link and getting confused.",
+                  "Multi-step navigation mazes."
+                ],
+                "scores": {
+                  "ease_of_viewing": 10,
+                  "likeness": 9,
+                  "retention_likelihood": 9
+                },
+                "top_recommendation": "Ensure all lesson lists and timestamp rows remain permanently expanded on mobile screens so my daughter never has to hunt for 'Show More'.",
+                "needs": [
+                  "Simple Hinglish wording and clear visual labels",
+                  "Zero hidden menus or multi-step mazes",
+                  "One-tap access to free worksheet PDFs"
+                ],
+                "wants": [
+                  "Large touch targets for all buttons on budget phones",
+                  "Clear color coding for completed lessons vs uncompleted lessons"
+                ],
+                "might_want_nmt": [
+                  "A simple voice search or voice navigation helper bar in Hindi/Hinglish"
+                ],
+                "quote": "Main tech-savvy nahi hoon, par jab sab kuch samne dikhta hai\u2014Class 9, Chapter 1, Play\u2014toh meri beti bina meri madad ke padh leti hai. Yeh naya design bilkul waisa hi hona chahiye."
+              }
+            ]
+          }
+        },
+        "cohort_5_media_social": {
+          "cohort_label": "Media Executives (2) & Social Media Heads (2)",
+          "model_used": "gemini-3.1-flash-lite",
+          "response": {
+            "cohort_takeaway": "The media and social cohort demands a 'content-first' pivot, insisting that the platform must mimic the speed and deep-linking efficiency of YouTube to survive. They fully endorse the automated metadata sync and the move to a 1-click 'Study Launcher' to eliminate the current funnel-killing friction.",
+            "personas": [
+              {
+                "id": "med-exec-1",
+                "name": "Siddharth Rao",
+                "top_like": "The 1-2 click 'Study Launcher' transition.",
+                "likes": [
+                  "Flattened IA",
+                  "Always-expanded lesson queue",
+                  "Immediate autoplay"
+                ],
+                "top_drop_off": "Any lingering 'marketing-first' brochure sections on the homepage.",
+                "drop_offs": [
+                  "Slow Time-to-First-Play",
+                  "Hidden navigation drawers",
+                  "Excessive landing page scroll"
+                ],
+                "scores": {
+                  "ease_of_viewing": 9,
+                  "likeness": 9,
+                  "retention_likelihood": 10
+                },
+                "top_recommendation": "Remove all non-essential marketing text from the homepage; it should be a pure utility dashboard.",
+                "needs": [
+                  "1-click playback",
+                  "Always-visible lesson queue",
+                  "Mobile-optimized vertical scroll"
+                ],
+                "wants": [
+                  "Streak gamification",
+                  "Resume-watching functionality"
+                ],
+                "might_want_nmt": [
+                  "Auto-play next lesson on completion"
+                ],
+                "quote": "If the user has to scroll more than once to find a 'Play' button, you've already lost them to YouTube's native player."
+              },
+              {
+                "id": "med-exec-2",
+                "name": "Aditi Chatterjee",
+                "top_like": "Automated YouTube Data API sync.",
+                "likes": [
+                  "Metadata parity",
+                  "Dynamic Drive folder integration",
+                  "Brand consistency"
+                ],
+                "top_drop_off": "Stale link rot between YouTube and the web app.",
+                "drop_offs": [
+                  "Hardcoded PDF links",
+                  "Outdated branding",
+                  "Manual catalog updates"
+                ],
+                "scores": {
+                  "ease_of_viewing": 8,
+                  "likeness": 10,
+                  "retention_likelihood": 9
+                },
+                "top_recommendation": "Ensure the sync script handles YouTube 'playlist' descriptions as the canonical source for PDF folder links.",
+                "needs": [
+                  "Automated catalog sync",
+                  "Up-to-date branding",
+                  "Reliable PDF folder access"
+                ],
+                "wants": [
+                  "Dashboard for sync status",
+                  "Versioning for PDF resources"
+                ],
+                "might_want_nmt": [
+                  "Auto-notification for new video uploads"
+                ],
+                "quote": "The platform is only as valuable as its freshness; if the web app lags behind the YouTube channel by even a day, trust evaporates."
+              },
+              {
+                "id": "soc-head-1",
+                "name": "Karan Kapoor",
+                "top_like": "Deep-linking capability to specific lessons.",
+                "likes": [
+                  "Instant entry",
+                  "Clean hierarchy",
+                  "Zero-friction onboarding"
+                ],
+                "top_drop_off": "A landing page that feels like a 'corporate brochure'.",
+                "drop_offs": [
+                  "4-click entry path",
+                  "Marketing jargon",
+                  "Confusing navigation"
+                ],
+                "scores": {
+                  "ease_of_viewing": 9,
+                  "likeness": 8,
+                  "retention_likelihood": 9
+                },
+                "top_recommendation": "Deep-link all social media traffic directly to the lesson player, bypassing the homepage entirely.",
+                "needs": [
+                  "High-speed mobile load times",
+                  "Intuitive deep-linking",
+                  "Clear call-to-action"
+                ],
+                "wants": [
+                  "Shareable lesson snippets",
+                  "WhatsApp-friendly links"
+                ],
+                "might_want_nmt": [
+                  "One-tap 'Add to Home Screen' prompt"
+                ],
+                "quote": "Gen-Z doesn't 'browse' websites; they click a link and expect the video to start playing immediately. Anything else is a bounce."
+              },
+              {
+                "id": "soc-head-2",
+                "name": "Ishita Banerjee",
+                "top_like": "Theme picker in onboarding.",
+                "likes": [
+                  "Warm-paper aesthetic",
+                  "Hinglish accessibility",
+                  "One-Shot revision visibility"
+                ],
+                "top_drop_off": "Hidden 'pro' features like timestamps and dark mode.",
+                "drop_offs": [
+                  "Corporate-looking UI",
+                  "Collapsed study tools",
+                  "Lack of personalization"
+                ],
+                "scores": {
+                  "ease_of_viewing": 10,
+                  "likeness": 9,
+                  "retention_likelihood": 9
+                },
+                "top_recommendation": "Make the Dark Mode toggle a prominent, persistent UI element, not just a buried setting.",
+                "needs": [
+                  "Friendly, non-intimidating UI",
+                  "Instant access to revision materials",
+                  "Personalized theme"
+                ],
+                "wants": [
+                  "Visual badges for progress",
+                  "More Hinglish UI elements"
+                ],
+                "might_want_nmt": [
+                  "Social 'study streak' sharing"
+                ],
+                "quote": "Make it look less like a textbook and more like a helpful friend. If the UI is too dry, they'll just go back to scrolling Instagram."
+              }
+            ]
+          }
+        },
+        "cohort_6_ux_architects": {
+          "cohort_label": "UI/UX Architects (2)",
+          "model_used": "gemini-3-flash-preview",
+          "response": {
+            "cohort_takeaway": "The pivot from a marketing-heavy brochure to a utility-first 'Study Launcher' with automated metadata parity is the correct architectural move. Success now hinges on managing mobile scroll depth for expanded panels and ensuring the Drive folder integration doesn't break the 'in-app' immersion.",
+            "personas": [
+              {
+                "id": "ux-arch-1",
+                "name": "Rohan Malhotra",
+                "top_like": "1-2 click 'Study Launcher' replacing the 5-section brochure",
+                "likes": [
+                  "Flattening the IA to a single-page hierarchy (Class > Subject > Chapter)",
+                  "Automated YouTube API sync to eliminate hardcoded metadata debt",
+                  "Always-expanded lesson queue on desktop sidebar"
+                ],
+                "top_drop_off": "Information density overload in the 'Unified Inline Selector'",
+                "drop_offs": [
+                  "Potential layout shift if the chapter rail doesn't handle 30+ playlists gracefully",
+                  "Redundant 'Open Chapter' buttons if the goal is immediate playback",
+                  "Lack of a 'Global Search' that indexes the auto-synced timestamps"
+                ],
+                "scores": {
+                  "ease_of_viewing": 9,
+                  "likeness": 9,
+                  "retention_likelihood": 10
+                },
+                "top_recommendation": "Implement a 'Sticky Play' button on chapter cards that triggers the most relevant lesson (L01 or Resume) in one click.",
+                "needs": [
+                  "High-performance search (\u2318K) indexing synced metadata",
+                  "Zero-latency transitions between chapter selection and lesson list expansion"
+                ],
+                "wants": [
+                  "Skeleton loaders for the auto-synced catalog to prevent layout jank",
+                  "Breadcrumb navigation that updates dynamically as the user drills down"
+                ],
+                "might_want_nmt": [
+                  "A 'Deep Link' generator for teachers to share specific expanded timestamps directly"
+                ],
+                "quote": "Finally, we're treating this like a tool for students, not a pitch deck for investors. Flattening the funnel to 1-click play is the only way to compete with YouTube's native speed."
+              },
+              {
+                "id": "ux-arch-2",
+                "name": "Tanvi Kulkarni",
+                "top_like": "Theme preference surfaced during onboarding with live preview",
+                "likes": [
+                  "Always-expanded timestamps with NCERT exercise badges for high scannability",
+                  "Paper Light/Night Slate theme toggle discoverability",
+                  "Drive folder sync to ensure resource parity without manual updates"
+                ],
+                "top_drop_off": "Context-switching friction when opening Drive folders",
+                "drop_offs": [
+                  "Mobile 'Scroll Fatigue' if the expanded lesson list and timestamps aren't paired with a sticky player",
+                  "Generic Google Drive UI feeling 'unbranded' compared to the sleek app aesthetic",
+                  "Ambiguous 'Notify Me' buttons for upcoming chapters that don't capture user intent"
+                ],
+                "scores": {
+                  "ease_of_viewing": 8,
+                  "likeness": 9,
+                  "retention_likelihood": 9
+                },
+                "top_recommendation": "Use a custom 'File Explorer' UI for Drive folders that keeps the user inside the Frame Sutra frame rather than a raw redirect.",
+                "needs": [
+                  "Sticky 16:9 video player on mobile to anchor the view while scrolling expanded lists",
+                  "Visual icons (Sun/Moon/Paper) in the onboarding theme picker"
+                ],
+                "wants": [
+                  "Micro-interactions/animations when expanding the chapter lesson list",
+                  "A 'Print Chapter Kit' button that aggregates all PDFs from the synced Drive folder"
+                ],
+                "might_want_nmt": [
+                  "A 'Focus Mode' that hides the lesson queue and expands the video to 80% width"
+                ],
+                "quote": "The 'Always-Expanded' rule is a massive win for utility, but we must stick the video player to the top on mobile so the student doesn't lose their place while browsing the queue."
+              }
+            ]
+          }
+        }
+      }
+    },
+    "iter3_retention_likeness_viewing": {
+      "num": 3,
+      "title": "Iteration 3: Deep-Dive on Retention, Likeness & Ease of Viewing",
+      "cohorts": {
+        "cohort_1_topper_students": {
+          "cohort_label": "Class 9 Topper Students (2 Boys, 2 Girls)",
+          "model_used": "gemini-3.5-flash-lite",
+          "response": {
+            "cohort_takeaway": "As Class 9 toppers, we demand absolute zero friction: a 1-click study launcher, always-expanded timestamps with NCERT exercise badges, and automated YouTube/Drive sync so we never see stale content.",
+            "personas": [
+              {
+                "id": "stu-boy-adv-1",
+                "name": "Aarav Mehta",
+                "top_like": "Always-expanded timestamp list directly below the video with NCERT exercise badges",
+                "likes": [
+                  "Always-expanded timestamp list directly below the video with NCERT exercise badges",
+                  "1-click play from the homepage Study Launcher",
+                  "Direct Google Drive folder links for instant practice worksheets"
+                ],
+                "top_drop_off": "Google Drive folder embeds that load slowly or look clunky on mobile/tablet browsers",
+                "drop_offs": [
+                  "Google Drive folder embeds that load slowly or look clunky on mobile/tablet browsers",
+                  "Having to click 'Show More' to see advanced problem timestamps",
+                  "Mismatched video titles between YouTube and the web app"
+                ],
+                "scores": {
+                  "ease_of_viewing": 9,
+                  "likeness": 9,
+                  "retention_likelihood": 10
+                },
+                "top_recommendation": "Implement a custom-styled file explorer grid for Drive folders with 1-click single-file PDF downloads.",
+                "needs": [
+                  "Exact exercise jump timestamps",
+                  "Fast video playback at 1.5x speed",
+                  "Accurate NCERT 2026 problem sets"
+                ],
+                "wants": [
+                  "Keyboard shortcuts for seeking and speed control",
+                  "Maths Olympiad bonus challenge questions"
+                ],
+                "might_want_nmt": [
+                  "AI-powered hint generator for difficult geometry proofs"
+                ],
+                "quote": "Bhai, mujhe marketing nahi chahiye. Direct Chapter 1 par click karke L01 play ho aur sare timestamps samne dikhein \u2014 bas itna hi chahiye!"
+              },
+              {
+                "id": "stu-boy-adv-2",
+                "name": "Kabir Sharma",
+                "top_like": "Theme picker at onboarding with instant dark mode support",
+                "likes": [
+                  "Theme picker at onboarding with instant dark mode support",
+                  "Flattened IA replacing marketing brochures with a pure utility study dashboard",
+                  "Clean 2-column desktop player layout with sticky lesson queue"
+                ],
+                "top_drop_off": "Stale metadata mismatch where site chapters lag behind live YouTube uploads",
+                "drop_offs": [
+                  "Stale metadata mismatch where site chapters lag behind live YouTube uploads",
+                  "Hidden theme toggle settings buried inside profile menus",
+                  "Unresponsive touch targets on mobile chapter cards"
+                ],
+                "scores": {
+                  "ease_of_viewing": 10,
+                  "likeness": 9,
+                  "retention_likelihood": 9
+                },
+                "top_recommendation": "Expose the dark/light theme switcher directly in the top header bar alongside search for instant access.",
+                "needs": [
+                  "Deep slate dark mode for late-night study sessions",
+                  "Clean syllabus hierarchy (Class -> Subject -> Chapter -> Lesson)",
+                  "Zero ads or sponsored popups"
+                ],
+                "wants": [
+                  "Streak tracker on the homepage",
+                  "Keyboard shortcut overlay (press ? for shortcuts)"
+                ],
+                "might_want_nmt": [
+                  "Discord community integration for doubt discussions"
+                ],
+                "quote": "Dark mode button top header mein hona chahiye, settings mein nahi. Aur catalog YouTube ke sath 100% sync rehna chahiye."
+              },
+              {
+                "id": "stu-girl-adv-1",
+                "name": "Ananya Iyer",
+                "top_like": "Unified inline hierarchy selector with 0-click default for my class",
+                "likes": [
+                  "Unified inline hierarchy selector with 0-click default for my class",
+                  "Always-visible lesson checklist with completion ticks",
+                  "Up-to-date printable Mind Maps and Worksheets"
+                ],
+                "top_drop_off": "Disorganized PDF links that don't match the specific video lesson being watched",
+                "drop_offs": [
+                  "Disorganized PDF links that don't match the specific video lesson being watched",
+                  "Cluttered promotional cards blocking the study path",
+                  "Missing progress persistence when switching between devices"
+                ],
+                "scores": {
+                  "ease_of_viewing": 9,
+                  "likeness": 10,
+                  "retention_likelihood": 10
+                },
+                "top_recommendation": "Add a prominent 'Download Chapter PDF' button right next to the video title on every lesson page.",
+                "needs": [
+                  "Clean checklists to track completed lessons",
+                  "Printable PDF mind maps for quick revision",
+                  "Verified NCERT syllabus alignment"
+                ],
+                "wants": [
+                  "Chapter completion badges and certificates",
+                  "Custom study planner for school exams"
+                ],
+                "might_want_nmt": [
+                  "Printable formula cheat sheets generated automatically per chapter"
+                ],
+                "quote": "Checklists aur mind maps ekdum clean hone chahiye. Jab main chapter khatam karun toh green tick aana chahiye jo confidence de."
+              },
+              {
+                "id": "stu-girl-adv-2",
+                "name": "Meera Nair",
+                "top_like": "Flattened landing page replacing marketing sections with a direct Study Launcher",
+                "likes": [
+                  "Flattened landing page replacing marketing sections with a direct Study Launcher",
+                  "Always-expanded chapter lesson queue on the right sidebar",
+                  "Zero friction when hopping between coordinate geometry proofs"
+                ],
+                "top_drop_off": "Having to scroll past brochure text to reach the actual lessons",
+                "drop_offs": [
+                  "Having to scroll past brochure text to reach the actual lessons",
+                  "Too many clicks from home to active video playback",
+                  "Outdated metadata references"
+                ],
+                "scores": {
+                  "ease_of_viewing": 10,
+                  "likeness": 9,
+                  "retention_likelihood": 9
+                },
+                "top_recommendation": "Ensure the sticky lesson sidebar on desktop lets me jump to any lesson instantly without reloading the page.",
+                "needs": [
+                  "Instant video playback with zero facade click",
+                  "Clear proof steps and theorem explanations",
+                  "Fast chapter switching on mobile"
+                ],
+                "wants": [
+                  "Last watched timestamp resume pill",
+                  "Quick quiz after every 3 lessons"
+                ],
+                "might_want_nmt": [
+                  "Voice-activated timestamp search in Hinglish"
+                ],
+                "quote": "Pehle 4 click lagte the video chalne mein. Ab 1 click mein video start ho aur right side mein puri lesson list dikhe toh maza aa jaye."
+              }
+            ]
+          }
+        },
+        "cohort_2_struggling_students": {
+          "cohort_label": "Class 9 Struggling Students (2 Boys, 2 Girls)",
+          "model_used": "gemini-3.1-flash-lite",
+          "response": {
+            "cohort_takeaway": "This cohort of struggling students demands a radical simplification of the UI to a 'one-tap' utility model, as they currently feel overwhelmed by brochure-ware and hidden navigation. They will only retain if the platform feels like a personal, eye-friendly study companion that respects their limited data and time.",
+            "personas": [
+              {
+                "id": "stu-boy-str-1",
+                "name": "Rohan Verma",
+                "top_like": "The 1-click Study Launcher that puts the lesson right in front of me.",
+                "likes": [
+                  "No marketing clutter",
+                  "Direct access to worksheets",
+                  "Simple Hinglish labels"
+                ],
+                "top_drop_off": "Having to scroll past multiple sections to find my chapter.",
+                "drop_offs": [
+                  "4-click journey to start a video",
+                  "Hidden lesson lists",
+                  "Too much text on the home screen"
+                ],
+                "scores": {
+                  "ease_of_viewing": 9,
+                  "likeness": 9,
+                  "retention_likelihood": 8
+                },
+                "top_recommendation": "Put the 'Play' button for the next lesson directly on the homepage chapter card.",
+                "needs": [
+                  "Instant video playback",
+                  "Clear 'Free' labels",
+                  "Downloadable worksheets"
+                ],
+                "wants": [
+                  "A progress bar showing what I finished",
+                  "Faster loading on 4G"
+                ],
+                "might_want_nmt": [
+                  "A 'streak' badge that shows how many days I studied in a row"
+                ],
+                "quote": "Bhai, itna simple rakho ki bas ek click mein padhai shuru ho jaye, faltu ka scroll mat karvao."
+              },
+              {
+                "id": "stu-boy-str-2",
+                "name": "Devansh Patel",
+                "top_like": "The deep slate dark mode that doesn't hurt my eyes at night.",
+                "likes": [
+                  "Always-expanded timestamps",
+                  "Warm paper theme option",
+                  "No hidden lesson queues"
+                ],
+                "top_drop_off": "Glare from bright white backgrounds during late-night study.",
+                "drop_offs": [
+                  "Collapsed 'Show more' buttons",
+                  "High-contrast UI that causes eye strain",
+                  "Confusing navigation"
+                ],
+                "scores": {
+                  "ease_of_viewing": 10,
+                  "likeness": 9,
+                  "retention_likelihood": 9
+                },
+                "top_recommendation": "Make the Dark Mode a deep slate color and keep it accessible from the player screen.",
+                "needs": [
+                  "Eye-friendly night mode",
+                  "Always-visible timestamps",
+                  "Clear NCERT question links"
+                ],
+                "wants": [
+                  "A 'Resume' button that remembers exactly where I left off",
+                  "Offline-friendly PDF access"
+                ],
+                "might_want_nmt": [
+                  "A 'Focus Mode' that hides everything except the video and the notes"
+                ],
+                "quote": "Raat ko padhte waqt bright screen se aankhein dukhti hain, dark mode hamesha samne hona chahiye."
+              },
+              {
+                "id": "stu-girl-str-1",
+                "name": "Priya Yadav",
+                "top_like": "The 'Human-verified' badge that makes me feel safe and sure about the content.",
+                "likes": [
+                  "Simple Hinglish language",
+                  "No scary paywalls",
+                  "Easy-to-find chapter PDFs"
+                ],
+                "top_drop_off": "Feeling lost or intimidated by a complex, busy landing page.",
+                "drop_offs": [
+                  "Too many menu options",
+                  "Unclear pricing/free labels",
+                  "4-step navigation maze"
+                ],
+                "scores": {
+                  "ease_of_viewing": 9,
+                  "likeness": 10,
+                  "retention_likelihood": 8
+                },
+                "top_recommendation": "Keep the 'Free Forever' badge visible so I never worry about accidentally clicking a paid button.",
+                "needs": [
+                  "Welcoming, simple UI",
+                  "Clear 'Free' status",
+                  "Easy rewatch buttons"
+                ],
+                "wants": [
+                  "A 'Help' button that explains how to use the app",
+                  "Encouraging messages after finishing a lesson"
+                ],
+                "might_want_nmt": [
+                  "A small 'You're doing great!' pop-up after completing a chapter"
+                ],
+                "quote": "Mujhe darr lagta hai ki kahin paise na maangne lage, isliye 'Free' likha hua dekh kar sukoon milta hai."
+              },
+              {
+                "id": "stu-girl-str-2",
+                "name": "Sanya Gupta",
+                "top_like": "The automatic metadata sync that shows all the latest YouTube videos instantly.",
+                "likes": [
+                  "One-Shot revision videos",
+                  "Instant timestamp navigation",
+                  "Quick PDF access"
+                ],
+                "top_drop_off": "Collapsed timestamp lists that hide the topics I need to revise.",
+                "drop_offs": [
+                  "Slow navigation",
+                  "Hidden lesson queues",
+                  "Having to click through multiple screens"
+                ],
+                "scores": {
+                  "ease_of_viewing": 9,
+                  "likeness": 8,
+                  "retention_likelihood": 9
+                },
+                "top_recommendation": "Never hide timestamps or lesson lists behind 'Show more' toggles; show everything fully expanded.",
+                "needs": [
+                  "Instant 1-tap lesson access",
+                  "All timestamps visible at once",
+                  "Fast PDF downloads"
+                ],
+                "wants": [
+                  "A search bar that finds specific topics in seconds",
+                  "A 'One-Shot' button on every chapter card"
+                ],
+                "might_want_nmt": [
+                  "A 'Quick Revision' checklist that I can tick off as I watch"
+                ],
+                "quote": "Exam ke time par time nahi hota, sab kuch saamne hona chahiye, click-click khelne ka time nahi hai."
+              }
+            ]
+          }
+        },
+        "cohort_3_teachers": {
+          "cohort_label": "Teachers (2 School, 2 Coaching/Online)",
+          "model_used": "gemini-3-flash-preview",
+          "response": {
+            "cohort_takeaway": "Teachers demand a high-utility 'Study Launcher' that functions as a professional classroom tool rather than a marketing site, prioritizing instant timestamp access and verified PDF sync. Retention hinges on the platform's ability to serve as a reliable, zero-friction extension of the NCERT 2026 syllabus for both classroom projection and homework assignment.",
+            "personas": [
+              {
+                "id": "tch-school-1",
+                "name": "Sunita Deshmukh",
+                "top_like": "Human-verified NCERT 2026 alignment badges",
+                "likes": [
+                  "Explicit 'Ganita Manjari' syllabus mapping",
+                  "Hinglish instruction that mirrors classroom talk",
+                  "Clean, non-distracting 'Paper Light' theme"
+                ],
+                "top_drop_off": "Stale or broken PDF links to old Drive files",
+                "drop_offs": [
+                  "Mismatched chapter names vs latest NCERT",
+                  "Marketing fluff pushing the 'Test Pack' too hard",
+                  "Footer still saying @motionpadhai"
+                ],
+                "scores": {
+                  "ease_of_viewing": 9,
+                  "likeness": 9,
+                  "retention_likelihood": 8
+                },
+                "top_recommendation": "Implement the automated Drive folder sync to ensure PDFs always match the latest NCERT 2026 corrections.",
+                "needs": [
+                  "Verified syllabus accuracy",
+                  "Direct PDF download buttons"
+                ],
+                "wants": [
+                  "Print-friendly version of the Mind Maps",
+                  "Teacher-only answer keys for the Test Pack"
+                ],
+                "might_want_nmt": [
+                  "A 'Share to WhatsApp Class Group' button with a pre-filled chapter summary"
+                ],
+                "quote": "If the PDFs are always updated to the 2026 Ganita Manjari, I will tell all my students to use only this for revision."
+              },
+              {
+                "id": "tch-school-2",
+                "name": "Rajesh Kulkarni",
+                "top_like": "Always-expanded timestamps for instant classroom jumps",
+                "likes": [
+                  "Dark mode for high-contrast smartboard projection",
+                  "1-click 'Study Launcher' on the homepage",
+                  "NCERT Exercise badges highlighted in the timeline"
+                ],
+                "top_drop_off": "Having to click 'Show More' to see all lesson timestamps",
+                "drop_offs": [
+                  "4-click delay to start a video during a 40-min period",
+                  "Sticky sidebar that isn't truly sticky on desktop",
+                  "Small touch targets for timestamp rows on mobile"
+                ],
+                "scores": {
+                  "ease_of_viewing": 10,
+                  "likeness": 9,
+                  "retention_likelihood": 9
+                },
+                "top_recommendation": "Flatten the homepage into the proposed 'Study Launcher' to reach L01 in exactly one tap from the fold.",
+                "needs": [
+                  "Instant video playback",
+                  "Expanded navigation panels"
+                ],
+                "wants": [
+                  "Keyboard shortcuts (\u2318K) for searching specific NCERT questions",
+                  "Picture-in-Picture mode for multitasking"
+                ],
+                "might_want_nmt": [
+                  "A 'Classroom Mode' toggle that hides all UI except the video and the current timestamp list"
+                ],
+                "quote": "Class mein time nahi hota. If I can jump to the Distance Formula derivation in 2 seconds, this is my permanent teaching assistant."
+              },
+              {
+                "id": "tch-coach-1",
+                "name": "Vikramaditya Singh",
+                "top_like": "Free Study Kit PDFs (Mind Maps + Worksheets)",
+                "likes": [
+                  "Zero-ads promise for distraction-free tuition",
+                  "Transparent 'Free Forever' pricing model",
+                  "One-Shot revision videos for exam-eve prep"
+                ],
+                "top_drop_off": "Inconsistency between YouTube playlists and the website catalog",
+                "drop_offs": [
+                  "Hardcoded PDF links that lead to 'Access Denied' or old files",
+                  "Lack of a 'Resume' button for students who stop mid-lesson",
+                  "Confusing 'Optional Pack' messaging for non-tech parents"
+                ],
+                "scores": {
+                  "ease_of_viewing": 8,
+                  "likeness": 10,
+                  "retention_likelihood": 9
+                },
+                "top_recommendation": "Automate the catalog sync via YouTube API so the website never lags behind my YouTube uploads.",
+                "needs": [
+                  "Reliable printable resources",
+                  "Clear chapter progress tracking"
+                ],
+                "wants": [
+                  "A 'Download All' button for the entire chapter's PDF kit",
+                  "Hindi-medium specific terminology toggles"
+                ],
+                "might_want_nmt": [
+                  "A 'Tuition Mode' where I can create a custom playlist for my batch"
+                ],
+                "quote": "Bachon ko homework dene ke liye worksheets chahiye. If links are broken, my students think the site is fake."
+              },
+              {
+                "id": "tch-coach-2",
+                "name": "Neha Kapoor",
+                "top_like": "Modern, 'un-coaching' aesthetic that feels premium",
+                "likes": [
+                  "Watch -> Notes -> Test learning loop",
+                  "Theme picker at onboarding for personalization",
+                  "Minimalist player UI that prioritizes the content"
+                ],
+                "top_drop_off": "Marketing-heavy landing page that feels like a sales funnel",
+                "drop_offs": [
+                  "Collapsed lesson queue hiding the 'what's next' momentum",
+                  "Slow loading of embedded Google Drive folders",
+                  "Lack of visual 'Streak' or 'Goal' indicators"
+                ],
+                "scores": {
+                  "ease_of_viewing": 9,
+                  "likeness": 10,
+                  "retention_likelihood": 9
+                },
+                "top_recommendation": "Keep the Lesson Queue and Timestamps permanently expanded to maintain 'Study Momentum' and reduce cognitive load.",
+                "needs": [
+                  "Frictionless navigation",
+                  "High-quality visual pedagogy"
+                ],
+                "wants": [
+                  "Interactive 'Quick Concept Checks' after every video",
+                  "Ability to add personal time-stamped notes"
+                ],
+                "might_want_nmt": [
+                  "A 'Focus Timer' integrated into the player to encourage deep study sessions"
+                ],
+                "quote": "The 'Study Launcher' redesign is perfect. It stops being a brochure and starts being a real learning app."
+              }
+            ]
+          }
+        },
+        "cohort_4_parents": {
+          "cohort_label": "Parents (2 Urban/Tech, 2 Budget/Non-Tech)",
+          "model_used": "gemini-3.5-flash-lite",
+          "response": {
+            "cohort_takeaway": "As parents, we want instant clarity, zero spam, and distraction-free viewing so our children can focus entirely on NCERT without getting lost in marketing fluff or hidden paywalls.",
+            "personas": [
+              {
+                "id": "par-urban-1",
+                "name": "Deepak Joshi",
+                "top_like": "Automated YouTube & Drive catalog sync that eliminates stale metadata and broken links.",
+                "likes": [
+                  "Transparent \u20b90 pricing badge and clear human-verification tags against NCERT Ganita Manjari.",
+                  "Automatic catalog sync that ensures zero dead links between YouTube and the web app.",
+                  "Distraction-free layout with no predatory popups or forced upsells."
+                ],
+                "top_drop_off": "External Google Drive folder links opening in a new tab instead of a seamless embedded preview.",
+                "drop_offs": [
+                  "Mismatched syllabus metadata that erodes trust in the platform's academic rigor.",
+                  "Friction when trying to verify progress across multiple subjects."
+                ],
+                "scores": {
+                  "ease_of_viewing": 9,
+                  "likeness": 9,
+                  "retention_likelihood": 8
+                },
+                "top_recommendation": "Ensure Google Drive folder previews render within an in-app modal or clean file list grid so users never leave the platform.",
+                "needs": [
+                  "Verifiable NCERT syllabus mapping",
+                  "Transparent pricing model with no hidden fees",
+                  "Consistent and working PDF download links"
+                ],
+                "wants": [
+                  "Weekly parent progress digest via WhatsApp",
+                  "Detailed answer-key breakdown PDFs"
+                ],
+                "might_want_nmt": [
+                  "A dedicated parent dashboard showing time spent on conceptual videos versus test practice"
+                ],
+                "quote": "Bhai, agar link click karte hi seedha video chal jaye aur notes mil jaye bina kisi bakwaas ke, toh main khushi-khushi apne bete ko YouTube ke distraction se yahan bhej dunga."
+              },
+              {
+                "id": "par-urban-2",
+                "name": "Kavita Menon",
+                "top_like": "Visual theme picker in onboarding and always-expanded timestamps for eye comfort.",
+                "likes": [
+                  "Calm warm-paper aesthetic and instant dark mode switching for late-night study sessions.",
+                  "Always-expanded timestamps that make it easy to verify what her daughter is studying.",
+                  "Clean typographic hierarchy that feels encouraging rather than intimidating."
+                ],
+                "top_drop_off": "Cluttered landing page brochures hiding core study materials below the fold.",
+                "drop_offs": [
+                  "Hidden accessibility or theme controls buried deep in account settings.",
+                  "Too many clicks required to reach actual learning content."
+                ],
+                "scores": {
+                  "ease_of_viewing": 10,
+                  "likeness": 9,
+                  "retention_likelihood": 9
+                },
+                "top_recommendation": "Keep the onboarding theme picker extremely visual with instant live preview cards so students can select eye-friendly modes immediately.",
+                "needs": [
+                  "Eye-friendly themes for long study hours",
+                  "Uncluttered interface with zero visual noise",
+                  "Easy access to printable revision sheets"
+                ],
+                "wants": [
+                  "Quick bookmarking for difficult math problems",
+                  "Clean printable mind maps for chapter summaries"
+                ],
+                "might_want_nmt": [
+                  "A built-in focus timer (Pomodoro) integrated right into the study player"
+                ],
+                "quote": "Beta jab der raat padhai karta hai, toh screen ka glare aankhon ko chubhta hai. Warm paper theme aur ek-click dark mode hona hi chahiye!"
+              },
+              {
+                "id": "par-budget-1",
+                "name": "Ramesh Agarwal",
+                "top_like": "Instant 1-click chapter launch from the homepage without scrolling past marketing fluff.",
+                "likes": [
+                  "Bold 'Zero Ratta' promise and explicit \u20b90 price badge for core video lessons.",
+                  "Simplified mobile view that lets his son start studying directly via WhatsApp shared links.",
+                  "No confusing registration walls to watch free educational videos."
+                ],
+                "top_drop_off": "Any unexpected paywall or confusing modal when clicking a chapter test or worksheet.",
+                "drop_offs": [
+                  "Overwhelming text cards on mobile homepage before reaching the actual lesson list.",
+                  "Unclear navigation that makes it feel like a paid coaching app in disguise."
+                ],
+                "scores": {
+                  "ease_of_viewing": 9,
+                  "likeness": 9,
+                  "retention_likelihood": 8
+                },
+                "top_recommendation": "Lock the mobile homepage to a clean Class 9 / Class 10 selector card at the very top so students can start studying instantly.",
+                "needs": [
+                  "100% free core lessons with no hidden subscription traps",
+                  "Fast loading on standard 4G mobile connections",
+                  "Clear class and subject headings"
+                ],
+                "wants": [
+                  "Offline-friendly PDF downloads",
+                  "Simple WhatsApp sharing for study materials"
+                ],
+                "might_want_nmt": [
+                  "A lightweight 'Data Saver' toggle for video streaming on limited mobile packs"
+                ],
+                "quote": "Humko zyada technical cheezein nahi chahiye. Mobile kholte hi Class 9 Maths ka chapter dikhna chahiye aur video chalni chahiye, bas!"
+              },
+              {
+                "id": "par-budget-2",
+                "name": "Shobha Devi",
+                "top_like": "Big, obvious buttons for classes and chapters with zero confusing jargon.",
+                "likes": [
+                  "Simple Hinglish wording and clear 'Human-verified' trust badge that reassures her.",
+                  "Minimal taps required to open free worksheet PDFs for her daughter.",
+                  "Clean layout that doesn't overwhelm a non-tech-savvy parent helping with homework."
+                ],
+                "top_drop_off": "Collapsed dropdown menus or icon-only buttons that make her think a lesson or PDF is missing.",
+                "drop_offs": [
+                  "Multi-step navigation mazes when trying to find a specific NCERT exercise.",
+                  "Broken or expired links that require technical troubleshooting."
+                ],
+                "scores": {
+                  "ease_of_viewing": 9,
+                  "likeness": 10,
+                  "retention_likelihood": 9
+                },
+                "top_recommendation": "Ensure all lesson lists and timestamp rows remain permanently expanded on mobile screens so nothing is hidden behind toggles.",
+                "needs": [
+                  "Obvious labels and large touch targets on mobile",
+                  "Zero confusing popups or signup walls",
+                  "Guaranteed working PDF download links"
+                ],
+                "wants": [
+                  "Voice search or simple keyword lookup",
+                  "Clear visual checkmarks when a chapter is completed"
+                ],
+                "might_want_nmt": [
+                  "A simple 'How to Use' visual guide on the first visit for parents with low digital literacy"
+                ],
+                "quote": "Main phone chalane mein thodi kacchi hoon. Buttons bade hone chahiye aur seedha likha hona chahiye ki kaunsi class aur kaunsa chapter hai."
+              }
+            ]
+          }
+        },
+        "cohort_5_media_social": {
+          "cohort_label": "Media Executives (2) & Social Media Heads (2)",
+          "model_used": "gemini-3.1-flash-lite",
+          "response": {
+            "cohort_takeaway": "This cohort demands a radical pivot from a brochure-style landing page to a high-velocity 'Study Launcher' that mimics YouTube's 1-tap playback speed. They believe retention hinges on deep-linking, automated content parity, and making utility features like dark mode and timestamps instantly discoverable.",
+            "personas": [
+              {
+                "id": "med-exec-1",
+                "name": "Siddharth Rao",
+                "top_like": "The proposed 1-click 'Study Launcher' that eliminates the 4-click funnel bleed.",
+                "likes": [
+                  "1-2 click Time-to-First-Play",
+                  "Sticky lesson sidebar for bingeing",
+                  "Flattened information architecture"
+                ],
+                "top_drop_off": "Any remaining 'marketing-first' brochure sections on the homepage.",
+                "drop_offs": [
+                  "Landing page brochure-ware",
+                  "Collapsed lesson queues",
+                  "Slow TTFP"
+                ],
+                "scores": {
+                  "ease_of_viewing": 9,
+                  "likeness": 8,
+                  "retention_likelihood": 9
+                },
+                "top_recommendation": "Remove all marketing text from the homepage; make it a pure, functional dashboard for immediate lesson playback.",
+                "needs": [
+                  "1-click playback",
+                  "Sticky lesson queue",
+                  "Zero-latency navigation"
+                ],
+                "wants": [
+                  "Auto-resume feature",
+                  "Streak badges",
+                  "Next-lesson auto-play"
+                ],
+                "might_want_nmt": [
+                  "'Continue Watching' widget for returning users"
+                ],
+                "quote": "If a student has to click more than twice to start a lesson, you've already lost them to YouTube's algorithm."
+              },
+              {
+                "id": "med-exec-2",
+                "name": "Aditi Chatterjee",
+                "top_like": "The commitment to automated metadata parity via YouTube Data API.",
+                "likes": [
+                  "100% catalog sync",
+                  "Dynamic Google Drive folder integration",
+                  "Unified editorial hierarchy"
+                ],
+                "top_drop_off": "Stale metadata mismatch between YouTube and the web app.",
+                "drop_offs": [
+                  "Outdated branding handles",
+                  "Manual hardcoded PDF links",
+                  "Chapter content lag"
+                ],
+                "scores": {
+                  "ease_of_viewing": 8,
+                  "likeness": 9,
+                  "retention_likelihood": 9
+                },
+                "top_recommendation": "Implement the automated sync script to ensure the website is a 1:1 mirror of the YouTube channel content.",
+                "needs": [
+                  "Automated catalog freshness",
+                  "Canonical PDF folder links",
+                  "Consistent branding"
+                ],
+                "wants": [
+                  "Real-time sync status",
+                  "Version-controlled PDF updates",
+                  "Analytics parity"
+                ],
+                "might_want_nmt": [
+                  "Automated 'New Lesson' push notifications"
+                ],
+                "quote": "The website must be a mirror, not a separate silo; if it's on YouTube, it must be on Frame Sutra instantly."
+              },
+              {
+                "id": "soc-head-1",
+                "name": "Karan Kapoor",
+                "top_like": "The deep-linking capability that allows social traffic to bypass the homepage.",
+                "likes": [
+                  "Direct lesson deep-links",
+                  "Instant recognition of brand",
+                  "Mobile-first ergonomic design"
+                ],
+                "top_drop_off": "Landing page feeling like a corporate brochure rather than a study tool.",
+                "drop_offs": [
+                  "4-tap entry flow",
+                  "Mismatching branding",
+                  "Brochure-style landing content"
+                ],
+                "scores": {
+                  "ease_of_viewing": 9,
+                  "likeness": 9,
+                  "retention_likelihood": 8
+                },
+                "top_recommendation": "Deep-link all social media traffic directly to the lesson player, bypassing the homepage entirely.",
+                "needs": [
+                  "High-speed mobile entry",
+                  "Shareable deep-links",
+                  "Consistent branding"
+                ],
+                "wants": [
+                  "WhatsApp share integration",
+                  "Short-link tracking",
+                  "Instant load times"
+                ],
+                "might_want_nmt": [
+                  "One-click 'Add to Home Screen' prompt"
+                ],
+                "quote": "Students are coming from Shorts. If they don't see the video playing in 3 seconds, they're gone."
+              },
+              {
+                "id": "soc-head-2",
+                "name": "Ishita Banerjee",
+                "top_like": "The visual theme picker in onboarding that makes the platform feel personalized and modern.",
+                "likes": [
+                  "Paper-light aesthetic",
+                  "One-Shot revision buttons",
+                  "Always-expanded timestamps"
+                ],
+                "top_drop_off": "Burying the best features like dark mode and mind maps deep in menus.",
+                "drop_offs": [
+                  "Dry corporate tone",
+                  "Outdated PDF links",
+                  "Hidden utility features"
+                ],
+                "scores": {
+                  "ease_of_viewing": 10,
+                  "likeness": 10,
+                  "retention_likelihood": 9
+                },
+                "top_recommendation": "Make the Dark Mode toggle a prominent, persistent UI element, not just a buried setting.",
+                "needs": [
+                  "Modern, friendly aesthetic",
+                  "Easy-to-find exam prep tools",
+                  "Personalized feel"
+                ],
+                "wants": [
+                  "Customizable study themes",
+                  "Easy-access bookmarks",
+                  "Gamified progress"
+                ],
+                "might_want_nmt": [
+                  "'Study with me' mood lighting presets"
+                ],
+                "quote": "It needs to feel like a cool study buddy, not a dusty old textbook. Keep it clean, keep it fast."
+              }
+            ]
+          }
+        },
+        "cohort_6_ux_architects": {
+          "cohort_label": "UI/UX Architects (2)",
+          "model_used": "gemini-3-flash-preview",
+          "response": {
+            "cohort_takeaway": "The pivot from a marketing-heavy brochure to a utility-first 'Study Launcher' with always-expanded navigation panels is the critical architectural pivot needed to match YouTube's speed. Success depends on maintaining visual rhythm in long lists and ensuring the automated metadata sync feels native rather than like a clunky iframe wrapper.",
+            "personas": [
+              {
+                "id": "ux-arch-1",
+                "name": "Rohan Malhotra",
+                "top_like": "1-click 'Resume Studying' pill with streak badge",
+                "likes": [
+                  "Flattened IA replacing 5 marketing sections with a direct Study Launcher",
+                  "Always-expanded chapter lesson list in the desktop sticky sidebar",
+                  "Automated YouTube Data API sync for zero metadata lag"
+                ],
+                "top_drop_off": "Any remaining 'facade' clicks on the video player after navigating from a lesson link",
+                "drop_offs": [
+                  "Information density overload if the 'Unified Inline Selector' lacks clear visual grouping",
+                  "Sluggish loading of Google Drive folder previews if not handled via a clean API-driven grid"
+                ],
+                "scores": {
+                  "ease_of_viewing": 9,
+                  "likeness": 9,
+                  "retention_likelihood": 8
+                },
+                "top_recommendation": "Implement a 'Sticky Play' button on chapter cards that triggers the most relevant lesson (L01 or Resume) in one tap.",
+                "needs": [
+                  "1-2 click path to playback",
+                  "Progress persistence (ticks/badges)",
+                  "Automated catalog parity"
+                ],
+                "wants": [
+                  "Global search (\u2318K) that deep-links to specific timestamps",
+                  "Native-feeling Drive file explorer"
+                ],
+                "might_want_nmt": [
+                  "A 'Focus Mode' that hides the header and footer during video playback"
+                ],
+                "quote": "Stop selling the product on the home page and start serving the student; the 'Study Launcher' is the only way to beat the YouTube distraction loop."
+              },
+              {
+                "id": "ux-arch-2",
+                "name": "Tanvi Kulkarni",
+                "top_like": "Visual theme picker in onboarding with instant live preview",
+                "likes": [
+                  "Always-expanded timestamp list with explicit NCERT exercise badges",
+                  "Warm paper aesthetic as the default to reduce blue-light strain",
+                  "Persistent Dark/Light toggle on the lesson player page"
+                ],
+                "top_drop_off": "Hidden utility tools (timestamps/queue) behind 'Show more' toggles",
+                "drop_offs": [
+                  "Context-switching friction if Drive folders open in new browser tabs",
+                  "Lack of visual rhythm in long, ungrouped lesson lists on mobile"
+                ],
+                "scores": {
+                  "ease_of_viewing": 10,
+                  "likeness": 9,
+                  "retention_likelihood": 7
+                },
+                "top_recommendation": "Use a custom-styled grid for Drive folder contents to keep the user inside the Frame Sutra immersion.",
+                "needs": [
+                  "High-contrast Dark Mode (Slate/Night)",
+                  "Scannable timestamp rows",
+                  "Onboarding theme discovery"
+                ],
+                "wants": [
+                  "Font size scaling for mobile users",
+                  "Print-optimized PDF layouts"
+                ],
+                "might_want_nmt": [
+                  "Haptic feedback on mobile when a timestamp is clicked or a lesson is completed"
+                ],
+                "quote": "Accessibility isn't just about screen readers; it's about reducing the cognitive load of finding a specific NCERT exercise in a 10-minute video."
+              }
+            ]
+          }
+        }
+      }
+    },
+    "iter4_wishlist_and_tradeoffs": {
+      "num": 4,
+      "title": "Iteration 4: Cross-Persona Trade-offs & Needs/Wants/Might-Want (NMT)",
+      "cohorts": {
+        "cohort_1_topper_students": {
+          "cohort_label": "Class 9 Topper Students (2 Boys, 2 Girls)",
+          "model_used": "gemini-3.5-flash-lite",
+          "response": {
+            "cohort_takeaway": "Class 9 topper students completely endorse the shift to a 1-click Study Launcher and always-expanded timestamps, but demand instantaneous file access without clunky redirects. Speed, exact NCERT 2026 exercise matching, and zero marketing clutter are non-negotiable for their daily study momentum.",
+            "personas": [
+              {
+                "id": "stu-boy-adv-1",
+                "name": "Aarav Mehta",
+                "top_like": "Always-expanded timestamp list directly below the video with NCERT exercise badges",
+                "likes": [
+                  "Always-expanded timestamp list directly below the video with NCERT exercise badges",
+                  "Flattened landing page replacing marketing sections with a direct Study Launcher",
+                  "1.5x speed optimization and immediate jump to tough proofs"
+                ],
+                "top_drop_off": "Google Drive folder embeds that load slowly or look clunky on mobile/tablet browsers",
+                "drop_offs": [
+                  "Google Drive folder embeds that load slowly or look clunky on mobile/tablet browsers",
+                  "Stale metadata mismatch where site chapters lag behind live YouTube uploads",
+                  "Extra clicks required to switch lessons inside a chapter"
+                ],
+                "scores": {
+                  "ease_of_viewing": 9,
+                  "likeness": 9,
+                  "retention_likelihood": 10
+                },
+                "top_recommendation": "Implement a custom-styled file explorer grid for Drive folders with 1-click single-file PDF downloads.",
+                "needs": [
+                  "1-click play from homepage study launcher",
+                  "Always-expanded timestamps with NCERT exercise badges",
+                  "Automated YouTube and Drive sync for latest chapters"
+                ],
+                "wants": [
+                  "Keyboard shortcuts for seeking and speed control",
+                  "Direct download buttons for single-page revision notes",
+                  "Bookmark specific timestamp flags"
+                ],
+                "might_want_nmt": [
+                  "AI-generated tough Olympiad practice extension per chapter",
+                  "Split-screen mode for solving problems alongside the video"
+                ],
+                "quote": "Bhai, mujhe marketing nahi chahiye, seedha L01 play button aur timestamp pe exercise badge chahiye taaki main 10 minute mein revision khatam kar saku!"
+              },
+              {
+                "id": "stu-boy-adv-2",
+                "name": "Kabir Sharma",
+                "top_like": "Theme picker at onboarding with instant dark mode support",
+                "likes": [
+                  "Theme picker at onboarding with instant dark mode support",
+                  "Unified inline hierarchy selector with 0-click default",
+                  "Clean Khan Academy-style visual hierarchy"
+                ],
+                "top_drop_off": "Hidden dark mode settings or theme toggles deep inside account menus",
+                "drop_offs": [
+                  "Hidden dark mode settings or theme toggles deep inside account menus",
+                  "Outdated chapter catalog compared to YouTube",
+                  "Brochure-heavy landing pages that slow down navigation"
+                ],
+                "scores": {
+                  "ease_of_viewing": 8,
+                  "likeness": 9,
+                  "retention_likelihood": 9
+                },
+                "top_recommendation": "Expose the dark/light theme switcher directly in the top header bar alongside search for instant access.",
+                "needs": [
+                  "Instant dark mode toggle in the header",
+                  "Clean Class -> Subject -> Chapter hierarchy",
+                  "Always-expanded lesson sidebar"
+                ],
+                "wants": [
+                  "Keyboard shortcut (Ctrl+D) for dark mode",
+                  "Session streak tracker on the navbar",
+                  "Quick chapter completion checkmarks"
+                ],
+                "might_want_nmt": [
+                  "Custom accent color picker for personalized UI",
+                  "Markdown notes panel attached right next to the video player"
+                ],
+                "quote": "Dark mode ko settings ke andar chupane ka koi sense nahi hai \u2014 header mein ek click pe hona chahiye jab raat ko 11 baje padhai karo!"
+              },
+              {
+                "id": "stu-girl-adv-1",
+                "name": "Ananya Iyer",
+                "top_like": "Always-visible lesson checklist and printable PDF mind maps",
+                "likes": [
+                  "Always-visible lesson checklist and printable PDF mind maps",
+                  "Structured chapter path visualization from L01 to One-Shot",
+                  "Automated PDF sync with NCERT 2026 syllabus"
+                ],
+                "top_drop_off": "Stale PDF links that don't match the specific video lesson being watched",
+                "drop_offs": [
+                  "Stale PDF links that don't match the specific video lesson being watched",
+                  "Cluttered promotional cards on the landing page",
+                  "Missing published chapters that are already live on YouTube"
+                ],
+                "scores": {
+                  "ease_of_viewing": 9,
+                  "likeness": 10,
+                  "retention_likelihood": 10
+                },
+                "top_recommendation": "Add a prominent 'Download Chapter PDF' button right next to the video title on every lesson page.",
+                "needs": [
+                  "Prominent Chapter PDF download button",
+                  "Always-expanded lesson queue showing completion ticks",
+                  "Up-to-date NCERT 2026 worksheet links"
+                ],
+                "wants": [
+                  "Merged single PDF download option for entire chapter kits",
+                  "Print-friendly formatting for mind maps",
+                  "Visual checklist for homework tracking"
+                ],
+                "might_want_nmt": [
+                  "Auto-generated formula formula sheet summary generator per chapter",
+                  "Study planner timeline export to Google Calendar"
+                ],
+                "quote": "Mujhe sab kuch ek dum organized chahiye \u2014 lesson ke paas hi PDF ka button ho aur right side mein completed ticks dikhne chahiye!"
+              },
+              {
+                "id": "stu-girl-adv-2",
+                "name": "Meera Nair",
+                "top_like": "Quick switching between lessons without reloading the page",
+                "likes": [
+                  "Quick switching between lessons without reloading the page",
+                  "Zero friction entry flow from home to video player",
+                  "Human-verified trust badges against NCERT textbook"
+                ],
+                "top_drop_off": "Having to expand timestamps and lesson lists manually every single time",
+                "drop_offs": [
+                  "Having to expand timestamps and lesson lists manually every single time",
+                  "Too many clicks from home to player",
+                  "Outdated metadata and broken links"
+                ],
+                "scores": {
+                  "ease_of_viewing": 8,
+                  "likeness": 9,
+                  "retention_likelihood": 9
+                },
+                "top_recommendation": "Ensure the sticky lesson sidebar on desktop lets me jump to any lesson instantly without reloading the page.",
+                "needs": [
+                  "Sticky lesson sidebar for instant lesson switching",
+                  "1-click play study launcher on homepage",
+                  "Always-expanded timestamps"
+                ],
+                "wants": [
+                  "Recent watch history pill on top of homepage",
+                  "Quick quiz link after lesson completion",
+                  "Clean mobile responsive touch targets"
+                ],
+                "might_want_nmt": [
+                  "Voice search to jump directly to specific theorem numbers",
+                  "Peer leaderboard for chapter completion speed"
+                ],
+                "quote": "Jab main ek lesson khatam karun, toh agla lesson ek click mein chal jana chahiye bina homepage pe wapas aaye!"
+              }
+            ]
+          }
+        },
+        "cohort_2_struggling_students": {
+          "cohort_label": "Class 9 Struggling Students (2 Boys, 2 Girls)",
+          "model_used": "gemini-3.1-flash-lite",
+          "response": {
+            "cohort_takeaway": "This cohort of struggling students demands a radical 'one-tap' utility model that removes all marketing friction, prioritizing immediate access to lessons and PDFs. They are highly sensitive to UI complexity and will only retain if the platform feels like a calm, predictable, and 'always-free' study companion.",
+            "personas": [
+              {
+                "id": "stu-boy-str-1",
+                "name": "Rohan Verma",
+                "top_like": "The 1-click Study Launcher replacing the long marketing scroll.",
+                "likes": [
+                  "1-click access",
+                  "Clear chapter labels",
+                  "Hinglish explanations"
+                ],
+                "top_drop_off": "Having to scroll past marketing cards.",
+                "drop_offs": [
+                  "Too many sections",
+                  "4-click journey",
+                  "Hidden lesson lists"
+                ],
+                "scores": {
+                  "ease_of_viewing": 9,
+                  "likeness": 9,
+                  "retention_likelihood": 10
+                },
+                "top_recommendation": "Put the 'Play' button for the next lesson directly on the homepage chapter card.",
+                "needs": [
+                  "1-click video playback",
+                  "Clear chapter labels",
+                  "Free PDF download button"
+                ],
+                "wants": [
+                  "Progress tracking",
+                  "Offline mode",
+                  "Simple search"
+                ],
+                "might_want_nmt": [
+                  "Voice search for chapters"
+                ],
+                "quote": "Bhai, bas video jaldi chal jaye, faltu ka scroll karne mein darr lagta hai ki kahan click karun."
+              },
+              {
+                "id": "stu-boy-str-2",
+                "name": "Devansh Patel",
+                "top_like": "The deep slate dark mode that doesn't hurt eyes at night.",
+                "likes": [
+                  "Dark mode",
+                  "Clickable NCERT timestamps",
+                  "Simple lesson progression"
+                ],
+                "top_drop_off": "Bright white glare on a shared phone.",
+                "drop_offs": [
+                  "Collapsed navigation",
+                  "Academic jargon",
+                  "Bright interface"
+                ],
+                "scores": {
+                  "ease_of_viewing": 10,
+                  "likeness": 8,
+                  "retention_likelihood": 9
+                },
+                "top_recommendation": "Make Dark Mode a deep slate color and keep it accessible from the player screen.",
+                "needs": [
+                  "Deep slate dark mode",
+                  "Always-expanded timestamps",
+                  "Easy-to-read font"
+                ],
+                "wants": [
+                  "Night-mode shortcut",
+                  "Progress bar",
+                  "Clear NCERT question mapping"
+                ],
+                "might_want_nmt": [
+                  "Auto-dimming based on time"
+                ],
+                "quote": "Raat ko padhte waqt screen ki light aankhon mein chubhni nahi chahiye, dark mode best hai."
+              },
+              {
+                "id": "stu-girl-str-1",
+                "name": "Priya Yadav",
+                "top_like": "The 'Human-verified' badge that makes me feel safe.",
+                "likes": [
+                  "Safety badge",
+                  "Simple Hinglish",
+                  "No hidden paywalls"
+                ],
+                "top_drop_off": "Busy landing page with confusing buttons.",
+                "drop_offs": [
+                  "Complex UI",
+                  "4-step navigation",
+                  "Unclear pricing labels"
+                ],
+                "scores": {
+                  "ease_of_viewing": 9,
+                  "likeness": 10,
+                  "retention_likelihood": 9
+                },
+                "top_recommendation": "Keep the 'Free Forever' badge visible so I never worry about accidentally clicking a paid button.",
+                "needs": [
+                  "Simple navigation",
+                  "Free content assurance",
+                  "Clear 'Play' button"
+                ],
+                "wants": [
+                  "Confidence-building tips",
+                  "Simple progress visual",
+                  "Easy-to-find PDFs"
+                ],
+                "might_want_nmt": [
+                  "Personalized 'you can do this' messages"
+                ],
+                "quote": "Mujhe darr lagta hai ki kahin paise na maang lein, isliye 'Free' likha hona bahut zaroori hai."
+              },
+              {
+                "id": "stu-girl-str-2",
+                "name": "Sanya Gupta",
+                "top_like": "Automatic metadata sync showing all latest YouTube videos.",
+                "likes": [
+                  "One-shot revision",
+                  "Instant PDF access",
+                  "Fast navigation"
+                ],
+                "top_drop_off": "Collapsed timestamp list hiding topics.",
+                "drop_offs": [
+                  "Slow loading",
+                  "Multiple clicks",
+                  "Hidden lesson queues"
+                ],
+                "scores": {
+                  "ease_of_viewing": 8,
+                  "likeness": 9,
+                  "retention_likelihood": 10
+                },
+                "top_recommendation": "Never hide timestamps or lesson lists behind 'Show more' toggles; show everything fully expanded.",
+                "needs": [
+                  "Always-expanded timestamps",
+                  "1-tap one-shot access",
+                  "Fast PDF download"
+                ],
+                "wants": [
+                  "Exam prep checklists",
+                  "Quick revision summaries",
+                  "Search bar"
+                ],
+                "might_want_nmt": [
+                  "Exam countdown widget"
+                ],
+                "quote": "Exam ke time pe itna time nahi hota ki main click karti rahoon, sab kuch samne dikhna chahiye."
+              }
+            ]
+          }
+        },
+        "cohort_3_teachers": {
+          "cohort_label": "Teachers (2 School, 2 Coaching/Online)",
+          "model_used": "gemini-3-flash-preview",
+          "response": [
+            {
+              "cohort_takeaway": "Teachers demand a high-utility 'Study Launcher' that functions as a professional classroom tool rather than a marketing site, prioritizing instant timestamp access and verified PDF sync. Retention hinges on the platform's ability to serve as a reliable, zero-friction extension of the NCERT 2026 syllabus for both classroom projection and homework assignment.",
+              "personas": [
+                {
+                  "id": "tch-school-1",
+                  "name": "Sunita Deshmukh",
+                  "top_like": "Automated PDF sync with NCERT 2026 Ganita Manjari",
+                  "likes": [
+                    "Elimination of stale @motionpadhai branding",
+                    "Direct Google Drive folder links in UI",
+                    "Human-verified trust badges"
+                  ],
+                  "top_drop_off": "Mismatched chapter names (e.g., Ch 3 World of Numbers vs Geometry)",
+                  "drop_offs": [
+                    "Broken or raw Google Drive links",
+                    "Marketing fluff delaying access to content",
+                    "Inconsistent syllabus alignment"
+                  ],
+                  "scores": {
+                    "ease_of_viewing": 9,
+                    "likeness": 9,
+                    "retention_likelihood": 10
+                  },
+                  "top_recommendation": "Implement a 'Verified for NCERT 2026' checkmark next to every synced chapter title.",
+                  "needs": [
+                    "100% accurate NCERT chapter numbering",
+                    "Working PDF links for every chapter",
+                    "Clear 'Free' labeling for parents"
+                  ],
+                  "wants": [
+                    "One-click 'Share to WhatsApp' for entire chapters",
+                    "Print-optimized PDF layouts",
+                    "Teacher's Answer Key for worksheets"
+                  ],
+                  "might_want_nmt": [
+                    "A 'Teacher Mode' that hides answers during classroom projection",
+                    "Curated 'Lesson Plans' based on the video flow"
+                  ],
+                  "quote": "If the PDFs match the new Ganita Manjari exactly, I will tell every parent in my class to use only Frame Sutra."
+                },
+                {
+                  "id": "tch-school-2",
+                  "name": "Rajesh Kulkarni",
+                  "top_like": "Always-expanded timestamp list for instant classroom jumps",
+                  "likes": [
+                    "1-click play from the Study Launcher",
+                    "NCERT exercise badges in timestamps",
+                    "Theme picker for projector visibility"
+                  ],
+                  "top_drop_off": "Collapsed navigation panels (timestamps/queue) during live teaching",
+                  "drop_offs": [
+                    "4-click journey to start a video",
+                    "Small font sizes on mobile/tablet view",
+                    "Slow-loading Drive folder embeds"
+                  ],
+                  "scores": {
+                    "ease_of_viewing": 10,
+                    "likeness": 9,
+                    "retention_likelihood": 9
+                  },
+                  "top_recommendation": "Add a 'Classroom Mode' toggle that maximizes the video and timestamp list for projector use.",
+                  "needs": [
+                    "Instant video playback (0-facade clicks)",
+                    "Fully expanded timestamp list",
+                    "High-contrast Light Mode for bright classrooms"
+                  ],
+                  "wants": [
+                    "Picture-in-Picture mode for multitasking",
+                    "Keyboard shortcuts for timestamp seeking",
+                    "Offline PDF viewing for low-network schools"
+                  ],
+                  "might_want_nmt": [
+                    "Interactive 'Stop & Think' popups synced to timestamps",
+                    "QR codes on worksheets that link back to the specific video lesson"
+                  ],
+                  "quote": "In a 40-minute period, I can't waste 2 minutes clicking 'Show More'. This expanded layout is a lifesaver."
+                },
+                {
+                  "id": "tch-coach-1",
+                  "name": "Vikramaditya Singh",
+                  "top_like": "Automatic YouTube API sync ensuring 1:1 content parity",
+                  "likes": [
+                    "Always-visible Chapter Lesson List with completion ticks",
+                    "Direct access to 'One-Shot' revision videos",
+                    "Updated Google Drive folder structure"
+                  ],
+                  "top_drop_off": "Hardcoded outdated PDF links in the current seed data",
+                  "drop_offs": [
+                    "Missing chapters that are live on YouTube but not the app",
+                    "Cluttered homepage distracting from homework tasks",
+                    "Difficulty finding the 'Printable' version of worksheets"
+                  ],
+                  "scores": {
+                    "ease_of_viewing": 8,
+                    "likeness": 10,
+                    "retention_likelihood": 10
+                  },
+                  "top_recommendation": "Create a 'Print Chapter Kit' button that merges the Mind Map and Worksheet into one PDF.",
+                  "needs": [
+                    "Sync between YouTube playlists and App catalog",
+                    "Bulk download option for chapter PDFs",
+                    "Clear 'Upcoming' labels for missing chapters"
+                  ],
+                  "wants": [
+                    "Customizable worksheets with his tuition name",
+                    "Student progress tracking for his batch",
+                    "Short 'Concept Shorts' for quick revision"
+                  ],
+                  "might_want_nmt": [
+                    "A 'Tuition Dashboard' to see which students watched the assigned lesson",
+                    "AI-generated mock tests based on the video content"
+                  ],
+                  "quote": "I need my students to see exactly what's on YouTube, but without the ads and distractions. The auto-sync is mandatory."
+                },
+                {
+                  "id": "tch-coach-2",
+                  "name": "Neha Kapoor",
+                  "top_like": "Flattened IA (Information Architecture) for better study momentum",
+                  "likes": [
+                    "Theme preference at onboarding",
+                    "Sticky lesson sidebar on desktop",
+                    "Deep-slate dark mode for late-night study"
+                  ],
+                  "top_drop_off": "High click friction (4 clicks) killing the learning loop",
+                  "drop_offs": [
+                    "Marketing-heavy landing page feeling like a sales funnel",
+                    "Hidden 'Settings' for theme and account",
+                    "Fragmented PDF experience"
+                  ],
+                  "scores": {
+                    "ease_of_viewing": 9,
+                    "likeness": 10,
+                    "retention_likelihood": 9
+                  },
+                  "top_recommendation": "Implement 'Timestamp Deep-links' so I can share a link that opens the app at exactly 04:12 of a lesson.",
+                  "needs": [
+                    "Fast Time-to-First-Play (TTFP)",
+                    "Always-expanded lesson queue",
+                    "Clean, modern UI that feels 'un-coaching'"
+                  ],
+                  "wants": [
+                    "Gamified 'Study Streaks' for students",
+                    "In-app 'Notes' section synced to timestamps",
+                    "Community 'Q&A' tab under each video"
+                  ],
+                  "might_want_nmt": [
+                    "AI-powered 'Lesson Summary' generated from the transcript",
+                    "A 'Focus Mode' that hides everything except the video and current timestamp"
+                  ],
+                  "quote": "Study momentum is fragile. If you make a student click 4 times, you've already lost them. This redesign fixes that."
+                }
+              ]
+            }
+          ]
+        },
+        "cohort_4_parents": {
+          "cohort_label": "Parents (2 Urban/Tech, 2 Budget/Non-Tech)",
+          "model_used": "gemini-3.1-flash-lite",
+          "response": {
+            "cohort_takeaway": "Parents prioritize absolute simplicity, trust, and zero-friction access to NCERT resources to ensure their children remain focused without technical frustration. They strongly support the 'Study Launcher' redesign as it eliminates the 'marketing maze' that currently confuses both students and parents.",
+            "personas": [
+              {
+                "id": "par-urban-1",
+                "name": "Deepak Joshi",
+                "top_like": "Automated YouTube/Drive catalog sync ensuring content is never stale.",
+                "likes": [
+                  "Automated metadata sync",
+                  "Zero-ads promise",
+                  "Human-verified badges"
+                ],
+                "top_drop_off": "External link redirects that break the in-app experience.",
+                "drop_offs": [
+                  "Redirects to Google Drive site",
+                  "Stale metadata",
+                  "Marketing-heavy landing page"
+                ],
+                "scores": {
+                  "ease_of_viewing": 8,
+                  "likeness": 9,
+                  "retention_likelihood": 9
+                },
+                "top_recommendation": "Embed Google Drive folder contents as a native, searchable file list within the app so users never leave the Frame Sutra environment.",
+                "needs": [
+                  "100% accurate NCERT syllabus mapping",
+                  "No hidden paywalls",
+                  "Direct access to lesson PDFs"
+                ],
+                "wants": [
+                  "Progress tracking dashboard for parents",
+                  "Email notifications for new chapter uploads"
+                ],
+                "might_want_nmt": [
+                  "A 'Parent Mode' summary showing time spent and topics mastered"
+                ],
+                "quote": "If the app just works and stays updated with the latest NCERT syllabus without me having to check links, I will recommend this to every parent in my son's school group."
+              },
+              {
+                "id": "par-urban-2",
+                "name": "Kavita Menon",
+                "top_like": "Visual theme picker in onboarding for eye comfort.",
+                "likes": [
+                  "Warm paper aesthetic",
+                  "Always-expanded timestamps",
+                  "Clean typographic hierarchy"
+                ],
+                "top_drop_off": "Cluttered homepage that hides the actual study content.",
+                "drop_offs": [
+                  "Marketing brochure sections",
+                  "Hidden dark mode settings",
+                  "Too many clicks to start"
+                ],
+                "scores": {
+                  "ease_of_viewing": 9,
+                  "likeness": 9,
+                  "retention_likelihood": 8
+                },
+                "top_recommendation": "Make the Dark/Light mode toggle a persistent, high-visibility icon in the header for instant adjustments.",
+                "needs": [
+                  "Eye-friendly dark mode",
+                  "Uncluttered interface",
+                  "Easy-to-find printable revision sheets"
+                ],
+                "wants": [
+                  "High-quality PDF print layouts",
+                  "One-click 'Print Kit' for entire chapters"
+                ],
+                "might_want_nmt": [
+                  "A 'Focus Timer' that dims the UI during long study sessions"
+                ],
+                "quote": "I love that it feels calm and not like a noisy coaching app. Please keep the interface clean; my daughter gets overwhelmed by too many buttons."
+              },
+              {
+                "id": "par-budget-1",
+                "name": "Ramesh Agarwal",
+                "top_like": "1-click 'Study Launcher' that removes the need to scroll.",
+                "likes": [
+                  "Free Forever badge",
+                  "Clear Class 9/10 labels",
+                  "Direct video access"
+                ],
+                "top_drop_off": "Feeling like the app is a 'trap' for paid subscriptions.",
+                "drop_offs": [
+                  "Long marketing text",
+                  "Confusing navigation",
+                  "Hidden 'pro' features"
+                ],
+                "scores": {
+                  "ease_of_viewing": 7,
+                  "likeness": 8,
+                  "retention_likelihood": 9
+                },
+                "top_recommendation": "Keep the homepage strictly to a Class/Subject/Chapter selector so my son doesn't waste time on anything else.",
+                "needs": [
+                  "Total transparency on free content",
+                  "Fast loading on mobile data",
+                  "No confusing jargon"
+                ],
+                "wants": [
+                  "Offline-friendly PDF downloads",
+                  "Simple 'resume' button for his progress"
+                ],
+                "might_want_nmt": [
+                  "WhatsApp share button for specific lessons to send to his friends"
+                ],
+                "quote": "Bas seedha padhai shuru honi chahiye. No marketing, no extra clicks. If it's free and simple, I'll tell all my friends."
+              },
+              {
+                "id": "par-budget-2",
+                "name": "Shobha Devi",
+                "top_like": "Big, obvious buttons for classes and chapters.",
+                "likes": [
+                  "Zero jargon",
+                  "Human-verified badge",
+                  "Simple layout"
+                ],
+                "top_drop_off": "Collapsed menus that make her think content is missing.",
+                "drop_offs": [
+                  "Icon-only buttons",
+                  "Hidden navigation",
+                  "Broken links"
+                ],
+                "scores": {
+                  "ease_of_viewing": 10,
+                  "likeness": 9,
+                  "retention_likelihood": 10
+                },
+                "top_recommendation": "Remove all collapsed accordions; show everything fully expanded so I can see exactly what my daughter is studying.",
+                "needs": [
+                  "Obvious labels",
+                  "No hidden menus",
+                  "Easy-to-find PDF buttons"
+                ],
+                "wants": [
+                  "A 'Back to Top' button",
+                  "Clear 'Play' labels on every video"
+                ],
+                "might_want_nmt": [
+                  "A simple 'How to use' video in Hindi for parents"
+                ],
+                "quote": "Mujhe tech zyada nahi samajh aata, par ye app saaf hai. Jo dikh raha hai wahi milta hai, ye bahut accha hai."
+              }
+            ]
+          }
+        },
+        "cohort_5_media_social": {
+          "cohort_label": "Media Executives (2) & Social Media Heads (2)",
+          "model_used": "gemini-3.1-flash-lite",
+          "response": {
+            "cohort_takeaway": "This cohort demands a radical pivot to a 'content-first' utility dashboard that mimics YouTube's speed, insisting that marketing brochures are the primary enemy of retention. They agree with the architects that automated metadata sync is the only way to maintain the platform's credibility as a 1:1 mirror of the YouTube channel.",
+            "personas": [
+              {
+                "id": "med-exec-1",
+                "name": "Siddharth Rao",
+                "top_like": "The proposed 1-click 'Study Launcher' that eliminates funnel-killing friction.",
+                "likes": [
+                  "1-click playback",
+                  "Removal of brochure sections",
+                  "Sticky lesson sidebar"
+                ],
+                "top_drop_off": "Any remaining 'marketing-first' brochure sections on the homepage.",
+                "drop_offs": [
+                  "4-click TTFP",
+                  "Collapsed navigation panels",
+                  "Brochure-ware landing page"
+                ],
+                "scores": {
+                  "ease_of_viewing": 9,
+                  "likeness": 8,
+                  "retention_likelihood": 10
+                },
+                "top_recommendation": "Remove all marketing text from the homepage; make it a pure, functional dashboard for immediate lesson playback.",
+                "needs": [
+                  "1-click play from homepage",
+                  "Always-expanded lesson queue",
+                  "Zero-latency video player"
+                ],
+                "wants": [
+                  "Session-based progress tracking",
+                  "High-speed CDN for video assets"
+                ],
+                "might_want_nmt": [
+                  "'Binge-mode' auto-play for entire chapter playlists"
+                ],
+                "quote": "If a student has to click more than twice to start a lesson, we've already lost them to YouTube's own recommendation engine."
+              },
+              {
+                "id": "med-exec-2",
+                "name": "Aditi Chatterjee",
+                "top_like": "The commitment to automated metadata parity via YouTube Data API.",
+                "likes": [
+                  "Automated sync",
+                  "Editorial hierarchy",
+                  "Brand consistency"
+                ],
+                "top_drop_off": "Stale metadata mismatch between YouTube and the web app.",
+                "drop_offs": [
+                  "Old handle branding",
+                  "Missing chapters",
+                  "Hardcoded PDF links"
+                ],
+                "scores": {
+                  "ease_of_viewing": 8,
+                  "likeness": 9,
+                  "retention_likelihood": 9
+                },
+                "top_recommendation": "Implement the automated sync script to ensure the website is a 1:1 mirror of the YouTube channel content.",
+                "needs": [
+                  "Automated YouTube API sync",
+                  "Dynamic PDF folder integration",
+                  "Consistent branding"
+                ],
+                "wants": [
+                  "Real-time catalog updates",
+                  "Analytics dashboard for chapter popularity"
+                ],
+                "might_want_nmt": [
+                  "Automated 'New Content' push notifications for students"
+                ],
+                "quote": "We can't afford to have a gap between our YouTube growth and our web platform; the metadata must be live, or the trust dies."
+              },
+              {
+                "id": "soc-head-1",
+                "name": "Karan Kapoor",
+                "top_like": "The deep-linking capability that allows social traffic to bypass the homepage.",
+                "likes": [
+                  "Deep-linking",
+                  "YouTube-to-web flow",
+                  "Simplified navigation"
+                ],
+                "top_drop_off": "Landing page feeling like a corporate brochure rather than a study tool.",
+                "drop_offs": [
+                  "4-tap entry barrier",
+                  "Brochure-heavy landing page",
+                  "Brand mismatch"
+                ],
+                "scores": {
+                  "ease_of_viewing": 9,
+                  "likeness": 9,
+                  "retention_likelihood": 9
+                },
+                "top_recommendation": "Deep-link all social media traffic directly to the lesson player, bypassing the homepage entirely.",
+                "needs": [
+                  "Direct lesson deep-links",
+                  "Fast mobile load times",
+                  "Clean URL structure"
+                ],
+                "wants": [
+                  "WhatsApp share buttons on every lesson",
+                  "Short-form video previews"
+                ],
+                "might_want_nmt": [
+                  "In-app 'Save to Study Plan' button for social traffic"
+                ],
+                "quote": "Students coming from a YouTube Short want to start studying in 3 seconds, not read about our 'mission' on a landing page."
+              },
+              {
+                "id": "soc-head-2",
+                "name": "Ishita Banerjee",
+                "top_like": "The visual theme picker in onboarding that makes the platform feel personalized and modern.",
+                "likes": [
+                  "Theme picker",
+                  "Hinglish relatability",
+                  "One-Shot highlight"
+                ],
+                "top_drop_off": "Burying the best features (timestamps, mind maps, dark mode) deep in menus.",
+                "drop_offs": [
+                  "Dry, corporate UI",
+                  "Outdated PDF links",
+                  "Hidden utility features"
+                ],
+                "scores": {
+                  "ease_of_viewing": 9,
+                  "likeness": 10,
+                  "retention_likelihood": 9
+                },
+                "top_recommendation": "Make the Dark Mode toggle a prominent, persistent UI element, not just a buried setting.",
+                "needs": [
+                  "Modern, friendly aesthetic",
+                  "Visible One-Shot/PDF buttons",
+                  "Dark mode access"
+                ],
+                "wants": [
+                  "Gamified streak badges",
+                  "Social proof/student testimonials"
+                ],
+                "might_want_nmt": [
+                  "'Study with Me' live chat or community pulse widget"
+                ],
+                "quote": "Make it look like a cool study app, not a textbook; if they don't feel like it's 'theirs', they won't come back."
+              }
+            ]
+          }
+        },
+        "cohort_6_ux_architects": {
+          "cohort_label": "UI/UX Architects (2)",
+          "model_used": "gemini-3-flash-preview",
+          "response": {
+            "cohort_takeaway": "The UI/UX Architects demand a transition from a 'marketing-first' brochure to a 'utility-first' Study Launcher, prioritizing immediate content access and always-expanded navigation. Success hinges on eliminating the 'facade click' and ensuring the automated metadata sync feels like a native, high-performance experience rather than a clunky iframe wrapper.",
+            "personas": [
+              {
+                "id": "ux-arch-1",
+                "name": "Rohan Malhotra",
+                "top_like": "1-click 'Resume Studying' pill with streak badge",
+                "likes": [
+                  "Flattened IA replacing the 5-section marketing brochure",
+                  "Always-expanded Chapter Lesson List with completion ticks",
+                  "Automated YouTube Data API sync for metadata parity"
+                ],
+                "top_drop_off": "The redundant 'Facade Play' click on the YouTube player",
+                "drop_offs": [
+                  "4-click journey to start a lesson (Home -> Browse -> Chapter -> Player -> Play)",
+                  "Marketing-heavy landing page that delays the 'Time-to-Content'",
+                  "Collapsed timestamps hiding critical NCERT exercise solutions"
+                ],
+                "scores": {
+                  "ease_of_viewing": 9,
+                  "likeness": 8,
+                  "retention_likelihood": 9
+                },
+                "top_recommendation": "Implement a 'Sticky Play' button on chapter cards that triggers the most relevant lesson (L01 or Resume) in one tap from the home fold.",
+                "needs": [
+                  "Flattened Study Launcher on '/'",
+                  "Always-expanded sidebar for lessons/timestamps",
+                  "Automated metadata/PDF sync"
+                ],
+                "wants": [
+                  "Zero-click autoplay on lesson navigation",
+                  "Sticky 'Next Lesson' floating action button",
+                  "Progressive loading for long chapter lists"
+                ],
+                "might_want_nmt": [
+                  "A 'Focus Mode' toggle that hides all UI chrome except the video and active timestamp",
+                  "Keyboard shortcuts (J/K/L) mapped to custom timestamp jumps"
+                ],
+                "quote": "If I've navigated to a specific lesson, I've already expressed intent; don't make me click 'Play' on a YouTube facade. Direct play is the only way to match the speed of the @framesutrastudy channel."
+              },
+              {
+                "id": "ux-arch-2",
+                "name": "Tanvi Kulkarni",
+                "top_like": "Theme preference picker surfaced during onboarding",
+                "likes": [
+                  "Warm-paper aesthetic as a default for eye comfort",
+                  "Visual NCERT exercise badges in the timestamp list",
+                  "Unified inline hierarchy selector (Class -> Subject -> Chapter)"
+                ],
+                "top_drop_off": "Information density overload on mobile (390px) without visual rhythm",
+                "drop_offs": [
+                  "Hidden theme settings buried in the account page",
+                  "Context-switching friction when opening external Drive folders",
+                  "Lack of visual grouping in long, expanded lesson lists"
+                ],
+                "scores": {
+                  "ease_of_viewing": 8,
+                  "likeness": 9,
+                  "retention_likelihood": 8
+                },
+                "top_recommendation": "Use a custom-styled grid UI for the Google Drive folder integration to keep the user inside the Frame Sutra immersion instead of a jarring redirect.",
+                "needs": [
+                  "Accessible Theme Toggle in the header",
+                  "Scannable typography for expanded lists",
+                  "Onboarding theme preview"
+                ],
+                "wants": [
+                  "Custom 'File Explorer' for Drive PDFs",
+                  "Visual rhythm (alternating row colors or icons) in long lists",
+                  "Instant search (\u2318K) for specific NCERT exercises"
+                ],
+                "might_want_nmt": [
+                  "A 'Paper Texture' intensity slider to customize the warmth of the light theme",
+                  "Haptic feedback on mobile when a timestamp is reached during playback"
+                ],
+                "quote": "Utility tools like timestamps and lesson queues are not 'secondary content'\u2014they are the primary navigation. Hiding them behind a 'Show More' toggle is a failure of hierarchy, not a space-saver."
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iteration_5_synthesis": {
+    "model_used": "gemini-3-flash-preview",
+    "current_scores": {
+      "ease_of_viewing": 5.64,
+      "likeness": 7.09,
+      "retention_likelihood": 5.36
+    },
+    "projected_scores": {
+      "ease_of_viewing": 9.23,
+      "likeness": 9.18,
+      "retention_likelihood": 8.68
+    }
+  },
+  "audit_log": [
+    {
+      "tag": "iter1_cohort_1_topper_students",
+      "model": "gemini-3-flash-preview",
+      "status": "ok",
+      "latency_ms": 13215
+    },
+    {
+      "tag": "iter1_cohort_2_struggling_students",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latency_ms": 5616
+    },
+    {
+      "tag": "iter1_cohort_3_teachers",
+      "model": "gemini-3.1-flash-lite",
+      "status": "ok",
+      "latency_ms": 4749
+    },
+    {
+      "tag": "iter1_cohort_4_parents",
+      "model": "gemini-3.8-flash",
+      "status": "transient_503",
+      "latency_ms": 3902,
+      "detail": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+      "tag": "iter1_cohort_4_parents",
+      "model": "gemini-3.6-flash",
+      "status": "ok",
+      "latency_ms": 68971
+    },
+    {
+      "tag": "iter1_cohort_5_media_social",
+      "model": "gemini-3.6-flash",
+      "status": "transient_503",
+      "latency_ms": 1847,
+      "detail": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+      "tag": "iter1_cohort_5_media_social",
+      "model": "gemini-4-hydrogen",
+      "status": "error",
+      "latency_ms": 75087,
+      "detail": "The read operation timed out"
+    },
+    {
+      "tag": "iter1_cohort_5_media_social",
+      "model": "gemma-4-31b-it",
+      "status": "transient_503",
+      "latency_ms": 1182,
+      "detail": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+      "tag": "iter1_cohort_5_media_social",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "transient_503",
+      "latency_ms": 1576,
+      "detail": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+      "tag": "iter1_cohort_5_media_social",
+      "model": "gemini-3-flash-preview",
+      "status": "ok",
+      "latency_ms": 10909
+    },
+    {
+      "tag": "iter1_cohort_6_ux_architects",
+      "model": "gemini-3-flash-preview",
+      "status": "ok",
+      "latency_ms": 8588
+    },
+    {
+      "tag": "iter2_cohort_1_topper_students",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latency_ms": 6808
+    },
+    {
+      "tag": "iter2_cohort_2_struggling_students",
+      "model": "gemini-3.1-flash-lite",
+      "status": "ok",
+      "latency_ms": 4298
+    },
+    {
+      "tag": "iter2_cohort_3_teachers",
+      "model": "gemini-3-flash-preview",
+      "status": "ok",
+      "latency_ms": 11341
+    },
+    {
+      "tag": "iter2_cohort_4_parents",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latency_ms": 6124
+    },
+    {
+      "tag": "iter2_cohort_5_media_social",
+      "model": "gemini-3.1-flash-lite",
+      "status": "ok",
+      "latency_ms": 3835
+    },
+    {
+      "tag": "iter2_cohort_6_ux_architects",
+      "model": "gemini-3-flash-preview",
+      "status": "ok",
+      "latency_ms": 9482
+    },
+    {
+      "tag": "iter3_cohort_1_topper_students",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latency_ms": 5592
+    },
+    {
+      "tag": "iter3_cohort_2_struggling_students",
+      "model": "gemini-3.1-flash-lite",
+      "status": "ok",
+      "latency_ms": 4275
+    },
+    {
+      "tag": "iter3_cohort_3_teachers",
+      "model": "gemini-3-flash-preview",
+      "status": "ok",
+      "latency_ms": 11895
+    },
+    {
+      "tag": "iter3_cohort_4_parents",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latency_ms": 5604
+    },
+    {
+      "tag": "iter3_cohort_5_media_social",
+      "model": "gemini-3.1-flash-lite",
+      "status": "ok",
+      "latency_ms": 6880
+    },
+    {
+      "tag": "iter3_cohort_6_ux_architects",
+      "model": "gemini-3-flash-preview",
+      "status": "ok",
+      "latency_ms": 7572
+    },
+    {
+      "tag": "iter4_cohort_1_topper_students",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latency_ms": 4691
+    },
+    {
+      "tag": "iter4_cohort_2_struggling_students",
+      "model": "gemini-3.1-flash-lite",
+      "status": "ok",
+      "latency_ms": 2812
+    },
+    {
+      "tag": "iter4_cohort_3_teachers",
+      "model": "gemini-3-flash-preview",
+      "status": "ok",
+      "latency_ms": 11610
+    },
+    {
+      "tag": "iter4_cohort_4_parents",
+      "model": "gemini-3.5-flash-lite",
+      "status": "transient_503",
+      "latency_ms": 1259,
+      "detail": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+      "tag": "iter4_cohort_4_parents",
+      "model": "gemini-3.1-flash-lite",
+      "status": "ok",
+      "latency_ms": 3744
+    },
+    {
+      "tag": "iter4_cohort_5_media_social",
+      "model": "gemini-3.1-flash-lite",
+      "status": "ok",
+      "latency_ms": 3024
+    },
+    {
+      "tag": "iter4_cohort_6_ux_architects",
+      "model": "gemini-3-flash-preview",
+      "status": "ok",
+      "latency_ms": 7807
+    },
+    {
+      "tag": "iter5_synthesis",
+      "model": "gemini-3-flash-preview",
+      "status": "ok",
+      "latency_ms": 11813
+    }
+  ]
+}

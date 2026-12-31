@@ -6,6 +6,14 @@ import type {
   Resource,
   TestPack,
 } from '../types/schema';
+import {
+  CHANNEL_META,
+  mergeSyncedChapters,
+  mergeSyncedLessons,
+  mergeSyncedResources,
+} from './catalogSync';
+
+export { CHANNEL_META };
 
 export const COURSES: Course[] = [
   {
@@ -17,7 +25,7 @@ export const COURSES: Course[] = [
     board_edition: 'NCERT Ganita Manjari · Part 1',
     title: 'Class 9 Mathematics',
     subtitle: 'NCERT Ganita Manjari (Part 1) · Hinglish visual lessons',
-    chapter_count: 5,
+    chapter_count: 14,
     status: 'active',
   },
   {
@@ -41,7 +49,7 @@ export const COURSES: Course[] = [
     board_edition: 'NCERT Board Edition',
     title: 'Class 10 Mathematics',
     subtitle: 'Real Numbers, Quadratic Equations & Coordinate Geometry',
-    chapter_count: 2,
+    chapter_count: 10,
     status: 'upcoming',
   },
   {
@@ -58,7 +66,7 @@ export const COURSES: Course[] = [
   },
 ];
 
-export const CHAPTERS: Chapter[] = [
+const BASE_CHAPTERS: Chapter[] = [
   {
     id: 'ch-01',
     course_id: 'course-c9-maths',
@@ -130,7 +138,9 @@ export const CHAPTERS: Chapter[] = [
   },
 ];
 
-export const LESSONS: Lesson[] = [
+export const CHAPTERS: Chapter[] = mergeSyncedChapters(BASE_CHAPTERS);
+
+const BASE_LESSONS: Lesson[] = [
   // ==================== CHAPTER 1 (REAL @motionpadhai) ====================
   {
     id: 'ch01-l01',
@@ -1366,7 +1376,9 @@ export const LESSONS: Lesson[] = [
   },
 ];
 
-export const RESOURCES: Resource[] = [
+export const LESSONS: Lesson[] = mergeSyncedLessons(BASE_LESSONS);
+
+const BASE_RESOURCES: Resource[] = [
   {
     id: 'res-ch01-mindmap',
     chapter_id: 'ch-01',
@@ -1408,6 +1420,8 @@ export const RESOURCES: Resource[] = [
     pages_label: '12 pages · Included in Pack',
   },
 ];
+
+export const RESOURCES: Resource[] = mergeSyncedResources(BASE_RESOURCES);
 
 export const TEST_PACKS: TestPack[] = [
   {

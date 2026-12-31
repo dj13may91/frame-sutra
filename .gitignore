@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local binary UI review screenshots (manifest & capture script stay tracked)
+docs/review-assets/screenshots/*.png
