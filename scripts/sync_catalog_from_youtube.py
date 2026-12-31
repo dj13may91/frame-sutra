@@ -310,18 +310,19 @@ def main() -> int:
                 "url": f0["url"],
                 "pages_label": "Live Drive Folder · Auto-updated",
             })
-        # Also include up to 3 individual Drive file PDFs if present alongside/without folder
-        for idx, fl in enumerate(files[:3], start=1):
-            resources_out.append({
-                "id": f"res-{ch_id}-file-{idx}",
-                "chapter_id": ch_id,
-                "title": f"Chapter {ch_num} · {fl['label']}",
-                "subtitle": f"Synced automatically from @framesutrastudy Chapter {ch_num} video description",
-                "type": fl["type"] if fl["type"] in ("mindmap", "worksheet", "test_pdf", "solution_pdf") else "worksheet",
-                "access_tier": "free",
-                "url": fl["url"],
-                "pages_label": "Free PDF · Synced",
-            })
+        else:
+            # Only emit individual Drive file PDFs when no chapter folder link exists yet
+            for idx, fl in enumerate(files[:3], start=1):
+                resources_out.append({
+                    "id": f"res-{ch_id}-file-{idx}",
+                    "chapter_id": ch_id,
+                    "title": f"Chapter {ch_num} · {fl['label']}",
+                    "subtitle": f"Synced automatically from @framesutrastudy Chapter {ch_num} video description",
+                    "type": fl["type"] if fl["type"] in ("mindmap", "worksheet", "test_pdf", "solution_pdf") else "worksheet",
+                    "access_tier": "free",
+                    "url": fl["url"],
+                    "pages_label": "Free PDF · Synced",
+                })
 
     payload = {
         "synced_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),

@@ -1,0 +1,469 @@
+{
+  "panel_a_users": {
+    "students_toppers": {
+      "label": "Class 9 Topper Students (4)",
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "cohort_verdict": "YES_WITH_CHANGES",
+        "cohort_summary": "The Class 9 student cohort strongly approves all three fixes to resolve PDF clutter, master-detail detachment, and intimidating video counts, provided sticky scrolling and clean UI hierarchy are flawlessly executed.",
+        "personas": [
+          {
+            "id": "stu-boy-adv-1",
+            "name": "Aarav Mehta",
+            "role": "Class 9 Student (Intelligent Boy)",
+            "votes": {
+              "fix_a_pdfs_metadata": "YES",
+              "fix_b_chapter_lesson_link": "YES",
+              "fix_c_bitesized_framing": "YES_WITH_CHANGES"
+            },
+            "key_feedback": "In Screenshot 2, seeing 4 green PDF buttons for Ch 03 is messy and wastes screen space. Fixing the stale Euclidean placeholder text and ensuring accurate video counts removes unnecessary friction.",
+            "must_add_before_coding": "Ensure the sticky lessons panel on desktop does not block screen estate for quick video scanning.",
+            "quote": "Just give me the exact video and the right PDF without cluttered buttons."
+          },
+          {
+            "id": "stu-boy-adv-2",
+            "name": "Kabir Sharma",
+            "role": "Class 9 Student (Intelligent Boy)",
+            "votes": {
+              "fix_a_pdfs_metadata": "YES",
+              "fix_b_chapter_lesson_link": "YES",
+              "fix_c_bitesized_framing": "YES"
+            },
+            "key_feedback": "Screenshot 1 shows Ch 05 claiming '15 videos' while showing '0/1' live count, which is confusing. The sticky master-detail layout in Fix B will fix the disconnected feel between the left and right columns.",
+            "must_add_before_coding": "Maintain a high-contrast active state for the selected chapter row so the connector arrow is instantly noticeable.",
+            "quote": "Make the left and right panels feel like they actually belong together."
+          },
+          {
+            "id": "stu-girl-adv-1",
+            "name": "Ananya Iyer",
+            "role": "Class 9 Student (Intelligent Girl)",
+            "votes": {
+              "fix_a_pdfs_metadata": "YES",
+              "fix_b_chapter_lesson_link": "YES_WITH_CHANGES",
+              "fix_c_bitesized_framing": "YES"
+            },
+            "key_feedback": "As seen in Screenshot 2, having legacy individual PDFs alongside the Drive folder is redundant. Bite-sized framing makes long chapter lists feel much more manageable.",
+            "must_add_before_coding": "Ensure the PDF Drive folder link opens instantly and cleanly lists mind maps and worksheets.",
+            "quote": "I want clean checklists and perfectly synced study kits without old links confusing me."
+          },
+          {
+            "id": "stu-girl-adv-2",
+            "name": "Meera Nair",
+            "role": "Class 9 Student (Intelligent Girl)",
+            "votes": {
+              "fix_a_pdfs_metadata": "YES",
+              "fix_b_chapter_lesson_link": "YES",
+              "fix_c_bitesized_framing": "YES"
+            },
+            "key_feedback": "Stale summaries like the Euclidean text on Ch 03 in Screenshot 2 erode trust. The micro-lesson time cues will help me plan my study sessions much better.",
+            "must_add_before_coding": "Keep the micro-lesson time estimates realistic and tied directly to actual video durations.",
+            "quote": "Accurate chapter summaries and clean lesson counts save me so much time."
+          }
+        ]
+      }
+    },
+    "students_struggling": {
+      "label": "Class 9 Struggling Students (4)",
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "cohort_verdict": "YES_WITH_CHANGES",
+        "cohort_summary": "The student cohort strongly approves the proposed fixes to eliminate PDF clutter, anchor the lesson panel to the active chapter, and frame lessons as approachable bite-sized chunks. Minor refinements are suggested to ensure mobile loading speeds remain lightning fast on 4G budgets.",
+        "personas": [
+          {
+            "id": "stu-boy-str-1",
+            "name": "Rohan Verma",
+            "role": "Class 9 Student (Little Struggling Boy)",
+            "votes": {
+              "fix_a_pdfs_metadata": "YES",
+              "fix_b_chapter_lesson_link": "YES",
+              "fix_c_bitesized_framing": "YES"
+            },
+            "key_feedback": "In Screenshot 2, seeing four separate PDF buttons for Ch 03 is confusing, and the placeholder text about Euclidean axioms on a numbers chapter looks broken. Cleaning this up and showing bite-sized ~10 min labels makes me feel like I can actually finish a chapter tonight.",
+            "must_add_before_coding": "Keep the single Drive folder button extra prominent so I don't have to guess which PDF is the latest.",
+            "quote": "Bhai, four green buttons for one chapter is too much. Just give me one clean download link!"
+          },
+          {
+            "id": "stu-boy-str-2",
+            "name": "Devansh Patel",
+            "role": "Class 9 Student (Little Struggling Boy)",
+            "votes": {
+              "fix_a_pdfs_metadata": "YES_WITH_CHANGES",
+              "fix_b_chapter_lesson_link": "YES",
+              "fix_c_bitesized_framing": "YES"
+            },
+            "key_feedback": "When scrolling down to Ch 05 in Screenshot 1, saying '15 videos' but showing only '0/1' looks buggy. Fixing the master-detail sticky connection will help me study late at night without getting lost between the left chapter list and right lesson list.",
+            "must_add_before_coding": "Ensure sticky desktop positioning doesn't break scrolling on smaller budget phone screens.",
+            "quote": "When I tap Ch 03, the right panel needs to clearly show it's for Ch 03 so I don't get confused."
+          },
+          {
+            "id": "stu-girl-str-1",
+            "name": "Priya Yadav",
+            "role": "Class 9 Student (Little Struggling Girl)",
+            "votes": {
+              "fix_a_pdfs_metadata": "YES",
+              "fix_b_chapter_lesson_link": "YES",
+              "fix_c_bitesized_framing": "YES"
+            },
+            "key_feedback": "I get anxious when dashboard text doesn't match the chapter content, like the mismatch in Screenshot 2. Knowing each video is just 8-12 minutes long makes math feel much less scary.",
+            "must_add_before_coding": "Add a gentle subtitle under the lesson list explaining that watching one video at a time is totally fine.",
+            "quote": "Seeing '8-12 minutes per lesson' makes me feel I can actually do this without panicking."
+          },
+          {
+            "id": "stu-girl-str-2",
+            "name": "Sanya Gupta",
+            "role": "Class 9 Student (Little Struggling Girl)",
+            "votes": {
+              "fix_a_pdfs_metadata": "YES",
+              "fix_b_chapter_lesson_link": "YES_WITH_CHANGES",
+              "fix_c_bitesized_framing": "YES"
+            },
+            "key_feedback": "The screenshots show great lesson counts, but right now the right pane floats away when you scroll down the left chapters. Fixing the connection and cleaning up the stale placeholder summary in Ch 03 is a must.",
+            "must_add_before_coding": "On mobile view, make sure tapping a chapter auto-scrolls smoothly right down to its lesson list.",
+            "quote": "Don't make me hunt for the lessons on the right when I click a chapter on the left!"
+          }
+        ]
+      }
+    },
+    "teachers": {
+      "label": "Teachers \u2014 School & Coaching (4)",
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "cohort_verdict": "YES_WITH_CHANGES",
+        "cohort_summary": "The educator cohort strongly approves the structural layout and cleanup fixes shown in the live screenshots, emphasizing the urgent need for single unified PDF folders and clear master-detail locking.",
+        "personas": [
+          {
+            "id": "tch-school-1",
+            "name": "Sunita Deshmukh",
+            "role": "Teacher (CBSE School Teacher)",
+            "votes": {
+              "fix_a_pdfs_metadata": "YES",
+              "fix_b_chapter_lesson_link": "YES",
+              "fix_c_bitesized_framing": "YES_WITH_CHANGES"
+            },
+            "key_feedback": "In Screenshot 2, seeing both the Drive kit and 3 old individual PDF buttons creates unnecessary confusion for students. Fixing metadata mismatch in Ch 3 and Ch 5 is critical before I share this on class WhatsApp groups.",
+            "must_add_before_coding": "Enforce single unified 'Free Study Kit' button suppression of legacy individual files across all active chapters.",
+            "quote": "If the PDF buttons and chapter titles don't match the exact NCERT syllabus, parents will immediately call me questioning the link."
+          },
+          {
+            "id": "tch-school-2",
+            "name": "Rajesh Kulkarni",
+            "role": "Teacher (Tech-Savvy School Teacher)",
+            "votes": {
+              "fix_a_pdfs_metadata": "YES",
+              "fix_b_chapter_lesson_link": "YES",
+              "fix_c_bitesized_framing": "YES"
+            },
+            "key_feedback": "When scrolling down the left column in Screenshot 1, the right panel currently stays anchored at the top and looks completely disconnected. Sticky positioning with an active chapter connector is an absolute classroom lifesaver.",
+            "must_add_before_coding": "Implement CSS position sticky on the right lesson panel with an explicit badge indicating the active chapter title.",
+            "quote": "During a live 40-minute class, I cannot afford to lose track of which chapter's lessons I am projecting on the smartboard."
+          },
+          {
+            "id": "tch-coach-1",
+            "name": "Vikramaditya Singh",
+            "role": "Teacher (Coaching / Tuition Teacher)",
+            "votes": {
+              "fix_a_pdfs_metadata": "YES",
+              "fix_b_chapter_lesson_link": "YES_WITH_CHANGES",
+              "fix_c_bitesized_framing": "YES"
+            },
+            "key_feedback": "Ch 03 in Screenshot 2 still shows a stale placeholder about 'Euclidean axioms' instead of number theory, which looks sloppy. Cleaning the PDF clutter into one clear folder kit helps me download worksheets instantly for my coaching batch.",
+            "must_add_before_coding": "Auto-purge unpublished placeholder descriptions as soon as the live chapter title and lesson list go public.",
+            "quote": "My tuition students need quick access to worksheets without hunting through four duplicate download buttons."
+          },
+          {
+            "id": "tch-coach-2",
+            "name": "Neha Kapoor",
+            "role": "Teacher (Online Educator)",
+            "votes": {
+              "fix_a_pdfs_metadata": "YES",
+              "fix_b_chapter_lesson_link": "YES",
+              "fix_c_bitesized_framing": "YES"
+            },
+            "key_feedback": "Seeing '15 videos' in Ch 05 while the lesson counter reads '0/1' is jarring. Framing these as bite-sized 8-12 minute classroom lessons removes the psychological intimidation of seeing huge chapter video counts.",
+            "must_add_before_coding": "Display explicit bite-sized time cues (e.g. ~10 min each) directly under the lesson list header.",
+            "quote": "Students get overwhelmed when they see '15 videos' unless you reassure them that each micro-lesson is quick and digestible."
+          }
+        ]
+      }
+    },
+    "parents": {
+      "label": "Parents \u2014 Urban & Budget/Non-Tech (4)",
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "cohort_verdict": "YES_WITH_CHANGES",
+        "cohort_summary": "The parent cohort strongly supports all three fixes to eliminate clutter, clarify navigation, and make bite-sized lessons approachable. However, they emphasize that mobile responsiveness for Fix B and visual simplicity for Fix A are absolute non-negotiables before final coding.",
+        "personas": [
+          {
+            "id": "par-urban-1",
+            "name": "Deepak Joshi",
+            "role": "Parent (Tech-Savvy Urban Parent)",
+            "votes": {
+              "fix_a_pdfs_metadata": "YES",
+              "fix_b_chapter_lesson_link": "YES",
+              "fix_c_bitesized_framing": "YES_WITH_CHANGES"
+            },
+            "key_feedback": "Stale metadata like Ch 03 showing Euclidean axioms while titled 'The World of Numbers' destroys trust instantly. In Fix C, ensure the estimated duration is exact so I know my son isn't wasting time.",
+            "must_add_before_coding": "Auto-validate that all chapter summaries match their active NCERT curriculum titles before deployment.",
+            "quote": "If the metadata doesn't match the chapter title, I assume the entire platform is poorly maintained."
+          },
+          {
+            "id": "par-urban-2",
+            "name": "Kavita Menon",
+            "role": "Parent (Involved Urban Parent)",
+            "votes": {
+              "fix_a_pdfs_metadata": "YES",
+              "fix_b_chapter_lesson_link": "YES",
+              "fix_c_bitesized_framing": "YES"
+            },
+            "key_feedback": "The 4 green buttons under Ch 03 look messy and overwhelming. Fixing the desktop sticky layout and adding clear bite-sized framing will make my daughter feel much less intimidated by math.",
+            "must_add_before_coding": "Consolidate duplicate PDF download triggers into a single pristine Drive folder button across all chapters.",
+            "quote": "Clutter creates anxiety; a clean layout makes my daughter actually want to open the study kit."
+          },
+          {
+            "id": "par-budget-1",
+            "name": "Ramesh Agarwal",
+            "role": "Parent (Budget-Conscious / Busy Parent)",
+            "votes": {
+              "fix_a_pdfs_metadata": "YES",
+              "fix_b_chapter_lesson_link": "YES_WITH_CHANGES",
+              "fix_c_bitesized_framing": "YES"
+            },
+            "key_feedback": "When looking on my phone, I need to know immediately which chapter I selected. Fix B's desktop sticky panel is great, but make sure mobile view expands lessons right below the tapped chapter smoothly.",
+            "must_add_before_coding": "Ensure mobile behavior expands the lesson list directly underneath the active chapter card without requiring extra scrolls.",
+            "quote": "Keep it fast and obvious on WhatsApp-shared links so my son can start studying without confusion."
+          },
+          {
+            "id": "par-budget-2",
+            "name": "Shobha Devi",
+            "role": "Parent (Non-Tech Parent)",
+            "votes": {
+              "fix_a_pdfs_metadata": "YES",
+              "fix_b_chapter_lesson_link": "YES",
+              "fix_c_bitesized_framing": "YES"
+            },
+            "key_feedback": "Seeing '15 videos' on the left and '0/1' on the right for Ch 05 confused me completely. Fixing the metadata and explaining that these are short 10-minute lessons helps me guide my daughter easily.",
+            "must_add_before_coding": "Keep button labels in plain, jargon-free language so I don't have to guess where the worksheets are.",
+            "quote": "If it looks simple and tells me how long it takes, I can help my daughter click the right play button."
+          }
+        ]
+      }
+    }
+  },
+  "panel_b_pros": {
+    "pros_brand_design": {
+      "label": "Social Media Manager, Global Content Head, Canva Head (3)",
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "cohort_verdict": "YES_WITH_CHANGES",
+        "cohort_summary": "The professional cohort demands a cleaner visual hierarchy to ensure the UI remains 'shareable' and 'trustworthy' for students. We must prioritize removing redundant PDF clutter and enforcing a strict, high-contrast visual connection between the chapter list and lesson panel.",
+        "personas": [
+          {
+            "id": "theme-soc-mgr",
+            "name": "Rhea Malhotra",
+            "role": "Social Media Manager",
+            "votes": {
+              "fix_a_pdfs_metadata": "YES",
+              "fix_b_chapter_lesson_link": "YES",
+              "fix_c_bitesized_framing": "YES_WITH_CHANGES"
+            },
+            "key_feedback": "The current 4-button PDF mess in Screenshot 2 is a nightmare for social sharing; it looks unpolished and confusing. Fix C needs to use more vibrant, punchy typography for the 'bite-sized' labels to ensure they pop in mobile screenshots.",
+            "must_add_before_coding": "Use a consistent, high-contrast 'One-Shot' purple pill style for all metadata badges to ensure they look intentional, not like broken UI elements.",
+            "quote": "If it looks messy in a screenshot, it won't get shared on WhatsApp. Keep it clean and punchy."
+          },
+          {
+            "id": "theme-content-head",
+            "name": "Marcus Vance",
+            "role": "Global Head of Content",
+            "votes": {
+              "fix_a_pdfs_metadata": "YES_WITH_CHANGES",
+              "fix_b_chapter_lesson_link": "YES",
+              "fix_c_bitesized_framing": "YES"
+            },
+            "key_feedback": "The stale Euclidean placeholder in Screenshot 2 is a major editorial failure that undermines academic authority. The sticky panel in Fix B is essential for maintaining focus during long study sessions.",
+            "must_add_before_coding": "Ensure the 'Free Study Kit' button is the only call-to-action for PDFs; legacy buttons must be purged to prevent cognitive overload.",
+            "quote": "Academic trust is built on accuracy; stale metadata is a silent killer of student confidence."
+          },
+          {
+            "id": "theme-canva-head",
+            "name": "Sienna Brooks",
+            "role": "Head of Design (Canva)",
+            "votes": {
+              "fix_a_pdfs_metadata": "YES",
+              "fix_b_chapter_lesson_link": "YES_WITH_CHANGES",
+              "fix_c_bitesized_framing": "YES"
+            },
+            "key_feedback": "The current layout suffers from 'pill soup' where too many colors compete for attention. Fix B's accent border must be subtle to avoid clashing with the existing card shadows.",
+            "must_add_before_coding": "Use a soft, warm-gray left-accent border for the active lesson panel to create a gentle, inviting connection to the selected chapter.",
+            "quote": "Design should feel like a helping hand, not a cluttered desk. Simplify the color palette to reduce student anxiety."
+          }
+        ]
+      }
+    },
+    "pros_systems_ux": {
+      "label": "Figma Head, Google UX Architect, Creative Director (3)",
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "cohort_verdict": "YES_WITH_CHANGES",
+        "cohort_summary": "The professional design panel demands strict adherence to semantic token hygiene and WCAG contrast standards to avoid 'pill soup' and visual clutter. We must unify PDF assets and enforce a rigid master-detail layout that feels native to both mobile and desktop environments.",
+        "personas": [
+          {
+            "id": "theme-figma-head",
+            "name": "Devon Park",
+            "role": "Head of Design Systems (Figma)",
+            "votes": {
+              "fix_a_pdfs_metadata": "YES",
+              "fix_b_chapter_lesson_link": "YES_WITH_CHANGES",
+              "fix_c_bitesized_framing": "YES"
+            },
+            "key_feedback": "The current UI suffers from token drift; the 'One-Shot' pills and PDF buttons lack consistent elevation and semantic color mapping. Fix B's sticky panel must use a defined surface token to differentiate it from the background, preventing the 'floating card' effect.",
+            "must_add_before_coding": "Define a semantic 'surface-active' token for the right-hand panel to ensure it visually anchors to the selected chapter row in all three themes.",
+            "quote": "Design systems fail when we treat UI elements as isolated patches rather than a cohesive, tokenized hierarchy."
+          },
+          {
+            "id": "theme-google-ux",
+            "name": "Priya Krishnan",
+            "role": "Principal UX Architect (Google / Material Design)",
+            "votes": {
+              "fix_a_pdfs_metadata": "YES_WITH_CHANGES",
+              "fix_b_chapter_lesson_link": "YES",
+              "fix_c_bitesized_framing": "YES"
+            },
+            "key_feedback": "The 4-button PDF mess in Screenshot 2 fails accessibility; users with visual impairments will struggle to distinguish between legacy and live links. The 'bite-sized' framing must use high-contrast typography to ensure readability on low-end LCD screens.",
+            "must_add_before_coding": "Apply a 4.5:1 contrast ratio check to all new 'bite-sized' metadata labels and ensure the 'Free Study Kit' button uses a high-contrast primary action token.",
+            "quote": "If the UI isn't legible on a budget Android screen in direct sunlight, it isn't finished."
+          },
+          {
+            "id": "theme-creative-dir",
+            "name": "Elena Rostova",
+            "role": "Creative Director (Duolingo / Apple HIG Specialist)",
+            "votes": {
+              "fix_a_pdfs_metadata": "YES",
+              "fix_b_chapter_lesson_link": "YES",
+              "fix_c_bitesized_framing": "YES_WITH_CHANGES"
+            },
+            "key_feedback": "The current 'pill soup' of colors is eroding brand identity; we need to simplify the palette to make the learning experience feel curated. The 'bite-sized' framing is a great hook, but it needs to be integrated into the card header with more warmth and less technical jargon.",
+            "must_add_before_coding": "Replace the generic 'Bite-sized classroom lessons' text with a more inviting, brand-aligned micro-copy like 'Quick 10-min lessons' to maintain emotional resonance.",
+            "quote": "Don't just fix the bugs; make the interface feel like a friendly guide, not a spreadsheet."
+          }
+        ]
+      }
+    }
+  },
+  "audit": [
+    {
+      "tag": "panelA_students_toppers",
+      "model": "gemini-3-flash-preview",
+      "status": "rate_limited_429",
+      "latency_ms": 199
+    },
+    {
+      "tag": "panelA_students_toppers",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latency_ms": 3173
+    },
+    {
+      "tag": "panelA_students_struggling",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latency_ms": 3321
+    },
+    {
+      "tag": "panelA_teachers",
+      "model": "gemini-3.1-flash-lite",
+      "status": "http_503",
+      "latency_ms": 836
+    },
+    {
+      "tag": "panelA_teachers",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latency_ms": 4701
+    },
+    {
+      "tag": "panelA_parents",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latency_ms": 5022
+    },
+    {
+      "tag": "panelB_pros_brand_design",
+      "model": "gemini-3.5-flash-lite",
+      "status": "http_503",
+      "latency_ms": 1019
+    },
+    {
+      "tag": "panelB_pros_brand_design",
+      "model": "gemini-3.6-flash",
+      "status": "error",
+      "latency_ms": 45055,
+      "detail": "The read operation timed out"
+    },
+    {
+      "tag": "panelB_pros_brand_design",
+      "model": "gemini-3.8-flash",
+      "status": "http_503",
+      "latency_ms": 43735
+    },
+    {
+      "tag": "panelB_pros_brand_design",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "error",
+      "latency_ms": 45055,
+      "detail": "The read operation timed out"
+    },
+    {
+      "tag": "panelB_pros_brand_design",
+      "model": "gemma-4-31b-it",
+      "status": "http_503",
+      "latency_ms": 14154
+    },
+    {
+      "tag": "panelB_pros_brand_design",
+      "model": "gemini-3.1-flash-lite",
+      "status": "ok",
+      "latency_ms": 2455
+    },
+    {
+      "tag": "panelB_pros_systems_ux",
+      "model": "gemini-3-flash-preview",
+      "status": "rate_limited_429",
+      "latency_ms": 72
+    },
+    {
+      "tag": "panelB_pros_systems_ux",
+      "model": "gemini-3.5-flash-lite",
+      "status": "http_503",
+      "latency_ms": 1263
+    },
+    {
+      "tag": "panelB_pros_systems_ux",
+      "model": "gemini-3.1-flash-lite",
+      "status": "ok",
+      "latency_ms": 2730
+    },
+    {
+      "tag": "gate_synthesis",
+      "model": "gemini-3.1-flash-lite",
+      "status": "ok",
+      "latency_ms": 3063
+    }
+  ],
+  "tally": {
+    "fix_a_pdfs_metadata": {
+      "YES": 19,
+      "YES_WITH_CHANGES": 3,
+      "NO": 0
+    },
+    "fix_b_chapter_lesson_link": {
+      "YES": 16,
+      "YES_WITH_CHANGES": 6,
+      "NO": 0
+    },
+    "fix_c_bitesized_framing": {
+      "YES": 17,
+      "YES_WITH_CHANGES": 5,
+      "NO": 0
+    }
+  }
+}

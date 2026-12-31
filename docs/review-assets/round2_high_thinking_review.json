@@ -1,0 +1,252 @@
+{
+  "panel_a": {
+    "students_toppers": {
+      "label": "Class 9 Topper Students (4)",
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "cohort_consensus": "Class 9 toppers demand absolute speed and zero friction when navigating between answer keys and video remediation. Transitioning to a crisp alabaster canvas, widening the layout to 1320px, and providing full context labels on watch buttons directly eliminate cognitive load for high-intent students.",
+        "verdicts": {
+          "watch_lesson_label": "YES",
+          "desktop_width_strategy": "WIDEN_CLEANLY",
+          "profile_dropdown": "YES",
+          "theme_plan_visibility": "YES_WITH_CHANGES",
+          "less_beige_alabaster": "YES"
+        },
+        "recommended_canvas_hex": "#f8f8f6",
+        "recommended_max_width_px": 1320,
+        "key_insights": [
+          "Enrich remediation watch buttons with exact lesson IDs and titles (e.g., L04: Distance Between Two Points \u00b7 06:04) to give toppers instant content awareness before clicking.",
+          "Widen the desktop max-width from 1140px to 1320px to optimize 1440px displays, letting the Chapter-Lesson dual-pane layout breathe without feeling cramped.",
+          "Incorporate a top-right profile dropdown featuring instant theme switching (Daylight/Night Slate/Graph Notebook) and study plan shortcuts to satisfy power users like Kabir and Ananya.",
+          "Migrate from muddy tan-beige (#f5f2eb) to a crisp Soft Warm Alabaster (#f8f8f6 canvas, #ffffff cards) to eliminate glare while maintaining eye-comfort during long study sessions."
+        ]
+      }
+    },
+    "students_struggling": {
+      "label": "Class 9 Struggling Students (4)",
+      "model": "gemini-3.6-flash",
+      "response": {
+        "cohort_consensus": "The panel unanimously approves adding explicit lesson titles to answer key remediation buttons and shifting the canvas from a muddy tan-beige to a crisp, warm Alabaster (#f8f8f6). Widening the container to 1280px gives two-column chapter lists breathing room without introducing distracting 3rd-column widgets, while a rich profile dropdown provides instant theme switching for late-night learners.",
+        "verdicts": {
+          "watch_lesson_label": "YES",
+          "desktop_width_strategy": "WIDEN_CLEANLY",
+          "profile_dropdown": "YES",
+          "theme_plan_visibility": "YES",
+          "less_beige_alabaster": "YES"
+        },
+        "recommended_canvas_hex": "#f8f8f6",
+        "recommended_max_width_px": 1280,
+        "key_insights": [
+          "Explicit Remediation Context: Showing '\u25b7 Watch L04: Distance Between Two Points \u00b7 06:04' builds confidence for anxious students like Rohan by reassuring them of the exact video and timestamp before they tap.",
+          "Clean 1280px Layout Over Widget Clutter: Expanding `--max-width` to 1280px prevents title truncation on two-column layouts while keeping the screen distraction-free for struggling students like Priya.",
+          "Soft Alabaster (#f8f8f6) Eliminates Muddy Warmth: Replacing yellow-beige with clean alabaster canvas and crisp white cards retains anti-glare benefits for late-night sessions (Devansh) while looking modern and fresh.",
+          "Profile Dropdown for Instant Utility: Moving theme switching into an accessible top-right profile dropdown allows instant toggling to Night Slate without interrupting the study workflow."
+        ]
+      }
+    },
+    "teachers": {
+      "label": "Teachers (4)",
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "cohort_consensus": "The teacher cohort strongly endorses context-rich remediation buttons, a wider 1280px workspace, and a profile dropdown for rapid navigation during lesson prep. Transitioning from muddy tan-beige to a crisp Soft Warm Alabaster (#f8f8f6) significantly improves text clarity and whiteboard projection quality.",
+        "verdicts": {
+          "watch_lesson_label": "YES",
+          "desktop_width_strategy": "WIDEN_CLEANLY",
+          "profile_dropdown": "YES",
+          "theme_plan_visibility": "YES_WITH_CHANGES",
+          "less_beige_alabaster": "YES"
+        },
+        "recommended_canvas_hex": "#f8f8f6",
+        "recommended_max_width_px": 1280,
+        "key_insights": [
+          "Sunita and Rajesh require explicit lesson numbers and titles on remediation buttons so students and smartboard viewers instantly understand the targeted concept.",
+          "Expanding layout max-width to 1280px provides optimal breathing room for dual-column chapter/lesson lists without causing readability fatigue.",
+          "Upgrading the hidden ghost theme/plan button to a visible pill control alongside a top-right profile dropdown cuts navigation friction for educators switching modes between classes.",
+          "Shifting the background from heavy tan-beige (#f5f2eb) to Soft Warm Alabaster (#f8f8f6) reduces visual murkiness while maintaining eye-comfort glare reduction."
+        ]
+      }
+    },
+    "parents": {
+      "label": "Parents (4)",
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "cohort_consensus": "Parents prioritize immediate clarity and visual calm; they need to know exactly what content is being accessed without navigating through 'ghost' UI elements. Moving to a cleaner Alabaster palette and surfacing navigation/themes in a robust dropdown will significantly improve trust and usability for both tech-savvy and non-tech users.",
+        "verdicts": {
+          "watch_lesson_label": "YES",
+          "desktop_width_strategy": "WIDEN_CLEANLY",
+          "profile_dropdown": "YES",
+          "theme_plan_visibility": "YES_WITH_CHANGES",
+          "less_beige_alabaster": "YES"
+        },
+        "recommended_canvas_hex": "#f8f8f6",
+        "recommended_max_width_px": 1280,
+        "key_insights": [
+          "Contextualize the 'Watch' button: Parents like Deepak need to verify content alignment instantly; adding the lesson title prevents 'click-and-hope' navigation.",
+          "Shift to Alabaster: The current beige is too yellow/muddy for modern UI; Alabaster (#f8f8f6) retains eye comfort while appearing premium and clean.",
+          "Consolidate Navigation: Move Theme/Plan controls into a robust profile dropdown to declutter the header, ensuring non-tech parents like Shobha aren't overwhelmed by scattered, ghost-style buttons.",
+          "Prioritize Breathing Room: Widen the layout to 1280px rather than adding a 3rd column; this maintains the 'distraction-free' focus that parents value for their children's study sessions."
+        ]
+      }
+    }
+  },
+  "panel_b": {
+    "pros_brand_design": {
+      "label": "Social Media Manager, Global Content Head, Canva Head (3)",
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "cohort_consensus": "Transitioning the canvas from a muddy tan-beige (#f5f2eb) to a crisp Soft Warm Alabaster (#f8f8f6) elevates visual clarity and modern appeal while preserving eye comfort. Surfacing full context on remediation watch buttons, expanding max-width to 1280px, and consolidating theme/plan controls into a top-right profile dropdown eliminate friction for students, parents, and educators alike.",
+        "verdicts": {
+          "watch_lesson_label": "YES",
+          "desktop_width_strategy": "WIDEN_CLEANLY",
+          "profile_dropdown": "YES",
+          "theme_plan_visibility": "YES_WITH_CHANGES",
+          "less_beige_alabaster": "YES"
+        },
+        "recommended_canvas_hex": "#f8f8f6",
+        "recommended_max_width_px": 1280,
+        "key_insights": [
+          "Enrich remediation watch buttons with full context (e.g., '\u25b7 Watch L04: Distance Between Two Points \u00b7 06:04') to give students instant content confidence before clicking.",
+          "Expand desktop container max-width to 1280px to provide breathing room for two-column chapter-lesson lists without overcrowding or introducing cluttered 3rd-column widgets.",
+          "Migrate from heavy tan-beige (#f5f2eb) to Soft Warm Alabaster (#f8f8f6 canvas, #ffffff cards) to eliminate muddy yellowish tones while keeping long study sessions glare-free.",
+          "Consolidate instant theme switching (Daylight, Night Slate, Graph Notebook) and study plans into a top-right profile dropdown, upgrading the hidden ghost button for frictionless power-user navigation."
+        ]
+      }
+    },
+    "pros_systems_ux": {
+      "label": "Figma Head, Google UX Architect, Creative Director (3)",
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "cohort_consensus": "The expert cohorts unanimously endorse upgrading remediation buttons with full context labels and shifting from muddy tan-beige to a crisp Soft Warm Alabaster (#f8f8f6). Widening the layout cleanly to 1280px provides optimal breathing room for dual-column chapter lists, while consolidating theme switching and study plans into a robust top-right profile dropdown eliminates hidden navigation friction.",
+        "verdicts": {
+          "watch_lesson_label": "YES",
+          "desktop_width_strategy": "WIDEN_CLEANLY",
+          "profile_dropdown": "YES",
+          "theme_plan_visibility": "YES_WITH_CHANGES",
+          "less_beige_alabaster": "YES"
+        },
+        "recommended_canvas_hex": "#f8f8f6",
+        "recommended_max_width_px": 1280,
+        "key_insights": [
+          "Enrich remediation watch buttons with full context (e.g., '\u25b7 Watch L04: Distance Between Two Points \u00b7 06:04') so students gain instant content confidence before clicking.",
+          "Expand desktop container max-width to 1280px to optimize 1440px+ displays, giving dual-column chapter-lesson lists breathing room without cluttering with redundant 3rd-column widgets.",
+          "Shift the canvas from muddy tan-beige (#f5f2eb) to Soft Warm Alabaster (#f8f8f6 canvas, #ffffff cards) to eliminate yellowish murkiness while maintaining eye-comfort glare reduction.",
+          "Upgrade the hidden ghost theme/plan button into a clear pill control alongside a rich top-right profile dropdown for frictionless power-user navigation and instant theme switching."
+        ]
+      }
+    }
+  },
+  "audit": [
+    {
+      "tag": "r2_panelA_students_toppers",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1399,
+      "status": "ok",
+      "latency_ms": 5287
+    },
+    {
+      "tag": "r2_panelA_students_struggling",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 0,
+      "status": "http_503",
+      "latency_ms": 2230
+    },
+    {
+      "tag": "r2_panelA_students_struggling",
+      "model": "gemini-3-flash-preview",
+      "thinking": "high",
+      "thoughts_tok": 0,
+      "status": "rate_limited_429",
+      "latency_ms": 88
+    },
+    {
+      "tag": "r2_panelA_students_struggling",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 0,
+      "status": "http_503",
+      "latency_ms": 1605
+    },
+    {
+      "tag": "r2_panelA_students_struggling",
+      "model": "gemini-3.6-flash",
+      "thinking": "high",
+      "thoughts_tok": 1892,
+      "status": "ok",
+      "latency_ms": 11746
+    },
+    {
+      "tag": "r2_panelA_teachers",
+      "model": "gemini-3.6-flash",
+      "thinking": "high",
+      "thoughts_tok": 0,
+      "status": "error",
+      "latency_ms": 60071
+    },
+    {
+      "tag": "r2_panelA_teachers",
+      "model": "gemini-3.8-flash",
+      "thinking": "high",
+      "thoughts_tok": 0,
+      "status": "error",
+      "latency_ms": 60070
+    },
+    {
+      "tag": "r2_panelA_teachers",
+      "model": "gemma-4-26b-a4b-it",
+      "thinking": "high",
+      "thoughts_tok": 0,
+      "status": "http_503",
+      "latency_ms": 1526
+    },
+    {
+      "tag": "r2_panelA_teachers",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1295,
+      "status": "ok",
+      "latency_ms": 6253
+    },
+    {
+      "tag": "r2_panelA_parents",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1210,
+      "status": "ok",
+      "latency_ms": 4739
+    },
+    {
+      "tag": "r2_panelB_pros_brand_design",
+      "model": "gemini-3-flash-preview",
+      "thinking": "high",
+      "thoughts_tok": 0,
+      "status": "rate_limited_429",
+      "latency_ms": 71
+    },
+    {
+      "tag": "r2_panelB_pros_brand_design",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1070,
+      "status": "ok",
+      "latency_ms": 6384
+    },
+    {
+      "tag": "r2_panelB_pros_systems_ux",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1074,
+      "status": "ok",
+      "latency_ms": 3369
+    },
+    {
+      "tag": "r2_synthesis",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1089,
+      "status": "ok",
+      "latency_ms": 6548
+    }
+  ]
+}

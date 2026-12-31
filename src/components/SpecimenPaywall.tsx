@@ -1,7 +1,7 @@
 import { CheckCircle2, FileText, Lock, Play, Unlock, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { formatDuration } from '../data/seed';
+import { formatDuration, getLessonBySlug } from '../data/seed';
 import { useStudy } from '../state/StudyContext';
 import type { TestPack } from '../types/schema';
 import { DeskAvatar } from './avatars/AvatarRegistry';
@@ -174,18 +174,24 @@ export function SpecimenPaywall({ pack }: SpecimenPaywallProps) {
               <div>
                 <MathText text={q.explanation} />
               </div>
-              {!isCorrect && (
-                <div>
-                  <Link
-                    to={`/watch/${q.remediation_lesson_slug}?t=${q.remediation_time_sec}`}
-                    className="btn btn-sm"
-                    style={{ borderColor: 'var(--express-amber)' }}
-                  >
-                    <Play size={13} color="var(--express-amber)" aria-hidden="true" />
-                    <span>Rewatch {formatDuration(q.remediation_time_sec)} in the lesson →</span>
-                  </Link>
-                </div>
-              )}
+              {!isCorrect && (() => {
+                const remLesson = getLessonBySlug(q.remediation_lesson_slug);
+                const watchLabel = remLesson
+                  ? `Watch ${remLesson.code}: ${remLesson.title} · ${formatDuration(q.remediation_time_sec)}`
+                  : `Watch ${formatDuration(q.remediation_time_sec)} in the lesson`;
+                return (
+                  <div>
+                    <Link
+                      to={`/watch/${q.remediation_lesson_slug}?t=${q.remediation_time_sec}&autoplay=1`}
+                      className="btn btn-sm"
+                      style={{ borderColor: 'var(--express-amber)' }}
+                    >
+                      <Play size={13} color="var(--express-amber)" aria-hidden="true" />
+                      <span>{watchLabel} →</span>
+                    </Link>
+                  </div>
+                );
+              })()}
             </div>
           )}
         </div>

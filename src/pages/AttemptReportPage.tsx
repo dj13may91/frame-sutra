@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { DeskAvatar } from '../components/avatars/AvatarRegistry';
 import { MathText } from '../components/MathText';
-import { CHAPTERS, TEST_PACKS, formatDuration, pad2 } from '../data/seed';
+import { CHAPTERS, TEST_PACKS, formatDuration, getLessonBySlug, pad2 } from '../data/seed';
 import { useStudy } from '../state/StudyContext';
 import { computeAttemptFixList } from '../utils/learning';
 
@@ -279,13 +279,21 @@ export function AttemptReportPage() {
                   <div>
                     <MathText text={q.explanation} />
                   </div>
-                  <Link
-                    to={`/watch/${q.remediation_lesson_slug}?t=${q.remediation_time_sec}`}
-                    className="btn btn-sm"
-                  >
-                    <Play size={12} />
-                    <span>Watch {formatDuration(q.remediation_time_sec)}</span>
-                  </Link>
+                  {(() => {
+                    const remLesson = getLessonBySlug(q.remediation_lesson_slug);
+                    const watchLabel = remLesson
+                      ? `Watch ${remLesson.code}: ${remLesson.title} · ${formatDuration(q.remediation_time_sec)}`
+                      : `Watch ${formatDuration(q.remediation_time_sec)}`;
+                    return (
+                      <Link
+                        to={`/watch/${q.remediation_lesson_slug}?t=${q.remediation_time_sec}&autoplay=1`}
+                        className="btn btn-sm"
+                      >
+                        <Play size={12} aria-hidden="true" />
+                        <span>{watchLabel}</span>
+                      </Link>
+                    );
+                  })()}
                 </div>
               </article>
             );

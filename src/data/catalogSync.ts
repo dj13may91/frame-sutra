@@ -62,11 +62,21 @@ export function mergeSyncedChapters(baseChapters: Chapter[]): Chapter[] {
   for (const sc of syncedCatalog.chapters as SyncedChapter[]) {
     const existing = byId.get(sc.id);
     if (existing) {
+      const wasPlaceholder = !existing.is_published;
       byId.set(sc.id, {
         ...existing,
-        // Keep canonical synced title/slug when chapter was previously an unpublished placeholder
-        title: existing.is_published ? existing.title : sc.title,
-        slug: existing.is_published ? existing.slug : sc.slug,
+        // Replace stale unpublished placeholder metadata when a chapter goes live from YouTube
+        title: wasPlaceholder ? sc.title : existing.title,
+        slug: wasPlaceholder ? sc.slug : existing.slug,
+        summary: wasPlaceholder
+          ? `Short, single-topic Hinglish visual lessons, One-Shot revision, and free study kit PDFs for ${sc.title}.`
+          : existing.summary,
+        diagram_note: wasPlaceholder
+          ? 'Visual step-by-step diagrams aligned with NCERT Ganita Manjari.'
+          : existing.diagram_note,
+        worked_solution_note: wasPlaceholder
+          ? `Synced automatically from ${CHANNEL_META.handle} YouTube playlist.`
+          : existing.worked_solution_note,
         edition_tag: 'NCERT Ganita Manjari · Part 1 (2026)',
         is_published: true,
       });

@@ -3,14 +3,18 @@ import {
   Bell,
   BellRing,
   Check,
+  ChevronRight,
+  Clock,
   FileText,
   Flame,
-  Palette,
+  Moon,
+  Notebook,
   Play,
   Search,
   Sparkles,
+  Sun,
 } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PdfViewerDialog } from '../components/PdfViewerDialog';
 import {
@@ -42,11 +46,14 @@ export function HomePage({ onOpenJump }: HomePageProps) {
     attempts,
     notifyChapterIds,
     toggleNotifyChapter,
+    colorScheme,
   } = useStudy();
 
   const [selectedGrade, setSelectedGrade] = useState<9 | 10>(studyPlan?.classGrade ?? 9);
   const [selectedSubject, setSelectedSubject] = useState<'Maths' | 'Science'>('Maths');
   const [viewerResource, setViewerResource] = useState<Resource | null>(null);
+  const [pdfMenuOpen, setPdfMenuOpen] = useState(false);
+  const lessonsPanelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (studyPlan?.classGrade) {
@@ -106,6 +113,18 @@ export function HomePage({ onOpenJump }: HomePageProps) {
     [activeChapter]
   );
 
+  const activeLiveLessons = useMemo(
+    () => activeChapterLessons.filter((l) => Boolean(l.youtube_video_id)),
+    [activeChapterLessons]
+  );
+
+  const avgMinutes = useMemo(() => {
+    const timed = activeLiveLessons.filter((l) => l.duration_sec > 0);
+    if (timed.length === 0) return 10;
+    const totalSec = timed.reduce((sum, l) => sum + l.duration_sec, 0);
+    return Math.max(1, Math.round(totalSec / timed.length / 60));
+  }, [activeLiveLessons]);
+
   const activeChapterPdfs = useMemo(
     () =>
       activeChapter
@@ -127,7 +146,21 @@ export function HomePage({ onOpenJump }: HomePageProps) {
     []
   );
 
+  const handleSelectChapter = (chapterId: string) => {
+    setSelectedChapterId(chapterId);
+    setPdfMenuOpen(false);
+    if (typeof window !== 'undefined' && window.innerWidth < 768) {
+      window.requestAnimationFrame(() => {
+        lessonsPanelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+  };
+
   const firstName = user?.displayName?.split(/\s+/)[0];
+  const themeLabel =
+    colorScheme === 'dark' ? 'Slate' : colorScheme === 'paper' ? 'Paper' : 'Daylight';
+  const ThemeIcon =
+    colorScheme === 'dark' ? Moon : colorScheme === 'paper' ? Notebook : Sun;
 
   return (
     <main className="page">
@@ -137,7 +170,7 @@ export function HomePage({ onOpenJump }: HomePageProps) {
           className="surface-card"
           aria-label="Study launcher header"
           style={{
-            padding: '18px 20px',
+            padding: '18px 22px',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
@@ -145,13 +178,13 @@ export function HomePage({ onOpenJump }: HomePageProps) {
             gap: 14,
           }}
         >
-          <div style={{ display: 'grid', gap: 6, flex: '1 1 320px', minWidth: 0 }}>
+          <div style={{ display: 'grid', gap: 6, flex: '1 1 360px', minWidth: 0 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
               <span className="pill pill-emerald" style={{ fontWeight: 700 }}>
                 Free Forever · NCERT 2026
               </span>
               <span className="pill pill-accent">
-                {publishedChapters.length} Live Chapters · {totalLiveLessons} Videos
+                {publishedChapters.length} Live Chapters · {totalLiveLessons} Quick Lessons
               </span>
               {streakDays > 0 && (
                 <span className="pill pill-amber">
@@ -162,14 +195,15 @@ export function HomePage({ onOpenJump }: HomePageProps) {
             </div>
             <h1
               className="page-title"
-              style={{ margin: 0, fontSize: 'clamp(1.35rem, 2.6vw, 1.8rem)', lineHeight: 1.2 }}
+              style={{ margin: 0, fontSize: 'clamp(1.35rem, 2.4vw, 1.75rem)', lineHeight: 1.2 }}
             >
               {firstName
-                ? `Welcome back, ${firstName}. Pick a lesson to start.`
+                ? `Welcome back, ${firstName}. Pick a quick lesson to start.`
                 : 'Visual NCERT Maths & Science, Zero Ratta.'}
             </h1>
             <p className="small muted" style={{ margin: 0 }}>
-              Choose Class → Subject → Chapter → Lesson. Every video plays in 1–2 clicks with free auto-synced PDFs.
+              Quick ~10-min classroom lessons targeting <strong>one topic at a time</strong> — no 2-hour marathons.
+              Play any lesson in 1–2 clicks with free auto-synced PDFs.
             </p>
           </div>
 
@@ -201,11 +235,17 @@ export function HomePage({ onOpenJump }: HomePageProps) {
             )}
             <button
               type="button"
-              className="btn btn-sm btn-ghost"
+              className="btn btn-sm"
               onClick={() => setOnboardingOpen(true)}
+              style={{
+                borderColor: 'var(--accent-primary)',
+                background: 'var(--accent-primary-soft)',
+                color: 'var(--accent-primary-ink)',
+                fontWeight: 600,
+              }}
             >
-              <Palette size={14} aria-hidden="true" />
-              <span>Theme &amp; Plan</span>
+              <ThemeIcon size={14} aria-hidden="true" />
+              <span>Theme: {themeLabel} · Plan</span>
             </button>
           </div>
         </section>
@@ -221,7 +261,7 @@ export function HomePage({ onOpenJump }: HomePageProps) {
             gap: 12,
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <span className="eyebrow">1. Class</span>
               <div className="segmented" role="group" aria-label="Choose class">
@@ -269,7 +309,7 @@ export function HomePage({ onOpenJump }: HomePageProps) {
           </Link>
         </section>
 
-        {/* 3. Step 3 & 4: Chapters -> Always-Expanded Lessons */}
+        {/* 3. Step 3 & 4: Master-Detail Chapters -> Sticky Always-Expanded Lessons */}
         {publishedChapters.length === 0 ? (
           <section className="surface-card" style={{ padding: 24, display: 'grid', gap: 12 }}>
             <span className="pill">Coming Soon</span>
@@ -278,9 +318,9 @@ export function HomePage({ onOpenJump }: HomePageProps) {
             </h2>
             <p className="small muted" style={{ margin: 0, maxWidth: '60ch' }}>
               Class 9 Mathematics ({CHAPTERS.filter((c) => c.is_published).length} live chapters) is live now with
-              Hinglish visual lessons and free Drive PDFs. Class {selectedGrade} {selectedSubject} is next.
+              short, single-topic Hinglish lessons and free Drive PDFs. Class {selectedGrade} {selectedSubject} is next.
             </p>
-            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+            <div>
               <button
                 type="button"
                 className="btn btn-primary btn-sm"
@@ -298,24 +338,30 @@ export function HomePage({ onOpenJump }: HomePageProps) {
             aria-label="Chapters and lessons"
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-              gap: 18,
+              gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+              gap: 20,
               alignItems: 'start',
             }}
           >
             {/* Left Column: 3. Chapters List */}
             <div className="surface-card" style={{ padding: 16, display: 'grid', gap: 10 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-                <span className="eyebrow">3. Chapters ({publishedChapters.length} Live)</span>
+                <span className="eyebrow">3. Pick a Chapter ({publishedChapters.length} Live)</span>
                 <span className="small muted">{activeCourse.board_edition}</span>
               </div>
 
               <div style={{ display: 'grid', gap: 8 }} role="listbox" aria-label="Choose chapter">
                 {publishedChapters.map((ch) => {
                   const isSelected = activeChapter?.id === ch.id;
-                  const chLessons = getLessonsForChapter(ch.id);
+                  const chLiveLessons = getLessonsForChapter(ch.id).filter((l) => Boolean(l.youtube_video_id));
                   const chProg = computeChapterProgress(ch.id, completedLessonIds, attempts);
-                  const hasOneShot = chLessons.some((l) => l.kind === 'revision');
+                  const hasOneShot = chLiveLessons.some((l) => l.kind === 'revision');
+                  const liveCount = chLiveLessons.length;
+                  const avgChMin = (() => {
+                    const timed = chLiveLessons.filter((l) => l.duration_sec > 0);
+                    if (timed.length === 0) return 10;
+                    return Math.max(1, Math.round(timed.reduce((s, l) => s + l.duration_sec, 0) / timed.length / 60));
+                  })();
 
                   return (
                     <button
@@ -323,7 +369,7 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                       type="button"
                       role="option"
                       aria-selected={isSelected}
-                      onClick={() => setSelectedChapterId(ch.id)}
+                      onClick={() => handleSelectChapter(ch.id)}
                       style={{
                         display: 'flex',
                         justifyContent: 'space-between',
@@ -342,16 +388,18 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                           <span className="mono small" style={{ fontWeight: 700, color: 'var(--accent-primary)' }}>
                             Ch {pad2(ch.number)}
                           </span>
-                          <span className="small muted">· {chLessons.length} {chLessons.length === 1 ? 'video' : 'videos'}</span>
+                          <span className="small muted">
+                            · {liveCount} {liveCount === 1 ? 'quick video' : `quick topics (~${avgChMin}m each)`}
+                          </span>
                           {hasOneShot && (
                             <span
                               className="mono"
                               style={{
                                 fontSize: '0.68rem',
                                 fontWeight: 700,
-                                color: 'var(--express-purple)',
-                                background: 'var(--express-purple-soft)',
-                                padding: '1px 6px',
+                                color: '#ffffff',
+                                background: 'var(--express-purple)',
+                                padding: '2px 7px',
                                 borderRadius: 999,
                               }}
                             >
@@ -359,13 +407,23 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                             </span>
                           )}
                         </div>
-                        <div style={{ fontWeight: 600, fontSize: '0.94rem', marginTop: 2 }}>
+                        <div style={{ fontWeight: 600, fontSize: '0.95rem', marginTop: 2 }}>
                           {ch.title}
                         </div>
                       </div>
-                      <span className="mono small" style={{ color: 'var(--track-emerald)', fontWeight: 700, flexShrink: 0 }}>
-                        {chProg.watchedCount}/{chProg.totalLiveCount}
-                      </span>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
+                        <span className="mono small" style={{ color: 'var(--track-emerald)', fontWeight: 700 }}>
+                          {chProg.watchedCount}/{chProg.totalLiveCount}
+                        </span>
+                        <ChevronRight
+                          size={16}
+                          aria-hidden="true"
+                          style={{
+                            color: isSelected ? 'var(--accent-primary)' : 'var(--ink-muted)',
+                            opacity: isSelected ? 1 : 0.45,
+                          }}
+                        />
+                      </div>
                     </button>
                   );
                 })}
@@ -408,15 +466,45 @@ export function HomePage({ onOpenJump }: HomePageProps) {
               )}
             </div>
 
-            {/* Right Column: 4. Always-Expanded Lessons + Auto-Synced Free PDFs */}
+            {/* Right Column: 4. Sticky Anchored Lessons Panel + Clean Unified PDF Kit */}
             {activeChapter && (
-              <div className="surface-card paper-notebook" style={{ padding: 18, display: 'grid', gap: 14 }}>
+              <div
+                ref={lessonsPanelRef}
+                className="surface-card paper-notebook"
+                style={{
+                  padding: 20,
+                  display: 'grid',
+                  gap: 14,
+                  position: 'sticky',
+                  top: 80,
+                  borderLeft: '4px solid var(--accent-primary)',
+                }}
+              >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12, flexWrap: 'wrap' }}>
                   <div style={{ minWidth: 0 }}>
-                    <div className="eyebrow">
-                      4. Lessons · Ch {pad2(activeChapter.number)}
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                      <span className="pill pill-accent mono" style={{ fontWeight: 700, fontSize: '0.74rem' }}>
+                        4. Lessons for Ch {pad2(activeChapter.number)}
+                      </span>
+                      <span
+                        className="mono"
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: 4,
+                          fontSize: '0.74rem',
+                          fontWeight: 700,
+                          color: '#ffffff',
+                          background: 'var(--express-purple)',
+                          padding: '3px 9px',
+                          borderRadius: 999,
+                        }}
+                      >
+                        <Clock size={12} aria-hidden="true" />
+                        <span>Quick ~{avgMinutes}-min lessons · 1 topic at a time</span>
+                      </span>
                     </div>
-                    <h2 className="section-title" style={{ marginTop: 4, fontSize: '1.2rem' }}>
+                    <h2 className="section-title" style={{ marginTop: 8, fontSize: '1.22rem' }}>
                       {activeChapter.title}
                     </h2>
                     <p className="small muted" style={{ margin: '4px 0 0' }}>
@@ -430,51 +518,79 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                   )}
                 </div>
 
-                {/* Auto-Synced Free Study Kit PDFs Row */}
+                {/* Single Unified Free Study Kit Row (zero multi-button clutter) */}
                 {activeChapterPdfs.length > 0 && (
                   <div
                     className="surface-paper"
                     style={{
                       padding: '10px 12px',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      flexWrap: 'wrap',
+                      display: 'grid',
                       gap: 8,
                     }}
                   >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                      <FileText size={15} color="var(--track-emerald)" aria-hidden="true" />
-                      <span className="small" style={{ fontWeight: 600 }}>
-                        Free Chapter PDFs (Auto-synced)
-                      </span>
-                    </div>
-                    <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                      {activeChapterPdfs.map((pdf) => (
+                    <div
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        flexWrap: 'wrap',
+                        gap: 8,
+                      }}
+                    >
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                        <FileText size={15} color="var(--track-emerald)" aria-hidden="true" />
+                        <span className="small" style={{ fontWeight: 600 }}>
+                          Free Chapter PDFs (Auto-synced)
+                        </span>
+                      </div>
+                      {activeChapterPdfs.length === 1 ? (
                         <button
-                          key={pdf.id}
                           type="button"
                           className="btn btn-sm btn-emerald"
-                          onClick={() => setViewerResource(pdf)}
+                          onClick={() => setViewerResource(activeChapterPdfs[0])}
                         >
-                          <span>{pdf.title.replace(/^Chapter \d+\s*·?\s*/i, '')}</span>
+                          <span>Free Study Kit (All PDFs)</span>
                         </button>
-                      ))}
+                      ) : (
+                        <button
+                          type="button"
+                          className="btn btn-sm btn-emerald"
+                          aria-expanded={pdfMenuOpen}
+                          onClick={() => setPdfMenuOpen((o) => !o)}
+                        >
+                          <span>Free Study Kit ({activeChapterPdfs.length} PDFs)</span>
+                        </button>
+                      )}
                     </div>
+
+                    {activeChapterPdfs.length > 1 && pdfMenuOpen && (
+                      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', paddingTop: 4 }}>
+                        {activeChapterPdfs.map((pdf) => (
+                          <button
+                            key={pdf.id}
+                            type="button"
+                            className="btn btn-sm"
+                            onClick={() => setViewerResource(pdf)}
+                          >
+                            <FileText size={13} aria-hidden="true" />
+                            <span>{pdf.title.replace(/^Chapter \d+\s*·?\s*/i, '')}</span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 )}
 
-                {/* Always-Expanded Lesson List — 1 Click to Play */}
+                {/* Always-Expanded Live Lesson List — 1 Click to Play */}
                 <div style={{ display: 'grid', gap: 8 }} aria-label={`Lessons in ${activeChapter.title}`}>
-                  {activeChapterLessons.map((lesson) => {
+                  {activeLiveLessons.map((lesson) => {
                     const done = completedLessonIds.includes(lesson.id);
-                    const isLive = Boolean(lesson.youtube_video_id);
                     const isOneShot = lesson.kind === 'revision';
 
                     return (
                       <Link
                         key={lesson.id}
-                        to={isLive ? `/watch/${lesson.slug}?autoplay=1` : `/chapter/${activeChapter.slug}`}
+                        to={`/watch/${lesson.slug}?autoplay=1`}
                         className="surface-paper"
                         style={{
                           padding: '11px 13px',
@@ -516,7 +632,7 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                           <div style={{ minWidth: 0 }}>
                             <div style={{ fontWeight: 600, fontSize: '0.94rem' }}>{lesson.title}</div>
                             <div className="mono small muted" style={{ fontSize: '0.76rem' }}>
-                              {isLive ? formatDuration(lesson.duration_sec) : 'Coming soon'}
+                              {formatDuration(lesson.duration_sec)}
                               {lesson.chapters_json.length > 0
                                 ? ` · ${lesson.chapters_json.length} timestamps`
                                 : ''}
@@ -524,12 +640,9 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                           </div>
                         </div>
 
-                        <span
-                          className={`btn btn-sm ${isLive ? 'btn-primary' : 'btn-ghost'}`}
-                          style={{ flexShrink: 0 }}
-                        >
+                        <span className="btn btn-sm btn-primary" style={{ flexShrink: 0 }}>
                           <Play size={13} aria-hidden="true" />
-                          <span>{isLive ? 'Play' : 'Soon'}</span>
+                          <span>Play</span>
                         </span>
                       </Link>
                     );

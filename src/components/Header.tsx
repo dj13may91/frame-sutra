@@ -1,8 +1,24 @@
-import { ArrowRight, BookOpen, ChevronDown, Globe, Home, Layers, Search, User } from 'lucide-react';
+import {
+  ArrowRight,
+  BarChart3,
+  BookOpen,
+  ChevronDown,
+  Globe,
+  Home,
+  Layers,
+  LogOut,
+  Moon,
+  Notebook,
+  Search,
+  Settings,
+  SlidersHorizontal,
+  Sun,
+  User,
+} from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { CHAPTERS, COURSES, pad2 } from '../data/seed';
-import { useStudy } from '../state/StudyContext';
+import { useStudy, type ColorSchemePref } from '../state/StudyContext';
 
 interface HeaderProps {
   onOpenJump: () => void;
@@ -21,22 +37,28 @@ export function Header({ onOpenJump }: HeaderProps) {
   const {
     user,
     signIn,
+    signOutUser,
     authFallbackUrl,
     clearAuthFallback,
     studyPlan,
     saveStudyPlan,
     setOnboardingOpen,
+    colorScheme,
+    setExplicitTheme,
   } = useStudy();
 
   const { pathname } = useLocation();
   const [openForPath, setOpenForPath] = useState<string | null>(null);
+  const [profileOpenForPath, setProfileOpenForPath] = useState<string | null>(null);
   const [avatarFailed, setAvatarFailed] = useState(false);
   const [menuGrade, setMenuGrade] = useState<9 | 10>(studyPlan?.classGrade ?? 9);
   const [menuSubject, setMenuSubject] = useState<'Maths' | 'Science'>(
     studyPlan?.subjects[0] ?? 'Maths'
   );
   const chaptersOpen = openForPath === pathname;
+  const profileOpen = profileOpenForPath === pathname;
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const profileDropdownRef = useRef<HTMLDivElement>(null);
   const [headerHidden, setHeaderHidden] = useState(false);
   const lastScrollYRef = useRef(0);
   const chaptersOpenRef = useRef(chaptersOpen);
@@ -91,19 +113,27 @@ export function Header({ onOpenJump }: HeaderProps) {
     }
   }, [studyPlan]);
 
-  // Close dropdown on outside click or Escape
+  // Close dropdowns on outside click or Escape
   useEffect(() => {
-    if (!chaptersOpen) return;
+    if (!chaptersOpen && !profileOpen) return;
 
     const handlePointerDown = (e: PointerEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+      if (chaptersOpen && dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
         setOpenForPath(null);
+      }
+      if (
+        profileOpen &&
+        profileDropdownRef.current &&
+        !profileDropdownRef.current.contains(e.target as Node)
+      ) {
+        setProfileOpenForPath(null);
       }
     };
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setOpenForPath(null);
+        setProfileOpenForPath(null);
       }
     };
 
@@ -113,7 +143,7 @@ export function Header({ onOpenJump }: HeaderProps) {
       document.removeEventListener('pointerdown', handlePointerDown);
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [chaptersOpen]);
+  }, [chaptersOpen, profileOpen]);
 
   const initials = getUserInitials(user?.displayName, user?.email);
   const activeCourse = COURSES.find(
@@ -346,36 +376,183 @@ export function Header({ onOpenJump }: HeaderProps) {
               </kbd>
             </button>
 
-            {user ? (
-              <Link
-                to="/account"
-                className={`header-avatar-link ${isProfileRoute ? 'active' : ''}`}
-                aria-label="Open your study profile"
-                title={user.displayName ? `${user.displayName} · Profile` : 'Profile'}
-              >
-                {user.photoURL && !avatarFailed ? (
-                  <img
-                    src={user.photoURL}
-                    alt={user.displayName || 'Student profile'}
-                    width={38}
-                    height={38}
-                    className="header-avatar-img"
-                    referrerPolicy="no-referrer"
-                    onError={() => setAvatarFailed(true)}
-                  />
-                ) : (
-                  <span className="header-avatar-initials mono">{initials}</span>
-                )}
-              </Link>
-            ) : (
-              <button
-                type="button"
-                className="btn btn-sm header-signin-btn"
-                onClick={() => void signIn()}
-              >
-                Sign in
-              </button>
-            )}
+            <div className="nav-dropdown" ref={profileDropdownRef} style={{ position: 'relative' }}>
+              {user ? (
+                <button
+                  type="button"
+                  className={`header-avatar-link ${isProfileRoute || profileOpen ? 'active' : ''}`}
+                  aria-label="Open profile, theme, and settings menu"
+                  aria-expanded={profileOpen}
+                  aria-controls="profile-dropdown-menu"
+                  title={user.displayName ? `${user.displayName} · Profile & Settings` : 'Profile & Settings'}
+                  onClick={() =>
+                    setProfileOpenForPath((prev) => (prev === pathname ? null : pathname))
+                  }
+                  style={{ cursor: 'pointer' }}
+                >
+                  {user.photoURL && !avatarFailed ? (
+                    <img
+                      src={user.photoURL}
+                      alt={user.displayName || 'Student profile'}
+                      width={38}
+                      height={38}
+                      className="header-avatar-img"
+                      referrerPolicy="no-referrer"
+                      onError={() => setAvatarFailed(true)}
+                    />
+                  ) : (
+                    <span className="header-avatar-initials mono">{initials}</span>
+                  )}
+                </button>
+              ) : (
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    aria-label="Open theme and study settings"
+                    aria-expanded={profileOpen}
+                    aria-controls="profile-dropdown-menu"
+                    onClick={() =>
+                      setProfileOpenForPath((prev) => (prev === pathname ? null : pathname))
+                    }
+                    style={{ gap: 5 }}
+                  >
+                    {colorScheme === 'dark' ? (
+                      <Moon size={14} aria-hidden="true" />
+                    ) : colorScheme === 'paper' ? (
+                      <Notebook size={14} aria-hidden="true" />
+                    ) : (
+                      <Sun size={14} aria-hidden="true" />
+                    )}
+                    <ChevronDown size={13} aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-primary header-signin-btn"
+                    onClick={() => void signIn()}
+                  >
+                    Sign in
+                  </button>
+                </div>
+              )}
+
+              {profileOpen && (
+                <div
+                  id="profile-dropdown-menu"
+                  className="surface-card"
+                  style={{
+                    position: 'absolute',
+                    top: 'calc(100% + 8px)',
+                    right: 0,
+                    width: 264,
+                    padding: 12,
+                    display: 'grid',
+                    gap: 10,
+                    zIndex: 60,
+                    boxShadow: 'var(--shadow-modal)',
+                  }}
+                >
+                  {user && (
+                    <div style={{ paddingBottom: 8, borderBottom: '1px solid var(--border-hairline)' }}>
+                      <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>
+                        {user.displayName || 'Student'}
+                      </div>
+                      <div className="small muted" style={{ fontSize: '0.78rem', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        {user.email}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Instant 1-Click Theme Switcher */}
+                  <div style={{ display: 'grid', gap: 6 }}>
+                    <span className="eyebrow" style={{ fontSize: '0.7rem' }}>
+                      Theme
+                    </span>
+                    <div className="segmented" role="group" aria-label="Quick theme switcher" style={{ width: '100%' }}>
+                      {(
+                        [
+                          { v: 'light' as ColorSchemePref, label: 'Day', icon: Sun },
+                          { v: 'dark' as ColorSchemePref, label: 'Slate', icon: Moon },
+                          { v: 'paper' as ColorSchemePref, label: 'Paper', icon: Notebook },
+                        ] as const
+                      ).map(({ v, label, icon: Icon }) => {
+                        const active =
+                          colorScheme === v || (v === 'light' && colorScheme === 'light dark');
+                        return (
+                          <button
+                            key={v}
+                            type="button"
+                            aria-pressed={active}
+                            onClick={() => setExplicitTheme(v)}
+                            style={{ flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 4 }}
+                          >
+                            <Icon size={12} aria-hidden="true" />
+                            <span>{label}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Quick Navigation Links (Delete Account stays buried in Settings) */}
+                  <div style={{ display: 'grid', gap: 4, paddingTop: 4, borderTop: '1px solid var(--border-hairline)' }}>
+                    <button
+                      type="button"
+                      className="nav-dropdown-item"
+                      onClick={() => {
+                        setProfileOpenForPath(null);
+                        setOnboardingOpen(true);
+                      }}
+                      style={{ width: '100%', background: 'transparent', border: 'none', cursor: 'pointer', textAlign: 'left' }}
+                    >
+                      <SlidersHorizontal size={14} aria-hidden="true" />
+                      <span>Study plan &amp; class</span>
+                    </button>
+                    <Link
+                      to="/account?tab=progress"
+                      className="nav-dropdown-item"
+                      onClick={() => setProfileOpenForPath(null)}
+                    >
+                      <BarChart3 size={14} aria-hidden="true" />
+                      <span>My progress</span>
+                    </Link>
+                    <Link
+                      to="/account?tab=tests"
+                      className="nav-dropdown-item"
+                      onClick={() => setProfileOpenForPath(null)}
+                    >
+                      <Layers size={14} aria-hidden="true" />
+                      <span>Tests &amp; packs</span>
+                    </Link>
+                    <Link
+                      to="/account?tab=settings"
+                      className="nav-dropdown-item"
+                      onClick={() => setProfileOpenForPath(null)}
+                    >
+                      <Settings size={14} aria-hidden="true" />
+                      <span>Settings</span>
+                    </Link>
+                  </div>
+
+                  {user && (
+                    <div style={{ paddingTop: 6, borderTop: '1px solid var(--border-hairline)' }}>
+                      <button
+                        type="button"
+                        className="nav-dropdown-item"
+                        onClick={() => {
+                          setProfileOpenForPath(null);
+                          void signOutUser();
+                        }}
+                        style={{ width: '100%', background: 'transparent', border: 'none', cursor: 'pointer', textAlign: 'left', color: 'var(--ink-secondary)' }}
+                      >
+                        <LogOut size={14} aria-hidden="true" />
+                        <span>Sign out</span>
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </header>
