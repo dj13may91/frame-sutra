@@ -3,6 +3,7 @@ import {
   Bell,
   BellRing,
   Brain,
+  Check,
   CheckCircle2,
   FileText,
   Flame,
@@ -10,6 +11,7 @@ import {
   Notebook,
   Play,
   Search,
+  Share2,
   ShieldCheck,
   Sun,
   Target,
@@ -59,6 +61,20 @@ export function HomePage({ onOpenJump }: HomePageProps) {
   const [selectedGrade, setSelectedGrade] = useState<9 | 10>(studyPlan?.classGrade ?? 9);
   const [selectedSubject, setSelectedSubject] = useState<SubjectName>('Maths');
   const [viewerResource, setViewerResource] = useState<Resource | null>(null);
+  const [copiedChapterId, setCopiedChapterId] = useState<string | null>(null);
+
+  const handleShareChapter = async (chId: string, chSlug: string) => {
+    const shareUrl = `${window.location.origin}/chapter/${chSlug}`;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopiedChapterId(chId);
+      window.setTimeout(() => {
+        setCopiedChapterId((prev) => (prev === chId ? null : prev));
+      }, 2200);
+    } catch {
+      // Clipboard unavailable in restricted context
+    }
+  };
 
   useEffect(() => {
     if (studyPlan?.classGrade) {
@@ -174,7 +190,7 @@ export function HomePage({ onOpenJump }: HomePageProps) {
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
               <span className="pill pill-emerald" style={{ fontWeight: 700, fontSize: '0.75rem' }}>
                 <CheckCircle2 size={12} aria-hidden="true" />
-                <span>Free Forever · NCERT 2026</span>
+                <span>Free Forever · No Login Needed · NCERT 2026</span>
               </span>
               {streakDays > 0 && (
                 <span className="pill pill-amber" style={{ fontSize: '0.75rem' }}>
@@ -561,6 +577,19 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                             <span>PDF</span>
                           </button>
                         )}
+                        <button
+                          type="button"
+                          className="btn btn-sm"
+                          title="Copy chapter link for WhatsApp or class sharing"
+                          aria-label={`Copy link for ${ch.title}`}
+                          onClick={() => void handleShareChapter(ch.id, ch.slug)}
+                        >
+                          {copiedChapterId === ch.id ? (
+                            <Check size={13} color="var(--track-emerald)" aria-hidden="true" />
+                          ) : (
+                            <Share2 size={13} aria-hidden="true" />
+                          )}
+                        </button>
                       </div>
                     </div>
                   </article>

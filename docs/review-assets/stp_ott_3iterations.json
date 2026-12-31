@@ -1,0 +1,539 @@
+{
+  "iterations": [
+    {
+      "iteration": 1,
+      "title": "Iteration 1 \u2014 First-Impression Reaction to the Live OTT Redesign & Emerald Daylight Palette",
+      "panels": [
+        {
+          "panel": "students",
+          "title": "Class 9 Students (8 personas: Boys & Girls, Toppers & Struggling)",
+          "model": "gemini-3.5-flash-lite",
+          "response": {
+            "panel": "Class 9 Students (8 personas: Boys & Girls, Toppers & Struggling)",
+            "iteration": 1,
+            "overall_sentiment": "The Daylight Linen and Studio Emerald palette instantly creates a calm, Netflix-like vibe that feels premium yet completely free of distracting marketing noise. As Class 9 students juggling school and self-study, we love the 1-click video playback and progress trackers, though some friction remains around sign-in prompts on the profile tab.",
+            "what_we_love": [
+              "Netflix-style horizontal carousels with clear lesson durations and 0/8 done progress badges.",
+              "Calm Daylight Linen background with Studio Emerald accents\u2014very easy on the eyes during study sessions.",
+              "Targeted Revision feature letting us jump straight to exact NCERT exercise timestamps without rewatching whole chapters.",
+              "Zero ads, zero pop-ups, and a dedicated 'For Parents' trust section that reassures our parents immediately."
+            ],
+            "friction_or_gaps": [
+              "Profile page drops us straight into a Google sign-in wall without showing a local 'Continue Watching' state for anonymous users.",
+              "Some struggling students find the dense grid of one-shot express revisions slightly repetitive alongside the main chapter lessons.",
+              "The theme toggle icon in the top header lacks an obvious dropdown to switch into a true dark mode."
+            ],
+            "top_requested_improvements": [
+              {
+                "priority": "P0",
+                "change": "Add local storage guest progress so 'Continue Watching' works before signing in with Google",
+                "why_it_matters": "Struggling students abandon onboarding if forced to sign in immediately just to track their first lesson progress."
+              },
+              {
+                "priority": "P1",
+                "change": "Make the theme toggle icon fully interactive with a dark mode option",
+                "why_it_matters": "Students studying late at night on shared phones desperately need a true dark mode for eye comfort."
+              },
+              {
+                "priority": "P2",
+                "change": "Include direct download buttons for Chapter PDFs right on the horizontal lesson cards",
+                "why_it_matters": "Topper students want instant offline access to mind maps without navigating through multiple chapter hub tabs."
+              }
+            ],
+            "scores_10": {
+              "eye_comfort_color": 9,
+              "landing_calmness": 9,
+              "targeted_revision_clarity": 8,
+              "parent_trust_and_nav": 9,
+              "overall_retention": 8
+            }
+          }
+        },
+        {
+          "panel": "teachers",
+          "title": "CBSE Maths Teachers (4 personas)",
+          "model": "gemini-3.1-flash-lite",
+          "response": {
+            "panel": "CBSE Maths Teachers Panel",
+            "iteration": 1,
+            "overall_sentiment": "The panel is highly impressed by the 'Daylight Linen' and 'Emerald' aesthetic, which creates a refreshing, distraction-free environment that feels more academic than typical aggressive ed-tech platforms. While the OTT-style navigation is visually pleasing, we feel it needs more functional 'stickiness' to ensure students don't just browse but actually dive into the content.",
+            "what_we_love": [
+              "The 'Daylight Linen' background significantly reduces eye strain compared to harsh white or dark modes.",
+              "The 'Targeted Revision' feature is a brilliant pedagogical tool for addressing specific student weaknesses.",
+              "The 'For Parents' section builds immediate trust by emphasizing transparency and zero-sales-call policies.",
+              "The 'Human-verified' and 'NCERT 2026' badges provide the necessary academic credibility for us to recommend this to students."
+            ],
+            "friction_or_gaps": [
+              "The horizontal scrolling carousel on desktop can be tedious when trying to locate a specific chapter quickly.",
+              "The Profile page feels under-utilized and lacks a 'Continue Watching' feature to resume previous lessons.",
+              "The OTT interface might feel 'too casual' for some students, potentially masking the seriousness of the NCERT curriculum."
+            ],
+            "top_requested_improvements": [
+              {
+                "priority": "P0",
+                "change": "Add a 'Continue Watching' section to the Homepage and Profile.",
+                "why_it_matters": "Students need to resume their exact progress instantly; without this, they lose momentum between study sessions."
+              },
+              {
+                "priority": "P1",
+                "change": "Add a 'Download All Worksheets' button on the Chapter Hub.",
+                "why_it_matters": "Tuition teachers like Vikramaditya need to print homework materials instantly without navigating multiple sub-menus."
+              },
+              {
+                "priority": "P2",
+                "change": "Implement a 'Teacher Mode' toggle for classroom projection.",
+                "why_it_matters": "Allows teachers like Rajesh to hide UI clutter and jump directly to specific timestamps during live lectures."
+              }
+            ],
+            "scores_10": {
+              "eye_comfort_color": 9,
+              "landing_calmness": 9,
+              "targeted_revision_clarity": 8,
+              "parent_trust_and_nav": 9,
+              "overall_retention": 7
+            }
+          }
+        },
+        {
+          "panel": "parents",
+          "title": "Indian Parents (4 personas)",
+          "model": "gemini-3.5-flash-lite",
+          "response": {
+            "panel": "Indian Parents (4 personas: Deepak, Kavita, Ramesh, Shobha)",
+            "iteration": 1,
+            "overall_sentiment": "The panel is deeply relieved and impressed by the clean, ad-free Daylight Linen and Emerald aesthetic that feels trustworthy and calm compared to chaotic edtech apps. Ramesh and Shobha appreciate the instant accessibility on mobile, while Deepak and Kavita praise the structured NCERT 2026 alignment and thoughtful parent trust sections.",
+            "what_we_love": [
+              "Daylight Linen and Studio Emerald palette offers incredible visual calm and eye comfort.",
+              "Prominent 'For Parents' pill in navigation provides immediate access to trust and curriculum verification.",
+              "Targeted Revision feature ('Don't rewatch whole chapters') directly solves study-time wastage.",
+              "Explicit 'Zero Ads & Zero Sales Calls' messaging eases parent anxiety instantly."
+            ],
+            "friction_or_gaps": [
+              "Profile page login state can feel a bit abrupt without a clear preview of student reports before signing in.",
+              "Horizontal scrolling carousels on mobile might require extra swiping for non-tech users like Shobha.",
+              "Deep-seated skepticism around 'Free Forever' makes some parents look for hidden subscription catches."
+            ],
+            "top_requested_improvements": [
+              {
+                "priority": "P0",
+                "change": "Add an ultra-simple 30-second explanatory graphic guide on the homepage for non-tech parents.",
+                "why_it_matters": "Parents like Shobha need immediate visual assurance on how their child uses the site without reading long paragraphs."
+              },
+              {
+                "priority": "P1",
+                "change": "Enhance the Profile page placeholder state to show a sample weekly progress snapshot before Google sign-in.",
+                "why_it_matters": "Builds deeper curiosity and trust by letting parents see exactly what tracking data they will unlock."
+              },
+              {
+                "priority": "P2",
+                "change": "Ensure touch targets for chapter cards and 'Open Chapter' buttons are extra generous on mobile screens.",
+                "why_it_matters": "Prevents mis-clicks for users on smaller Android devices."
+              }
+            ],
+            "scores_10": {
+              "eye_comfort_color": 9,
+              "landing_calmness": 9,
+              "targeted_revision_clarity": 8,
+              "parent_trust_and_nav": 9,
+              "overall_retention": 9
+            }
+          }
+        }
+      ],
+      "synthesis": "# Iteration 1 Panel Synthesis: Live OTT Redesign & Emerald Daylight Palette\n\nFeedback from Class 9 Students (8), CBSE Maths Teachers (4), and Indian Parents (4) reveals an overwhelmingly positive first impression. The calm, Netflix-style aesthetic successfully eliminates ed-tech fatigue, though critical onboarding friction points require immediate attention.\n\n### Aggregate Panel Scores (Out of 10)\n| Metric | Students | Teachers | Parents | Avg |\n| :--- | :---: | :---: | :---: | :---: |\n| **Eye Comfort & Color** | 9 | 9 | 9 | **9.0** |\n| **Landing Calmness** | 9 | 9 | 9 | **9.0** |\n| **Targeted Revision Clarity** | 8 | 8 | 8 | **8.0** |\n| **Parent Trust & Nav** | 9 | 9 | 9 | **9.0** |\n| **Overall Retention/Utility**| 8 | 7 | 9 | **8.0** |\n\n### \ud83c\udf1f Strongest Wins\n* **Daylight Linen & Studio Emerald Palette:** Universally praised across all panels for removing aggressive marketing clutter and providing exceptional eye comfort.\n* **Targeted Revision Feature:** Celebrated as a major time-saver, letting students jump directly to exact NCERT timestamps instead of rewatching full chapters.\n* **Uncompromising Trust:** Prominent \"Zero Ads & Zero Sales Calls\" messaging combined with NCERT 2026 badges builds instant credibility with parents and teachers.\n\n### \u26a0\ufe0f Concrete Friction Points\n* **Abrupt Sign-In Wall:** The profile page forces an immediate Google login, failing to preserve anonymous \"Continue Watching\" local progress.\n* **Carousel Navigation Fatigue:** Horizontal scrolling carousels feel cumbersome on desktop for teachers and require excessive swiping for non-tech parents on mobile.\n* **Missing Essentials:** The top theme toggle lacks a true dark mode dropdown, and chapter cards lack direct offline PDF/worksheet download triggers.\n\n### \ud83d\ude80 P0 & P1 Fixes to Ship Immediately\n* **[P0] Local Guest Progress:** Enable local storage for \"Continue Watching\" so students don't hit a mandatory sign-in roadblock on their very first session.\n* **[P0] Parent Visual Guide:** Add a simple 30-second visual walkthrough on the homepage explaining safe platform usage to non-tech parents.\n* **[P1] Functional Dark Mode:** Upgrade the header theme toggle to support a true dark mode for late-night mobile study sessions.\n* **[P1] Direct Offline Assets:** Place \"Download Chapter PDFs/Worksheets\" buttons directly onto the lesson cards to streamline offline prep.",
+      "synthesis_model": "gemini-3.5-flash-lite"
+    },
+    {
+      "iteration": 2,
+      "title": "Iteration 2 \u2014 Deep Usability & Study-Session Retention Stress-Test",
+      "panels": [
+        {
+          "panel": "students",
+          "title": "Class 9 Students (8 personas: Boys & Girls, Toppers & Struggling)",
+          "model": "gemini-3.1-flash-lite",
+          "response": {
+            "panel": "Class 9 Students (8 Personas: Boys & Girls, Toppers & Struggling)",
+            "iteration": 2,
+            "overall_sentiment": "The panel is highly impressed by the 'Netflix-for-study' aesthetic, which drastically lowers exam anxiety compared to cluttered competitors. While the 'Targeted Revision' feature is a massive hit, students are demanding more granular control over the UI, specifically for late-night study sessions and faster access to offline materials.",
+            "what_we_love": [
+              "The 'Targeted Revision' feature is a total game-changer for last-minute exam prep.",
+              "The 'Daylight Linen' palette is visually soothing and reduces eye strain significantly.",
+              "The 'For Parents' page is transparent and builds instant trust without feeling like a sales trap.",
+              "One-Shot Express Revisions are perfectly placed for quick concept reinforcement."
+            ],
+            "friction_or_gaps": [
+              "Lack of a true 'Midnight Mode' (OLED black) makes late-night study on shared phones harsh.",
+              "Horizontal scrolling carousels are frustrating for power users wanting a full syllabus overview.",
+              "The 'Sign In' button creates unnecessary anxiety for struggling students fearing a paywall.",
+              "PDF download access requires too many clicks; it should be a one-tap action on the card."
+            ],
+            "top_requested_improvements": [
+              {
+                "priority": "P0",
+                "change": "Implement a true 'Midnight Mode' (Deep Charcoal/Black) toggle.",
+                "why_it_matters": "Crucial for students like Devansh and Sanya who study late at night on shared devices to avoid eye strain and battery drain."
+              },
+              {
+                "priority": "P1",
+                "change": "Add a 'Grid View' toggle for Chapter/Lesson lists.",
+                "why_it_matters": "Toppers like Aarav and Ananya want to see the entire syllabus at once without horizontal scrolling fatigue."
+              },
+              {
+                "priority": "P2",
+                "change": "One-tap 'Download PDF' icon on all lesson thumbnails.",
+                "why_it_matters": "Reduces friction for students who want to save materials for offline study immediately."
+              }
+            ],
+            "scores_10": {
+              "eye_comfort_color": 9,
+              "landing_calmness": 9,
+              "targeted_revision_clarity": 10,
+              "parent_trust_and_nav": 9,
+              "overall_retention": 9
+            }
+          }
+        },
+        {
+          "panel": "teachers",
+          "title": "CBSE Maths Teachers (4 personas)",
+          "model": "gemini-3.5-flash-lite",
+          "response": {
+            "panel": "CBSE Maths Teachers Panel",
+            "iteration": 2,
+            "overall_sentiment": "Iteration 2's Daylight Linen palette and precise NCERT 2026 alignment make it an exceptional pedagogical tool for both late-night student cramming and classroom smartboard projection. While the targeted revision check-ups and clean layout solve major ed-tech fatigue, teachers require smoother one-click deep-link sharing for WhatsApp class groups and faster smartboard timestamp navigation.",
+            "what_we_love": [
+              "The 5-minute diagnostic and targeted revision feature that instantly drops students at exact weak-concept timestamps instead of forcing full-chapter rewatches.",
+              "Immaculate NCERT 2026 Ganita Manjari alignment with explicit chapter tracking (e.g., '0/8 done', '0/11 done') that helps students self-pace before unit tests.",
+              "The distraction-free Daylight Linen theme paired with emerald accents, ensuring zero marketing pop-ups or sales calls during high-stress study hours.",
+              "Clear, un-gated access to PDF study kits and chapter maps that teachers can immediately inspect before sharing with students."
+            ],
+            "friction_or_gaps": [
+              "Sharing specific timestamps or micro-lessons to class WhatsApp groups requires navigating multiple nested views rather than a direct copy-link icon on lesson cards.",
+              "Smartboard projection during 40-minute periods lacks a prominent 'Fullscreen / Theater Mode' toggle directly on the featured video player overlay.",
+              "Coaching batch tracking is limited since individual student progress dashboards require Google sign-in, creating friction for bulk offline assignments.",
+              "The distinction between 'One-Shot Express Revisions' and standard chapter episodes could be clearer for students cramming at 9 PM right before a test."
+            ],
+            "top_requested_improvements": [
+              {
+                "priority": "P0",
+                "change": "Add a one-tap 'Copy WhatsApp Share Link' directly onto each chapter card and timestamp dropdown.",
+                "why_it_matters": "Teachers need to instantly beam specific revision links to student and parent WhatsApp broadcast groups in under 5 seconds."
+              },
+              {
+                "priority": "P1",
+                "change": "Introduce a prominent 'Theater Mode / Smartboard Fullscreen' quick action on the featured lesson banner.",
+                "why_it_matters": "Teachers projecting via laptop to classroom smartboards need instant, clutter-free widescreen focus without UI chrome getting in the way."
+              },
+              {
+                "priority": "P2",
+                "change": "Provide a teacher-specific 'Batch Homework Generator' mode summarizing worksheet PDFs and timestamps into a single clean printable view.",
+                "why_it_matters": "Offline coaching tutors need to bundle resources rapidly for 35+ students without jumping across multiple screens."
+              }
+            ],
+            "scores_10": {
+              "eye_comfort_color": 10,
+              "landing_calmness": 9,
+              "targeted_revision_clarity": 9,
+              "parent_trust_and_nav": 9,
+              "overall_retention": 9
+            }
+          }
+        },
+        {
+          "panel": "parents",
+          "title": "Indian Parents (4 personas)",
+          "model": "gemini-3.5-flash-lite",
+          "response": {
+            "panel": "Indian Parents Panel (Deepak Joshi, Kavita Menon, Ramesh Agarwal, Shobha Devi)",
+            "iteration": 2,
+            "overall_sentiment": "We are deeply relieved by the calm, ad-free Daylight Linen aesthetic and love the 30-second weekly progress snapshot that lets us verify our children's studying without nagging. However, during frantic 9 PM exam prep sessions and quick mobile WhatsApp link checks, we want even clearer visibility on guest access so there is zero hesitation before studying.",
+            "what_we_love": [
+              "Explicit 'Zero Ads & Zero Sales Calls' messaging and 2026 NCERT match badges that instantly disarm ed-tech skepticism.",
+              "The 30-second weekly progress snapshot showing exact lesson counts and test scores without requiring us to hover over our kids.",
+              "The soothing Daylight Linen and Emerald visual palette that successfully eliminates screen fatigue during late-night study hours."
+            ],
+            "friction_or_gaps": [
+              "Shobha and Ramesh note that opening study links on mobile via WhatsApp sometimes creates momentary anxiety about whether a mandatory sign-in wall is looming.",
+              "Kavita wishes the parent trust indicators and progress summary were even more prominent on the main homepage instead of requiring a separate tab click.",
+              "Deepak highlights that guest session tracking can feel ambiguous if cookies reset, making us worry kids might lose their exact place."
+            ],
+            "top_requested_improvements": [
+              {
+                "priority": "P0",
+                "change": "Add an explicit 'No Login Required for Ch 01' badge right next to the mobile start buttons to eliminate WhatsApp link hesitation.",
+                "why_it_matters": "Parents like Ramesh and Shobha need absolute instant clarity when clicking shared links on budget phones that no credit card or password is required."
+              },
+              {
+                "priority": "P1",
+                "change": "Embed a micro-summary of the 30-second student progress snapshot directly into the main homepage footer or sidebar.",
+                "why_it_matters": "Non-tech parents shouldn't have to hunt for the 'For Parents' navigation tab to check basic daily completion stats."
+              },
+              {
+                "priority": "P2",
+                "change": "Include a simple WhatsApp-shareable weekly report card graphic download.",
+                "why_it_matters": "Allows tech-savvy parents to share verified study milestones with family elders or school tutors with one tap."
+              }
+            ],
+            "scores_10": {
+              "eye_comfort_color": 9,
+              "landing_calmness": 9,
+              "targeted_revision_clarity": 8,
+              "parent_trust_and_nav": 9,
+              "overall_retention": 9
+            }
+          }
+        }
+      ],
+      "synthesis": "### Iteration 2: Deep Usability & Retention Stress-Test\nIteration 2 has solidified the \"Netflix-for-study\" value proposition. The Daylight Linen palette and Targeted Revision features are high-performing assets, effectively reducing cognitive load. However, \"Sign-in Anxiety\" and navigation density remain the primary barriers to seamless adoption.\n\n#### Performance Metrics (Average Scores)\n| Metric | Avg Score |\n| :--- | :--- |\n| Eye Comfort | 9.3 |\n| Landing Calmness | 9.0 |\n| Revision Clarity | 9.0 |\n| Parent Trust | 9.0 |\n| Overall Retention | 9.0 |\n\n#### Strongest Wins\n*   **Targeted Revision:** The timestamp-based deep-linking is the standout feature, praised by teachers and students for eliminating \"full-chapter rewatch\" fatigue.\n*   **Visual Identity:** The Daylight Linen palette is successfully positioning the platform as a calm, distraction-free zone, effectively neutralizing ed-tech skepticism.\n*   **Parental Transparency:** The \"Zero Ads/Sales\" messaging and weekly progress snapshots are building immediate trust with parents.\n\n#### Concrete Friction Points\n*   **Sign-in Anxiety:** Across all panels, users hesitate to click shared links (especially via WhatsApp) fearing hidden paywalls or mandatory sign-ins.\n*   **Navigation Density:** Horizontal scrolling is causing \"syllabus fatigue.\" Power users (students) and teachers want a more comprehensive, static view of the curriculum.\n*   **Sharing & Projection:** Teachers lack the ability to quickly share micro-lessons to WhatsApp or project content onto smartboards without UI clutter.\n\n---\n\n#### P0/P1 Fixes (Ship Immediately)\n\n**P0: Critical Friction Killers**\n*   **\"No Login Required\" Badge:** Add a clear, persistent badge to all lesson thumbnails and shared links. This is essential to eliminate the \"paywall anxiety\" reported by parents and students.\n*   **Midnight Mode:** Implement a deep charcoal/black (OLED) toggle. Essential for late-night study sessions to prevent eye strain and battery drain.\n*   **WhatsApp Share:** Add a one-tap \"Copy Link\" icon directly to all chapter cards and timestamp dropdowns for instant teacher-to-student distribution.\n\n**P1: High-Priority UX Refinements**\n*   **Grid View Toggle:** Replace or supplement horizontal carousels with a \"Grid View\" option to allow students to see the full syllabus at a glance.\n*   **Theater/Smartboard Mode:** Add a prominent fullscreen toggle on the video player to strip away UI chrome for classroom projection.\n*   **Homepage Progress Snapshot:** Embed the 30-second student progress summary directly onto the main homepage footer, removing the need for parents to navigate to a separate tab.",
+      "synthesis_model": "gemini-3.1-flash-lite"
+    },
+    {
+      "iteration": 3,
+      "title": "Iteration 3 \u2014 Final Prioritized Action List & Retention Score Sign-Off",
+      "panels": [
+        {
+          "panel": "students",
+          "title": "Class 9 Students (8 personas: Boys & Girls, Toppers & Struggling)",
+          "model": "gemini-3.5-flash-lite",
+          "response": {
+            "panel": "Class 9 Students Panel (Toppers & Struggling)",
+            "iteration": 3,
+            "overall_sentiment": "The Daylight Linen theme and clutter-free Netflix-style layout have successfully eliminated math anxiety and study friction. We love the 1-click timestamp revisions, though adding explicit no-login indicators on shared links will make peer sharing completely frictionless.",
+            "what_we_love": [
+              "Daylight Linen color scheme that feels calm, premium, and free from toxic ed-tech flashing banners.",
+              "Targeted Revision 1-click timestamps that jump straight to the exact second we need without rewatching whole videos.",
+              "Clear chapter progress trackers ('0/8 done') that turn syllabus completion into satisfying milestones."
+            ],
+            "friction_or_gaps": [
+              "Initial hesitation when opening shared WhatsApp links due to worry about hidden paywalls or mandatory sign-ins.",
+              "Horizontal scrolling carousels on mobile require excessive swiping to scan all available chapters.",
+              "Bright daylight interface causes glare during late-night revision sessions under bedsheets."
+            ],
+            "top_requested_improvements": [
+              {
+                "priority": "P0",
+                "change": "Add an explicit 'Free / No Login Required' badge on all lesson thumbnails and shared preview cards.",
+                "why_it_matters": "Eliminates sign-in anxiety and guarantees students open study links instantly without second-guessing."
+              },
+              {
+                "priority": "P1",
+                "change": "Implement a full syllabus Grid View toggle alongside horizontal carousels.",
+                "why_it_matters": "Allows high-achievers and systematic studiers to view all 14 chapters at a single glance without scrolling fatigue."
+              },
+              {
+                "priority": "P1",
+                "change": "Add a prominent Midnight OLED dark mode toggle in the top navbar.",
+                "why_it_matters": "Protects eyes and saves battery for students studying late at night on shared devices."
+              }
+            ],
+            "scores_10": {
+              "eye_comfort_color": 9.5,
+              "landing_calmness": 9.3,
+              "targeted_revision_clarity": 9.5,
+              "parent_trust_and_nav": 9.4,
+              "overall_retention": 9.4
+            }
+          }
+        },
+        {
+          "panel": "teachers",
+          "title": "CBSE Maths Teachers (4 personas)",
+          "model": "gemini-3.5-flash-lite",
+          "response": {
+            "panel": "CBSE Maths Teachers Panel",
+            "iteration": 3,
+            "overall_sentiment": "Frame Sutra's Iteration 3 has successfully matured into a pristine, distraction-free digital companion that we can confidently broadcast to our student and parent WhatsApp groups. The Daylight Linen aesthetic, precise 2026 NCERT Ganita Manjari alignment, and zero-login friction make this an invaluable tool for both classroom teaching and home revision.",
+            "what_we_love": [
+              "Strict 2026 NCERT Ganita Manjari Part I alignment with human-verified avatars ensuring zero curriculum mismatch.",
+              "Targeted revision deep-links that let students jump straight to exact timestamps like the distance formula or coordinate plotting.",
+              "The calming Daylight Linen and Emerald palette that completely eliminates ed-tech fatigue and pop-up anxiety.",
+              "Transparent parent hub featuring the 30-second progress snapshot and zero subscription traps."
+            ],
+            "friction_or_gaps": [
+              "Coaching and tuition teachers need faster bulk downloading options for printable chapter test PDFs.",
+              "First-time visitors clicking shared WhatsApp links still experience momentary sign-in hesitation before realizing content is free.",
+              "Smartboard projection in large classrooms requires a quicker one-tap full-screen theater mode on lesson thumbnails."
+            ],
+            "top_requested_improvements": [
+              {
+                "priority": "P0",
+                "change": "Explicit Free & No-Login Badge on Shared Links",
+                "why_it_matters": "Eliminates lingering student and parent hesitation when clicking external WhatsApp study links by proving instantly that no account is forced."
+              },
+              {
+                "priority": "P1",
+                "change": "Batch Chapter Study Kit PDF Download",
+                "why_it_matters": "Allows tuition and school teachers to download complete chapter question banks and mind maps in one click for offline printing."
+              },
+              {
+                "priority": "P2",
+                "change": "Smartboard Projection Shortcut",
+                "why_it_matters": "Enables teachers to strip away browser chrome instantly when projecting visual proofs onto classroom smartboards."
+              }
+            ],
+            "scores_10": {
+              "eye_comfort_color": 9.5,
+              "landing_calmness": 9.4,
+              "targeted_revision_clarity": 9.6,
+              "parent_trust_and_nav": 9.3,
+              "overall_retention": 9.5
+            }
+          }
+        },
+        {
+          "panel": "parents",
+          "title": "Indian Parents (4 personas)",
+          "model": "gemini-3.1-flash-lite",
+          "response": {
+            "panel": "Indian Parents Panel (Iteration 3)",
+            "iteration": 3,
+            "overall_sentiment": "The panel is highly impressed with the 'Daylight Linen' aesthetic and the 'Zero Ads' promise, which effectively builds trust. The platform feels like a utility rather than a sales funnel, which is the biggest win for all four personas.",
+            "what_we_love": [
+              "Zero Ads/Sales transparency",
+              "The calm, non-distracting UI (Daylight Linen)",
+              "The 'For Parents' section providing instant, jargon-free clarity",
+              "The 'One-Shot' revision feature"
+            ],
+            "friction_or_gaps": [
+              "Sign-in friction for first-time users fearing hidden paywalls",
+              "Lack of a 'Midnight Mode' (Dark Mode) for late-night study",
+              "Need for clearer 'Printable' indicators on the homepage"
+            ],
+            "top_requested_improvements": [
+              {
+                "priority": "P0",
+                "change": "Add 'No Login Required' badge to all thumbnails",
+                "why_it_matters": "Eliminates paywall anxiety and encourages immediate trial for skeptical parents like Ramesh."
+              },
+              {
+                "priority": "P0",
+                "change": "Implement 'Midnight Mode' (Dark/OLED toggle)",
+                "why_it_matters": "Essential for late-night study sessions to prevent eye strain and battery drain."
+              },
+              {
+                "priority": "P1",
+                "change": "Add Grid View toggle for syllabus",
+                "why_it_matters": "Allows students and parents to see the full curriculum at a glance without horizontal scrolling fatigue."
+              }
+            ],
+            "scores_10": {
+              "eye_comfort_color": 9.5,
+              "landing_calmness": 9.5,
+              "targeted_revision_clarity": 9.2,
+              "parent_trust_and_nav": 9.6,
+              "overall_retention": 9.3
+            }
+          }
+        }
+      ],
+      "synthesis": "### Iteration 3: Final Panel Synthesis & Sign-Off\n\nThe Iteration 3 panel review across **Students (8), Teachers (4), and Parents (4)** confirms that Frame Sutra has successfully matured into a trusted, distraction-free educational utility. \n\n#### \ud83d\udcca Retention Scores Sign-Off (Out of 10)\n| Evaluation Metric | Students | Teachers | Parents | Average |\n| :--- | :---: | :---: | :---: | :---: |\n| **Eye Comfort & Color** | 9.5 | 9.5 | 9.5 | **9.5** |\n| **Landing Calmness** | 9.3 | 9.4 | 9.5 | **9.4** |\n| **Revision Clarity** | 9.5 | 9.6 | 9.2 | **9.4** |\n| **Parent Trust & Nav** | 9.4 | 9.3 | 9.6 | **9.4** |\n| **Overall Retention** | **9.4** | **9.5** | **9.3** | **9.4** |\n\n---\n\n#### \ud83c\udfc6 Strongest Wins\n* **Daylight Linen & Zero Ads:** Universal praise for completely removing toxic ed-tech flashing banners, pop-up anxiety, and sales funnels. \n* **Precision Revision:** 1-click timestamp deep-links (jumping straight to exact formulas/proofs) combined with strict 2026 NCERT *Ganita Manjari* alignment.\n* **Transparent Parent Hub:** Instant, jargon-free progress tracking that builds immediate credibility with skeptical parents.\n\n#### \u26a0\ufe0f Concrete Friction Points\n* **Sign-In Anxiety:** First-time visitors opening shared WhatsApp links hesitate, fearing hidden paywalls or forced registrations.\n* **Mobile Scrolling Fatigue:** Horizontal chapter carousels require excessive swiping to scan full syllabi.\n* **Late-Night Glare:** Bright daylight interface causes eye strain during nocturnal study sessions under bedsheets.\n\n---\n\n#### \ud83d\ude80 P0 & P1 Action List (Ship Immediately)\n\n1. **[P0] Explicit \"Free / No Login Required\" Badge**\n   * *Action:* Add a prominent badge on all lesson thumbnails and shared preview cards.\n   * *Why:* Eliminates external WhatsApp link hesitation and guarantees immediate trial without paywall fears.\n2. **[P0] Midnight OLED Dark Mode Toggle**\n   * *Action:* Add a fast-toggle dark mode button in the top navbar.\n   * *Why:* Protects eyes during late-night revision and preserves battery on shared mobile devices.\n3. **[P1] Full Syllabus Grid View Toggle**\n   * *Action:* Provide a grid view alternative to horizontal carousels.\n   * *Why:* Allows systematic students and parents to view all 14 chapters at a single glance without scrolling fatigue.\n4. **[P1] Batch Chapter Study Kit PDF Download**\n   * *Action:* Enable one-click downloading of complete chapter question banks and mind maps.\n   * *Why:* Empowers school and tuition teachers to quickly generate offline printouts for classroom distribution.",
+      "synthesis_model": "gemini-3.5-flash-lite"
+    }
+  ],
+  "audit": [
+    {
+      "tag": "iter1_students",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1277,
+      "status": "ok",
+      "latency_ms": 7393
+    },
+    {
+      "tag": "iter1_teachers",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1549,
+      "status": "ok",
+      "latency_ms": 7561
+    },
+    {
+      "tag": "iter1_parents",
+      "model": "gemini-3-flash-preview",
+      "thinking": "high",
+      "thoughts_tok": 0,
+      "status": "rate_limited_429",
+      "latency_ms": 166
+    },
+    {
+      "tag": "iter1_parents",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1572,
+      "status": "ok",
+      "latency_ms": 6757
+    },
+    {
+      "tag": "iter1_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1490,
+      "status": "ok",
+      "latency_ms": 4241
+    },
+    {
+      "tag": "iter2_students",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1618,
+      "status": "ok",
+      "latency_ms": 8033
+    },
+    {
+      "tag": "iter2_teachers",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1509,
+      "status": "ok",
+      "latency_ms": 7337
+    },
+    {
+      "tag": "iter2_parents",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1990,
+      "status": "ok",
+      "latency_ms": 7150
+    },
+    {
+      "tag": "iter2_synthesis",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1343,
+      "status": "ok",
+      "latency_ms": 4873
+    },
+    {
+      "tag": "iter3_students",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1745,
+      "status": "ok",
+      "latency_ms": 6541
+    },
+    {
+      "tag": "iter3_teachers",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1035,
+      "status": "ok",
+      "latency_ms": 7075
+    },
+    {
+      "tag": "iter3_parents",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1408,
+      "status": "ok",
+      "latency_ms": 6819
+    },
+    {
+      "tag": "iter3_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1193,
+      "status": "ok",
+      "latency_ms": 4541
+    }
+  ]
+}
