@@ -25,13 +25,13 @@
 
 /* Base Bento (light) & Slate (dark) via light-dark() */
 :root {
-  /* Surfaces */
-  --bg-canvas: light-dark(#f5f2eb, #15181e);
-  --bg-paper: light-dark(#faf8f3, #1a1f28);
+  /* Surfaces — Soft Warm Alabaster (light) & Deep Slate (dark) */
+  --bg-canvas: light-dark(#f8f8f6, #15181e);
+  --bg-paper: light-dark(#fcfcfb, #1a1f28);
   --bg-card: light-dark(#ffffff, #1e232c);
-  --bg-glass: light-dark(rgba(245, 242, 235, 0.88), rgba(21, 24, 30, 0.88));
-  --bg-subtle: light-dark(#efebe1, #262c37);
-  --bg-inset: light-dark(#ebe6da, #11141a);
+  --bg-glass: light-dark(rgba(248, 248, 246, 0.9), rgba(21, 24, 30, 0.88));
+  --bg-subtle: light-dark(#f0efe9, #262c37);
+  --bg-inset: light-dark(#e9e8e1, #11141a);
   --bg-skylight: none;
   --surface-highlight: light-dark(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.04));
 
@@ -109,7 +109,7 @@
   --shadow-paper-layered: var(--shadow-card);
 
   /* Layout */
-  --max-width: 1140px;
+  --max-width: 1280px;
   --header-height: 64px;
   --mobile-nav-height: 66px;
   --target-size: 24px;

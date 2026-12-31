@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-31T15:00:46Z",
+  "synced_at": "2026-12-31T17:15:37Z",
   "channel": {
     "title": "Frame Sutra",
     "handle": "@framesutrastudy",
@@ -2580,36 +2580,6 @@
       "access_tier": "free",
       "url": "https://drive.google.com/drive/folders/1YZDcHH67z04B4vj6ktrqyNbP40NoLhrq",
       "pages_label": "Live Drive Folder \u00b7 Auto-updated"
-    },
-    {
-      "id": "res-ch-03-file-1",
-      "chapter_id": "ch-03",
-      "title": "Chapter 3 \u00b7 Free Practice Worksheet (PDF)",
-      "subtitle": "Synced automatically from @framesutrastudy Chapter 3 video description",
-      "type": "worksheet",
-      "access_tier": "free",
-      "url": "https://drive.google.com/file/d/1c78iiLfIWs9FQLEocJf6gdQDKlG82Wwv/view?usp=drive_link",
-      "pages_label": "Free PDF \u00b7 Synced"
-    },
-    {
-      "id": "res-ch-03-file-2",
-      "chapter_id": "ch-03",
-      "title": "Chapter 3 \u00b7 Chapter Test Paper (PDF)",
-      "subtitle": "Synced automatically from @framesutrastudy Chapter 3 video description",
-      "type": "test_pdf",
-      "access_tier": "free",
-      "url": "https://drive.google.com/file/d/13zdqb_JmUDx9dKqpZUfiPuMweyxzP2Bq/view?usp=drive_link",
-      "pages_label": "Free PDF \u00b7 Synced"
-    },
-    {
-      "id": "res-ch-03-file-3",
-      "chapter_id": "ch-03",
-      "title": "Chapter 3 \u00b7 Chapter Mind Map (PDF)",
-      "subtitle": "Synced automatically from @framesutrastudy Chapter 3 video description",
-      "type": "mindmap",
-      "access_tier": "free",
-      "url": "https://drive.google.com/file/d/1q3DBLFE2sBivB8JuNXjgYVu5zaZO3YGR/view?usp=drive_link",
-      "pages_label": "Free PDF \u00b7 Synced"
     },
     {
       "id": "res-ch-05-file-1",
