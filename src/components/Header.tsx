@@ -52,7 +52,7 @@ export function Header({ onOpenJump }: HeaderProps) {
   const [profileOpenForPath, setProfileOpenForPath] = useState<string | null>(null);
   const [avatarFailed, setAvatarFailed] = useState(false);
   const [menuGrade, setMenuGrade] = useState<9 | 10>(studyPlan?.classGrade ?? 9);
-  const [menuSubject, setMenuSubject] = useState<'Maths' | 'Science'>(
+  const [menuSubject, setMenuSubject] = useState<'Maths' | 'Science' | 'SST' | 'English'>(
     studyPlan?.subjects[0] ?? 'Maths'
   );
   const chaptersOpen = openForPath === pathname;
@@ -240,7 +240,7 @@ export function Header({ onOpenJump }: HeaderProps) {
 
                   {/* Subject tabs */}
                   <div className="curriculum-subject-row" role="tablist" aria-label="Subjects">
-                    {(['Maths', 'Science'] as const).map((sub) => {
+                    {(['Maths', 'Science', 'SST', 'English'] as const).map((sub) => {
                       const course = COURSES.find(
                         (c) => c.class_grade === menuGrade && c.subject === sub
                       );
@@ -341,6 +341,12 @@ export function Header({ onOpenJump }: HeaderProps) {
               className={({ isActive }) => `nav-pill-link ${isActive ? 'active' : ''}`}
             >
               Tests
+            </NavLink>
+            <NavLink
+              to="/parents"
+              className={({ isActive }) => `nav-pill-link ${isActive ? 'active' : ''}`}
+            >
+              For Parents
             </NavLink>
             <NavLink
               to="/about"

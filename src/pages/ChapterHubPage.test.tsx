@@ -39,6 +39,7 @@ describe('ChapterHubPage tabs', () => {
 
     const tabs = [
       { label: 'Lessons', panelId: 'chapter-panel-lessons', tabId: 'chapter-tab-lessons', selected: true },
+      { label: 'Mind Map', panelId: 'chapter-panel-mindmap', tabId: 'chapter-tab-mindmap', selected: false },
       { label: 'Notes', panelId: 'chapter-panel-notes', tabId: 'chapter-tab-notes', selected: false },
       { label: 'Test', panelId: 'chapter-panel-test', tabId: 'chapter-tab-test', selected: false },
     ];
@@ -63,16 +64,17 @@ describe('ChapterHubPage tabs', () => {
     renderChapterHub();
 
     const lessonsTab = screen.getByRole('tab', { name: 'Lessons' });
+    const mindMapTab = screen.getByRole('tab', { name: 'Mind Map' });
     const notesTab = screen.getByRole('tab', { name: 'Notes' });
     const testTab = screen.getByRole('tab', { name: 'Test' });
 
     lessonsTab.focus();
     fireEvent.keyDown(lessonsTab, { key: 'ArrowRight' });
-    expect(notesTab.getAttribute('aria-selected')).toBe('true');
-    expect(document.activeElement).toBe(notesTab);
-    expect(window.location.search).toBe('?tab=notes');
+    expect(mindMapTab.getAttribute('aria-selected')).toBe('true');
+    expect(document.activeElement).toBe(mindMapTab);
+    expect(window.location.search).toBe('?tab=mindmap');
 
-    fireEvent.keyDown(notesTab, { key: 'End' });
+    fireEvent.keyDown(mindMapTab, { key: 'End' });
     expect(testTab.getAttribute('aria-selected')).toBe('true');
     expect(document.activeElement).toBe(testTab);
     expect(window.location.search).toBe('?tab=test');

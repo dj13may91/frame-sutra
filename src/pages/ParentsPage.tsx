@@ -1,215 +1,165 @@
-import { Mail, ShieldCheck } from 'lucide-react';
+import { CheckCircle2, Mail, ShieldCheck, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
+
+const TRUST_PILLARS = [
+  {
+    title: 'Zero Ads & Zero Sales Calls',
+    detail: 'No pop-ups, no telemarketer spam, no monthly auto-debits, and no noisy leaderboards.',
+  },
+  {
+    title: 'Exact 2026 NCERT Match',
+    detail: 'Class 9 Maths follows NCERT Ganita Manjari (Part 1, 2026) chapter-by-chapter with verified exercise timestamps.',
+  },
+  {
+    title: 'Free Videos & Chapter PDFs',
+    detail: 'All bite-sized ~10-min lessons, One-Shot revisions, interactive Mind Maps, and Study Kit PDFs are free—no login wall.',
+  },
+];
 
 const FAQ_ITEMS = [
   {
+    q: 'Are all lesson videos, Mind Maps, and worksheets really free?',
+    a: 'Yes. All concept lessons, One-Shot revisions, interactive Mind Maps, and chapter Study Kit PDFs are free with zero sign-up wall. Optional Chapter Test Packs (regularly ₹79 one-time, no subscription) are currently free for a limited time.',
+  },
+  {
     q: 'Can Frame Sutra replace monthly tuition?',
-    a: 'Not on its own for every student. It has videos and chapter tests for live chapters, with notes and worksheets for some, but there is no live teacher for doubts. Use it for self-study or alongside tuition.',
+    a: 'It is built for calm, self-paced clarity and exam revision—either as a primary study companion or alongside school/tuition. Every concept is broken into short ~10-min single-topic videos with exact NCERT question timestamps.',
   },
   {
-    q: 'Are all lesson videos and notes really free?',
-    a: 'All concept videos, one-shot revisions, and NCERT practice videos are free with no sign-up wall. Where published, chapter Mind Map and Worksheet PDFs are free too. Optional chapter test packs (regularly ₹79 one-time) are currently free for a limited time.',
+    q: 'How can I check if my child is actually studying?',
+    a: 'Once signed in with Google, open Profile to see lessons watched, test scores, weak topics to rewatch, and a 1-click Weekly Parent Summary you can copy or share on WhatsApp.',
   },
   {
-    q: 'Are the teachers real faculty or animated guides?',
-    a: 'Lessons are presented by animated guides (like Varsha Ma’am for Maths) so visuals stay calm and distraction-free. Every script, diagram, worked solution, and answer key is written and checked by our team.',
-  },
-  {
-    q: 'Does this match the new 2026 NCERT books?',
-    a: 'Yes. Class 9 Mathematics follows the NCERT Ganita Manjari (Part 1, 2026) textbook chapter by chapter, with exact section and exercise references.',
-  },
-  {
-    q: 'Is there any monthly subscription or auto-renewal?',
-    a: 'No. Chapter test packs are regularly a one-time ₹79 purchase (currently free for a limited time) with no subscription or auto-renewal. Final refund and payment terms will be published on the Terms & Privacy page before paid checkout is turned on.',
-  },
-  {
-    q: 'Do students need to create an account to start?',
-    a: 'No. Students can watch videos and open free PDFs immediately. Signing in with Google is only needed to sync progress, test reports, and unlocked packs across devices.',
+    q: 'Are the lessons human-verified for NCERT accuracy?',
+    a: 'Yes. Animated guides keep visuals calm and distraction-free while every script, coordinate diagram, worked solution, and answer key is independently checked by our team against NCERT 2026.',
   },
 ];
 
 export function ParentsPage() {
   return (
     <main className="page">
-      <div className="container">
-        <div style={{ maxWidth: 680, marginBottom: 24 }}>
+      <div className="container" style={{ display: 'grid', gap: 24, maxWidth: 960 }}>
+        {/* Clean Header */}
+        <section style={{ display: 'grid', gap: 8 }}>
           <div className="eyebrow">
             <ShieldCheck size={14} color="var(--track-emerald)" aria-hidden="true" />
-            <span>For parents</span>
+            <span>For Parents</span>
           </div>
-          <h1 className="page-title" style={{ marginTop: 6 }}>
-            Honest pricing, real progress, zero distractions
+          <h1 className="page-title" style={{ margin: 0 }}>
+            Calm, honest NCERT study — verified in 30 seconds
           </h1>
-          <p className="muted" style={{ marginTop: 8 }}>
-            No pushy sales calls, no monthly auto-debits, and no noisy leaderboards. Know what your child watched,
-            how they scored, and what to revise in 30 seconds.
+          <p className="muted" style={{ margin: 0, maxWidth: '62ch' }}>
+            Built so Indian Class 9 &amp; 10 students learn concepts visually without ratta, ads, or subscription traps.
           </p>
-        </div>
+        </section>
 
-        {/* Pricing Comparison + Sample Weekly Report */}
-        <section aria-label="Pricing and weekly snapshot" style={{ marginBottom: 28 }}>
-          <div className="grid-2" style={{ gap: 20, alignItems: 'start' }}>
-            <div className="surface-card" style={{ padding: 20 }}>
-              <div style={{ fontWeight: 700, marginBottom: 10 }}>
-                What is free vs Test Pack (<s className="mono price-strike">₹79</s>{' '}
-                <span className="price-free-text">Free for a limited time</span>)
+        {/* Module 1: 3-Pillar Trust Pledge */}
+        <section
+          aria-label="Our pledge to parents"
+          style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 14 }}
+        >
+          {TRUST_PILLARS.map((pillar) => (
+            <div key={pillar.title} className="surface-card" style={{ padding: 18, display: 'grid', gap: 6, alignContent: 'start' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <CheckCircle2 size={16} color="var(--track-emerald)" aria-hidden="true" />
+                <h2 style={{ margin: 0, fontSize: '0.98rem', fontWeight: 700 }}>{pillar.title}</h2>
               </div>
-              <table className="compare-table">
-                <thead>
-                  <tr>
-                    <th>Feature</th>
-                    <th>Free</th>
-                    <th>
-                      <s className="mono price-strike">₹79</s> Free
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>All Hinglish video lessons</td>
-                    <td className="compare-yes">Included</td>
-                    <td className="compare-yes">Included</td>
-                  </tr>
-                  <tr>
-                    <td>Mind Map &amp; Worksheet PDFs (where published)</td>
-                    <td className="compare-yes">Included</td>
-                    <td className="compare-yes">Included</td>
-                  </tr>
-                  <tr>
-                    <td>Chapter test with instant score</td>
-                    <td className="muted">1 sample Q</td>
-                    <td className="compare-yes">Full test</td>
-                  </tr>
-                  <tr>
-                    <td>Worked solutions PDF + video links</td>
-                    <td className="muted">—</td>
-                    <td className="compare-yes">Included</td>
-                  </tr>
-                </tbody>
-              </table>
-
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 14 }}>
-                <Link to="/about" className="btn btn-sm">
-                  Who makes Frame Sutra
-                </Link>
-                <Link to="/legal/terms" className="btn btn-sm btn-ghost">
-                  Terms &amp; privacy (draft)
-                </Link>
-                <a href="mailto:support@framesutra.in" className="btn btn-sm btn-ghost">
-                  <Mail size={14} aria-hidden="true" />
-                  <span>support@framesutra.in</span>
-                </a>
-              </div>
+              <p className="small muted" style={{ margin: 0, lineHeight: 1.5 }}>
+                {pillar.detail}
+              </p>
             </div>
+          ))}
+        </section>
 
-            <div className="surface-card paper-notebook" style={{ padding: 20, display: 'grid', gap: 12 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                <span style={{ fontWeight: 700 }}>Preview: weekly parent snapshot</span>
-                <span className="pill">Sample data</span>
-              </div>
-              <div className="small muted">
-                Illustrative numbers only (not live student data). Once signed in, your real weekly summary is generated
-                inside <Link to="/account" style={{ color: 'var(--accent-primary)', fontWeight: 600 }}>Profile</Link>.
-              </div>
-              <div className="small muted">Class 9 Maths · Chapter 1 (Coordinates)</div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
-                <div className="surface-paper" style={{ padding: 10 }}>
-                  <div className="mono" style={{ fontWeight: 700 }}>5 / 8</div>
-                  <div style={{ fontSize: '0.74rem', color: 'var(--ink-muted)' }}>Lessons watched</div>
-                </div>
-                <div className="surface-paper" style={{ padding: 10 }}>
-                  <div className="mono" style={{ fontWeight: 700, color: 'var(--track-emerald)' }}>80%</div>
-                  <div style={{ fontSize: '0.74rem', color: 'var(--ink-muted)' }}>Last test score</div>
-                </div>
-                <div className="surface-paper" style={{ padding: 10 }}>
-                  <div className="mono" style={{ fontWeight: 700, color: 'var(--express-amber)' }}>1 topic</div>
-                  <div style={{ fontSize: '0.74rem', color: 'var(--ink-muted)' }}>Needs rewatch</div>
-                </div>
-              </div>
-              <div
+        {/* Module 2: 30-Second Weekly Progress Snapshot Preview */}
+        <section
+          className="surface-card paper-notebook"
+          aria-label="Weekly student progress preview"
+          style={{ padding: 22, display: 'grid', gap: 14 }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+            <div>
+              <div className="eyebrow">What you see every week</div>
+              <h2 className="section-title" style={{ margin: '4px 0 0', fontSize: '1.12rem' }}>
+                30-Second Student Progress Snapshot
+              </h2>
+            </div>
+            <span className="pill">Sample preview</span>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 10 }}>
+            <div className="surface-paper" style={{ padding: 12 }}>
+              <div className="mono" style={{ fontWeight: 700, fontSize: '1.1rem' }}>5 / 8</div>
+              <div className="small muted">Ch 01 lessons watched</div>
+            </div>
+            <div className="surface-paper" style={{ padding: 12 }}>
+              <div className="mono" style={{ fontWeight: 700, fontSize: '1.1rem', color: 'var(--track-emerald)' }}>80%</div>
+              <div className="small muted">Chapter test score</div>
+            </div>
+            <div className="surface-paper" style={{ padding: 12 }}>
+              <div className="mono" style={{ fontWeight: 700, fontSize: '1.1rem', color: 'var(--express-amber)' }}>1 topic</div>
+              <div className="small muted">Needs 2-min rewatch (L03 · 02:32)</div>
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+            <span className="small muted">
+              Sign in with Google on your child&apos;s device to unlock live weekly reports inside Profile.
+            </span>
+            <Link to="/account" className="btn btn-sm btn-primary">
+              <Sparkles size={14} aria-hidden="true" />
+              <span>Open Student Profile</span>
+            </Link>
+          </div>
+        </section>
+
+        {/* Module 3: 4 High-Intent FAQ Accordions + Direct Support */}
+        <section className="surface-card" aria-label="Parent FAQs" style={{ padding: 22, display: 'grid', gap: 12 }}>
+          <h2 className="section-title" style={{ margin: 0, fontSize: '1.12rem' }}>
+            Common parent questions
+          </h2>
+
+          <div style={{ display: 'grid', gap: 8 }}>
+            {FAQ_ITEMS.map((item, idx) => (
+              <details
+                key={item.q}
+                open={idx === 0}
                 className="surface-paper"
-                style={{
-                  padding: '10px 12px',
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  gap: 10,
-                  flexWrap: 'wrap',
-                }}
+                style={{ padding: '12px 14px', borderRadius: 'var(--radius-sm)' }}
               >
-                <span className="small">
-                  <strong>Revise next:</strong> Quadrant sign rules
-                </span>
-                <span className="mono small" style={{ color: 'var(--accent-primary)', fontWeight: 600 }}>
-                  L03 · 02:32
-                </span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <div className="coord-rule" />
-
-        {/* Why Frame Sutra Is Different */}
-        <section aria-label="Why Frame Sutra is different" style={{ marginBottom: 28 }}>
-          <div className="eyebrow">Why Frame Sutra is different</div>
-          <h2 className="section-title" style={{ marginTop: 4, marginBottom: 14 }}>
-            Calm, verifiable study tools—zero coaching hype
-          </h2>
-
-          <div className="surface-card" style={{ overflow: 'hidden' }}>
-            <div className="diff-row">
-              <div>
-                <div style={{ fontWeight: 700 }}>Wrong answer? We show you the exact second to rewatch.</div>
-                <div className="small muted">Every test question links directly to the moment in the lesson that explains it.</div>
-              </div>
-              <span className="pill pill-amber mono">Q3 wrong → L03 · 02:32</span>
-            </div>
-
-            <div className="diff-row">
-              <div>
-                <div style={{ fontWeight: 700 }}>Built on the new NCERT books.</div>
-                <div className="small muted">Chapter by chapter on <em>Ganita Manjari</em> (Part 1, 2026), not old videos re-labelled.</div>
-              </div>
-              <span className="pill pill-accent">NCERT 2026</span>
-            </div>
-
-            <div className="diff-row">
-              <div>
-                <div style={{ fontWeight: 700 }}>Free to learn. Optional chapter tests free for a limited time.</div>
-                <div className="small muted">All videos, plus mind maps and worksheets where published, are free forever. Optional test packs (regularly ₹79 one-time) are currently free for a limited time, with no subscription.</div>
-              </div>
-              <span className="pill pill-emerald">
-                <s className="mono price-strike-on-pill">₹79</s> Free for a limited time
-              </span>
-            </div>
-
-            <div className="diff-row">
-              <div>
-                <div style={{ fontWeight: 700 }}>Animated lessons, checked by people.</div>
-                <div className="small muted">Calm animated guides with no ads or noise. Every script and answer key is checked by our team.</div>
-              </div>
-              <span className="pill pill-emerald">Team reviewed</span>
-            </div>
-          </div>
-        </section>
-
-        <div className="coord-rule" />
-
-        {/* FAQ */}
-        <section aria-label="Frequently asked questions">
-          <div className="eyebrow">Questions from parents &amp; students</div>
-          <h2 className="section-title" style={{ marginTop: 4, marginBottom: 14 }}>
-            Frequently asked questions
-          </h2>
-
-          <div className="faq-list">
-            {FAQ_ITEMS.map((item) => (
-              <details key={item.q} className="faq-item surface-card">
-                <summary className="faq-summary">{item.q}</summary>
-                <p className="small muted faq-answer">{item.a}</p>
+                <summary style={{ fontWeight: 600, fontSize: '0.94rem', cursor: 'pointer' }}>
+                  {item.q}
+                </summary>
+                <p className="small muted" style={{ margin: '8px 0 0', lineHeight: 1.55 }}>
+                  {item.a}
+                </p>
               </details>
             ))}
+          </div>
+
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: 10,
+              paddingTop: 10,
+              borderTop: '1px solid var(--border-hairline)',
+            }}
+          >
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              <Link to="/about" className="btn btn-sm">
+                About Frame Sutra
+              </Link>
+              <Link to="/legal/privacy" className="btn btn-sm btn-ghost">
+                Privacy &amp; Terms
+              </Link>
+            </div>
+            <a href="mailto:support@framesutra.in" className="btn btn-sm">
+              <Mail size={14} aria-hidden="true" />
+              <span>support@framesutra.in</span>
+            </a>
           </div>
         </section>
       </div>

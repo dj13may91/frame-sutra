@@ -15,12 +15,15 @@ export type AvatarRole =
   | 'examiner'
   | 'quartermaster';
 
+export type SubjectName = 'Maths' | 'Science' | 'SST' | 'English';
+export type SubjectSlug = 'maths' | 'science' | 'sst' | 'english';
+
 export interface Course {
   id: string;
   slug: string;
   class_grade: 9 | 10;
-  subject: 'Maths' | 'Science';
-  subject_slug: 'maths' | 'science';
+  subject: SubjectName;
+  subject_slug: SubjectSlug;
   board_edition: string;
   title: string;
   subtitle: string;
@@ -154,7 +157,7 @@ export interface LastStudied {
 export interface StudyPlan {
   classGrade: 9 | 10;
   board: 'CBSE' | 'State Board' | 'ICSE';
-  subjects: ('Maths' | 'Science')[];
+  subjects: SubjectName[];
   examGoal: 'Unit test' | 'Half-yearly' | 'Annual / Board';
   examMonth: string;
   language: 'Hinglish' | 'English';

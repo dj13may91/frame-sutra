@@ -58,7 +58,7 @@ export function OnboardingDialog() {
 
   const [classGrade, setClassGrade] = useState<9 | 10>(studyPlan?.classGrade ?? 9);
   const [board, setBoard] = useState<StudyPlan['board']>(studyPlan?.board ?? 'CBSE');
-  const [subjects, setSubjects] = useState<('Maths' | 'Science')[]>(
+  const [subjects, setSubjects] = useState<StudyPlan['subjects']>(
     studyPlan?.subjects ?? ['Maths']
   );
   const [examGoal, setExamGoal] = useState<StudyPlan['examGoal']>(
@@ -94,7 +94,7 @@ export function OnboardingDialog() {
     return () => dialog.removeEventListener('close', onClose);
   }, [setOnboardingOpen]);
 
-  const toggleSubject = (sub: 'Maths' | 'Science') => {
+  const toggleSubject = (sub: StudyPlan['subjects'][number]) => {
     setSubjects((prev) => {
       if (prev.includes(sub)) {
         return prev.length > 1 ? prev.filter((s) => s !== sub) : prev;
@@ -185,7 +185,7 @@ export function OnboardingDialog() {
             Subjects you want to focus on
           </div>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-            {(['Maths', 'Science'] as const).map((sub) => {
+            {(['Maths', 'Science', 'SST', 'English'] as const).map((sub) => {
               const active = subjects.includes(sub);
               return (
                 <button

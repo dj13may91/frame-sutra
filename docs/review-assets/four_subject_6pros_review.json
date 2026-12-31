@@ -1,0 +1,138 @@
+{
+  "groups": {
+    "group_brand_content_canva": {
+      "label": "Social Media Manager, Global Head of Content, Canva Head of Design",
+      "model": "gemini-3.6-flash",
+      "response": {
+        "group_consensus": "The panel unanimously agrees that expanding Frame Sutra to 4 subjects makes it a complete middle-school study portal, but the desktop and mobile layout must adapt to prevent visual clutter. Eliminating hero vertical stretch, elevating the Interactive Mind Map into a top-tier tab, and unifying subject navigation into a sleek horizontal bar will immediately transform the app into an effortless, high-trust visual learning platform.",
+        "decisions": {
+          "hero_whitespace_fix": "Set hero grid items to `align-items: start` on desktop so the left brand card fits its content naturally without stretching, and fill the natural bottom slot with a crisp 1-line multi-subject 'Recent Activity' pill strip.",
+          "view_all_chapters_placement": "Relocate 'View all 11 live & upcoming chapters \u2192' from the bottom-right footer of the lesson list to the upper right section header of the Curriculum Hub bar, adjacent to the chapter selection pills.",
+          "parents_page_and_entry_fix": "Move 'For Parents' link into the main top navigation bar beside 'About'. Redesign `/parents` into 3 scannable cards: (1) Zero-hype pricing & NCERT 2026 guarantee, (2) 10-second visual Student Progress Snapshot, and (3) 5-item accordion FAQ.",
+          "continue_watching_multi_subject": "Create a dedicated horizontal 'Continue Learning' strip below the main hero that displays 1 to 4 active lesson cards across Maths, Science, SST, and English, each with a micro subject tag, auto-collapsing into a compact welcome pill when empty.",
+          "interactive_mindmap_elevation": "Elevate Mind Map to a primary top-tier tab on Chapter Hub: `Lessons | Mind Map (Active Recall) | Notes & PDFs | Test`. Add a prominent 'Mind Map Available' pill inside the chapter card on Home.",
+          "mindmap_pdf_2clicks_verdict": "KEEP_HEADER_BUTTON \u2014 Keeping 'Download Mind Map PDF' directly on the Mind Map tab header ensures zero-friction 1-click access during exam night, while keeping a secondary link inside the unified Study Kit.",
+          "express_card_full_clickable": "YES \u2014 Turn the entire 'EXPRESS \u00b7 L06' purple container into an anchor link with hover lift (-2px Y-trans), purple border glow, cursor-pointer, and accessible keyboard focus state.",
+          "four_subject_scalability": "Replace the multi-row stacked filter pills (Class 9/10 + Maths/Science/SST/English) on mobile and desktop with a sleek single-line horizontal scroll tab container featuring active indicator underlines and subject count badges."
+        },
+        "quotes": [
+          {
+            "name": "Rhea Malhotra",
+            "role": "Social Media Manager",
+            "quote": "Stacking three rows of filter pills on mobile hides our thumbnail before the student even scrolls \u2014 single-line horizontal subject tabs keep the visual momentum fast and punchy!"
+          },
+          {
+            "name": "Marcus Vance",
+            "role": "Global Head of Content",
+            "quote": "Burying the Interactive Mind Map inside a generic 'Notes' tab hides our strongest active-recall tool; giving it a dedicated top-level tab gives students direct access to cognitive practice."
+          },
+          {
+            "name": "Sienna Brooks",
+            "role": "Head of Design (Canva)",
+            "quote": "The awkward gap under the hero brand card disrupts surface hierarchy \u2014 letting cards wrap dynamically around a multi-subject resume strip restores balance and visual warmth."
+          }
+        ]
+      }
+    },
+    "group_figma_google_creative": {
+      "label": "Figma Head of Design Systems, Google UX Architect, Creative Director",
+      "model": "gemini-3.8-flash",
+      "response": {
+        "group_consensus": "The 4-subject expansion breaks the current layout through excessive button pill stacking and an artificially stretched hero card. By elevating Class and Subject selectors into a unified, sticky navigation hierarchy and decoupling the hero card heights, Frame Sutra achieves a calm, scannable architecture that comfortably scales to 6+ subjects. Elevating the Interactive Mind Map to a top-level tab and calming the Parents page transforms niche functional tools into immediate trust drivers.",
+        "decisions": {
+          "hero_whitespace_fix": "Change the desktop hero CSS grid from 'align-items: stretch' to 'align-items: start' with 'height: auto'. Reclaim internal card space by tightening container padding from p-8 to p-6 and replacing the dead white space with a compact 'Active Syllabus & NCERT 2026 Audit' status pill strip that balances the right video thumbnail card.",
+          "view_all_chapters_placement": "Move 'View all 11 live & upcoming chapters \u2192' out of the bottom lesson footer and position it directly in the Curriculum section header row, right-aligned opposite the chapter navigation tabs.",
+          "parents_page_and_entry_fix": "Promote 'For Parents' from the hero utility footer into the primary desktop top navigation (and bottom mobile nav bar). Completely declutter '/parents' by removing the defensive \u20b979 price comparison matrix; lead with an interactive 30-second student progress card preview, followed by 3 verified trust criteria (Zero ads/calls, 2026 NCERT verbatim, human-checked solutions) and 4 high-intent FAQs with direct WhatsApp founder support.",
+          "continue_watching_multi_subject": "Extract 'Continue Watching' from the brand hero into an autonomous, horizontal 3-card carousel directly below the hero. Each card displays subject tag, chapter/lesson title, duration progress bar, and instant resume CTA; when progress is empty, it collapses smoothly into a single prominent 'Start Ch 01' onboarding card.",
+          "interactive_mindmap_elevation": "Elevate chapter tabs on ChapterHubPage from [Lessons | Notes | Test] to [Lessons | Mind Map | Study Kit | Test]. Add a distinct '\ud83e\udde0 Interactive Mind Map' quick-action pill alongside 'Free Study Kit (PDFs)' on both Home and Chapter cards to deep-link directly into the active recall view.",
+          "mindmap_pdf_2clicks_verdict": "ROUTE_VIA_STUDY_KIT. The Mind Map tab must remain an uncluttered, focused active recall surface (fold/unfold toggles and video timestamp links); channeling printable asset downloads through the unified Study Kit modal ensures students download complete, verified revision packages in one single place.",
+          "express_card_full_clickable": "YES. Wrap the entire Express card inside an accessible anchor link with 'role=\"link\"', hover elevation ('hover:border-primary-500 hover:shadow-sm transition-all cursor-pointer'), and apply 'pointer-events: none' to the inner 'Watch one-shot' button to eliminate nested interactive target conflicts for screen readers.",
+          "four_subject_scalability": "The current triple-stacked filter pills (Format row + Class row + Subject row) create severe cognitive fatigue on desktop and consume half the vertical viewport on mobile. Consolidate Class into a single header dropdown ('Class 9 \u25be'), render Subjects as a single scrollable edge-to-edge pill rail ('Maths | Science | SST | English'), and shift Format ('Full Chapters / One-Shot') into a clean inline segment inside the curriculum section header."
+        },
+        "quotes": [
+          {
+            "name": "Devon Park",
+            "role": "Head of Design Systems (Figma)",
+            "quote": "Stacking three distinct filter tiers above the chapter list creates severe token and layout bloat; promote Class to the header and let the subjects breathe on a single semantic segment rail."
+          },
+          {
+            "name": "Priya Krishnan",
+            "role": "Principal UX Architect (Google / Material Design)",
+            "quote": "On mobile screens, four subjects across three stacked button bars push the actual lesson list below the fold; ergonomics demands an edge-to-edge scrollable subject strip and full-bleed tap targets."
+          },
+          {
+            "name": "Elena Rostova",
+            "role": "Creative Director (Duolingo / Apple HIG Specialist)",
+            "quote": "The Folded Mind Map is Frame Sutra's signature superpower\u2014hiding it behind a generic 'Notes' label robs students of the instant delight of active visual recall."
+          }
+        ]
+      }
+    }
+  },
+  "audit": [
+    {
+      "tag": "group_brand_content_canva",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 0,
+      "status": "http_503",
+      "latency_ms": 7539
+    },
+    {
+      "tag": "group_brand_content_canva",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 0,
+      "status": "http_503",
+      "latency_ms": 5208
+    },
+    {
+      "tag": "group_brand_content_canva",
+      "model": "gemini-3-flash-preview",
+      "thinking": "high",
+      "thoughts_tok": 0,
+      "status": "rate_limited_429",
+      "latency_ms": 100
+    },
+    {
+      "tag": "group_brand_content_canva",
+      "model": "gemini-3.6-flash",
+      "thinking": "high",
+      "thoughts_tok": 2006,
+      "status": "ok",
+      "latency_ms": 48330
+    },
+    {
+      "tag": "group_figma_google_creative",
+      "model": "gemini-3.6-flash",
+      "thinking": "high",
+      "thoughts_tok": 0,
+      "status": "error",
+      "latency_ms": 60074
+    },
+    {
+      "tag": "group_figma_google_creative",
+      "model": "gemini-3.8-flash",
+      "thinking": "high",
+      "thoughts_tok": 2113,
+      "status": "ok",
+      "latency_ms": 28610
+    },
+    {
+      "tag": "4sub_6pros_synthesis",
+      "model": "gemini-3-flash-preview",
+      "thinking": "high",
+      "thoughts_tok": 0,
+      "status": "rate_limited_429",
+      "latency_ms": 55
+    },
+    {
+      "tag": "4sub_6pros_synthesis",
+      "model": "gemini-3.8-flash",
+      "thinking": "high",
+      "thoughts_tok": 1511,
+      "status": "ok",
+      "latency_ms": 33537
+    }
+  ]
+}

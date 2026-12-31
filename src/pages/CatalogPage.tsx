@@ -3,13 +3,16 @@ import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { CHAPTERS, COURSES, TEST_PACKS, getLessonsForChapter, pad2 } from '../data/seed';
 import { useStudy } from '../state/StudyContext';
+import type { SubjectName } from '../types/schema';
+
+const ALL_SUBJECTS: readonly SubjectName[] = ['Maths', 'Science', 'SST', 'English'];
 
 interface CatalogPageProps {
   onOpenJump: () => void;
 }
 
 export function CatalogPage({ onOpenJump: _onOpenJump }: CatalogPageProps) {
-  const { classSlug } = useParams();
+  const { classSlug, subjectSlug } = useParams();
   const {
     completedLessonIds,
     isPackUnlocked,
@@ -19,21 +22,37 @@ export function CatalogPage({ onOpenJump: _onOpenJump }: CatalogPageProps) {
   } = useStudy();
 
   const urlGrade = classSlug === 'class-9' ? 9 : classSlug === 'class-10' ? 10 : null;
-  const routeKey = classSlug ?? '';
+  const urlSubject: SubjectName | null =
+    subjectSlug === 'maths'
+      ? 'Maths'
+      : subjectSlug === 'science'
+        ? 'Science'
+        : subjectSlug === 'sst'
+          ? 'SST'
+          : subjectSlug === 'english'
+            ? 'English'
+            : null;
+  const routeKey = `${classSlug ?? ''}:${subjectSlug ?? ''}`;
   const [gradeOverride, setGradeOverride] = useState<{ key: string; grade: 9 | 10 } | null>(null);
+  const [subjectOverride, setSubjectOverride] = useState<{ key: string; subject: SubjectName } | null>(null);
   const gradeFilter: 9 | 10 =
     (gradeOverride?.key === routeKey ? gradeOverride.grade : null) ??
     urlGrade ??
     studyPlan?.classGrade ??
     9;
+  const subjectFilter: SubjectName =
+    (subjectOverride?.key === routeKey ? subjectOverride.subject : null) ??
+    urlSubject ??
+    'Maths';
   const setGradeFilter = (grade: 9 | 10) => setGradeOverride({ key: routeKey, grade });
+  const setSubjectFilter = (subject: SubjectName) => setSubjectOverride({ key: routeKey, subject });
 
   const gradeChapters = useMemo(() => {
     return CHAPTERS.filter((ch) => {
       const course = COURSES.find((c) => c.id === ch.course_id);
-      return course?.class_grade === gradeFilter;
+      return course?.class_grade === gradeFilter && course?.subject === subjectFilter;
     });
-  }, [gradeFilter]);
+  }, [gradeFilter, subjectFilter]);
 
   const publishedChapters = useMemo(
     () => gradeChapters.filter((ch) => ch.is_published),
@@ -49,15 +68,15 @@ export function CatalogPage({ onOpenJump: _onOpenJump }: CatalogPageProps) {
     <main className="page">
       <div className="container">
         <div>
-          <div className="eyebrow">Classes &amp; chapters</div>
+          <div className="eyebrow">Classes &amp; subjects</div>
           <h1 className="page-title">NCERT chapters</h1>
           <p className="muted small" style={{ marginTop: 8 }}>
             Browse chapter-by-chapter animated lessons, worked exercises, and practice packs.
           </p>
         </div>
 
-        {/* Single Class 9 / Class 10 Switch */}
-        <div style={{ marginTop: 20 }}>
+        {/* Class & Subject Switches */}
+        <div style={{ marginTop: 20, display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
           <div className="segmented" role="group" aria-label="Class filter">
             <button type="button" aria-pressed={gradeFilter === 9} onClick={() => setGradeFilter(9)}>
               Class 9
@@ -66,28 +85,87 @@ export function CatalogPage({ onOpenJump: _onOpenJump }: CatalogPageProps) {
               Class 10
             </button>
           </div>
+
+          <div className="segmented" role="group" aria-label="Subject filter">
+            {ALL_SUBJECTS.map((sub) => (
+              <button
+                key={sub}
+                type="button"
+                aria-pressed={subjectFilter === sub}
+                onClick={() => setSubjectFilter(sub)}
+              >
+                {sub}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Chapters */}
         {publishedChapters.length === 0 ? (
-          <div className="surface-card" style={{ marginTop: 22, padding: 24 }}>
-            <div className="eyebrow">Class {gradeFilter}</div>
-            <h2 style={{ margin: '6px 0 6px', fontSize: '1.15rem', fontWeight: 700 }}>
-              Class {gradeFilter} — Coming soon
-            </h2>
-            <p className="small muted" style={{ margin: 0, maxWidth: 620 }}>
-              Class 9 Mathematics (NCERT Ganita Manjari Part 1) is live first. Class {gradeFilter} chapters are next in
-              production.
-            </p>
-            {gradeFilter !== 9 && (
-              <button
-                type="button"
-                className="btn btn-sm btn-primary"
-                style={{ marginTop: 14 }}
-                onClick={() => setGradeFilter(9)}
-              >
-                Browse Class 9 chapters
-              </button>
+          <div className="surface-card" style={{ marginTop: 22, padding: 24, display: 'grid', gap: 14 }}>
+            <div>
+              <div className="eyebrow">Class {gradeFilter} · {subjectFilter}</div>
+              <h2 style={{ margin: '6px 0 6px', fontSize: '1.15rem', fontWeight: 700 }}>
+                Class {gradeFilter} {subjectFilter} — Coming soon
+              </h2>
+              <p className="small muted" style={{ margin: 0, maxWidth: 620 }}>
+                Class 9 Mathematics (NCERT Ganita Manjari Part 1) is live first. Class {gradeFilter}{' '}
+                {subjectFilter} chapters are next in production.
+              </p>
+            </div>
+
+            {upcomingChapters.length > 0 && (
+              <div style={{ display: 'grid', gap: 4 }}>
+                {upcomingChapters.map((ch) => {
+                  const isNotified = notifyChapterIds.includes(ch.id);
+                  return (
+                    <div
+                      key={ch.id}
+                      style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        flexWrap: 'wrap',
+                        gap: 10,
+                        padding: '10px 0',
+                        borderTop: '1px solid var(--border-hairline)',
+                      }}
+                    >
+                      <div>
+                        <span className="mono pill pill-accent" style={{ fontSize: '0.72rem', marginRight: 8 }}>
+                          CH{pad2(ch.number)}
+                        </span>
+                        <strong style={{ fontSize: '0.94rem' }}>{ch.title}</strong>
+                        <div className="small muted" style={{ marginTop: 2 }}>{ch.summary}</div>
+                      </div>
+                      <button
+                        type="button"
+                        className={`btn btn-sm ${isNotified ? 'btn-emerald' : ''}`}
+                        onClick={() => toggleNotifyChapter(ch.id)}
+                        aria-pressed={isNotified}
+                      >
+                        {isNotified ? <BellRing size={14} aria-hidden="true" /> : <Bell size={14} aria-hidden="true" />}
+                        <span>{isNotified ? 'Notified ✓' : 'Notify me'}</span>
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+            {(gradeFilter !== 9 || subjectFilter !== 'Maths') && (
+              <div>
+                <button
+                  type="button"
+                  className="btn btn-sm btn-primary"
+                  onClick={() => {
+                    setGradeFilter(9);
+                    setSubjectFilter('Maths');
+                  }}
+                >
+                  Browse Class 9 Maths chapters
+                </button>
+              </div>
             )}
           </div>
         ) : (
