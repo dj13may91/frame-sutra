@@ -43,6 +43,19 @@ CH_TITLES_C9 = {
 }
 
 
+def urlopen_json_with_retry(req: urllib.request.Request, retries: int = 3) -> dict[str, Any]:
+    last_err: Exception | None = None
+    for attempt in range(retries):
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except Exception as err:
+            last_err = err
+            if attempt + 1 < retries:
+                time.sleep(2 ** attempt)
+    raise RuntimeError(f"YouTube API request failed after {retries} attempts: {last_err}")
+
+
 def get_access_token() -> str:
     cid = os.environ.get("YOUTUBE_CLIENT_ID", "").strip()
     csec = os.environ.get("YOUTUBE_CLIENT_SECRET", "").strip()
@@ -59,15 +72,13 @@ def get_access_token() -> str:
         "grant_type": "refresh_token",
     }).encode("utf-8")
     req = urllib.request.Request("https://oauth2.googleapis.com/token", data=data, method="POST")
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        return json.loads(resp.read().decode("utf-8"))["access_token"]
+    return urlopen_json_with_retry(req)["access_token"]
 
 
 def yt_get(tok: str, path: str, params: dict[str, Any]) -> dict[str, Any]:
     url = f"https://www.googleapis.com/youtube/v3/{path}?{urllib.parse.urlencode(params)}"
     req = urllib.request.Request(url, headers={"Authorization": f"Bearer {tok}"})
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    return urlopen_json_with_retry(req)
 
 
 def parse_iso8601_duration(dur: str) -> int:
@@ -141,9 +152,9 @@ def extract_drive_links(description: str) -> list[dict[str, str]]:
     return found
 
 
-def slugify(text: str) -> str:
+def slugify(text: str, fallback: str = "lesson") -> str:
     s = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
-    return s[:64] or "lesson"
+    return s[:64] or re.sub(r"[^a-z0-9]+", "-", fallback.lower()).strip("-") or "lesson"
 
 
 def parse_video_meta(title: str, duration_sec: int) -> dict[str, Any] | None:
@@ -189,11 +200,11 @@ def main() -> int:
     ch = yt_get(tok, "channels", {"part": "snippet,contentDetails,statistics", "mine": "true"})["items"][0]
     uploads_pl = ch["contentDetails"]["relatedPlaylists"]["uploads"]
 
-    # Fetch all unique uploads (up to 400)
+    # Paginate all uploads until nextPageToken is exhausted
     seen_ids: list[str] = []
     seen_set: set[str] = set()
     pt = None
-    while len(seen_ids) < 400:
+    while True:
         params: dict[str, Any] = {"part": "snippet,status", "playlistId": uploads_pl, "maxResults": 50}
         if pt:
             params["pageToken"] = pt
@@ -260,7 +271,7 @@ def main() -> int:
                     existing_urls.add(dl["url"])
 
         lesson_id = f"{ch_id.replace('-', '')}-{'oneshot' if meta['kind'] == 'oneshot' else meta['code'].lower()}"
-        lesson_slug = f"{lesson_id}-{slugify(meta['clean_title'])}"
+        lesson_slug = f"{lesson_id}-{slugify(meta['clean_title'], fallback=f'video-{vid[:8]}')}"
         lessons_out.append({
             "id": lesson_id,
             "chapter_id": ch_id,
