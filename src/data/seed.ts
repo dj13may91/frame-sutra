@@ -251,7 +251,7 @@ const BASE_CHAPTERS: Chapter[] = [
     slug: 'c9-eng-tenses-and-modals',
     number: 2,
     title: 'Tenses, Modals & Editing (Grammar)',
-    summary: 'Zero-ratta visual timelines for all 12 tenses plus CBSE gap-filling & editing drills.',
+    summary: 'Visual timelines for all 12 tenses plus CBSE gap-filling & editing drills — no mugging up.',
     edition_tag: 'NCERT Class 9 English (Coming Soon)',
     diagram_note: 'Grammar timeline visuals in drafting.',
     worked_solution_note: 'Coming soon.',

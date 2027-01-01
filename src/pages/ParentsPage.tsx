@@ -49,7 +49,7 @@ export function ParentsPage() {
             Calm, honest NCERT study — verified in 30 seconds
           </h1>
           <p className="muted" style={{ margin: 0, maxWidth: '62ch' }}>
-            Built so Indian Class 9 &amp; 10 students learn concepts visually without ratta, ads, or subscription traps.
+            Don’t mug it. Frame it. Built so Indian Class 9 &amp; 10 students learn concepts visually — with zero ads or subscription traps.
           </p>
         </section>
 
