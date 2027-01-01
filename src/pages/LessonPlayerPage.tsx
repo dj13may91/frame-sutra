@@ -88,6 +88,7 @@ export function LessonPlayerPage() {
   const [fsNoteText, setFsNoteText] = useState('');
   const [fsNoteSec, setFsNoteSec] = useState(0);
   const [fsNoteSavedMsg, setFsNoteSavedMsg] = useState(false);
+  const [confirmDeleteNoteId, setConfirmDeleteNoteId] = useState<string | null>(null);
 
   const baseId = useId();
   const noteTimeInputId = `${baseId}-note-time`;
@@ -383,7 +384,7 @@ export function LessonPlayerPage() {
             {lesson.youtube_video_id && (
               <button
                 type="button"
-                className="player-theme-btn"
+                className="player-fs-btn"
                 onClick={() => void handleToggleStudyFullscreen()}
                 aria-label="Enter Study Fullscreen with floating notes"
                 title="Watch fullscreen with 1-click timestamp notes"
@@ -597,6 +598,36 @@ export function LessonPlayerPage() {
                 </div>
               )}
               </div>
+
+              {!isStudyFullscreen && playerActive && lesson.youtube_video_id && (
+                <button
+                  type="button"
+                  onClick={() => void handleToggleStudyFullscreen()}
+                  aria-label="Fullscreen with floating notes"
+                  title="Open Study Fullscreen with floating notes"
+                  style={{
+                    position: 'absolute',
+                    top: 12,
+                    right: 12,
+                    zIndex: 20,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 6,
+                    padding: '6px 11px',
+                    borderRadius: 'var(--radius-pill)',
+                    background: 'rgba(15, 23, 42, 0.84)',
+                    color: '#f8fafc',
+                    border: '1px solid rgba(127, 163, 255, 0.65)',
+                    fontSize: '0.78rem',
+                    fontWeight: 700,
+                    boxShadow: '0 4px 14px rgba(0, 0, 0, 0.35)',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <Maximize2 size={13} aria-hidden="true" />
+                  <span>Fullscreen + Notes</span>
+                </button>
+              )}
 
               {isStudyFullscreen && (
                 <>
@@ -1176,16 +1207,48 @@ export function LessonPlayerPage() {
                                 <p style={{ margin: '2px 0 0', fontSize: '0.9rem' }}>{note.text}</p>
                               </div>
                               <div className="note-item-actions">
-                                <button
-                                  type="button"
-                                  className="btn btn-sm btn-ghost"
-                                  onClick={() => deleteLessonNote(note.id)}
-                                  aria-label={`Delete note at ${formatDuration(note.time_sec)}`}
-                                  title="Delete note"
-                                  style={{ padding: 6 }}
-                                >
-                                  <Trash2 size={14} aria-hidden="true" />
-                                </button>
+                                {confirmDeleteNoteId === note.id ? (
+                                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                                    <button
+                                      type="button"
+                                      className="btn btn-sm"
+                                      onClick={() => {
+                                        deleteLessonNote(note.id);
+                                        setConfirmDeleteNoteId(null);
+                                      }}
+                                      aria-label={`Confirm delete note at ${formatDuration(note.time_sec)}`}
+                                      style={{
+                                        padding: '4px 8px',
+                                        fontSize: '0.75rem',
+                                        fontWeight: 700,
+                                        color: '#ffffff',
+                                        background: 'var(--danger)',
+                                        borderColor: 'var(--danger)',
+                                      }}
+                                    >
+                                      Delete
+                                    </button>
+                                    <button
+                                      type="button"
+                                      className="btn btn-sm btn-ghost"
+                                      onClick={() => setConfirmDeleteNoteId(null)}
+                                      style={{ padding: '4px 8px', fontSize: '0.75rem' }}
+                                    >
+                                      Cancel
+                                    </button>
+                                  </div>
+                                ) : (
+                                  <button
+                                    type="button"
+                                    className="btn btn-sm btn-ghost"
+                                    onClick={() => setConfirmDeleteNoteId(note.id)}
+                                    aria-label={`Delete note at ${formatDuration(note.time_sec)}`}
+                                    title="Delete note"
+                                    style={{ padding: 6 }}
+                                  >
+                                    <Trash2 size={14} aria-hidden="true" />
+                                  </button>
+                                )}
                               </div>
                             </li>
                           ))}

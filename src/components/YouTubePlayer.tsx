@@ -276,13 +276,12 @@ export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>
           defaultQualityRef.current && defaultQualityRef.current !== 'auto'
             ? `&vq=${encodeURIComponent(defaultQualityRef.current)}`
             : '';
-        iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?start=${Math.max(0, Math.floor(initialStartRef.current))}&autoplay=${initialAutoplayRef.current ? 1 : 0}&rel=0&modestbranding=1&playsinline=1${vqParam}`;
+        iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?start=${Math.max(0, Math.floor(initialStartRef.current))}&autoplay=${initialAutoplayRef.current ? 1 : 0}&rel=0&modestbranding=1&playsinline=1&fs=0${vqParam}`;
         iframe.title = title;
         iframe.setAttribute(
           'allow',
           'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'
         );
-        iframe.setAttribute('allowfullscreen', '');
         mountRef.current.innerHTML = '';
         mountRef.current.appendChild(iframe);
         setPlayerReady(true);
@@ -329,6 +328,7 @@ export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>
               rel: 0,
               modestbranding: 1,
               playsinline: 1,
+              fs: 0,
               ...(defaultQualityRef.current && defaultQualityRef.current !== 'auto'
                 ? { vq: defaultQualityRef.current }
                 : {}),
@@ -360,7 +360,7 @@ export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>
                       'allow',
                       'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'
                     );
-                    iframe.setAttribute('allowfullscreen', '');
+                    iframe.removeAttribute('allowfullscreen');
                   }
                 } catch {
                   // ignore rate/attribute failures from cross-origin player
