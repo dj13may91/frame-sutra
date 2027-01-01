@@ -617,7 +617,7 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                     flex: '0 0 min(356px, 84vw)',
                     padding: '14px 14px 17px',
                     flexDirection: 'row',
-                    alignItems: 'flex-start',
+                    alignItems: 'stretch',
                     gap: 13,
                   }}
                 >
@@ -698,18 +698,7 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                     </span>
                   </div>
 
-                  <div style={{ display: 'grid', gap: 4, minWidth: 0, flex: 1 }}>
-                    <div
-                      style={{
-                        display: 'flex',
-                        justifyContent: 'flex-end',
-                        alignItems: 'center',
-                      }}
-                    >
-                      <span className="mono small muted" style={{ fontSize: '0.75rem', whiteSpace: 'nowrap' }}>
-                        {remainingSec > 30 ? `${Math.ceil(remainingSec / 60)}m left` : 'Almost done'}
-                      </span>
-                    </div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0, flex: 1 }}>
                     <h3
                       className="ott-card-title"
                       style={{
@@ -736,6 +725,19 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                       }}
                     >
                       {chapter?.title ?? `Chapter ${pad2(chapter?.number ?? 1)}`}
+                    </div>
+                    <div
+                      style={{
+                        display: 'flex',
+                        justifyContent: 'flex-end',
+                        alignItems: 'center',
+                        marginTop: 'auto',
+                        paddingTop: 4,
+                      }}
+                    >
+                      <span className="mono small muted" style={{ fontSize: '0.75rem', whiteSpace: 'nowrap' }}>
+                        {remainingSec > 30 ? `${Math.ceil(remainingSec / 60)}m left` : 'Almost done'}
+                      </span>
                     </div>
                   </div>
 

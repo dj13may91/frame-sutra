@@ -8,6 +8,7 @@ import {
   Download,
   Eye,
   FileText,
+  GripHorizontal,
   Maximize2,
   Minimize2,
   Moon,
@@ -89,6 +90,21 @@ export function LessonPlayerPage() {
   const [fsNoteSec, setFsNoteSec] = useState(0);
   const [fsNoteSavedMsg, setFsNoteSavedMsg] = useState(false);
   const [confirmDeleteNoteId, setConfirmDeleteNoteId] = useState<string | null>(null);
+  const [noteBtnPos, setNoteBtnPos] = useState<{ x: number; y: number } | null>(null);
+  const [noteDrawerPos, setNoteDrawerPos] = useState<{ x: number; y: number } | null>(null);
+  const noteBtnDragRef = useRef<{
+    startX: number;
+    startY: number;
+    origX: number;
+    origY: number;
+    moved: boolean;
+  } | null>(null);
+  const noteDrawerDragRef = useRef<{
+    startX: number;
+    startY: number;
+    origX: number;
+    origY: number;
+  } | null>(null);
 
   const baseId = useId();
   const noteTimeInputId = `${baseId}-note-time`;
@@ -157,11 +173,23 @@ export function LessonPlayerPage() {
       setIsStudyFullscreen(active);
       if (!active) {
         setFsNoteOpen(false);
+        setNoteBtnPos(null);
+        setNoteDrawerPos(null);
+      }
+    };
+    const onResize = () => {
+      if (isStudyFullscreen) {
+        setNoteBtnPos(null);
+        setNoteDrawerPos(null);
       }
     };
     document.addEventListener('fullscreenchange', onFsChange);
-    return () => document.removeEventListener('fullscreenchange', onFsChange);
-  }, []);
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => {
+      document.removeEventListener('fullscreenchange', onFsChange);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [isStudyFullscreen]);
 
   const handleToggleStudyFullscreen = async () => {
     const shell = playerShellRef.current;
@@ -631,46 +659,92 @@ export function LessonPlayerPage() {
 
               {isStudyFullscreen && (
                 <>
-                  {/* Top-right floating Study Fullscreen toolbar */}
-                  <div
+                  {/* Stationary top-right Exit button */}
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    onClick={() => void handleToggleStudyFullscreen()}
+                    aria-label="Exit Study Fullscreen"
                     style={{
                       position: 'absolute',
                       top: 16,
                       right: 16,
                       zIndex: 120,
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 8,
+                      background: 'rgba(15, 23, 42, 0.86)',
+                      color: '#f8fafc',
+                      border: '1px solid rgba(255, 255, 255, 0.22)',
                     }}
                   >
-                    <button
-                      type="button"
-                      className="btn btn-sm btn-primary"
-                      onClick={handleOpenFsNote}
-                      style={{
-                        boxShadow: '0 4px 16px rgba(0, 0, 0, 0.45)',
-                      }}
-                    >
-                      <StickyNote size={14} aria-hidden="true" />
-                      <span>Add Note</span>
-                    </button>
-                    <button
-                      type="button"
-                      className="btn btn-sm"
-                      onClick={() => void handleToggleStudyFullscreen()}
-                      aria-label="Exit Study Fullscreen"
-                      style={{
-                        background: 'rgba(15, 23, 42, 0.86)',
-                        color: '#f8fafc',
-                        border: '1px solid rgba(255, 255, 255, 0.22)',
-                      }}
-                    >
-                      <Minimize2 size={14} aria-hidden="true" />
-                      <span>Exit</span>
-                    </button>
-                  </div>
+                    <Minimize2 size={14} aria-hidden="true" />
+                    <span>Exit</span>
+                  </button>
 
-                  {/* Floating Quick-Note Drawer over fullscreen video */}
+                  {/* Draggable floating Add Note pill (move anywhere in fullscreen) */}
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-primary"
+                    title="Click to add a note · Drag to move anywhere"
+                    aria-label="Add Note (drag to move anywhere)"
+                    onPointerDown={(e) => {
+                      const rect = e.currentTarget.getBoundingClientRect();
+                      const shellRect = playerShellRef.current?.getBoundingClientRect();
+                      if (!shellRect) return;
+                      e.currentTarget.setPointerCapture?.(e.pointerId);
+                      noteBtnDragRef.current = {
+                        startX: e.clientX,
+                        startY: e.clientY,
+                        origX: rect.left - shellRect.left,
+                        origY: rect.top - shellRect.top,
+                        moved: false,
+                      };
+                    }}
+                    onPointerMove={(e) => {
+                      const drag = noteBtnDragRef.current;
+                      const shellRect = playerShellRef.current?.getBoundingClientRect();
+                      if (!drag || !shellRect) return;
+                      const dx = e.clientX - drag.startX;
+                      const dy = e.clientY - drag.startY;
+                      if (Math.hypot(dx, dy) > 5) drag.moved = true;
+                      const btnRect = e.currentTarget.getBoundingClientRect();
+                      const maxX = Math.max(12, shellRect.width - btnRect.width - 12);
+                      const maxY = Math.max(12, shellRect.height - btnRect.height - 12);
+                      setNoteBtnPos({
+                        x: Math.min(maxX, Math.max(12, drag.origX + dx)),
+                        y: Math.min(maxY, Math.max(12, drag.origY + dy)),
+                      });
+                    }}
+                    onPointerUp={() => {
+                      const drag = noteBtnDragRef.current;
+                      noteBtnDragRef.current = null;
+                      if (drag && !drag.moved) {
+                        handleOpenFsNote();
+                      }
+                    }}
+                    onPointerCancel={() => {
+                      noteBtnDragRef.current = null;
+                    }}
+                    onClick={(e) => {
+                      // Keyboard activation (Enter / Space) triggers click with detail === 0
+                      if (e.detail === 0) handleOpenFsNote();
+                    }}
+                    style={{
+                      position: 'absolute',
+                      ...(noteBtnPos
+                        ? { left: noteBtnPos.x, top: noteBtnPos.y }
+                        : { top: 16, right: 100 }),
+                      zIndex: 125,
+                      cursor: 'grab',
+                      touchAction: 'none',
+                      userSelect: 'none',
+                      boxShadow: '0 4px 16px rgba(0, 0, 0, 0.45)',
+                    }}
+                  >
+                    <GripHorizontal size={13} aria-hidden="true" style={{ opacity: 0.78 }} />
+                    <StickyNote size={14} aria-hidden="true" />
+                    <span>Add Note</span>
+                  </button>
+
+                  {/* Draggable Floating Quick-Note Drawer over fullscreen video */}
                   {fsNoteOpen && (
                     <div
                       role="dialog"
@@ -684,8 +758,9 @@ export function LessonPlayerPage() {
                       }}
                       style={{
                         position: 'absolute',
-                        top: 60,
-                        right: 12,
+                        ...(noteDrawerPos
+                          ? { left: noteDrawerPos.x, top: noteDrawerPos.y }
+                          : { top: 60, right: 12 }),
                         width: 'min(360px, calc(100vw - 24px))',
                         maxHeight: 'calc(100% - 76px)',
                         overflowY: 'auto',
@@ -700,8 +775,52 @@ export function LessonPlayerPage() {
                         gap: 10,
                       }}
                     >
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <div
+                        title="Drag to reposition Quick Note"
+                        onPointerDown={(e) => {
+                          if ((e.target as HTMLElement).closest('button')) return;
+                          const dialogEl = e.currentTarget.parentElement;
+                          const shellRect = playerShellRef.current?.getBoundingClientRect();
+                          if (!dialogEl || !shellRect) return;
+                          const rect = dialogEl.getBoundingClientRect();
+                          e.currentTarget.setPointerCapture?.(e.pointerId);
+                          noteDrawerDragRef.current = {
+                            startX: e.clientX,
+                            startY: e.clientY,
+                            origX: rect.left - shellRect.left,
+                            origY: rect.top - shellRect.top,
+                          };
+                        }}
+                        onPointerMove={(e) => {
+                          const drag = noteDrawerDragRef.current;
+                          const dialogEl = e.currentTarget.parentElement;
+                          const shellRect = playerShellRef.current?.getBoundingClientRect();
+                          if (!drag || !dialogEl || !shellRect) return;
+                          const rect = dialogEl.getBoundingClientRect();
+                          const maxX = Math.max(12, shellRect.width - rect.width - 12);
+                          const maxY = Math.max(12, shellRect.height - rect.height - 12);
+                          setNoteDrawerPos({
+                            x: Math.min(maxX, Math.max(12, drag.origX + (e.clientX - drag.startX))),
+                            y: Math.min(maxY, Math.max(12, drag.origY + (e.clientY - drag.startY))),
+                          });
+                        }}
+                        onPointerUp={() => {
+                          noteDrawerDragRef.current = null;
+                        }}
+                        onPointerCancel={() => {
+                          noteDrawerDragRef.current = null;
+                        }}
+                        style={{
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          alignItems: 'center',
+                          cursor: 'grab',
+                          touchAction: 'none',
+                          userSelect: 'none',
+                        }}
+                      >
                         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                          <GripHorizontal size={14} aria-hidden="true" style={{ color: 'var(--ink-muted)' }} />
                           <StickyNote size={15} color="var(--accent-primary)" aria-hidden="true" />
                           <strong style={{ fontSize: '0.9rem' }}>Quick Note</strong>
                           <span className="mono pill pill-accent" style={{ fontSize: '0.75rem' }}>
