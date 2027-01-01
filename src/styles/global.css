@@ -3002,7 +3002,17 @@ dialog.fs-dialog.fs-pdf-dialog[open] {
 }
 
 :root[data-theme="paper"] .surface-card {
+  background: #fcfbf9;
   border-left: 3px solid var(--paper-margin-rule);
+}
+
+:root[data-theme="paper"] .hero-step-link {
+  background: #f3ede2;
+  border-color: #e2d9c9;
+}
+
+:root[data-theme="paper"] .hero-step-link:hover {
+  background: #ebe4d8;
 }
 
 .nav-parents-utility {
@@ -3033,8 +3043,14 @@ dialog.fs-dialog.fs-pdf-dialog[open] {
   background: var(--accent-primary-soft);
 }
 
-@media (max-width: 960px) {
+@media (max-width: 640px) {
   .nav-parents-utility {
+    padding: 4px 8px;
+    font-size: 0.74rem;
+    gap: 4px;
+  }
+
+  .nav-parents-prefix {
     display: none;
   }
 }

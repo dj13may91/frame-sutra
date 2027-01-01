@@ -1,0 +1,291 @@
+{
+  "panels": [
+    {
+      "panel": "r2_pros_product_4g",
+      "title": "4 EdTech Product, Growth & 4G Pros",
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "panel": "4 EdTech Product, Growth & 4G Pros Panel (Meera Krishnan, Rohan Deshmukh, Arjun Nair, Dr. Kavita Rao)",
+        "verdict": "MINOR_POLISH",
+        "blunt_round2_take": "Frame Sutra v3 is exceptionally polished, but our Round 2 adversarial audit exposes critical mobile friction including buried parent links and competing blue CTAs in the header. While the 10-minute topic architecture and zero-login posture are phenomenal for retention, resolving these layout clashes is vital before national scaling.",
+        "scores_10": {
+          "first_time_clarity": 9,
+          "themes_and_a11y_craft": 8,
+          "mobile_and_4g_usability": 8,
+          "trust_and_for_parents": 8,
+          "stay_and_retention": 9
+        },
+        "sharpest_new_findings": [
+          {
+            "severity": "P0",
+            "finding": "On mobile viewports (390px), the 'For Parents' trust badge is entirely stripped from the top navigation, forcing mobile-first parents on budget devices to scroll blindly to the footer.",
+            "concrete_fix": "Expose a compact 'For Parents' quick-toggle pill inside the mobile profile sheet or secondary sticky menu."
+          },
+          {
+            "severity": "P1",
+            "finding": "The solid blue 'Sign in' button in the top right header shares identical visual weight and color fill with the hero's 'Start Chapter 1 Free' action, causing optical distraction for first-time students.",
+            "concrete_fix": "Convert the header 'Sign in' into a clean outline/ghost button to preserve primary CTA dominance for chapter initiation."
+          },
+          {
+            "severity": "P1",
+            "finding": "On budget Indian Android devices running low brightness to preserve battery, the subtle graph grid lines on the Paper theme can reduce legibility around card edges.",
+            "concrete_fix": "Ensure container cards on the Paper theme use an opaque solid parchment backdrop (e.g., #FBF9F1) rather than semi-transparency to cleanly mask background grid vectors."
+          },
+          {
+            "severity": "P2",
+            "finding": "Subject selection pills and class filters ('Class 9', 'Class 10', 'All 12 Maths chapters') wrap awkwardly on narrow mobile screens beneath the hero fold.",
+            "concrete_fix": "Consolidate class and subject switching into a unified swipeable sticky segmented control on mobile viewports."
+          }
+        ]
+      }
+    },
+    {
+      "panel": "r2_pros_visual_color_ia",
+      "title": "4 Visual Craft, Color & IA Pros",
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "panel": "Visual Craft, Color & IA Pros",
+        "verdict": "MINOR_POLISH",
+        "blunt_round2_take": "The visual system is elegant, but the header hierarchy is flawed; the 'Sign in' button currently competes with the primary 'Start Chapter' CTA, diluting conversion. Additionally, the 'For Parents' utility is effectively orphaned on mobile, requiring a structural rethink of the navigation menu.",
+        "scores_10": {
+          "first_time_clarity": 8,
+          "themes_and_a11y_craft": 8,
+          "mobile_and_4g_usability": 7,
+          "trust_and_for_parents": 8,
+          "stay_and_retention": 9
+        },
+        "sharpest_new_findings": [
+          {
+            "severity": "P0",
+            "finding": "Mobile 'For Parents' discovery is broken; it is buried at the bottom of the long-scroll page, making it invisible to parents on mobile devices.",
+            "concrete_fix": "Move 'For Parents' into the mobile hamburger menu or add a persistent 'For Parents' link in the mobile utility bar."
+          },
+          {
+            "severity": "P1",
+            "finding": "The 'Sign in' button in the header has too much visual weight, competing directly with the primary 'Start Chapter 1 Free' CTA.",
+            "concrete_fix": "Convert 'Sign in' to a ghost button or text-link style to reduce visual noise and prioritize the primary conversion path."
+          },
+          {
+            "severity": "P2",
+            "finding": "The 'Paper' theme grid lines are slightly too dark, potentially causing readability issues for students with visual impairments when text overlaps.",
+            "concrete_fix": "Reduce grid line opacity to 12% or ensure a minimum 4.5:1 contrast ratio between text and the grid background."
+          }
+        ]
+      }
+    },
+    {
+      "panel": "r2_students_8",
+      "title": "8 Class 9 Students (Boys & Girls, Toppers & Struggling)",
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "panel": "Class 9 Student Panel (Aarav, Kabir, Rohan, Devansh, Ananya, Meera, Priya, Sanya)",
+        "verdict": "MINOR_POLISH",
+        "blunt_round2_take": "While the dark and paper themes look gorgeous, the bright blue 'Sign in' button in the header directly contradicts our bold 'No Login Required' badge, creating instant panic for struggling students. On mobile, the hero graph SVG adds slight visual clutter behind text, and parents need faster access without deep scrolling.",
+        "scores_10": {
+          "first_time_clarity": 8,
+          "themes_and_a11y_craft": 9,
+          "mobile_and_4g_usability": 8,
+          "trust_and_for_parents": 8,
+          "stay_and_retention": 9
+        },
+        "sharpest_new_findings": [
+          {
+            "severity": "P0",
+            "finding": "The solid blue 'Sign in' button in the top right header visually competes with primary study CTAs and contradicts the '100% Free - No Login Required' badge, causing immediate anxiety for budget-phone students who fear hidden paywalls.",
+            "concrete_fix": "Change the header 'Sign in' CTA from a solid blue fill to a ghost border or minimal text link to preserve strict visual hierarchy for core study actions."
+          },
+          {
+            "severity": "P1",
+            "finding": "On the 390px mobile view, the faint coordinate geometry graph SVG in the hero card background slightly overlaps text body lines, degrading readability for low-vision and struggling students.",
+            "concrete_fix": "Hide the background SVG graph illustration entirely on viewports below 640px or ensure it has pointer-events: none with reduced opacity."
+          },
+          {
+            "severity": "P1",
+            "finding": "Mobile parents cannot access the top-nav parent utility because it is hidden below 960px, forcing them to scroll past all chapter cards before finding trust verification or weekly snapshot previews.",
+            "concrete_fix": "Include a quick 'For Parents' link in the mobile drawer or profile tab to cut down parental discovery friction."
+          },
+          {
+            "severity": "P2",
+            "finding": "The warm parchment paper grid theme creates slight optical subpixel shimmering on budget Android screens where card containers meet background grid lines.",
+            "concrete_fix": "Ensure card containers use a solid, opaque background (#ffffff) with a clean 1px border instead of transparency to cleanly mask grid lines."
+          }
+        ]
+      }
+    },
+    {
+      "panel": "r2_teachers_4",
+      "title": "4 CBSE Maths Teachers",
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "panel": "CBSE Maths Teachers Panel (Sunita Deshmukh, Rajesh Kulkarni, Vikramaditya Singh, Neha Kapoor)",
+        "verdict": "MINOR_POLISH",
+        "blunt_round2_take": "Round 2 reveals exceptional typography and dark/light polish, but mobile parents are left hunting for trust indicators since the utility nav drops off at 390px. Furthermore, the prominent header 'Sign in' button risks luring users into login dead-ends when the core value prop is 100% free with no login required.",
+        "scores_10": {
+          "first_time_clarity": 9,
+          "themes_and_a11y_craft": 8,
+          "mobile_and_4g_usability": 7,
+          "trust_and_for_parents": 8,
+          "stay_and_retention": 9
+        },
+        "sharpest_new_findings": [
+          {
+            "severity": "P1",
+            "finding": "On Mobile (390px view), 'For Parents' is completely removed from the top header navigation, forcing mobile parents to scroll past all student content to find trust verification.",
+            "concrete_fix": "Add a dedicated mobile parent shortcut tab or sticky pill in the bottom mobile nav bar alongside Home, Classes, Tests, and Profile."
+          },
+          {
+            "severity": "P1",
+            "finding": "The solid blue 'Sign in' button in the top right header visually competes with the '100% Free - No Login Required' messaging, causing hesitation for students who fear a paywall/login trap.",
+            "concrete_fix": "Change the header 'Sign in' button to an understated ghost/outline button, reserving solid primary blue exclusively for action CTAs like 'Start Chapter 1 Free'."
+          },
+          {
+            "severity": "P2",
+            "finding": "In the Paper (Warm Parchment + Graph Grid) theme, subtle grid lines intersecting card borders can create minor visual clutter and optical vibration for students with mild astigmatism.",
+            "concrete_fix": "Ensure all content cards in Paper mode use solid opaque parchment-white backgrounds (`#fcf9f2`) that fully mask underlying background grid lines."
+          },
+          {
+            "severity": "P2",
+            "finding": "Class 10 crammer students looking at 'Maths 11 Live' need immediate confirmation whether all 14-15 board chapters are indexed or if they are missing late-term chapters like Surface Areas and Statistics.",
+            "concrete_fix": "Add an explicit status indicator or tooltip next to 'All 12 Maths chapters' stating 'All chapters (NCERT Ch 1-15) fully mapped for 2026 boards'."
+          }
+        ]
+      }
+    },
+    {
+      "panel": "r2_parents_4",
+      "title": "4 Indian Parents",
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "panel": "4 Indian Parents Panel (Round 2)",
+        "verdict": "MINOR_POLISH",
+        "blunt_round2_take": "The platform is exceptionally clean, but the prominent 'Sign In' button creates a psychological friction point that contradicts your 'No Login' value prop. The 'Paper' theme is a masterstroke for engagement, but it risks becoming a visual distraction if the grid opacity isn't perfectly calibrated for low-end, high-glare Android screens.",
+        "scores_10": {
+          "first_time_clarity": 9,
+          "themes_and_a11y_craft": 8,
+          "mobile_and_4g_usability": 8,
+          "trust_and_for_parents": 9,
+          "stay_and_retention": 8
+        },
+        "sharpest_new_findings": [
+          {
+            "severity": "P1",
+            "finding": "The solid blue 'Sign in' button in the header creates a 'gated' feeling, directly contradicting the 'No Login Required' badge and causing students to hesitate before clicking.",
+            "concrete_fix": "Switch the 'Sign in' button to a subtle ghost/outline style or move it to the secondary menu, allowing the 'Start Chapter' CTA to dominate the visual hierarchy."
+          },
+          {
+            "severity": "P2",
+            "finding": "The 'Paper' theme grid lines, while aesthetic, risk causing eye strain or text-clash on lower-resolution, entry-level Android screens used by students in Tier-3 cities.",
+            "concrete_fix": "Reduce grid opacity to 5-8% and implement a 'High Contrast' mode that disables the grid pattern entirely for accessibility compliance."
+          },
+          {
+            "severity": "P2",
+            "finding": "On mobile, the 'For Parents' link is buried at the bottom of the page, making it invisible to parents who don't scroll past the initial fold.",
+            "concrete_fix": "Add a 'For Parents' toggle or link inside the mobile hamburger menu or a sticky sub-header to ensure parents can verify the platform without hunting for the link."
+          }
+        ]
+      }
+    },
+    {
+      "panel": "r2_new_4_specialists",
+      "title": "4 NEW Adversarial & Specialist Personas (Tier-3 Varanasi Student, Class 10 Crammer, CBSE School Principal, WCAG Accessibility Architect)",
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "panel": "Tier-3 Varanasi Student, Class 10 Crammer, CBSE School Principal, & WCAG Accessibility Architect Panel",
+        "verdict": "MINOR_POLISH",
+        "blunt_round2_take": "Frame Sutra v3 is exceptionally crafted for zero-login student friction, but Round 2 uncovers optical button competition between the header 'Sign in' and primary hero CTA, subtle paper-grid visual noise behind cards, and hidden parent discovery on mobile viewports.",
+        "scores_10": {
+          "first_time_clarity": 9,
+          "themes_and_a11y_craft": 8,
+          "mobile_and_4g_usability": 8,
+          "trust_and_for_parents": 9,
+          "stay_and_retention": 9
+        },
+        "sharpest_new_findings": [
+          {
+            "severity": "P1",
+            "finding": "Visual weight collision: The header 'Sign in' button uses the exact same vibrant royal blue fill as the primary hero 'Start Chapter 1 Free' CTA, creating optical friction upon initial page load.",
+            "concrete_fix": "Change the header 'Sign in' button to a ghost button with a subtle neutral border to reserve solid blue exclusively for primary student conversion actions."
+          },
+          {
+            "severity": "P1",
+            "finding": "Paper theme grid interference: The Warm Parchment graph grid background has faint coordinate axes that pass behind content cards, reducing contrast consistency for users with mild astigmatism or low vision.",
+            "concrete_fix": "Ensure all content containers in Paper mode use 100% opaque warm white fill with a distinct warm drop-shadow, masking out all underlying grid lines completely."
+          },
+          {
+            "severity": "P2",
+            "finding": "Mobile parent discovery: On 390px mobile screens, the header 'For Parents' utility pill is hidden, leaving mobile parents dependent on scrolling past the syllabus fold to find the dedicated section.",
+            "concrete_fix": "Add a quick-access 'Parents' link inside the mobile hamburger/menu drawer or include it as a secondary toggle within the mobile navigation footer."
+          }
+        ]
+      }
+    }
+  ],
+  "synthesis": "### 1. Overall Round 2 Verdict & 6-Panel Scorecard\n\n**Unified Verdict:** `MINOR_POLISH` (Across all 28 personas in 6 panels)  \n**Blunt Take:** Frame Sutra v3 achieves world-class zero-login engagement and typographic polish, but adversarial Round 2 auditing exposes stubborn navigation blind spots (buried mobile parent links), optical CTA collisions in the header, and background grid bleed on low-end budget screens.\n\n| Evaluation Metric | Score (out of 10) | Key Panel Consensus |\n| :--- | :---: | :--- |\n| **First-Time Clarity** | **8.8** | Instant zero-login realization, but header 'Sign in' creates brief pause. |\n| **Themes & A11y Craft** | **8.2** | Gorgeous Dark/Paper modes; requires opaque card fills to stop grid bleed. |\n| **Mobile & 4G Usability** | **7.8** | Fast loading, but mobile parent navigation requires structural relief. |\n| **Trust & For Parents** | **8.5** | High credibility, but mobile parents are forced to scroll too deep. |\n| **Stay & Retention** | **8.8** | 10-minute micro-chapters and sticky navigation excel at study flow. |\n\n---\n\n### 2. Sharpest NEW Findings (P0 / P1 / P2)\n\n*   **[P1] Header CTA Color Collision:** The solid royal blue 'Sign in' button in the top header uses the exact same fill color as the primary hero 'Start Chapter 1 Free' action, causing optical friction and contradicting the 'No Login Required' trust badge.\n    *   *Fix:* Convert the header 'Sign in' into a clean ghost/outline button.\n*   **[P1] Mobile Parent Discovery Blindspot:** On 390px mobile viewports, the 'For Parents' top-nav utility link is hidden, forcing mobile parents to scroll past all student hero content to find trust verification.\n    *   *Fix:* Add a quick-access 'Parents' shortcut pill inside the mobile profile drawer.\n*   **[P2] Paper Theme Grid Vector Bleed:** On budget Android displays running low brightness to conserve battery, subtle background grid lines on the Warm Parchment theme bleed behind semi-transparent cards, causing subpixel shimmering.\n    *   *Fix:* Ensure all content cards use a solid, opaque background fill (`#FBF9F1`).\n\n---\n\n### 3. Specific Verdicts from the 4 NEW Specialists\n\n*   **Tier-3 Varanasi Student:** *\"The dark and paper themes look amazing on my budget Realme phone, but that bright blue 'Sign in' button at the top almost scared me away because I thought I needed a coaching subscription. Once I clicked, the 10-minute math breakdowns were incredible.\"* **(Verdict: Minor Polish)**\n*   **Class 10 Crammer:** *\"During exam crunch weeks, I don't have time to hunt. The site is super fast, but you need an explicit status badge confirming whether all NCERT chapters (Ch 1\u201315) are fully indexed for 2026 boards right at the top.\"* **(Verdict: Minor Polish)**\n*   **CBSE School Principal:** *\"The academic rigor and clean design reflect well on Indian edtech standards. However, institutional trust is hurt when mobile parents cannot instantly locate verification badges without deep-scrolling past student marketing.\"* **(Verdict: Minor Polish)**\n*   **WCAG Accessibility Architect:** *\"The paper theme's coordinate geometry grid lines fail contrast thresholds when intersecting text containers. For strict WCAG compliance, all card surfaces must use 100% opaque solid fills to eliminate background vector interference.\"* **(Verdict: Minor Polish)**\n\n---\n\n### 4. High-ROI Fixes Worth Shipping Next\n\n1.  **Demote Header Sign-In:** Switch the top-right header 'Sign in' button from solid blue fill to a neutral ghost/outline border, protecting primary conversion dominance.\n2.  **Expose Mobile Parent Navigation:** Insert a compact 'For Parents' utility link into the mobile profile drawer or sticky utility bar.\n3.  **Harden Paper Theme Cards:** Set container backgrounds to solid opaque parchment (`#FBF9F1`) to completely mask background graph grids on budget screens.",
+  "rate_limited_attempts": 0,
+  "audit": [
+    {
+      "tag": "r2_pros_product_4g",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1434,
+      "status": "ok",
+      "latency_ms": 5670
+    },
+    {
+      "tag": "r2_pros_visual_color_ia",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1512,
+      "status": "ok",
+      "latency_ms": 5249
+    },
+    {
+      "tag": "r2_students_8",
+      "model": "gemini-3.6-flash",
+      "thinking": "high",
+      "thoughts_tok": 0,
+      "status": "http_503",
+      "latency_ms": 7010
+    },
+    {
+      "tag": "r2_students_8",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 2477,
+      "status": "ok",
+      "latency_ms": 7303
+    },
+    {
+      "tag": "r2_teachers_4",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1816,
+      "status": "ok",
+      "latency_ms": 6223
+    },
+    {
+      "tag": "r2_parents_4",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1666,
+      "status": "ok",
+      "latency_ms": 5435
+    },
+    {
+      "tag": "r2_new_4_specialists",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 2085,
+      "status": "ok",
+      "latency_ms": 6384
+    },
+    {
+      "tag": "r2_final_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1263,
+      "status": "ok",
+      "latency_ms": 5243
+    }
+  ]
+}
