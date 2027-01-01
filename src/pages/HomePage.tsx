@@ -9,6 +9,7 @@ import {
   Clock,
   FileText,
   Flame,
+  Info,
   Play,
   Search,
   Share2,
@@ -45,6 +46,8 @@ const MINDMAP_CHAPTER_IDS = new Set(['ch-01', 'ch-02']);
 export function HomePage({ onOpenJump }: HomePageProps) {
   const {
     user,
+    signIn,
+    setOnboardingOpen,
     watchHistory,
     completedLessonIds,
     weakTopics,
@@ -61,6 +64,7 @@ export function HomePage({ onOpenJump }: HomePageProps) {
   const [viewerResource, setViewerResource] = useState<Resource | null>(null);
   const [copiedChapterId, setCopiedChapterId] = useState<string | null>(null);
   const [notifyToast, setNotifyToast] = useState<string | null>(null);
+  const [freeInfoOpen, setFreeInfoOpen] = useState(false);
   const notifyTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -294,37 +298,78 @@ export function HomePage({ onOpenJump }: HomePageProps) {
           </svg>
 
           <div style={{ display: 'grid', gap: 12, maxWidth: 740, position: 'relative', zIndex: 1 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-              {/* Primary Class Selection right at the top — strictly filters all content below */}
-              <div className="segmented" role="group" aria-label="Select your class">
+            <div style={{ display: 'grid', gap: 8 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                 <button
                   type="button"
-                  aria-pressed={selectedGrade === 9}
-                  onClick={() => handleSelectGrade(9)}
+                  className="pill pill-accent"
+                  onClick={() => setOnboardingOpen(true)}
+                  title="Change class or study plan"
+                  style={{
+                    fontWeight: 700,
+                    fontSize: '0.75rem',
+                    border: 'none',
+                    cursor: 'pointer',
+                  }}
                 >
-                  Class 9
+                  Class {selectedGrade} · CBSE 2026-27
                 </button>
+
                 <button
                   type="button"
-                  aria-pressed={selectedGrade === 10}
-                  onClick={() => handleSelectGrade(10)}
+                  className="pill pill-emerald"
+                  onClick={() => setFreeInfoOpen((prev) => !prev)}
+                  aria-expanded={freeInfoOpen}
+                  title="No login required — sign in anytime to sync progress across devices"
+                  style={{
+                    fontWeight: 600,
+                    fontSize: '0.75rem',
+                    border: 'none',
+                    cursor: 'pointer',
+                  }}
                 >
-                  Class 10
+                  <CheckCircle2 size={12} aria-hidden="true" />
+                  <span>100% Free</span>
+                  <Info size={12} aria-hidden="true" style={{ opacity: 0.8 }} />
                 </button>
+
+                {streakDays > 0 && (
+                  <span className="pill pill-amber" style={{ fontSize: '0.75rem', fontWeight: 600 }}>
+                    <Flame size={12} aria-hidden="true" />
+                    <span>{streakDays}-day streak</span>
+                  </span>
+                )}
               </div>
 
-              <span className="pill pill-accent" style={{ fontWeight: 700, fontSize: '0.75rem' }}>
-                Class {selectedGrade} CBSE · New NCERT 2026-27
-              </span>
-              <span className="pill pill-emerald" style={{ fontWeight: 600, fontSize: '0.75rem' }}>
-                <CheckCircle2 size={12} aria-hidden="true" />
-                <span>100% Free · No Login Required</span>
-              </span>
-              {streakDays > 0 && (
-                <span className="pill pill-amber" style={{ fontSize: '0.75rem' }}>
-                  <Flame size={12} aria-hidden="true" />
-                  <span>{streakDays}-day streak</span>
-                </span>
+              {freeInfoOpen && (
+                <div
+                  className="surface-paper small"
+                  role="note"
+                  style={{
+                    padding: '8px 12px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    flexWrap: 'wrap',
+                    gap: 10,
+                    maxWidth: 540,
+                    fontSize: '0.8rem',
+                  }}
+                >
+                  <span className="muted">
+                    All lessons &amp; PDFs work without login. Progress is saved locally on this device.
+                  </span>
+                  {!user && (
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-ghost"
+                      onClick={() => void signIn()}
+                      style={{ padding: '2px 8px', fontSize: '0.76rem', fontWeight: 700 }}
+                    >
+                      Sign in to sync →
+                    </button>
+                  )}
+                </div>
               )}
             </div>
 
@@ -523,14 +568,16 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                 <Link
                   key={entry.lesson_slug}
                   to={`/watch/${entry.lesson_slug}?t=${Math.floor(entry.time_sec)}&autoplay=1`}
-                  aria-label={`Resume ${lesson.title}${chapter ? ` from ${chapter.title}` : ''}`}
+                  aria-label={`Resume ${lesson.title}${chapter ? ` from Chapter ${pad2(chapter.number)} ${chapter.title}` : ''}`}
                   className="ott-card"
                   style={{
-                    flex: '0 0 328px',
-                    padding: 12,
+                    position: 'relative',
+                    overflow: 'hidden',
+                    flex: '0 0 356px',
+                    padding: '14px 14px 17px',
                     flexDirection: 'row',
                     alignItems: 'center',
-                    gap: 12,
+                    gap: 13,
                   }}
                 >
                   <div
@@ -587,29 +634,9 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                         <Play size={13} fill="currentColor" style={{ marginLeft: 1 }} />
                       </span>
                     </span>
-                    <span
-                      aria-hidden="true"
-                      style={{
-                        position: 'absolute',
-                        bottom: 0,
-                        left: 0,
-                        right: 0,
-                        height: 4,
-                        background: 'rgba(15, 23, 42, 0.55)',
-                      }}
-                    >
-                      <span
-                        style={{
-                          display: 'block',
-                          width: `${pct}%`,
-                          height: '100%',
-                          background: 'var(--track-emerald)',
-                        }}
-                      />
-                    </span>
                   </div>
 
-                  <div style={{ display: 'grid', gap: 3, minWidth: 0, flex: 1 }}>
+                  <div style={{ display: 'grid', gap: 4, minWidth: 0, flex: 1 }}>
                     <div
                       style={{
                         display: 'flex',
@@ -622,7 +649,7 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                         className="pill pill-accent"
                         style={{ fontSize: '0.67rem', padding: '1px 7px', fontWeight: 600 }}
                       >
-                        {course?.subject ?? 'Maths'} · Class {course?.class_grade ?? selectedGrade}
+                        {course?.subject ?? 'Maths'} · Ch {pad2(chapter?.number ?? 1)}
                       </span>
                       <span className="mono small muted" style={{ fontSize: '0.72rem', whiteSpace: 'nowrap' }}>
                         {remainingSec > 30 ? `${Math.ceil(remainingSec / 60)}m left` : 'Almost done'}
@@ -631,10 +658,12 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                     <h3
                       className="ott-card-title"
                       style={{
-                        fontSize: '0.92rem',
-                        whiteSpace: 'nowrap',
+                        fontSize: '0.91rem',
+                        lineHeight: 1.28,
+                        display: '-webkit-box',
+                        WebkitLineClamp: 2,
+                        WebkitBoxOrient: 'vertical',
                         overflow: 'hidden',
-                        textOverflow: 'ellipsis',
                       }}
                     >
                       {lesson.title}
@@ -642,15 +671,39 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                     <div
                       className="small muted"
                       style={{
-                        fontSize: '0.75rem',
-                        whiteSpace: 'nowrap',
+                        fontSize: '0.76rem',
+                        lineHeight: 1.32,
+                        display: '-webkit-box',
+                        WebkitLineClamp: 2,
+                        WebkitBoxOrient: 'vertical',
                         overflow: 'hidden',
-                        textOverflow: 'ellipsis',
                       }}
                     >
                       {chapter?.title ?? `Chapter ${pad2(chapter?.number ?? 1)}`}
                     </div>
                   </div>
+
+                  {/* Minimal edge-to-edge OTT blue progress bar at very bottom of card */}
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      position: 'absolute',
+                      bottom: 0,
+                      left: 0,
+                      right: 0,
+                      height: 3,
+                      background: 'var(--bg-subtle)',
+                    }}
+                  >
+                    <span
+                      style={{
+                        display: 'block',
+                        width: `${pct}%`,
+                        height: '100%',
+                        background: 'var(--accent-primary)',
+                      }}
+                    />
+                  </span>
                 </Link>
               ))}
             </OttRail>
