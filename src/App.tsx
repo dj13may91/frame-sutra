@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useState } from 'react';
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
 import { Header } from './components/Header';
 import { HumanVerifiedBadge } from './components/HumanVerifiedBadge';
+import { BRAND } from './config/brand';
 import { StudyProvider } from './state/StudyContext';
 
 const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
@@ -114,7 +115,7 @@ function AppShell() {
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
             <HumanVerifiedBadge compact />
             <span>
-              Avatar-led instruction · Checked against NCERT 2026 Ganita Manjari Part I · © {new Date().getFullYear()} Frame Sutra
+              Avatar-led instruction · Checked against NCERT 2026 Ganita Manjari Part I · © {new Date().getFullYear()} {BRAND.name}
             </span>
           </div>
           <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', alignItems: 'center' }}>
@@ -126,13 +127,13 @@ function AppShell() {
             <Link to="/legal/terms">Terms</Link>
             <Link to="/account">Profile</Link>
             <a
-              href="https://www.youtube.com/@framesutrastudy"
+              href={BRAND.youtubeUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="mono"
               style={{ fontSize: '0.82rem' }}
             >
-              @framesutrastudy ↗
+              {BRAND.handle} ↗
             </a>
           </div>
         </div>

@@ -1,3 +1,4 @@
+import { BRAND } from '../config/brand';
 import {
   CHAPTERS,
   COURSES,
@@ -413,7 +414,7 @@ export function buildParentWeeklySummary(args: {
     `Lessons: ${lessonsSummary}`,
     `Tests: ${testSummary}`,
     `Revision: ${weakSpotsSummary}`,
-    'Shared from Frame Sutra (@motionpadhai)',
+    `Shared from ${BRAND.name} (${BRAND.handle})`,
   ].join('\n');
 
   return {

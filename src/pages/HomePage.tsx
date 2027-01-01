@@ -510,7 +510,7 @@ export function HomePage({ onOpenJump }: HomePageProps) {
           )}
         </section>
 
-        {/* 2. Fast, Thumbnail-Free Continue Watching Horizontal Carousel (Only when active) */}
+        {/* 2. Compact OTT Continue Watching Rail (112x63 lazy mqdefault.jpg ~12 KB, zero CLS) */}
         {continueItems.length > 0 && (
           <section aria-label="Continue watching" style={{ display: 'grid', gap: 12 }}>
             <div className="ott-section-head">
@@ -524,42 +524,109 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                   key={entry.lesson_slug}
                   to={`/watch/${entry.lesson_slug}?t=${Math.floor(entry.time_sec)}&autoplay=1`}
                   className="ott-card"
-                  style={{ padding: 16, gap: 10, justifyContent: 'space-between' }}
+                  style={{
+                    flex: '0 0 344px',
+                    padding: 12,
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    gap: 12,
+                  }}
                 >
-                  <div style={{ display: 'grid', gap: 8 }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
-                      <span className="mono pill pill-accent" style={{ fontSize: '0.72rem' }}>
-                        {course?.subject ?? 'Maths'} · Ch {pad2(chapter?.number ?? 1)} · {lesson.code}
-                      </span>
-                      <span className="mono small muted" style={{ fontSize: '0.74rem' }}>
-                        {remainingSec > 30 ? `${Math.ceil(remainingSec / 60)}m left` : 'Almost done'}
-                      </span>
-                    </div>
-                    <h3 className="ott-card-title">{lesson.title}</h3>
-                  </div>
-
-                  <div style={{ display: 'grid', gap: 8 }}>
-                    <div
+                  <div
+                    style={{
+                      position: 'relative',
+                      width: 112,
+                      height: 63,
+                      borderRadius: 6,
+                      overflow: 'hidden',
+                      flexShrink: 0,
+                      border: '1px solid var(--border-hairline)',
+                      background:
+                        'linear-gradient(135deg, var(--bg-subtle) 0%, var(--bg-inset) 100%)',
+                    }}
+                  >
+                    <img
+                      src={`https://i.ytimg.com/vi/${lesson.youtube_video_id}/mqdefault.jpg`}
+                      alt=""
+                      width={112}
+                      height={63}
+                      loading="lazy"
+                      decoding="async"
                       style={{
-                        height: 5,
-                        borderRadius: 999,
-                        background: 'var(--bg-subtle)',
-                        overflow: 'hidden',
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
+                        display: 'block',
+                      }}
+                    />
+                    <span
+                      aria-hidden="true"
+                      style={{
+                        position: 'absolute',
+                        bottom: 0,
+                        left: 0,
+                        right: 0,
+                        height: 4,
+                        background: 'rgba(15, 23, 42, 0.55)',
                       }}
                     >
-                      <div style={{ width: `${pct}%`, height: '100%', background: 'var(--track-emerald)' }} />
-                    </div>
+                      <span
+                        style={{
+                          display: 'block',
+                          width: `${pct}%`,
+                          height: '100%',
+                          background: 'var(--track-emerald)',
+                        }}
+                      />
+                    </span>
+                  </div>
+
+                  <div style={{ display: 'grid', gap: 4, minWidth: 0, flex: 1 }}>
                     <div
                       style={{
                         display: 'flex',
                         justifyContent: 'space-between',
                         alignItems: 'center',
-                        fontSize: '0.78rem',
+                        gap: 6,
+                      }}
+                    >
+                      <span className="mono pill pill-accent" style={{ fontSize: '0.68rem', padding: '1px 7px' }}>
+                        {course?.subject ?? 'Maths'} · Ch {pad2(chapter?.number ?? 1)} · {lesson.code}
+                      </span>
+                      <span className="mono small muted" style={{ fontSize: '0.72rem', whiteSpace: 'nowrap' }}>
+                        {remainingSec > 30 ? `${Math.ceil(remainingSec / 60)}m left` : 'Almost done'}
+                      </span>
+                    </div>
+                    <h3
+                      className="ott-card-title"
+                      style={{
+                        fontSize: '0.9rem',
+                        whiteSpace: 'nowrap',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                      }}
+                    >
+                      {lesson.title}
+                    </h3>
+                    <div
+                      style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        fontSize: '0.74rem',
                       }}
                     >
                       <span className="mono muted">Paused @ {formatDuration(entry.time_sec)}</span>
-                      <span style={{ color: 'var(--accent-primary)', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                        <Play size={12} aria-hidden="true" />
+                      <span
+                        style={{
+                          color: 'var(--accent-primary)',
+                          fontWeight: 700,
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: 3,
+                        }}
+                      >
+                        <Play size={11} aria-hidden="true" />
                         <span>Resume</span>
                       </span>
                     </div>
@@ -895,13 +962,13 @@ export function HomePage({ onOpenJump }: HomePageProps) {
           </section>
         )}
 
-        {/* 5. One-Shot Express Revisions — Fast, Zero-Thumbnail Horizontal Carousel (Instant 4G Load) */}
+        {/* 5. One-Shot Express Revisions — Compact OTT Thumbnail Rail (112x63 lazy mqdefault.jpg, zero CLS) */}
         {oneShotItems.length > 0 && (
           <section aria-label="One-shot express revisions" style={{ display: 'grid', gap: 12 }}>
             <div className="ott-section-head">
               <div>
                 <h2 className="ott-section-title">One-Shot Express Revisions</h2>
-                <span className="small muted">Full NCERT chapter revision in one ~12-min video — instant load on slow 4G</span>
+                <span className="small muted">Full NCERT chapter revision in one ~12-min video — lightweight lazy thumbnails</span>
               </div>
               <Link
                 to={`/class-${selectedGrade}/${selectedSubject.toLowerCase()}`}
@@ -918,40 +985,108 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                   key={lesson.id}
                   to={`/watch/${lesson.slug}?autoplay=1`}
                   className="ott-card"
-                  style={{ flex: '0 0 268px', padding: 16, gap: 12, justifyContent: 'space-between' }}
+                  style={{
+                    flex: '0 0 332px',
+                    padding: 12,
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    gap: 12,
+                  }}
                 >
-                  <div style={{ display: 'grid', gap: 8 }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
-                      <span className="mono pill pill-purple" style={{ fontSize: '0.72rem' }}>
-                        Ch {pad2(chapter.number)} · One-Shot
-                      </span>
-                      <span className="mono small muted" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: '0.75rem' }}>
-                        <Clock size={12} aria-hidden="true" />
-                        <span>{formatDuration(lesson.duration_sec)}</span>
-                      </span>
-                    </div>
-                    <h3 className="ott-card-title">{chapter.title}</h3>
-                  </div>
-
                   <div
                     style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                      paddingTop: 10,
-                      borderTop: '1px solid var(--border-hairline)',
-                      fontSize: '0.78rem',
+                      position: 'relative',
+                      width: 112,
+                      height: 63,
+                      borderRadius: 6,
+                      overflow: 'hidden',
+                      flexShrink: 0,
+                      border: '1px solid var(--border-hairline)',
+                      background:
+                        'linear-gradient(135deg, var(--bg-subtle) 0%, var(--bg-inset) 100%)',
                     }}
                   >
-                    <span className="muted">
-                      {lesson.chapters_json.length > 0
-                        ? `${lesson.chapters_json.length} key concepts`
-                        : 'Full chapter'}
+                    <img
+                      src={`https://i.ytimg.com/vi/${lesson.youtube_video_id}/mqdefault.jpg`}
+                      alt=""
+                      width={112}
+                      height={63}
+                      loading="lazy"
+                      decoding="async"
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
+                        display: 'block',
+                      }}
+                    />
+                    <span
+                      className="mono"
+                      style={{
+                        position: 'absolute',
+                        bottom: 4,
+                        right: 4,
+                        padding: '1px 5px',
+                        borderRadius: 4,
+                        background: 'rgba(9, 13, 22, 0.82)',
+                        color: '#f8fafc',
+                        fontSize: '0.66rem',
+                        fontWeight: 600,
+                        lineHeight: 1.35,
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: 3,
+                      }}
+                    >
+                      <Clock size={9} aria-hidden="true" />
+                      <span>{formatDuration(lesson.duration_sec)}</span>
                     </span>
-                    <span style={{ color: 'var(--accent-primary)', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                      <Play size={12} aria-hidden="true" />
-                      <span>Watch</span>
+                  </div>
+
+                  <div style={{ display: 'grid', gap: 4, minWidth: 0, flex: 1 }}>
+                    <span
+                      className="mono pill pill-purple"
+                      style={{ fontSize: '0.68rem', padding: '1px 7px', justifySelf: 'start' }}
+                    >
+                      Ch {pad2(chapter.number)} · One-Shot
                     </span>
+                    <h3
+                      className="ott-card-title"
+                      style={{
+                        fontSize: '0.9rem',
+                        whiteSpace: 'nowrap',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                      }}
+                    >
+                      {chapter.title}
+                    </h3>
+                    <div
+                      style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        fontSize: '0.74rem',
+                      }}
+                    >
+                      <span className="muted">
+                        {lesson.chapters_json.length > 0
+                          ? `${lesson.chapters_json.length} key concepts`
+                          : 'Full chapter'}
+                      </span>
+                      <span
+                        style={{
+                          color: 'var(--accent-primary)',
+                          fontWeight: 700,
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: 3,
+                        }}
+                      >
+                        <Play size={11} aria-hidden="true" />
+                        <span>Watch</span>
+                      </span>
+                    </div>
                   </div>
                 </Link>
               ))}

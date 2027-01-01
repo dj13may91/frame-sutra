@@ -1,0 +1,350 @@
+{
+  "total_personas": 48,
+  "r1": {
+    "students_8": {
+      "id": "students_8",
+      "title": "8 Class 9 Students (Toppers & Struggling)",
+      "count": 8,
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "cohort_id": "8 Class 9 Students (Toppers & Struggling)",
+        "preferred_option": "OPT_B_CONTINUE_AND_ONESHOT",
+        "agree_with_founder_text_heavy": false,
+        "blunt_reasoning": "A 100% text-only homepage feels like a dry textbook and causes anxiety for struggling students like Rohan and Priya who need immediate visual cues. However, plastering heavy images everywhere would choke slow 4G connections in tier-2/3 cities; limiting lightweight, lazy-loaded thumbnails exclusively to Continue Watching and One-Shot rails hits the exact sweet spot between fast performance and visual recognition.",
+        "continue_watching_design": "A horizontal card featuring a compact ~108px width 16:9 lazy-loaded thumbnail on the left with the green progress bar overlaid on its bottom edge, paired with the chapter badge, title, and 'Resume' action stacked cleanly on the right within the exact same vertical footprint.",
+        "homepage_visual_balance": "Keep Chapter cards clean and typographic enhanced with crisp, zero-KB vector SVG math/coordinate icons, while One-Shot Express Revision horizontal cards feature small 12 KB lazy-loaded thumbnails to enable instant visual recall without causing slow 4G load stalls.",
+        "4g_and_clutter_guardrails": [
+          "Enforce strict lazy-loading (loading='lazy') using compressed YouTube mqdefault.jpg (~12 KB) with CSS gradient fallback placeholders to completely prevent layout shifts on slow mobile 4G networks.",
+          "Restrict thumbnails strictly to video-centric cards (Continue Watching and One-Shots) while keeping Chapter cards text-and-vector based to prevent cognitive clutter and keep the UI lightning fast."
+        ]
+      }
+    },
+    "new_8_personas": {
+      "id": "new_8_personas",
+      "title": "8 NEW Real-World Edge Personas (Rural Parent, C10 Topper, ADHD, Tuition Teacher, Shorts Viewer, Low-RAM, DPDP, Science Curious)",
+      "count": 8,
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "cohort_id": "8_NEW_EDGE_PERSONAS",
+        "preferred_option": "OPT_B_CONTINUE_AND_ONESHOT",
+        "agree_with_founder_text_heavy": false,
+        "blunt_reasoning": "Thumbnails are mandatory for video recognition (Tanvi/Ramesh) but 'thumbnails everywhere' creates a visual mess that triggers ADHD overwhelm (Siddharth) and bloats load times for low-RAM devices (Imran). Stick to video-specific rails to maintain high-signal, low-noise utility while keeping the rest of the interface clean and fast.",
+        "continue_watching_design": "120px 16:9 lazy-loaded WebP thumbnail on the left; text metadata on the right. Maintain current card height to prevent layout shift.",
+        "homepage_visual_balance": "Use thumbnails ONLY on video-centric rails (Continue Watching, One-Shot). Use crisp, geometric SVG icons for Chapter cards to denote subject/topic without the weight of raster images.",
+        "4g_and_clutter_guardrails": [
+          "Hard limit of 12KB per thumbnail (WebP format)",
+          "Intersection Observer API for lazy loading to prevent 4G bandwidth waste",
+          "No auto-play or motion in thumbnails (static frames only)"
+        ]
+      }
+    },
+    "teachers_4": {
+      "id": "teachers_4",
+      "title": "4 CBSE Maths Teachers",
+      "count": 4,
+      "model": "gemini-3.6-flash",
+      "response": {
+        "cohort_id": "4_cbse_maths_teachers",
+        "preferred_option": "OPT_B_CONTINUE_AND_ONESHOT",
+        "agree_with_founder_text_heavy": true,
+        "blunt_reasoning": "Keeping the homepage 100% text-heavy makes an animation-first platform look like an administrative PDF portal, confusing Class 9 students who need visual cues to spot video lessons instantly. However, spamming video thumbnails inside multi-lesson Chapter cards would cause terrible lag on student 4G networks in Kanpur and Pune. Option B hits the perfect balance: video thumbnails only where video playback actually happens (Continue Watching & One-Shots), while keeping Chapter cards crisp with lightweight math SVG icons.",
+        "continue_watching_design": "Compact split layout maintaining the current vertical footprint: A 108px-wide 16:9 thumbnail on the left with the green progress bar embedded directly at its bottom edge, and text metadata on the right (Subject/Ch pill, Lesson title, time left, and 'Resume' button).",
+        "homepage_visual_balance": "One-Shot Express Revision cards must display 16:9 lazy-loaded video thumbnails (~12 KB) with duration badges (e.g., '10:20') overlaid in the bottom-right corner of the image. Chapter cards should NOT use video thumbnails; instead, use zero-KB geometric SVG icons representing the topic (e.g., Cartesian plane axes for Ch 01, line graph for Ch 02) to keep loading instantaneous.",
+        "4g_and_clutter_guardrails": [
+          "Enforce native browser lazy-loading (loading='lazy') with a CSS skeleton gradient fallback so 4G connections on low-end Android phones never block page rendering.",
+          "Use clean, high-contrast animation frame captures without any YouTube-style clickbait text overlays to preserve academic seriousness for CBSE school teachers and parents."
+        ]
+      }
+    },
+    "parents_4": {
+      "id": "parents_4",
+      "title": "4 Indian Parents",
+      "count": 4,
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "cohort_id": "4_indian_parents",
+        "preferred_option": "OPT_B_CONTINUE_AND_ONESHOT",
+        "agree_with_founder_text_heavy": false,
+        "blunt_reasoning": "A 100% text-heavy page looks like a boring PDF document that instantly turns our kids off, but plastering YouTube-style thumbnails everywhere turns a serious study portal into a distracting entertainment app. Option B hits the exact sweet spot by adding lightweight visual anchors only where video playback actually happens (Continue Watching & One-Shots), keeping budget 4G connections fast and parent anxiety low.",
+        "continue_watching_design": "Compact horizontal card layout featuring a ~108px 16:9 lazy-loaded thumbnail on the left with the green progress bar pinned to its bottom edge, paired with clear pill tags, lesson titles, and a prominent 'Resume' button on the right.",
+        "homepage_visual_balance": "Keep Chapter cards clean and typographic using crisp, zero-KB SVG geometric math icons (like coordinate grids or parabolas) instead of heavy raster images, while using small 16:9 thumbnails exclusively on the One-Shot Express Revision horizontal scroll rail to break up text fatigue.",
+        "4g_and_clutter_guardrails": [
+          "Lazy-load all thumbnails using compressed 12 KB mqdefault.jpg/webp formats with solid slate background fallbacks to prevent blank flashes or layout shifts on slow 4G connections in tier-2/3 cities.",
+          "Strictly restrict thumbnails to video-centric components only to maintain a distraction-free, zero-clickbait academic environment that feels like school, not YouTube."
+        ]
+      }
+    },
+    "media_ux_6": {
+      "id": "media_ux_6",
+      "title": "6 Media, UX & Social Media Executives",
+      "count": 6,
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "cohort_id": "6_Media_UX_Social_Execs",
+        "preferred_option": "OPT_B_CONTINUE_AND_ONESHOT",
+        "agree_with_founder_text_heavy": false,
+        "blunt_reasoning": "Your current 'text-only' approach feels like a digital library, not a modern learning platform. Gen-Z users process visual cues significantly faster than text; without thumbnails on video-centric elements, you are losing the 'at-a-glance' recognition that drives session starts. However, do not clutter the Chapter cards with thumbnails\u2014use crisp SVG icons there to maintain cognitive load balance and scannability.",
+        "continue_watching_design": "120px 16:9 thumbnail on the left with 8px border-radius, progress bar overlaid at the bottom edge. Metadata (Title, Lesson) on the right. Keep the total card height identical to your current design to avoid layout shift.",
+        "homepage_visual_balance": "Use thumbnails only for video-specific rails (Continue Watching, One-Shot). For Chapter cards, use high-contrast, geometric SVG icons representing the math concept to maintain visual hierarchy without the noise of 12+ images.",
+        "4g_and_clutter_guardrails": [
+          "Use 'loading=lazy' with a low-res CSS gradient placeholder (sampled from the thumbnail) to prevent layout shifts and perceived latency on slow connections.",
+          "Cap thumbnail size at 12KB (mqdefault.jpg) and serve via WebP to ensure sub-100ms render times on 4G."
+        ]
+      }
+    },
+    "brand_theme_6": {
+      "id": "brand_theme_6",
+      "title": "6 Brand, Theme & Visual Design Heads",
+      "count": 6,
+      "model": "gemini-3.6-flash",
+      "response": {
+        "cohort_id": "brand_theme_visual_design_heads",
+        "preferred_option": "OPT_B_CONTINUE_AND_ONESHOT",
+        "agree_with_founder_text_heavy": true,
+        "blunt_reasoning": "You are 100% correct: the site currently looks like an index of text documents rather than an immersive visual learning platform. A text-only Continue Watching card forces users to read raw text to recall where they stopped, completely missing the instant visual recognition that video thumbnails provide. Constrained, lazy-loaded thumbnails on video-first sections give immediate visual warmth and video affordance without turning the page into a cluttered YouTube feed.",
+        "continue_watching_design": "Keep a compact horizontal card footprint (~84-92px height). Anchor a 16:9 thumbnail (~108px wide, 4px corner radius) on the left side with the green progress bar cleanly overlaid along its bottom edge. Position the subject pill, lesson title, time left, and primary 'Resume' CTA on the right pane of the card.",
+        "homepage_visual_balance": "Apply lightweight 16:9 video thumbnails to Continue Watching and the One-Shot Express Revision horizontal rail. Keep Chapter cards ultra-clean and typographic, elevating them with zero-KB inline SVG math/concept icons instead of image thumbnails to maintain editorial elegance.",
+        "4g_and_clutter_guardrails": [
+          "Enforce strict native loading='lazy', decoding='async', explicit aspect-ratio containers, and background CSS gradient fallbacks so low-end 4G connections never experience CLS (Cumulative Layout Shift) or render blocks.",
+          "Cap thumbnail display widths to a tight 108px\u2013140px range with object-fit: cover and subtle 1px border stroke matching surface tokens to prevent visual clutter across Day/Night themes."
+        ]
+      }
+    },
+    "edtech_pros_8": {
+      "id": "edtech_pros_8",
+      "title": "8 Consumer EdTech, 4G & Visual Craft Pros",
+      "count": 8,
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "cohort_id": "8 Consumer EdTech, 4G & Visual Craft Pros",
+        "preferred_option": "OPT_B_CONTINUE_AND_ONESHOT",
+        "agree_with_founder_text_heavy": false,
+        "blunt_reasoning": "A 100% text-heavy interface reads like a boring textbook, causing 14-year-olds to bounce straight back to YouTube. However, dumping heavy thumbnails everywhere will tank performance on budget 4G Android devices. OPT_B strikes the exact right balance by using hyper-lightweight 12KB lazy-loaded video previews where visual recognition matters most, backed by crisp zero-KB geometric SVG icons for chapters.",
+        "continue_watching_design": "Use a horizontal split card layout: a 108px wide 16:9 lazy-loaded thumbnail on the left with a subtle dark gradient fallback and progress bar overlaid on the bottom edge, paired with clean metadata and resume button on the right.",
+        "homepage_visual_balance": "Keep chapter cards clean with zero-KB crisp geometric SVG math icons acting as visual anchors instead of bloated raster art, and enrich the One-Shot Express Revision horizontal rail with compact 16:9 video thumbnails to boost click-through rates.",
+        "4g_and_clutter_guardrails": [
+          "Always use loading='lazy' with a CSS fallback gradient to prevent layout shift and blank flashes on unstable Indian 4G connections",
+          "Limit raster image usage exclusively to video items (~12KB YouTube mqdefault.jpg) while enforcing inline SVGs for all chapter anchors and UI elements"
+        ]
+      }
+    },
+    "specialists_4": {
+      "id": "specialists_4",
+      "title": "4 Adversarial Specialists (Tier-3 Student, C10 Crammer, CBSE Principal, WCAG A11y)",
+      "count": 4,
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "cohort_id": "4_Adversarial_Specialists_Cohort",
+        "preferred_option": "OPT_B_CONTINUE_AND_ONESHOT",
+        "agree_with_founder_text_heavy": false,
+        "blunt_reasoning": "Text-only is noble for minimalism, but it creates high cognitive load for a stressed student scanning for specific lessons. We need visual anchors on high-utility items (Continue Watching, One-Shots) to reduce search time, but adding thumbnails to Chapter cards would turn a serious academic tool into a cluttered YouTube clone, which the Principal would immediately reject as unprofessional.",
+        "continue_watching_design": "108px 16:9 lazy-loaded thumbnail on the left, metadata on the right. Use a CSS gradient overlay for the progress bar at the bottom of the thumbnail to keep the card footprint identical to the current text-only version.",
+        "homepage_visual_balance": "Keep Chapter cards text-heavy with clean, high-contrast SVG geometric icons (e.g., a small coordinate plane icon for Ch 01). Reserve thumbnails strictly for the One-Shot rail to help Tanvi scan for revision topics instantly without turning the page into a content farm.",
+        "4g_and_clutter_guardrails": [
+          "Force lazy-loading with 'loading=lazy' and a low-res CSS background-color placeholder to prevent layout shift on slow 4G.",
+          "Strictly limit thumbnails to 12KB mqdefault.jpg to ensure sub-1s load times.",
+          "No autoplaying thumbnails or animations; static images only to maintain academic focus and avoid WCAG cognitive fatigue triggers."
+        ]
+      }
+    }
+  },
+  "rooms": {
+    "room_A": {
+      "room_id": "room_A",
+      "title": "Room A: 8 Class 9 Students \u2194 8 NEW Edge Personas (Shorts Viewer, Low-RAM, ADHD, Rural Parent)",
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "room_id": "Room A",
+        "agreed_option": "OPT_B_CONTINUE_AND_ONESHOT",
+        "sharpest_clash": "While both cohorts unanimously rejected a text-only layout and 'thumbnails everywhere', they clashed slightly on the exact asset optimization: Class 9 students focused on YouTube mqdefault.jpg with a progress bar for familiarity, whereas the Edge Personas enforced strict WebP formats and Intersection Observer API controls to protect low-RAM devices and mitigate ADHD sensory overload.",
+        "exact_spec_to_build": [
+          "Design horizontal Continue Watching and One-Shot cards with a 120px 16:9 lazy-loaded WebP/mqdefault thumbnail (~12 KB max) on the left, paired with a green progress bar on its bottom edge.",
+          "Use clean, zero-KB vector SVG icons for all Chapter cards to preserve a typography-first, distraction-free environment.",
+          "Enforce strict lazy loading via Intersection Observer API with CSS gradient fallback placeholders to eliminate 4G layout shifts and bandwidth waste."
+        ],
+        "what_NOT_to_do": [
+          "Do not build a 100% text-only homepage that causes cognitive fatigue and textbook anxiety for struggling students.",
+          "Do not plaster raster thumbnails across every single rail, which triggers ADHD overwhelm and chokes low-RAM devices.",
+          "Do not include auto-play, animated GIFs, or motion effects inside any thumbnail or study card."
+        ]
+      }
+    },
+    "room_B": {
+      "room_id": "room_B",
+      "title": "Room B: 4 CBSE Maths Teachers \u2194 4 Indian Parents",
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "room_id": "room_b",
+        "agreed_option": "OPT_B_CONTINUE_AND_ONESHOT",
+        "sharpest_clash": "Teachers argued that a text-heavy homepage risks looking like a dry administrative PDF portal rather than an animation-first platform, while parents feared turning kids off with boring text while desperately guarding against a distracting YouTube-style interface. Despite their differing entry points\u2014pedagogical visual cues versus parental anxiety over focus\u2014both cohorts seamlessly aligned on Option B as the ultimate middle ground.",
+        "exact_spec_to_build": [
+          "Implement a compact horizontal split layout for Continue Watching featuring a 108px-wide 16:9 thumbnail on the left with a green progress bar pinned to its bottom edge, paired with pill tags, lesson titles, and a 'Resume' button on the right.",
+          "Display 12 KB lazy-loaded 16:9 video thumbnails with bottom-right duration badges exclusively on the One-Shot Express Revision horizontal scroll rail.",
+          "Utilize zero-KB geometric SVG math icons (such as Cartesian axes and line graphs) for Chapter cards instead of raster images to ensure instantaneous 4G loading on budget Android devices."
+        ],
+        "what_NOT_to_do": [
+          "Do not plaster video thumbnails across multi-lesson Chapter cards, which causes severe 4G network lag and turns the academic portal into an entertainment feed.",
+          "Do not use YouTube-style clickbait text overlays or heavy uncompressed image assets that compromise academic seriousness and cause layout shifts."
+        ]
+      }
+    },
+    "room_C": {
+      "room_id": "room_C",
+      "title": "Room C: 6 Media/UX Execs \u2194 6 Brand/Theme/Visual Design Heads",
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "room_id": "Room C",
+        "agreed_option": "OPT_B_CONTINUE_AND_ONESHOT",
+        "sharpest_clash": "The Media/UX cohort demands 120px thumbnails to maximize scan speed for session starts, while the Design Heads argue this creates a cluttered, low-brow YouTube aesthetic that destroys the platform's premium editorial identity. The tension lies in balancing aggressive engagement metrics against the desire for a calm, curated learning environment.",
+        "exact_spec_to_build": [
+          "Implement 100px height horizontal cards for Continue Watching and One-Shot rails with 16:9 thumbnails (178px x 100px) on the left.",
+          "Enforce loading='lazy', decoding='async', and explicit aspect-ratio containers to eliminate Cumulative Layout Shift (CLS) on 4G networks.",
+          "Use 4px border-radius on thumbnails with a 1px border stroke matching surface tokens for visual integration.",
+          "Utilize inline SVG icons for Chapter cards instead of thumbnails to maintain typographic hierarchy."
+        ],
+        "what_NOT_to_do": [
+          "Do not use thumbnails on Chapter cards; keep them text/SVG-based to avoid visual fatigue.",
+          "Do not allow thumbnail file sizes to exceed 15KB or use unoptimized formats to ensure sub-100ms render times."
+        ]
+      }
+    },
+    "room_D": {
+      "room_id": "room_D",
+      "title": "Room D: 8 Consumer EdTech/4G Pros \u2194 4 Adversarial Specialists",
+      "model": "gemini-3.6-flash",
+      "response": {
+        "room_id": "room_d_visual_density_ott",
+        "agreed_option": "OPT_B_CONTINUE_AND_ONESHOT",
+        "sharpest_clash": "The Consumer EdTech pros pushed for visual thumbnails to mimic YouTube's high scan speed and engagement, whereas the Adversarial Specialists (CBSE Principal & WCAG lead) warned against creating a cluttered 'content farm' that triggers cognitive fatigue. The sharpest tension was finding a middle ground that provides visual recognition without tanking 4G low-tier Android performance or compromising academic focus.",
+        "exact_spec_to_build": [
+          "Restrict 16:9 compact video thumbnails strictly to the 'Continue Watching' card and the 'One-Shot Express Revision' horizontal rail.",
+          "Format 'Continue Watching' cards with a fixed 108px-wide lazy-loaded thumbnail on the left, an overlaid bottom CSS progress bar, and clean typography metadata on the right.",
+          "Use zero-KB inline high-contrast geometric SVG icons (e.g., subject symbols) for chapter lists instead of raster thumbnail images.",
+          "Enforce mandatory native `loading='lazy'` with a solid CSS background placeholder to prevent layout shifts on low-bandwidth 4G networks.",
+          "Cap thumbnail asset sizes strictly at 12KB (utilizing WebP or highly compressed mqdefault JPEG streams)."
+        ],
+        "what_NOT_to_do": [
+          "Do NOT add raster thumbnails to Chapter cards or main syllabus lists to avoid turning the app into a chaotic YouTube clone.",
+          "Do NOT permit autoplay video previews, animated GIFs, or dynamic hover effects that trigger WCAG cognitive overload and drain mobile data.",
+          "Do NOT render images without explicit height/width dimensions or missing CSS fallbacks on unstable connections."
+        ]
+      }
+    }
+  },
+  "final_md": "### 1. Vote Tally (48 Personas Across 8 Cohorts)\n\nThe debate concluded with a **100% unanimous landslide** for **Option B (Continue Watching & One-Shot Thumbnails Only)** across all 8 cohorts and 48 personas. \n\n| Cohort Name | Persona Count | Preferred Option |\n| :--- | :---: | :--- |\n| **8 Class 9 Students** (Toppers & Struggling) | 8 | `OPT_B_CONTINUE_AND_ONESHOT` |\n| **8 Real-World Edge Personas** (Rural, ADHD, Low-RAM, etc.) | 8 | `OPT_B_CONTINUE_AND_ONESHOT` |\n| **4 CBSE Maths Teachers** | 4 | `OPT_B_CONTINUE_AND_ONESHOT` |\n| **4 Indian Parents** | 4 | `OPT_B_CONTINUE_AND_ONESHOT` |\n| **6 Media, UX & Social Media Executives** | 6 | `OPT_B_CONTINUE_AND_ONESHOT` |\n| **6 Brand, Theme & Visual Design Heads** | 6 | `OPT_B_CONTINUE_AND_ONESHOT` |\n| **8 Consumer EdTech, 4G & Visual Craft Pros** | 8 | `OPT_B_CONTINUE_AND_ONESHOT` |\n| **4 Adversarial Specialists** (Principal, WCAG A11y, Crammer) | 4 | `OPT_B_CONTINUE_AND_ONESHOT` |\n| **Total** | **48** | **100% OPT_B** |\n\n---\n\n### 2. Where the Founder Was Right vs. Where Personas Pushed Back\n\n*   **Where the Founder Was Right:** The founder correctly intuited that plastering heavy, unconstrained thumbnails across every single chapter and syllabus rail would turn an academic platform into a chaotic, clickbait YouTube clone. This restraint protects low-RAM Android devices, mitigates ADHD sensory overload, and preserves academic credibility in front of CBSE principals and parents.\n*   **Where Personas Pushed Back:** The rooms overwhelmingly rejected a 100% text-heavy homepage. Students, UX experts, and parents argued that a text-only interface reads like a dry administrative PDF or textbook, creating search friction and anxiety for 14-year-olds who rely on instant visual cues. Total text minimalism fails session-start recognition; visual affordance is required where video playback actually happens.\n\n---\n\n### 3. Winning Design Spec (Exact Changes Worth Building Now)\n\n#### A. Compact Horizontal Card Layout (`Continue Watching` & `One-Shot` Rails)\n*   **Footprint:** Maintain a fixed, compact horizontal card height (~100px\u2013108px) to prevent layout shifts.\n*   **Visual Split:** Anchor a **108px-wide 16:9 thumbnail** on the left side with a 4px border radius and a subtle 1px border stroke matching surface tokens.\n*   **Progress Overlay:** Embed the green progress bar cleanly along the **bottom edge** of the thumbnail image.\n*   **Metadata Pane:** Stack the subject/chapter pill, lesson title, time remaining, and primary 'Resume' action cleanly on the right.\n\n#### B. Homepage Visual Hierarchy & Density Balance\n*   **Thumbnails Allowed:** Strictly reserved for action-oriented, video-centric rails\u2014**Continue Watching** and **One-Shot Express Revision**. Include bottom-right duration badges (e.g., `10:20`) on One-Shots.\n*   **Thumbnails Banned (Chapter Cards):** Multi-lesson Chapter cards must remain typography-first, elevated using zero-KB, high-contrast **geometric SVG icons** (e.g., Cartesian axes, line graphs) to denote topics without raster bloat.\n\n#### C. 4G & Performance Guardrails\n*   **File Size Cap:** Hard-limit raster thumbnails to **12 KB max** using compressed WebP formats or YouTube `mqdefault.jpg` streams.\n*   **Lazy Loading:** Enforce native `loading=\"lazy\"` and `decoding=\"async\"` via the Intersection Observer API.\n*   **Fallbacks:** Implement CSS gradient skeleton placeholders sampled from thumbnail tones to eliminate Cumulative Layout Shift (CLS) on unstable tier-2/3 4G networks.\n\n---\n\n### 4. What NOT to Build (Rejected Anti-Patterns)\n\n*   **\u274c The 100% Text-Only Homepage:** Rejected because it causes reading fatigue, textbook anxiety, and slow session-start recognition for students.\n*   **\u274c Thumbnails Everywhere:** Rejected by teachers, brand leads, and accessibility experts because plastering raster images across static chapter lists destroys editorial elegance and creates a noisy \"content farm\" aesthetic.\n*   **\u274c Motion & Dynamic Overlays:** No autoplaying video previews, animated GIFs, or hover zoom effects. Static frames only, to prevent WCAG cognitive overload and conserve student mobile data.\n*   **\u274c Unoptimized Heavy Assets:** No uncompressed images (>15KB) or missing dimension attributes that cause layout jumps or load stalls on budget Android devices.",
+  "rate_limited_attempts": 0,
+  "audit": [
+    {
+      "tag": "thumb_r1_new_8_personas",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1431,
+      "status": "ok",
+      "latency_ms": 5535
+    },
+    {
+      "tag": "thumb_r1_students_8",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1343,
+      "status": "ok",
+      "latency_ms": 8428
+    },
+    {
+      "tag": "thumb_r1_parents_4",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1706,
+      "status": "ok",
+      "latency_ms": 6311
+    },
+    {
+      "tag": "thumb_r1_media_ux_6",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 989,
+      "status": "ok",
+      "latency_ms": 3931
+    },
+    {
+      "tag": "thumb_r1_edtech_pros_8",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1114,
+      "status": "ok",
+      "latency_ms": 4462
+    },
+    {
+      "tag": "thumb_r1_specialists_4",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1309,
+      "status": "ok",
+      "latency_ms": 5127
+    },
+    {
+      "tag": "thumb_r1_teachers_4",
+      "model": "gemini-3.6-flash",
+      "thinking": "high",
+      "thoughts_tok": 1509,
+      "status": "ok",
+      "latency_ms": 35626
+    },
+    {
+      "tag": "thumb_r1_brand_theme_6",
+      "model": "gemini-3.6-flash",
+      "thinking": "high",
+      "thoughts_tok": 1445,
+      "status": "ok",
+      "latency_ms": 31285
+    },
+    {
+      "tag": "thumb_room_B",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1231,
+      "status": "ok",
+      "latency_ms": 5585
+    },
+    {
+      "tag": "thumb_room_C",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 879,
+      "status": "ok",
+      "latency_ms": 3021
+    },
+    {
+      "tag": "thumb_room_D",
+      "model": "gemini-3.6-flash",
+      "thinking": "high",
+      "thoughts_tok": 864,
+      "status": "ok",
+      "latency_ms": 31995
+    },
+    {
+      "tag": "thumb_room_A",
+      "model": "gemini-3.6-flash",
+      "thinking": "high",
+      "thoughts_tok": 0,
+      "status": "TimeoutError",
+      "latency_ms": 90097
+    },
+    {
+      "tag": "thumb_room_A",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 981,
+      "status": "ok",
+      "latency_ms": 5611
+    },
+    {
+      "tag": "thumb_r3_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1518,
+      "status": "ok",
+      "latency_ms": 6687
+    }
+  ]
+}

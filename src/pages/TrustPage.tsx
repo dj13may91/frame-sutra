@@ -1,6 +1,7 @@
 import { BookOpen, CheckCircle2, Mail, ShieldCheck } from 'lucide-react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { DeskAvatar } from '../components/avatars/AvatarRegistry';
+import { BRAND } from '../config/brand';
 
 export function TrustPage() {
   const { pathname } = useLocation();
@@ -17,12 +18,12 @@ export function TrustPage() {
       <div className="container">
         <div className="eyebrow">
           <ShieldCheck size={14} color="var(--track-emerald)" aria-hidden="true" />
-          <span>Frame Sutra · About &amp; Trust</span>
+          <span>{BRAND.name} · About &amp; Trust</span>
         </div>
 
         <h1 className="page-title" style={{ marginTop: 8 }}>
           {mode === 'about'
-            ? 'About Frame Sutra (@motionpadhai)'
+            ? `About ${BRAND.name} (${BRAND.handle})`
             : mode === 'legal'
             ? doc === 'privacy'
               ? 'Privacy & safety for students'
@@ -55,9 +56,12 @@ export function TrustPage() {
                 <strong>Built for CBSE Class 9–10 students in Hinglish</strong>
               </div>
               <p className="small muted" style={{ margin: 0 }}>
-                Frame Sutra organises all free lessons from <strong>@motionpadhai</strong> alongside printable Mind
-                Maps, Worksheets, and auto-scored chapter tests—so students spend time learning, not hunting through
-                noisy playlists.
+                {BRAND.name} organises all free lessons from{' '}
+                <a href={BRAND.youtubeUrl} target="_blank" rel="noopener noreferrer" style={{ fontWeight: 700 }}>
+                  {BRAND.handle}
+                </a>{' '}
+                alongside printable Mind Maps, Worksheets, and auto-scored chapter tests—so students spend time
+                learning, not hunting through noisy playlists.
               </p>
               <p className="small" style={{ margin: 0 }}>
                 <strong>Honest note on presenters:</strong> Lessons are presented by animated guides (like Varsha
@@ -197,7 +201,7 @@ export function TrustPage() {
                 </li>
                 <li>
                   <strong>Data deletion:</strong> Parents or students can request full account and progress deletion
-                  anytime via <strong>support@framesutra.in</strong>.
+                  anytime via <strong>{BRAND.supportEmail}</strong>.
                 </li>
               </ul>
             </section>
@@ -205,9 +209,9 @@ export function TrustPage() {
             <section className="surface-card" style={{ padding: 24, display: 'grid', gap: 8 }}>
               <h2 className="section-title">Content &amp; copyright</h2>
               <p className="small muted" style={{ margin: 0 }}>
-                All original videos, diagrams, worksheets, and test packs are © {new Date().getFullYear()} Frame Sutra
-                (@motionpadhai). NCERT textbook references and chapter titles are cited strictly for educational
-                alignment with the CBSE syllabus.
+                All original videos, diagrams, worksheets, and test packs are © {new Date().getFullYear()}{' '}
+                {BRAND.name} ({BRAND.handle}). NCERT textbook references and chapter titles are cited strictly for
+                educational alignment with the CBSE syllabus.
               </p>
             </section>
           </div>
