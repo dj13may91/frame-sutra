@@ -115,7 +115,6 @@ export function AccountPage() {
     signIn,
     signOutUser,
     completedLessonIds,
-    watchHistory,
     studyPlan,
     lessonNotes,
     deleteLessonNote,
@@ -276,57 +275,53 @@ export function AccountPage() {
 
   const displayGrade = studyPlan?.classGrade ?? 9;
   const displayBoard = studyPlan?.board ?? 'CBSE';
-  const hasLocalData =
-    watchHistory.length > 0 ||
-    lessonNotes.length > 0 ||
-    completedLessonIds.length > 0 ||
-    attempts.length > 0;
-
-  if (!user && !hasLocalData) {
-    return (
-      <main className="page">
-        <div className="container">
-          <section
-            className="surface-card paper-notebook"
-            style={{
-              padding: 28,
-              maxWidth: 640,
-              margin: '0 auto',
-            }}
-          >
-            <div className="eyebrow">Your study profile</div>
-            <h1 className="page-title" style={{ marginTop: 6 }}>
-              Save your progress &amp; notes
-            </h1>
-            <p className="small muted" style={{ margin: '8px 0 18px', maxWidth: 520 }}>
-              Sign in with Google to save your progress, test reports, timestamp notes, and unlocked
-              packs across devices — or start Chapter 1 right away.
-            </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={() => void signIn()}
-              >
-                Sign in with Google
-              </button>
-              {firstLesson && (
-                <Link to={`/watch/${firstLesson.slug}`} className="btn">
-                  <Play size={14} aria-hidden="true" />
-                  <span>Start Chapter 1</span>
-                </Link>
-              )}
-            </div>
-          </section>
-        </div>
-      </main>
-    );
-  }
 
   return (
     <main className="page">
       <style>{`@media print { .no-print { display: none !important; } }`}</style>
       <div className="container">
+        {!user && (
+          <section
+            className="surface-paper no-print"
+            aria-label="Guest mode sync notice"
+            style={{
+              padding: '14px 18px',
+              marginBottom: 18,
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: 12,
+              borderLeft: '3px solid var(--accent-primary)',
+            }}
+          >
+            <div style={{ display: 'grid', gap: 2 }}>
+              <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>
+                Guest Mode — Saved locally on this device
+              </div>
+              <div className="small muted">
+                Your progress, timestamp notes, weak topics, and theme work immediately without login.
+                Sign in with Google anytime to sync across devices.
+              </div>
+            </div>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                className="btn btn-sm btn-primary"
+                onClick={() => void signIn()}
+              >
+                Sign in with Google (Optional)
+              </button>
+              {firstLesson && (
+                <Link to={`/watch/${firstLesson.slug}`} className="btn btn-sm">
+                  <Play size={13} aria-hidden="true" />
+                  <span>Start Ch 01</span>
+                </Link>
+              )}
+            </div>
+          </section>
+        )}
+
         {/* Progress-first Profile Header */}
         <section
           className="surface-card paper-notebook"
