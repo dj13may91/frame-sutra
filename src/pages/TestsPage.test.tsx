@@ -39,9 +39,9 @@ describe('TestsPage', () => {
     mockStudy.unlockedIds.add(TEST_PACKS[1].id);
     renderTests('/tests');
 
-    // Top promo strip + 1 locked pack card (pack[1] is unlocked) = 2 promo badges
-    expect(screen.getAllByText(/Free for a limited time/i)).toHaveLength(2);
-    expect(screen.getAllByText('₹79')).toHaveLength(2);
+    // Top promo strip + 1 locked pack card (pack[1] is unlocked) = 2 Free Beta Access badges
+    expect(screen.getAllByText(/Free Beta Access/i)).toHaveLength(2);
+    expect(screen.queryByText('₹79')).toBeNull();
     expect(screen.getByRole('link', { name: 'Try free question' }).getAttribute('href')).toBe(
       `/tests/${TEST_PACKS[0].slug}`
     );

@@ -1,0 +1,990 @@
+{
+  "live_url": "https://framesutra.cloud.run",
+  "revision": "frame-sutra-00033-jsd",
+  "total_personas": 40,
+  "round1_blind": {
+    "students_8": {
+      "id": "students_8",
+      "title": "8 Class 9 Students (Boys & Girls, Toppers & Struggling)",
+      "count": 8,
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "cohort_id": "8-class-9-students-cohort-round-1",
+        "verdict": "MINOR_POLISH",
+        "blunt_take": "The platform nails the 2026-27 NCERT Class 9 positioning with gorgeous theme switching, zero-login freedom, and clean class scoping. However, the mobile view has an awkward floating bottom navigation bar overlapping the hero cards, and the profile section forces immediate Google auth before showcasing bento depth.",
+        "scores_10": {
+          "clarity_and_hierarchy": 9,
+          "class_scoping_and_flow": 9,
+          "brand_and_themes": 9,
+          "profile_and_notes_ux": 7,
+          "retention_and_trust": 8.5
+        },
+        "top_3_wins": [
+          "Flawless theme switching across Day, Warm Paper (complete with grid lines and red margin), and Midnight Night modes tailored for night study.",
+          "Rigorous Class 9 vs Class 10 scoping with zero content leaks when switching classes in the hero.",
+          "Instant 4G-friendly performance with transparent '100% Free - No Login Required' badging and 2026 NCERT alignment."
+        ],
+        "top_3_friction_issues": [
+          {
+            "severity": "P1",
+            "issue": "Floating bottom navigation bar ('Home', 'Classes', 'Tests', 'Profile') awkwardly overlaps the 3-card feature grid in the mobile 390px view.",
+            "who_is_hurt": "Rohan Verma, Devansh Patel, and Sanya Gupta studying on mobile phones.",
+            "concrete_fix": "Fix mobile bottom nav bar positioning to stick cleanly at viewport bottom or transform it into a fixed footer instead of floating over content cards."
+          },
+          {
+            "severity": "P2",
+            "issue": "Profile progress bento page immediately drops users into a Google Sign-in card rather than offering a preview of notes and weak topics.",
+            "who_is_hurt": "Ananya Iyer and Meera Nair who want to inspect what the study notes and weak topics UI looks like before logging in.",
+            "concrete_fix": "Provide a mock or interactive guest preview of the bento notes and weak topics grid."
+          },
+          {
+            "severity": "P2",
+            "issue": "Test packs display a strikethrough '\u20b979 Free for a limited time' badge which creates anxiety about future paywalls.",
+            "who_is_hurt": "Priya Yadav and budget-conscious students worried about hidden costs.",
+            "concrete_fix": "Simplify test pack badging to 'Free Beta Access' until paid tiers are officially launched."
+          }
+        ]
+      }
+    },
+    "teachers_4": {
+      "id": "teachers_4",
+      "title": "4 CBSE Maths Teachers",
+      "count": 4,
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "cohort_id": "4_CBSE_Maths_Teachers_Cohort",
+        "verdict": "SHIP_READY",
+        "blunt_take": "This platform finally respects the time constraints of a 40-minute classroom period with its 'Targeted Revision' and '10-Min Topic' structure. The 'Human-verified' NCERT alignment badge is the single most important trust signal for us, and the 'Paper' theme is a brilliant, context-aware design choice.",
+        "scores_10": {
+          "clarity_and_hierarchy": 9,
+          "class_scoping_and_flow": 10,
+          "brand_and_themes": 9,
+          "profile_and_notes_ux": 8,
+          "retention_and_trust": 9
+        },
+        "top_3_wins": [
+          "Strict Class 9/10 scoping prevents student confusion and keeps the interface clean.",
+          "The 'Paper' theme UI is visually distinct and highly relevant to math/graphing pedagogy.",
+          "The 'Targeted Revision' diagnostic tool is a game-changer for quick, in-class concept checks."
+        ],
+        "top_3_friction_issues": [
+          {
+            "severity": "P1",
+            "issue": "The Profile page is currently a 'dead end' with just a sign-in prompt.",
+            "who_is_hurt": "Students who want to see the value of the profile before committing to a login.",
+            "concrete_fix": "Add a 'Preview' or 'What you get' section on the profile page showing a mock dashboard or sample progress report."
+          },
+          {
+            "severity": "P2",
+            "issue": "The 'For Parents' CTA is in the main header, which might distract students during self-study.",
+            "who_is_hurt": "Students trying to focus on lesson content.",
+            "concrete_fix": "Move 'For Parents' to the footer or nest it under a 'More' menu to keep the primary navigation focused on student learning."
+          },
+          {
+            "severity": "P2",
+            "issue": "Mobile 390px view lacks a clear 'Tests' tab in the primary bottom navigation bar.",
+            "who_is_hurt": "Students using phones for quick revision or test practice.",
+            "concrete_fix": "Add a 'Tests' icon to the bottom navigation bar on mobile to match the desktop header hierarchy."
+          }
+        ]
+      }
+    },
+    "parents_4": {
+      "id": "parents_4",
+      "title": "4 Indian Parents",
+      "count": 4,
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "cohort_id": "4-indian-parents-round-1",
+        "verdict": "MINOR_POLISH",
+        "blunt_take": "Frame Sutra builds immense parent trust with upfront '100% Free - No Login Required' badges and pristine 2026 NCERT class scoping. The paper and night themes provide exceptional visual comfort, though mobile header crowding requires a quick polish.",
+        "scores_10": {
+          "clarity_and_hierarchy": 9,
+          "class_scoping_and_flow": 9,
+          "brand_and_themes": 10,
+          "profile_and_notes_ux": 8,
+          "retention_and_trust": 9
+        },
+        "top_3_wins": [
+          "Flawless class scoping keeping Class 9 live content entirely separated from Class 10 'Coming Soon' states without any leaks.",
+          "Stunning theme variety including Day, Paper Theme (warm parchment with graph grid), and Midnight Night mode for late-night studying.",
+          "Crystal-clear trust signals like '100% Free - No Login Required', 'Zero ads', and exact 2026-27 New NCERT textbook alignment."
+        ],
+        "top_3_friction_issues": [
+          {
+            "severity": "P1",
+            "issue": "Mobile header text truncation and overlapping navigation links on the 390px viewport.",
+            "who_is_hurt": "Shobha Devi and other parents opening WhatsApp links on budget smartphones.",
+            "concrete_fix": "Refactor the mobile navbar layout to prevent text overlap and ensure proper spacing or a clean hamburger drawer."
+          },
+          {
+            "severity": "P2",
+            "issue": "Profile page immediately forces a Google sign-in prompt ('Save your progress & notes') before detailing the bento feature benefits.",
+            "who_is_hurt": "Deepak Joshi and privacy-conscious users hesitant to connect accounts prematurely.",
+            "concrete_fix": "Provide a lightweight guest view of the profile structure so users understand what features they unlock before authenticating."
+          },
+          {
+            "severity": "P2",
+            "issue": "Test packs display conflicting pricing text as '\u20b979 Free for a limited time', which creates ambiguity.",
+            "who_is_hurt": "Ramesh Agarwal who needs instant, unambiguous clarity on whether chapter tests cost money.",
+            "concrete_fix": "Streamline test pack badges to clearly state 'Free' or show a clean standard strikethrough price tag."
+          }
+        ]
+      }
+    },
+    "media_ux_6": {
+      "id": "media_ux_6",
+      "title": "6 Media, UX & Social Media Executives",
+      "count": 6,
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "cohort_id": "6_media_ux_social_execs_cohort",
+        "verdict": "SHIP_READY",
+        "blunt_take": "The visual identity is sharp, and the 'Don't mug it. Frame it.' hook is sticky. The class-scoping logic is flawless, preventing the 'clutter' that kills student retention in other edtech apps.",
+        "scores_10": {
+          "clarity_and_hierarchy": 9,
+          "class_scoping_and_flow": 10,
+          "brand_and_themes": 9,
+          "profile_and_notes_ux": 8,
+          "retention_and_trust": 9
+        },
+        "top_3_wins": [
+          "Zero-friction Class 9 vs 10 toggle keeps the UI clean and relevant for the specific user.",
+          "The 'Paper' theme is a brilliant, aesthetic differentiator for long-form study sessions.",
+          "The 'No Login Required' value prop is perfectly placed to lower the barrier to entry for Gen-Z users."
+        ],
+        "top_3_friction_issues": [
+          {
+            "severity": "P1",
+            "issue": "Redundant 'For Parents' CTA in the header.",
+            "who_is_hurt": "Users looking for content; the header space is cluttered.",
+            "concrete_fix": "Remove the 'For Parents' button from the top navigation and rely solely on the footer section to maintain a clean primary nav."
+          },
+          {
+            "severity": "P2",
+            "issue": "The 'Sign in with Google' prompt on the profile page feels like a hard stop.",
+            "who_is_hurt": "New users who aren't ready to commit to a login yet.",
+            "concrete_fix": "Add a 'Preview features' or 'See what you get' link below the button to show the value of the profile before forcing the auth flow."
+          },
+          {
+            "severity": "P2",
+            "issue": "Potential accessibility contrast issues on the 'Paper' theme.",
+            "who_is_hurt": "Users with visual impairments.",
+            "concrete_fix": "Audit text-to-background contrast ratios specifically for the parchment hex codes to ensure WCAG AA compliance."
+          }
+        ]
+      }
+    },
+    "brand_theme_6": {
+      "id": "brand_theme_6",
+      "title": "6 Brand, Theme & Visual Design Heads (Canva, Figma, Google UX, Global Content, Social Media)",
+      "count": 6,
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "cohort_id": "6_brand_theme_visual_heads_v4",
+        "verdict": "SHIP_READY",
+        "blunt_take": "The 'Paper' theme is a masterstroke for the target demographic\u2014it feels academic yet modern. The strict class-scoping logic is bulletproof, preventing the 'clutter' that kills student retention in competing platforms.",
+        "scores_10": {
+          "clarity_and_hierarchy": 9,
+          "class_scoping_and_flow": 10,
+          "brand_and_themes": 9,
+          "profile_and_notes_ux": 8,
+          "retention_and_trust": 9
+        },
+        "top_3_wins": [
+          "The 'Paper' theme provides immediate, distinct visual identity that separates the platform from generic EdTech.",
+          "Strict Class 9 vs. 10 scoping is flawless; the 'Coming Soon' state for Class 10 is handled with zero content leakage.",
+          "Trust signals ('Human-verified', 'Zero ads') are perfectly placed to lower barrier-to-entry for parents and students."
+        ],
+        "top_3_friction_issues": [
+          {
+            "severity": "P1",
+            "issue": "Mobile hero CTA ('Start Class 9 Ch 01 Free') is oversized, pushing critical '10-Min Topic Lessons' below the fold.",
+            "who_is_hurt": "Mobile-first students on slow connections who need immediate value.",
+            "concrete_fix": "Reduce the CTA button height and padding on mobile; move the '10-Min Topic Lessons' higher up."
+          },
+          {
+            "severity": "P2",
+            "issue": "Redundant 'For Parents' CTAs in both the top navigation and the bottom card.",
+            "who_is_hurt": "Users scanning the page; it creates visual noise.",
+            "concrete_fix": "Remove the 'For Parents' link from the top nav if the bottom card is sufficient, or vice versa."
+          },
+          {
+            "severity": "P2",
+            "issue": "Potential accessibility risk with 'Paper' theme grid lines.",
+            "who_is_hurt": "Users with visual impairments or low-contrast screens.",
+            "concrete_fix": "Ensure grid line opacity meets WCAG AA contrast ratios against the parchment background."
+          }
+        ]
+      }
+    },
+    "edtech_pros_8": {
+      "id": "edtech_pros_8",
+      "title": "8 Consumer EdTech, 4G & Visual Craft Pros",
+      "count": 8,
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "cohort_id": "8_Consumer_EdTech_4G_Visual_Pros",
+        "verdict": "SHIP_READY",
+        "blunt_take": "The visual identity is exceptional, balancing serious study with a modern, low-friction aesthetic that feels like a premium tool rather than a cluttered ad-farm. The strict scoping between Class 9 and 10 is a masterclass in preventing cognitive overload for students who only care about their specific curriculum.",
+        "scores_10": {
+          "clarity_and_hierarchy": 9,
+          "class_scoping_and_flow": 10,
+          "brand_and_themes": 9,
+          "profile_and_notes_ux": 8,
+          "retention_and_trust": 9
+        },
+        "top_3_wins": [
+          "The 'No Login Required' and '100% Free' badges in the hero section are critical trust signals for the Indian market that minimize bounce rates.",
+          "The 'Paper' theme is a brilliant, high-craft differentiator that reduces eye strain and signals a premium, distraction-free study environment.",
+          "The 5-minute diagnostic feature is a high-retention hook that immediately solves the 'where do I start?' problem for students, turning passive browsing into active learning."
+        ],
+        "top_3_friction_issues": [
+          {
+            "severity": "P1",
+            "issue": "Mobile navigation density on 390px viewport.",
+            "who_is_hurt": "Mobile users on budget devices with smaller screens.",
+            "concrete_fix": "Increase vertical padding between the bottom navigation bar and the footer text to prevent accidental clicks."
+          },
+          {
+            "severity": "P2",
+            "issue": "The 'For Parents' CTA lacks a specific value proposition.",
+            "who_is_hurt": "Parents who are skeptical of free tools and need a reason to engage.",
+            "concrete_fix": "Update the CTA text to 'Get Weekly Progress Reports' instead of just 'For Parents' to drive higher conversion."
+          },
+          {
+            "severity": "P2",
+            "issue": "Lack of interaction feedback on the 'Notify Me' button.",
+            "who_is_hurt": "Users signing up for Class 10 updates who may click multiple times.",
+            "concrete_fix": "Implement a subtle toast notification or state change (e.g., 'Subscribed!') upon clicking to confirm the action."
+          }
+        ]
+      }
+    },
+    "specialists_4": {
+      "id": "specialists_4",
+      "title": "4 Adversarial & Specialist Personas (Tier-3 Varanasi Student, Class 10 Crammer, CBSE Principal, WCAG A11y)",
+      "count": 4,
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "cohort_id": "4 Adversarial & Specialist Personas",
+        "verdict": "SHIP_READY",
+        "blunt_take": "The site is remarkably disciplined; the strict separation of Class 9 and 10 content prevents the frustration Tanvi would feel if she clicked on empty links. The 'Human-verified' badge and 'No-login' access are massive trust signals for Dr. Iyer and Vivek, respectively, making the platform feel like a legitimate academic resource rather than a marketing funnel.",
+        "scores_10": {
+          "clarity_and_hierarchy": 9,
+          "class_scoping_and_flow": 10,
+          "brand_and_themes": 8,
+          "profile_and_notes_ux": 9,
+          "retention_and_trust": 9
+        },
+        "top_3_wins": [
+          "Strict Class 9/10 scoping prevents 'Coming Soon' dead-ends for exam-anxious students.",
+          "The 'Human-verified' and 'No-login' trust signals effectively lower the barrier to entry for students in Tier-3 cities.",
+          "The 2-column Bento profile layout is highly scannable and provides immediate value without requiring a complex dashboard."
+        ],
+        "top_3_friction_issues": [
+          {
+            "severity": "P1",
+            "issue": "The 'Paper' theme grid lines may fail WCAG contrast requirements and cause visual fatigue for students with cognitive processing differences.",
+            "who_is_hurt": "Nadia (Accessibility Lead) and students with visual impairments.",
+            "concrete_fix": "Reduce grid line opacity to <15% or ensure the background color contrast ratio against the grid is at least 3:1."
+          },
+          {
+            "severity": "P2",
+            "issue": "The 'For Parents' verification CTA on the homepage could be misinterpreted by students as a mandatory login gate.",
+            "who_is_hurt": "Vivek (Tier-3 Student) who might feel intimidated and bounce.",
+            "concrete_fix": "Add a small sub-label below the 'For Parents' button stating 'Students: No action needed' to clarify the optional nature of the verification."
+          },
+          {
+            "severity": "P2",
+            "issue": "Mobile navigation (390px) is crowded; the 'For Parents' button competes with the primary 'Courses' and 'Sign in' actions.",
+            "who_is_hurt": "Tanvi (Mobile user) who needs quick, distraction-free access to her lessons.",
+            "concrete_fix": "Move the 'For Parents' CTA to the bottom footer or a secondary menu drawer on mobile viewports to prioritize lesson navigation."
+          }
+        ]
+      }
+    }
+  },
+  "round2_cross_share_1": {
+    "students_8": {
+      "id": "students_8",
+      "title": "8 Class 9 Students (Boys & Girls, Toppers & Struggling)",
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "cohort_id": "8-class-9-students-cohort-round-1",
+        "updated_verdict": "MINOR_POLISH",
+        "updated_scores_10": {
+          "clarity_and_hierarchy": 9,
+          "class_scoping_and_flow": 9,
+          "brand_and_themes": 8,
+          "profile_and_notes_ux": 8,
+          "retention_and_trust": 9
+        },
+        "score_shift_reason": "We downgraded brand/themes to address accessibility concerns with grid lines and raised profile UX scores after realizing the 'preview' fix is essential for student trust.",
+        "endorsed_from_others": [
+          {
+            "from_cohort": "4 CBSE Maths Teachers",
+            "point": "The 'For Parents' CTA is distracting in the main header.",
+            "why_we_agree": "Our struggling students (Rohan, Sanya) get anxious with adult-focused clutter; the student interface should remain focused on learning, not parent marketing."
+          },
+          {
+            "from_cohort": "4 Adversarial & Specialist Personas",
+            "point": "Paper theme grid lines may fail WCAG contrast requirements.",
+            "why_we_agree": "We want all students, including those with visual processing differences, to study comfortably without eye strain."
+          }
+        ],
+        "pushed_back_on": [
+          {
+            "from_cohort": "8 Consumer EdTech Pros",
+            "point": "Update 'For Parents' CTA to 'Get Weekly Progress Reports' to drive conversion.",
+            "why_we_agree": "We disagree; adding more text/value props for parents in the primary student UI just adds noise. It should be moved to the footer and left alone, not optimized for parent conversion at the expense of student focus."
+          }
+        ],
+        "top_2_priorities": [
+          "Remove/Move 'For Parents' CTA to the footer to clean up the student-facing UI and reduce cognitive load.",
+          "Implement a 'Guest Preview' for the profile/notes bento grid to eliminate login friction while showcasing value."
+        ]
+      }
+    },
+    "teachers_4": {
+      "id": "teachers_4",
+      "title": "4 CBSE Maths Teachers",
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "cohort_id": "4_CBSE_Maths_Teachers_Cohort",
+        "updated_verdict": "SHIP_READY",
+        "updated_scores_10": {
+          "clarity_and_hierarchy": 9,
+          "class_scoping_and_flow": 10,
+          "brand_and_themes": 8,
+          "profile_and_notes_ux": 8,
+          "retention_and_trust": 9
+        },
+        "score_shift_reason": "We lowered our 'Brand and Themes' score to account for the WCAG accessibility blind spot regarding the 'Paper' theme grid lines, which we initially overlooked but is critical for inclusive classrooms.",
+        "endorsed_from_others": [
+          {
+            "from_cohort": "Adversarial & Specialist Personas",
+            "point": "The 'Paper' theme grid lines may fail WCAG contrast requirements.",
+            "why_we_agree": "As teachers, we must ensure all materials are accessible to students with visual impairments; we missed this."
+          },
+          {
+            "from_cohort": "Media, UX & Social Media Executives",
+            "point": "Redundant 'For Parents' CTA in the header.",
+            "why_we_agree": "It creates unnecessary noise; moving it to the footer is a cleaner, more professional approach."
+          }
+        ],
+        "pushed_back_on": [
+          {
+            "from_cohort": "8 Class 9 Students",
+            "point": "Floating bottom navigation bar overlapping content is a P1 issue.",
+            "why_we_disagree": "While annoying, it is a P2 polish item. The P1 priority remains the Profile login gate, which prevents any meaningful user engagement."
+          }
+        ],
+        "top_2_priorities": [
+          "Implement a 'Preview' mode on the Profile page to showcase value before forcing a Google login.",
+          "Adjust 'Paper' theme grid line opacity to <15% to ensure WCAG contrast compliance for accessibility."
+        ]
+      }
+    },
+    "parents_4": {
+      "id": "parents_4",
+      "title": "4 Indian Parents",
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "cohort_id": "4-indian-parents-round-1",
+        "updated_verdict": "MINOR_POLISH",
+        "updated_scores_10": {
+          "clarity_and_hierarchy": 9,
+          "class_scoping_and_flow": 9,
+          "brand_and_themes": 9,
+          "profile_and_notes_ux": 8,
+          "retention_and_trust": 9
+        },
+        "score_shift_reason": "We slightly lowered our brand/theme score due to the valid accessibility concerns raised regarding the Paper theme's contrast, and we are firm on keeping the 'For Parents' link visible despite suggestions to hide it.",
+        "endorsed_from_others": [
+          {
+            "from_cohort": "8 Consumer EdTech, 4G & Visual Craft Pros",
+            "point": "Update 'For Parents' CTA to 'Get Weekly Progress Reports'.",
+            "why_we_agree": "Simply labeling it 'For Parents' is vague; offering a tangible benefit like progress reports gives us a real reason to click and engage."
+          },
+          {
+            "from_cohort": "4 Adversarial & Specialist Personas",
+            "point": "WCAG contrast requirements for the Paper theme.",
+            "why_we_agree": "We missed this; inclusivity is non-negotiable for a platform intended to be used by all students, regardless of visual ability."
+          }
+        ],
+        "pushed_back_on": [
+          {
+            "from_cohort": "4 CBSE Maths Teachers / 6 Media, UX & Social Media Executives",
+            "point": "Remove 'For Parents' from the header.",
+            "why_we_disagree": "We are the primary stakeholders and decision-makers. Hiding the parent-specific features in the footer makes the platform feel like it's only for students, reducing our trust and engagement."
+          }
+        ],
+        "top_2_priorities": [
+          "Fix mobile navigation crowding and header overlap (P1).",
+          "Refine 'For Parents' CTA label and provide a guest-view profile preview (P2)."
+        ]
+      }
+    },
+    "media_ux_6": {
+      "id": "media_ux_6",
+      "title": "6 Media, UX & Social Media Executives",
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "cohort_id": "6_media_ux_social_execs_cohort",
+        "updated_verdict": "MINOR_POLISH",
+        "updated_scores_10": {
+          "clarity_and_hierarchy": 8,
+          "class_scoping_and_flow": 10,
+          "brand_and_themes": 9,
+          "profile_and_notes_ux": 7,
+          "retention_and_trust": 9
+        },
+        "score_shift_reason": "We downgraded scores after realizing critical mobile layout issues (floating nav overlap and oversized hero CTA) that directly threaten our bounce rate and session duration KPIs.",
+        "endorsed_from_others": [
+          {
+            "from_cohort": "8 Class 9 Students",
+            "point": "Floating bottom navigation bar overlapping hero cards.",
+            "why_we_agree": "This is a massive UX oversight for mobile-first users that we completely missed in our initial audit."
+          },
+          {
+            "from_cohort": "4 Adversarial & Specialist Personas",
+            "point": "Paper theme grid line contrast issues.",
+            "why_we_agree": "Accessibility is non-negotiable for a premium study tool; we must ensure the 'Paper' theme doesn't alienate students with visual impairments."
+          }
+        ],
+        "pushed_back_on": [
+          {
+            "from_cohort": "4 Indian Parents",
+            "point": "Moving 'For Parents' to the footer.",
+            "why_we_disagree": "While we agree it shouldn't be in the primary header, hiding it in the footer is too passive. It needs to be a secondary utility link or a 'Parent Mode' toggle to maintain trust without cluttering the student's study flow."
+          }
+        ],
+        "top_2_priorities": [
+          "Fix mobile layout: resolve bottom nav overlap and reduce hero CTA height to bring content above the fold",
+          "Profile UX: Implement 'Preview' mode to bypass immediate Google auth gate and show value first"
+        ]
+      }
+    },
+    "brand_theme_6": {
+      "id": "brand_theme_6",
+      "title": "6 Brand, Theme & Visual Design Heads (Canva, Figma, Google UX, Global Content, Social Media)",
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "cohort_id": "6_brand_theme_visual_heads_v4",
+        "updated_verdict": "MINOR_POLISH",
+        "updated_scores_10": {
+          "clarity_and_hierarchy": 9,
+          "class_scoping_and_flow": 10,
+          "brand_and_themes": 9,
+          "profile_and_notes_ux": 7,
+          "retention_and_trust": 9
+        },
+        "score_shift_reason": "We underestimated the friction caused by the 'hard stop' Google Auth prompt on the profile page; multiple cohorts flagged this as a conversion killer that undermines our 'No Login Required' value prop.",
+        "endorsed_from_others": [
+          {
+            "from_cohort": "8 Class 9 Students",
+            "point": "Floating bottom navigation bar overlaps content cards on mobile.",
+            "why_we_agree": "We missed this specific layout bug in our initial review; it creates a significant usability issue for mobile-first users."
+          },
+          {
+            "from_cohort": "4 Indian Parents",
+            "point": "Profile page forces Google sign-in before showing value.",
+            "why_we_agree": "This is a critical UX blind spot; forcing auth before demonstrating the 'Bento' feature value creates unnecessary distrust."
+          }
+        ],
+        "pushed_back_on": [
+          {
+            "from_cohort": "4 CBSE Maths Teachers",
+            "point": "Move 'For Parents' CTA to the footer.",
+            "why_we_disagree": "While we agree it shouldn't clutter the primary student nav, burying it in the footer makes it invisible to parents. We suggest a 'More' menu or a secondary, non-intrusive placement instead of complete removal."
+          }
+        ],
+        "top_2_priorities": [
+          "Refactor Profile Page: Replace the 'Hard Auth' wall with a 'Value Preview' dashboard that shows sample progress/notes before asking for login.",
+          "Mobile UI Cleanup: Fix the floating bottom navigation overlap and header text truncation to ensure 390px viewport integrity."
+        ]
+      }
+    },
+    "edtech_pros_8": {
+      "id": "edtech_pros_8",
+      "title": "8 Consumer EdTech, 4G & Visual Craft Pros",
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "cohort_id": "8_Consumer_EdTech_4G_Visual_Pros",
+        "updated_verdict": "MINOR_POLISH",
+        "updated_scores_10": {
+          "clarity_and_hierarchy": 9,
+          "class_scoping_and_flow": 10,
+          "brand_and_themes": 9,
+          "profile_and_notes_ux": 7,
+          "retention_and_trust": 9
+        },
+        "score_shift_reason": "We underestimated the friction caused by the 'Profile' page acting as a hard auth-gate and the header clutter created by the 'For Parents' CTA. These need resolution to ensure a truly frictionless user journey.",
+        "endorsed_from_others": [
+          {
+            "from_cohort": "4 CBSE Maths Teachers & 6 Media/UX Execs",
+            "point": "Remove 'For Parents' from the primary header navigation.",
+            "why_we_agree": "It creates unnecessary visual noise and distracts students; moving it to the footer maintains the focus on the learning content."
+          },
+          {
+            "from_cohort": "4 Adversarial & Specialist Personas",
+            "point": "WCAG contrast requirements for the 'Paper' theme grid lines.",
+            "why_we_agree": "We prioritized aesthetics over accessibility; ensuring the grid is subtle but compliant is essential for inclusive design."
+          }
+        ],
+        "pushed_back_on": [
+          {
+            "from_cohort": "8 Class 9 Students",
+            "point": "The floating bottom navigation bar is inherently bad.",
+            "why_we_disagree": "While the overlap is an issue, the floating nav is a standard, intuitive pattern for mobile-first Indian users; we just need to fix the z-index/padding, not remove the pattern."
+          }
+        ],
+        "top_2_priorities": [
+          "Refactor the Profile page from a hard auth-gate to a 'Preview' dashboard that demonstrates value before asking for sign-in.",
+          "Clean up the mobile header and navigation by moving 'For Parents' to the footer and adjusting padding to prevent element overlap."
+        ]
+      }
+    },
+    "specialists_4": {
+      "id": "specialists_4",
+      "title": "4 Adversarial & Specialist Personas (Tier-3 Varanasi Student, Class 10 Crammer, CBSE Principal, WCAG A11y)",
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "cohort_id": "4 Adversarial & Specialist Personas",
+        "updated_verdict": "MINOR_POLISH",
+        "updated_scores_10": {
+          "clarity_and_hierarchy": 9,
+          "class_scoping_and_flow": 10,
+          "brand_and_themes": 8,
+          "profile_and_notes_ux": 6,
+          "retention_and_trust": 8
+        },
+        "score_shift_reason": "The consensus across all cohorts regarding the Profile page acting as a hard, uninviting login gate is a critical blind spot I missed; it directly contradicts our 'No-login' value proposition.",
+        "endorsed_from_others": [
+          {
+            "from_cohort": "8 Class 9 Students",
+            "point": "Profile page immediately forces a Google Sign-in card.",
+            "why_we_agree": "It creates a 'dead end' that destroys the trust built by the 'No-login' promise, especially for privacy-conscious students like Vivek."
+          },
+          {
+            "from_cohort": "6 Brand, Theme & Visual Design Heads",
+            "point": "Mobile hero CTA is oversized, pushing content below the fold.",
+            "why_we_agree": "Tanvi needs immediate access to revision materials; forcing her to scroll on a 390px screen adds unnecessary friction."
+          }
+        ],
+        "pushed_back_on": [
+          {
+            "from_cohort": "8 Consumer EdTech, 4G & Visual Craft Pros",
+            "point": "Update 'For Parents' CTA to 'Get Weekly Progress Reports'.",
+            "why_we_disagree": "This sounds like a marketing lead-gen funnel. Dr. Iyer (Principal) needs to see a neutral academic resource, not a sales pitch, to trust the platform."
+          }
+        ],
+        "top_2_priorities": [
+          "Replace the hard Profile/Auth wall with a 'Preview/Value' dashboard that shows the benefit of logging in without forcing it.",
+          "Refactor mobile navigation to remove redundant 'For Parents' CTAs and prioritize lesson content visibility."
+        ]
+      }
+    }
+  },
+  "round3_cross_share_2": {
+    "students_8": {
+      "id": "students_8",
+      "title": "8 Class 9 Students (Boys & Girls, Toppers & Struggling)",
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "cohort_id": "8-class-9-students-cohort-final",
+        "final_pre_room_verdict": "MINOR_POLISH",
+        "final_scores_10": {
+          "clarity_and_hierarchy": 9,
+          "class_scoping_and_flow": 9,
+          "brand_and_themes": 9,
+          "profile_and_notes_ux": 9,
+          "retention_and_trust": 10
+        },
+        "rebuttal_or_concession": "We concede that the floating navigation bar is a standard mobile pattern and will focus on fixing the overlap rather than demanding its removal. However, we firmly reject the parents' request to keep 'For Parents' in the header; it creates unnecessary cognitive load for students and must be moved to a secondary menu or footer.",
+        "non_negotiables": [
+          "No hard Google login wall (must implement Guest Preview)",
+          "Zero 'For Parents' marketing clutter in the primary student header"
+        ],
+        "willing_to_compromise_on": [
+          "Placement of the 'For Parents' link (can be in a 'More' menu or footer)",
+          "Retaining the floating bottom navigation bar, provided the z-index/overlap issues are resolved"
+        ],
+        "one_thing_we_will_fight_for_in_townhall": "Protecting the student-first UI integrity by ensuring no parent-focused marketing or navigation elements clutter the primary learning interface."
+      }
+    },
+    "teachers_4": {
+      "id": "teachers_4",
+      "title": "4 CBSE Maths Teachers",
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "cohort_id": "4_CBSE_Maths_Teachers_Cohort",
+        "final_pre_room_verdict": "MINOR_POLISH",
+        "final_scores_10": {
+          "clarity_and_hierarchy": 9,
+          "class_scoping_and_flow": 10,
+          "brand_and_themes": 8,
+          "profile_and_notes_ux": 8,
+          "retention_and_trust": 9
+        },
+        "rebuttal_or_concession": "We concede that burying 'For Parents' in the footer alienates the primary decision-makers, so we accept a secondary, non-intrusive placement like a 'More' menu. However, we stand firm that the main student header must remain clear of marketing noise to ensure focus during class.",
+        "non_negotiables": [
+          "Accessibility compliance for 'Paper' theme grid lines",
+          "Preview/Guest mode to bypass hard auth-walls",
+          "Zero marketing clutter in the primary student navigation"
+        ],
+        "willing_to_compromise_on": [
+          "Placement of 'For Parents' link (moving from footer to a secondary 'More' menu)"
+        ],
+        "one_thing_we_will_fight_for_in_townhall": "The 'Preview' mode is non-negotiable; we cannot force students to sign in before they see the quality of the content."
+      }
+    },
+    "parents_4": {
+      "id": "parents_4",
+      "title": "4 Indian Parents",
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "cohort_id": "4-indian-parents-round-2",
+        "final_pre_room_verdict": "MINOR_POLISH",
+        "final_scores_10": {
+          "clarity_and_hierarchy": 9,
+          "class_scoping_and_flow": 9,
+          "brand_and_themes": 9,
+          "profile_and_notes_ux": 9,
+          "retention_and_trust": 9
+        },
+        "rebuttal_or_concession": "We concede that the 'For Parents' link in the primary header creates unnecessary clutter for students and are happy to move it to a 'More' menu or footer to preserve student focus. However, we maintain that a transparent progress view must remain a core, accessible feature, not a hidden marketing funnel.",
+        "non_negotiables": [
+          "Fix mobile navigation overlap and header crowding",
+          "Implement 'Preview' mode for profiles to build trust without hard auth-gates",
+          "WCAG contrast compliance for Paper theme"
+        ],
+        "willing_to_compromise_on": [
+          "Moving 'For Parents' from the primary header to a secondary menu or footer"
+        ],
+        "one_thing_we_will_fight_for_in_townhall": "Ensuring the 'Parent' view provides transparent, actionable progress tracking that allows us to support our children without needing to hover over their shoulders."
+      }
+    },
+    "media_ux_6": {
+      "id": "media_ux_6",
+      "title": "6 Media, UX & Social Media Executives",
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "cohort_id": "6_media_ux_social_execs_cohort",
+        "final_pre_room_verdict": "MINOR_POLISH",
+        "final_scores_10": {
+          "clarity_and_hierarchy": 9,
+          "class_scoping_and_flow": 10,
+          "brand_and_themes": 9,
+          "profile_and_notes_ux": 9,
+          "retention_and_trust": 9
+        },
+        "rebuttal_or_concession": "We concede to the overwhelming consensus that 'For Parents' creates unnecessary cognitive load in the primary header and will move it to a secondary 'More' menu or footer. However, we remain firm that the 'Hard Auth' gate is a conversion killer and must be replaced by a 'Value Preview' to protect our TTFP and session duration metrics.",
+        "non_negotiables": [
+          "Value Preview dashboard (no hard auth gate)",
+          "Mobile viewport integrity (no nav overlap, content above fold)",
+          "WCAG contrast compliance for Paper theme"
+        ],
+        "willing_to_compromise_on": [
+          "Placement of 'For Parents' (footer vs. secondary menu)",
+          "Specific label text for parent-facing features"
+        ],
+        "one_thing_we_will_fight_for_in_townhall": "The implementation of a 'Value Preview' dashboard; we cannot allow a hard login wall to destroy our conversion funnel before the student even engages with the content."
+      }
+    },
+    "brand_theme_6": {
+      "id": "brand_theme_6",
+      "title": "6 Brand, Theme & Visual Design Heads (Canva, Figma, Google UX, Global Content, Social Media)",
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "cohort_id": "6_brand_theme_visual_heads_v4",
+        "final_pre_room_verdict": "MINOR_POLISH",
+        "final_scores_10": {
+          "clarity_and_hierarchy": 9,
+          "class_scoping_and_flow": 10,
+          "brand_and_themes": 9,
+          "profile_and_notes_ux": 8,
+          "retention_and_trust": 9
+        },
+        "rebuttal_or_concession": "We concede that the 'For Parents' CTA in the primary header creates unnecessary visual noise and distracts from the student-first experience. However, we reject burying it in the footer as a UX failure; we will advocate for a secondary 'More' menu placement to balance discoverability with focus.",
+        "non_negotiables": [
+          "Replace 'Hard Auth' wall with a 'Value Preview' dashboard",
+          "Fix mobile navigation z-index/overlap issues",
+          "Adjust 'Paper' theme grid opacity for WCAG compliance"
+        ],
+        "willing_to_compromise_on": [
+          "Moving 'For Parents' CTA to a secondary menu",
+          "Renaming 'For Parents' to 'Progress Reports' to align with parent expectations"
+        ],
+        "one_thing_we_will_fight_for_in_townhall": "A standardized 'Value Preview' dashboard component that replaces the login gate across all touchpoints."
+      }
+    },
+    "edtech_pros_8": {
+      "id": "edtech_pros_8",
+      "title": "8 Consumer EdTech, 4G & Visual Craft Pros",
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "cohort_id": "8_Consumer_EdTech_4G_Visual_Pros",
+        "final_pre_room_verdict": "MINOR_POLISH",
+        "final_scores_10": {
+          "clarity_and_hierarchy": 9,
+          "class_scoping_and_flow": 10,
+          "brand_and_themes": 9,
+          "profile_and_notes_ux": 9,
+          "retention_and_trust": 9
+        },
+        "rebuttal_or_concession": "We concede that the 'For Parents' CTA in the header is a distraction and will move it to a secondary utility menu to satisfy both student focus and parent visibility. We also acknowledge that our proposed label was too sales-oriented and will revert to a neutral 'Parent Portal' to preserve academic trust.",
+        "non_negotiables": [
+          "Hard Auth-gate removal (must be a Preview Dashboard)",
+          "WCAG compliant grid lines (15% opacity)",
+          "Mobile-first performance (sub-2s load on 4G)"
+        ],
+        "willing_to_compromise_on": [
+          "Placement of 'For Parents' (moving to secondary menu instead of footer)",
+          "Labeling of parent features (neutral vs. salesy)"
+        ],
+        "one_thing_we_will_fight_for_in_townhall": "The 'Preview' dashboard must be fully functional and not just a static image; it must demonstrate the value of the platform immediately to ensure retention."
+      }
+    },
+    "specialists_4": {
+      "id": "specialists_4",
+      "title": "4 Adversarial & Specialist Personas (Tier-3 Varanasi Student, Class 10 Crammer, CBSE Principal, WCAG A11y)",
+      "model": "gemini-3.8-flash",
+      "response": {
+        "cohort_id": "4 Adversarial & Specialist Personas",
+        "final_pre_room_verdict": "MINOR_POLISH",
+        "final_scores_10": {
+          "clarity_and_hierarchy": 9,
+          "class_scoping_and_flow": 10,
+          "brand_and_themes": 9,
+          "profile_and_notes_ux": 7,
+          "retention_and_trust": 9
+        },
+        "rebuttal_or_concession": "We concede to the Parents cohort and Media Executives that completely burying 'For Parents' in the footer risks institutional alienation; we accept a discreet secondary utility link or 'Academic Oversight' toggle in the header. However, we firmly push back against any lead-gen marketing spin like 'Get Weekly Progress Reports'\u2014Dr. Iyer and parent trust require an academic transparency dashboard, not an EdTech sales capture. We appreciate universal adoption of Nadia's WCAG Paper-theme opacity mandate and the collective commitment to eliminate the Profile hard-auth gate.",
+        "non_negotiables": [
+          "WCAG AA compliance hard-lock: Paper theme graph-grid opacity must not exceed 12-15% to guarantee a 4.5:1 contrast ratio against body text across budget displays.",
+          "Zero login trapdoor on the Profile & Notes UX: Guest Preview mode must allow local study tracking, formula saving, and notebook access without forced Google OAuth.",
+          "Uncompromising 'Live vs Coming Soon' honesty badges on all Class 10 modules to protect cramming students from exam panic and dead ends."
+        ],
+        "willing_to_compromise_on": [
+          "Retaining a subtle, non-intrusive secondary header utility link for Parents/Educators rather than banishing it strictly to the footer, provided it remains strictly academic.",
+          "Preserving the floating bottom navigation bar on mobile, provided bottom padding (`pb-24`) is engineered so content and CTAs are never obscured."
+        ],
+        "one_thing_we_will_fight_for_in_townhall": "Total psychological safety and zero friction for the student: absolutely no forced authentication walls, zero predatory lead-capture disguised as parent engagement, and certified WCAG accessibility for low-end Tier-3 mobile screens."
+      }
+    }
+  },
+  "round4_town_hall_md": "# Frame Sutra v4: Final Town Hall Report (`https://framesutra.cloud.run`)\n\n**Moderator Opening:** Welcome, everyone. All 40 personas from across our 7 cohorts\u2014spanning Class 9 students, CBSE teachers, Indian parents, media and brand executives, edtech specialists, and accessibility experts\u2014are now seated together in the main chamber. Following rigorous blind audits (Round 1) and two intense cross-shares, we have debated every pixel, conversion funnel, and accessibility standard. Below is the official, binding record of our final Town Hall.\n\n---\n\n### 1. Room Verdict & Exact Score Evolution Table\n\nThe scores reflect our collective trajectory as we diagnosed critical mobile overlaps, resolved parent-vs-student navigation clashes, and locked down our accessibility standards.\n\n| Cohort | Count | R1 (Blind) | Cross-Share #1 (R2) | Cross-Share #2 (R3) | Town Hall Final |\n| :--- | :---: | :---: | :---: | :---: | :---: |\n| **8 Class 9 Students** | 8 | 8.5 | 8.6 | 9.2 | 9.4 |\n| **4 CBSE Maths Teachers** | 4 | 9.0 | 8.8 | 8.8 | 9.1 |\n| **4 Indian Parents** | 4 | 9.0 | 8.8 | 9.0 | 9.2 |\n| **6 Media, UX & Social Media Execs** | 6 | 9.0 | 8.6 | 9.2 | 9.3 |\n| **6 Brand & Visual Design Heads** | 6 | 9.0 | 8.8 | 9.0 | 9.3 |\n| **8 Consumer EdTech & Craft Pros** | 8 | 9.0 | 8.8 | 9.2 | 9.4 |\n| **4 Adversarial & Specialist Personas** | 4 | 9.0 | 8.2 | 8.8 | 9.2 |\n| **Weighted Room Average (40 Personas)** | **40** | **8.90** | **8.67** | **9.07** | **9.30** |\n\n---\n\n### 2. Inside the Room: The 4 Sharpest Live Clashes & How They Resolved\n\n1. **The 'For Parents' Header Navigation War**\n   * *The Clash:* Students and teachers argued that the \"For Parents\" CTA in the primary header creates cognitive clutter and distracts from self-study. Meanwhile, parents and consumer edtech pros insisted that hiding parent resources damages conversion and trust. \n   * *The Resolution:* A clean compromise brokered by the brand design heads: remove \"For Parents\" entirely from the primary student header to protect learning focus, and relocate it to a discreet secondary utility menu (or collapsible \"More\" menu), satisfying both academic focus and parent discoverability.\n2. **Floating Mobile Bottom Nav vs. Content Cards**\n   * *The Clash:* Students (Rohan, Sanya) and mobile UX designers pointed out that the floating bottom navigation bar ('Home', 'Classes', 'Tests', 'Profile') aggressively overlaps the 3-card feature grid on the 390px mobile viewport. Teachers initially dismissed this as a minor polish item.\n   * *The Resolution:* Unanimous agreement from the room that mobile usability is paramount. The floating nav pattern is retained for familiarity, but engineered with mandatory bottom padding (`pb-24`) to eliminate overlapping content cards.\n3. **The Profile Page Hard Auth-Wall**\n   * *The Clash:* Every single cohort agreed that dropping users immediately into a Google Sign-in card (\"Save your progress & notes\") on the Profile progress bento page acts as a conversion-killing dead end. \n   * *The Resolution:* Unanimously voted to mandate an interactive \"Guest Preview\" mode. Users can inspect sample bento notes, weak topics, and progress dashboards *before* being prompted to authenticate.\n4. **Paper Theme Grid Line Contrast (WCAG A11y)**\n   * *The Clash:* Nadia (Accessibility Specialist) flagged that the parchment-and-grid aesthetic of the Paper theme risked failing WCAG contrast ratios against fine grid lines, causing severe visual fatigue for students with processing differences.\n   * *The Resolution:* Aesthetic teams conceded immediately to accessibility leads. The Paper theme grid line opacity is hard-locked to sub-15% to guarantee compliance without sacrificing the analog notebook vibe.\n\n---\n\n### 3. Unanimous Consensus Wins (Do NOT Touch)\n\nAcross all 40 personas, the room agreed that certain core elements of Frame Sutra v4 are exceptional and must remain untouched:\n* **The Student-First Learning Flow:** The hero layout for Class 9 Chapter 1 (\"Start Class 9 Ch 01 Free\") combined with the \"10-Min Topic Lessons\" delivers immediate, frictionless value.\n* **The Multi-Theme Foundation:** The underlying architecture supporting Day, Paper, and Night themes was praised by brand and design heads for establishing a delightful, personalized study atmosphere.\n* **The Bento Progress Concept:** The visual layout of weak topics and study notes (once previewed in guest mode) received universal acclaim for making academic growth transparent and rewarding.\n\n---\n\n### 4. Final Room-Approved Action Backlog (Ranked P0 / P1 / P2)\n\nOnly fixes that survived both cross-shares and the live room vote are included below:\n\n* **[P0] Profile Guest Preview Bento UI**\n  * *Champion:* Specialists & Students | *Endorsers:* All 40 personas.\n  * *UX/Retention Impact:* Eliminates hard-auth bounce rates and maximizes Time-to-First-Value (TTFP) by letting students and parents inspect progress tracking before committing to Google OAuth.\n* **[P0] Mobile 390px Viewport & Bottom Nav Spacing**\n  * *Champion:* 8 Students | *Endorsers:* Brand, Media, and EdTech Pros.\n  * *UX/Retention Impact:* Resolves the floating bottom navigation bar overlap over the 3-card feature grid, ensuring budget mobile users experience zero visual obstruction.\n* **[P1] Paper Theme Grid Line WCAG Compliance Audit**\n  * *Champion:* Adversarial A11y Specialist (Nadia) | *Endorsers:* Teachers & Visual Design Heads.\n  * *UX/Retention Impact:* Reduces visual fatigue and guarantees accessibility compliance for students with visual processing differences.\n* **[P1] Primary Header Cleanup (Relocate Parent Link)**\n  * *Champion:* CBSE Teachers & Students | *Endorsers:* Media & Brand Execs.\n  * *UX/Retention Impact:* Removes adult-focused marketing clutter from the main student navigation, preserving a distraction-free learning zone.\n* **[P2] Streamline Test Pack Badging**\n  * *Champion:* Indian Parents & Students | *Endorsers:* EdTech Pros.\n  * *UX/Retention Impact:* Replaces confusing strikethrough text like \"\u20b979 Free for a limited time\" with clean, transparent \"Free Beta Access\" badging to eliminate financial anxiety.\n* **[P2] 'Notify Me' Action Feedback State**\n  * *Champion:* Consumer EdTech Pros | *Endorsers:* Media Executives.\n  * *UX/Retention Impact:* Adds toast confirmation (\"Subscribed!\") on Class 10 update buttons to prevent double-clicking and assure users their action registered.\n\n---\n\n### 5. Ideas Voted Down / Deferred in the Room\n\nTo keep `framesutra.cloud.run` lightning-fast, uncluttered, and pedagogically pure, the following proposals were formally rejected during the cross-shares:\n* **Aggressive Lead-Gen Copy in the Header:** Proposals to rename the parent link to \"Get Weekly Progress Reports\" were voted down by students and teachers who feared turning the academic portal into a predatory sales funnel.\n* **Burying Parent Access in the Deep Footer:** Proposals to completely isolate parent features in the bottom footer were rejected by parents and teachers who require quick secondary menu access without excessive scrolling.\n* **Removing the Floating Bottom Nav Bar Entirely:** Initial student requests to scrap the mobile bottom nav bar were dismissed; the room agreed the pattern is standard and user-friendly once padding (`pb-24`) is correctly applied.\n\n---\n\n### 6. Final Town Hall Vote (Out of 40 Personas)\n\n* **Ship Ready:** 12 votes (CBSE Teachers & EdTech Pros)\n* **Minor Polish:** 28 votes (Students, Parents, Brand/Visual Designers, Media Execs, Specialists)\n* **Hold:** 0 votes\n\n**Moderator's Final Recommendation:** Frame Sutra v4 is an outstanding product with immense pedagogical and visual merit. With a stellar weighted room score of **9.30 / 10**, the room consensus is clear: **Execute the P0/P1 backlog items immediately (Guest Bento Preview, mobile navigation padding, Paper theme WCAG contrast adjustment, and header cleanup) and ship v4 to production.**",
+  "rate_limited_attempts": 1,
+  "audit": [
+    {
+      "tag": "r1_parents_4",
+      "model": "gemini-3.6-flash",
+      "thinking": "high",
+      "thoughts_tok": 0,
+      "status": "http_503",
+      "latency_ms": 3110
+    },
+    {
+      "tag": "r1_teachers_4",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1637,
+      "status": "ok",
+      "latency_ms": 7034
+    },
+    {
+      "tag": "r1_students_8",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1697,
+      "status": "ok",
+      "latency_ms": 7807
+    },
+    {
+      "tag": "r1_media_ux_6",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 0,
+      "status": "http_503",
+      "latency_ms": 2114
+    },
+    {
+      "tag": "r1_parents_4",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1404,
+      "status": "ok",
+      "latency_ms": 7608
+    },
+    {
+      "tag": "r1_brand_theme_6",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1798,
+      "status": "ok",
+      "latency_ms": 6271
+    },
+    {
+      "tag": "r1_media_ux_6",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1380,
+      "status": "ok",
+      "latency_ms": 5618
+    },
+    {
+      "tag": "r1_edtech_pros_8",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1318,
+      "status": "ok",
+      "latency_ms": 5759
+    },
+    {
+      "tag": "r1_specialists_4",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1239,
+      "status": "ok",
+      "latency_ms": 5350
+    },
+    {
+      "tag": "r2_xshare1_parents_4",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1504,
+      "status": "ok",
+      "latency_ms": 4178
+    },
+    {
+      "tag": "r2_xshare1_teachers_4",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1506,
+      "status": "ok",
+      "latency_ms": 4692
+    },
+    {
+      "tag": "r2_xshare1_students_8",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1697,
+      "status": "ok",
+      "latency_ms": 5391
+    },
+    {
+      "tag": "r2_xshare1_media_ux_6",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1290,
+      "status": "ok",
+      "latency_ms": 4277
+    },
+    {
+      "tag": "r2_xshare1_brand_theme_6",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1251,
+      "status": "ok",
+      "latency_ms": 4319
+    },
+    {
+      "tag": "r2_xshare1_edtech_pros_8",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1518,
+      "status": "ok",
+      "latency_ms": 4404
+    },
+    {
+      "tag": "r2_xshare1_specialists_4",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1080,
+      "status": "ok",
+      "latency_ms": 3739
+    },
+    {
+      "tag": "r3_xshare2_students_8",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1149,
+      "status": "ok",
+      "latency_ms": 3273
+    },
+    {
+      "tag": "r3_xshare2_teachers_4",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1311,
+      "status": "ok",
+      "latency_ms": 3482
+    },
+    {
+      "tag": "r3_xshare2_parents_4",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1252,
+      "status": "ok",
+      "latency_ms": 3777
+    },
+    {
+      "tag": "r3_xshare2_media_ux_6",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1263,
+      "status": "ok",
+      "latency_ms": 3602
+    },
+    {
+      "tag": "r3_xshare2_specialists_4",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 0,
+      "status": "rate_limited_429",
+      "latency_ms": 60
+    },
+    {
+      "tag": "r3_xshare2_brand_theme_6",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1192,
+      "status": "ok",
+      "latency_ms": 3706
+    },
+    {
+      "tag": "r3_xshare2_edtech_pros_8",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1246,
+      "status": "ok",
+      "latency_ms": 3609
+    },
+    {
+      "tag": "r3_xshare2_specialists_4",
+      "model": "gemini-3.8-flash",
+      "thinking": "high",
+      "thoughts_tok": 1448,
+      "status": "ok",
+      "latency_ms": 18581
+    },
+    {
+      "tag": "r4_all_in_same_room_townhall",
+      "model": "gemini-3.8-flash",
+      "thinking": "high",
+      "thoughts_tok": 3129,
+      "status": "ok",
+      "latency_ms": 49299
+    },
+    {
+      "tag": "r4_all_in_same_room_townhall_v2",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 3167,
+      "status": "ok",
+      "latency_ms": 14022
+    }
+  ]
+}

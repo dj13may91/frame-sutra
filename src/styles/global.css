@@ -883,7 +883,7 @@ dialog.fs-dialog::backdrop {
   }
 
   .page {
-    padding-bottom: 48px;
+    padding-bottom: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom, 0px) + 32px);
   }
 }
 

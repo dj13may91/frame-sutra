@@ -16,7 +16,7 @@ import {
   Target,
   Zap,
 } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { OttRail } from '../components/OttRail';
 import { PdfViewerDialog } from '../components/PdfViewerDialog';
@@ -60,6 +60,32 @@ export function HomePage({ onOpenJump }: HomePageProps) {
   const [selectedSubject, setSelectedSubject] = useState<SubjectName>('Maths');
   const [viewerResource, setViewerResource] = useState<Resource | null>(null);
   const [copiedChapterId, setCopiedChapterId] = useState<string | null>(null);
+  const [notifyToast, setNotifyToast] = useState<string | null>(null);
+  const notifyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (notifyTimerRef.current !== null) {
+        window.clearTimeout(notifyTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleToggleNotify = (id: string, label: string) => {
+    const alreadySaved = notifyChapterIds.includes(id);
+    toggleNotifyChapter(id);
+    setNotifyToast(
+      alreadySaved
+        ? `Removed launch alert for ${label}.`
+        : `Subscribed ✓ — launch alert saved for ${label}.`
+    );
+    if (notifyTimerRef.current !== null) {
+      window.clearTimeout(notifyTimerRef.current);
+    }
+    notifyTimerRef.current = window.setTimeout(() => {
+      setNotifyToast(null);
+    }, 3200);
+  };
 
   const handleSelectGrade = (grade: 9 | 10) => {
     setSelectedGrade(grade);
@@ -334,7 +360,12 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                   <button
                     type="button"
                     className={`btn ${notifyChapterIds.includes(`course-c${selectedGrade}-maths`) ? 'btn-emerald' : 'btn-primary'}`}
-                    onClick={() => toggleNotifyChapter(`course-c${selectedGrade}-maths`)}
+                    onClick={() =>
+                      handleToggleNotify(
+                        `course-c${selectedGrade}-maths`,
+                        `Class ${selectedGrade} Maths`
+                      )
+                    }
                   >
                     {notifyChapterIds.includes(`course-c${selectedGrade}-maths`) ? (
                       <BellRing size={15} aria-hidden="true" />
@@ -609,7 +640,7 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                       <button
                         type="button"
                         className={`btn btn-sm ${notified ? 'btn-emerald' : ''}`}
-                        onClick={() => toggleNotifyChapter(ch.id)}
+                        onClick={() => handleToggleNotify(ch.id, ch.title)}
                         aria-pressed={notified}
                         style={{ width: '100%' }}
                       >
@@ -653,7 +684,9 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                     <button
                       type="button"
                       className={`btn btn-sm ${notifyChapterIds.includes(activeCourse.id) ? 'btn-emerald' : 'btn-primary'}`}
-                      onClick={() => toggleNotifyChapter(activeCourse.id)}
+                      onClick={() =>
+                        handleToggleNotify(activeCourse.id, `Class ${selectedGrade} ${selectedSubject}`)
+                      }
                       aria-pressed={notifyChapterIds.includes(activeCourse.id)}
                     >
                       {notifyChapterIds.includes(activeCourse.id) ? (
@@ -952,6 +985,29 @@ export function HomePage({ onOpenJump }: HomePageProps) {
             <ArrowRight size={14} aria-hidden="true" />
           </Link>
         </section>
+
+        {notifyToast && (
+          <div
+            role="status"
+            aria-live="polite"
+            style={{
+              position: 'fixed',
+              bottom: 'calc(var(--mobile-nav-height, 64px) + 18px)',
+              right: 20,
+              zIndex: 60,
+              padding: '10px 16px',
+              borderRadius: 'var(--radius-pill)',
+              background: 'var(--ink-primary)',
+              color: 'var(--bg-card)',
+              fontSize: '0.84rem',
+              fontWeight: 600,
+              boxShadow: 'var(--shadow-card-hover)',
+              maxWidth: 'calc(100vw - 40px)',
+            }}
+          >
+            {notifyToast}
+          </div>
+        )}
 
         <PdfViewerDialog resource={viewerResource} onClose={() => setViewerResource(null)} />
       </div>

@@ -161,13 +161,13 @@
   --border-hairline: #d6cebc;
   --border-strong: #a89f8d;
   --zine-ink: #44403c;
-  --zine-opacity: 0.14;
+  --zine-opacity: 0.10;
   --radius-md: 10px;
   --radius-sm: 8px;
   --shadow-card: 0 1px 0 rgba(28, 25, 23, 0.06);
   --shadow-card-hover: 0 3px 10px rgba(28, 25, 23, 0.09);
   --shadow-paper-layered: 0 1px 0 rgba(28, 25, 23, 0.06);
-  --blueprint-grid-color: rgba(140, 118, 86, 0.14);
+  --blueprint-grid-color: rgba(140, 118, 86, 0.08);
 }
 
 @media (pointer: coarse) {

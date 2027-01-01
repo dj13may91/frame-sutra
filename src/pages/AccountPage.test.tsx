@@ -68,12 +68,13 @@ describe('AccountPage', () => {
     cleanup();
   });
 
-  it('shows minimal sign-in card only when signed out with no local guest data', () => {
+  it('shows Guest Preview Bento UI with non-blocking Google sync banner when signed out with no local data', () => {
     renderAccount('/account');
 
-    expect(screen.getByRole('button', { name: 'Sign in with Google' })).not.toBeNull();
-    expect(screen.getByRole('link', { name: 'Start Chapter 1' })).not.toBeNull();
-    expect(screen.queryByRole('tablist')).toBeNull();
+    expect(screen.getByText(/Guest Mode — Saved locally on this device/i)).not.toBeNull();
+    expect(screen.getByRole('button', { name: /Sign in with Google \(Optional\)/i })).not.toBeNull();
+    expect(screen.getByRole('link', { name: 'Start Ch 01' })).not.toBeNull();
+    expect(screen.getByRole('tablist')).not.toBeNull();
     expect(screen.queryByText(/grace days/i)).toBeNull();
     expect(screen.queryByText(/Badges/i)).toBeNull();
   });
