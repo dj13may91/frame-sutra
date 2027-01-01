@@ -38,11 +38,8 @@ export function TrustPage() {
           <Link to="/methodology" className={`btn btn-sm ${mode === 'methodology' ? 'btn-primary' : ''}`}>
             How we check
           </Link>
-          <Link to="/legal/terms" className={`btn btn-sm ${mode === 'legal' && doc !== 'privacy' ? 'btn-primary' : ''}`}>
-            Refunds &amp; terms
-          </Link>
-          <Link to="/legal/privacy" className={`btn btn-sm ${mode === 'legal' && doc === 'privacy' ? 'btn-primary' : ''}`}>
-            Privacy
+          <Link to="/legal/terms" className={`btn btn-sm ${mode === 'legal' ? 'btn-primary' : ''}`}>
+            Terms &amp; Privacy
           </Link>
         </div>
 
@@ -118,9 +115,9 @@ export function TrustPage() {
                 within 24 hours.
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 4 }}>
-                <a href="mailto:support@framesutra.in" className="btn btn-sm">
+                <a href={`mailto:${BRAND.supportEmail}`} className="btn btn-sm">
                   <Mail size={14} aria-hidden="true" />
-                  <span>support@framesutra.in</span>
+                  <span>{BRAND.supportEmail}</span>
                 </a>
               </div>
             </section>
@@ -142,11 +139,11 @@ export function TrustPage() {
             </section>
 
             <section className="surface-card" style={{ padding: 22 }}>
-              <h2 className="section-title">2. Built on the new NCERT books (2025–26)</h2>
+              <h2 className="section-title">2. Built on the latest New NCERT books (2026–27)</h2>
               <p className="small muted" style={{ marginTop: 8 }}>
-                Class 9 Mathematics follows <strong>NCERT Ganita Manjari (Part 1, 2025–26)</strong> directly. Every
-                lesson lists its textbook section and exercise references so students can study right beside their
-                school book.
+                Every subject and class on {BRAND.name} is built from scratch on the latest{' '}
+                <strong>2026–27 CBSE New NCERT textbooks</strong>. Each lesson maps directly to its official textbook
+                sections, examples, and exercise questions so students can study right beside their school book.
               </p>
             </section>
 
@@ -156,8 +153,7 @@ export function TrustPage() {
                 <li>No countdown urgency banners or fake scarcity timers.</li>
                 <li>No noisy public leaderboards—just private progress, forgiving streaks, and clear badges.</li>
                 <li>
-                  Try a Quick Concept Check before unlocking any chapter test pack (regularly{' '}
-                  <s className="mono">₹79</s>, free for a limited time).
+                  Try a Quick Concept Check and chapter test packs with <strong>Free Beta Access</strong>.
                 </li>
               </ul>
             </section>
@@ -177,13 +173,13 @@ export function TrustPage() {
                   are open without payment.
                 </li>
                 <li>
-                  <strong>Optional chapter test packs (regularly <s className="mono">₹79</s> · Free for a limited time):</strong>{' '}
-                  When paid checkout launches, chapter test packs will be one-time purchases valid for the full academic
-                  year—no subscriptions and no auto-renewals.
+                  <strong>Optional chapter test packs (Free Beta Access):</strong>{' '}
+                  When paid checkout launches in the future, chapter test packs will be simple one-time purchases valid
+                  for the full academic year—no subscriptions and no auto-renewals.
                 </li>
                 <li>
-                  <strong>7-day fair refund (placeholder policy):</strong> If a pack was unlocked by mistake or isn&apos;t
-                  helpful, email <strong>support@framesutra.in</strong> within 7 days for a full refund.
+                  <strong>7-day fair refund policy:</strong> If a pack is ever unlocked by mistake or isn&apos;t
+                  helpful, email <strong>{BRAND.supportEmail}</strong> within 7 days for a full refund.
                 </li>
               </ul>
             </section>

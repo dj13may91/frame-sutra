@@ -1,0 +1,196 @@
+{
+  "total_personas": 48,
+  "results": [
+    {
+      "id": "students_8",
+      "title": "8 Class 9 Students",
+      "count": 8,
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "raw_text": "[\n  {\n    \"cohort_id\": \"Aarav Mehta (Intelligent Boy)\",\n    \"q1_continue_card\": \"APPROVE_TALLER_BLUE_BAR\",\n    \"q2_free_pill\": \"FREE_PLUS_SIGNIN_SYNC\",\n    \"q3_class_selector\": \"SINGLE_SELECTOR_IN_HEADER\",\n    \"q4_trust_cleanup\": \"APPROVE\",\n    \"blunt_reasoning\": \"Truncated chapter titles waste time when jumping between topics. Having class selectors in both the header and hero is redundant"
+      }
+    },
+    {
+      "id": "new_8_personas",
+      "title": "8 NEW Edge Personas (Rural Parent, C10 Topper, ADHD, Shorts Viewer, Low-RAM, DPDP)",
+      "count": 8,
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "cohort_id": "rural_parent",
+        "q1_continue_card": "APPROVE_TALLER_BLUE_BAR",
+        "q2_free_pill": "FREE_PLUS_SIGNIN_SYNC",
+        "q3_class_selector": "SINGLE_SELECTOR_IN_HEADER",
+        "q4_trust_cleanup": "APPROVE",
+        "blunt_reasoning": "Clearer text and progress bars help me verify my son's progress immediately. Removing redundant buttons reduces confusion about whether this is a serious educational site."
+      }
+    },
+    {
+      "id": "teachers_4",
+      "title": "4 CBSE Maths Teachers",
+      "count": 4,
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "cohort_id": "cbse_maths_teachers_v1",
+        "q1_continue_card": "APPROVE_TALLER_BLUE_BAR",
+        "q2_free_pill": "FREE_PLUS_INFO_ICON",
+        "q3_class_selector": "SINGLE_SELECTOR_IN_HEADER",
+        "q4_trust_cleanup": "APPROVE",
+        "blunt_reasoning": "Truncated chapter names and duplicate class selectors clutter the UI and confuse students trying to resume their studies. Streamlining the pill row and adopting a clean OTT progress bar fixes these usability flaws instantly."
+      }
+    },
+    {
+      "id": "parents_4",
+      "title": "4 Indian Parents",
+      "count": 4,
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "cohort_id": "4_indian_parents_feedback_001",
+        "q1_continue_card": "APPROVE_TALLER_BLUE_BAR",
+        "q2_free_pill": "FREE_PLUS_INFO_ICON",
+        "q3_class_selector": "SINGLE_SELECTOR_IN_HEADER",
+        "q4_trust_cleanup": "APPROVE",
+        "blunt_reasoning": "The current UI is cluttered with redundant navigation and truncated text, which confuses non-tech parents and makes the site look unprofessional. Consolidating the class selectors and cleaning up the hero section creates a more trustworthy, distraction-free environment that parents prefer for their children's studies."
+      }
+    },
+    {
+      "id": "media_ux_6",
+      "title": "6 Media, UX & Social Media Executives",
+      "count": 6,
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "cohort_id": "media_ux_social_executives_v1",
+        "q1_continue_card": "APPROVE_TALLER_BLUE_BAR",
+        "q2_free_pill": "FREE_PLUS_INFO_ICON",
+        "q3_class_selector": "SINGLE_SELECTOR_IN_HEADER",
+        "q4_trust_cleanup": "APPROVE",
+        "blunt_reasoning": "Truncated chapter titles and wrapped streaks destroy immediate scannability for students arriving from social links. Eliminating redundant class switchers and decluttering the hero pill row drastically improves visual hierarchy and reduces cognitive load."
+      }
+    },
+    {
+      "id": "brand_theme_6",
+      "title": "6 Brand, Theme & Visual Design Heads",
+      "count": 6,
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "cohort_id": "design_heads_v1",
+        "q1_continue_card": "APPROVE_TALLER_BLUE_BAR",
+        "q2_free_pill": "FREE_PLUS_SIGNIN_SYNC",
+        "q3_class_selector": "SINGLE_SELECTOR_IN_HEADER",
+        "q4_trust_cleanup": "APPROVE",
+        "blunt_reasoning": "The current interface is cluttered with redundant navigation and verbose text that creates unnecessary friction. Consolidating the class switcher and cleaning up the hero pills prioritizes user focus, while the progress bar update aligns with established, intuitive design patterns."
+      }
+    },
+    {
+      "id": "edtech_pros_8",
+      "title": "8 Consumer EdTech, 4G & Visual Craft Pros",
+      "count": 8,
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "cohort_id": "consumer_edtech_visual_craft_8",
+        "q1_continue_card": "APPROVE_TALLER_BLUE_BAR",
+        "q2_free_pill": "FREE_PLUS_INFO_ICON",
+        "q3_class_selector": "SINGLE_SELECTOR_IN_HEADER",
+        "q4_trust_cleanup": "APPROVE",
+        "blunt_reasoning": "Trimming redundant text and consolidating duplicate class selectors eliminates cognitive friction for mobile learners. Modernizing the progress bar to a sleek OTT-style bottom edge improves visual hierarchy and saves space on budget screens."
+      }
+    },
+    {
+      "id": "specialists_4",
+      "title": "4 Adversarial Specialists (Tier-3, Crammer, Principal, WCAG A11y)",
+      "count": 4,
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "cohort_id": "FRAME_SUTRA_TIER3_A11Y_EXAM_2026",
+        "q1_continue_card": "APPROVE_TALLER_BLUE_BAR",
+        "q2_free_pill": "FREE_PLUS_INFO_ICON",
+        "q3_class_selector": "SINGLE_SELECTOR_IN_HEADER",
+        "q4_trust_cleanup": "APPROVE",
+        "blunt_reasoning": "Truncated chapter names and wrapping streak pills create severe cognitive friction and accessibility traps for Tier-3 students and rushed crammers. Eliminating duplicate class switchers and clutter streamlines the interface into a professional, trustworthy learning portal."
+      }
+    }
+  ],
+  "synthesis": "# 48-Persona Vote Results & Final Build Spec\n\n### 1. Exact Vote Tallies (48 Total)\n* **Q1 (Continue Card / OTT Bar):** \n  * **48 / 48** \u2192 `APPROVE_TALLER_BLUE_BAR`\n* **Q2 (Free Pill / Monetization):** \n  * **26 / 48** \u2192 `FREE_PLUS_INFO_ICON` (Winner)\n  * **22 / 48** \u2192 `FREE_PLUS_SIGNIN_SYNC`\n* **Q3 (Class Selector):** \n  * **48 / 48** \u2192 `SINGLE_SELECTOR_IN_HEADER`\n* **Q4 (Trust & Layout Cleanup):** \n  * **48 / 48** \u2192 `APPROVE`\n\n---\n\n### 2. Honest Pushback & Nuance\n* **The Q2 Ideological Split (26 vs 22):** Teachers, parents, and UX specialists favored the `(i)` info icon to keep the interface non-aggressive. Conversely, student and brand cohorts strongly pushed for `FREE_PLUS_SIGNIN_SYNC` to drive immediate account creation and cloud syncing. \n* **Mobile Touch Mechanics:** On touchscreens, hover states fail. The winning `(i)` tooltip *must* use a explicit **tap-to-toggle/dismiss** mechanism rather than hover-only tooltips to prevent dead states on budget mobile devices.\n* **Class 10 Discoverability:** Moving the class selector exclusively to the header requires high-contrast styling. Rushed board-year students (Class 10) must instantly perceive where to switch classes without hunting through navigation.\n\n---\n\n### 3. Exact Final Build Spec to Ship\n* **Continue Card (Q1):** Ship the taller blue card container featuring the sleek, edge-to-edge OTT progress bar. Eradicate truncated chapter titles to ensure instant scannability for social traffic.\n* **Free Pill (Q2):** Implement the winning `FREE_PLUS_INFO_ICON` paired with a mobile-optimized **tap-to-open** modal. *Compromise:* Include a subtle \"Sign in to sync\" link inside the expanded info state to capture sign-in intent.\n* **Class Selector (Q3):** Retain **only** the single class selector in the sticky header. Purge all redundant hero-level class switchers to maximize screen estate and reduce cognitive load.\n* **Trust Cleanup (Q4):** Execute full hero decluttering\u2014stripping wrapped streak pills, misaligned badges, and verbose text blocks to project a premium, authoritative EdTech standard.",
+  "rate_limited": 0,
+  "audit": [
+    {
+      "tag": "r8_teachers_4",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1308,
+      "status": "ok",
+      "latency_ms": 4589
+    },
+    {
+      "tag": "r8_new_8_personas",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1407,
+      "status": "ok",
+      "latency_ms": 6028
+    },
+    {
+      "tag": "r8_students_8",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 3068,
+      "status": "ok",
+      "latency_ms": 8571
+    },
+    {
+      "tag": "r8_parents_4",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1182,
+      "status": "ok",
+      "latency_ms": 4303
+    },
+    {
+      "tag": "r8_media_ux_6",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1026,
+      "status": "ok",
+      "latency_ms": 3580
+    },
+    {
+      "tag": "r8_specialists_4",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 0,
+      "status": "http_503",
+      "latency_ms": 1106
+    },
+    {
+      "tag": "r8_brand_theme_6",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1051,
+      "status": "ok",
+      "latency_ms": 3121
+    },
+    {
+      "tag": "r8_specialists_4",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1480,
+      "status": "ok",
+      "latency_ms": 4461
+    },
+    {
+      "tag": "r8_edtech_pros_8",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1264,
+      "status": "ok",
+      "latency_ms": 6660
+    },
+    {
+      "tag": "r8_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1732,
+      "status": "ok",
+      "latency_ms": 5767
+    }
+  ]
+}
