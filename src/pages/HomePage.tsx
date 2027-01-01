@@ -668,7 +668,10 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                     <span className="mono pill pill-accent" style={{ fontSize: '0.74rem' }}>
                       Class {selectedGrade} · {selectedSubject}
                     </span>
-                    <span className="small muted">New NCERT 2026-27 · Launching Soon</span>
+                    <span className="pill pill-amber mono" style={{ fontSize: '0.72rem' }}>
+                      Target Release: Term 1 (2026-27)
+                    </span>
+                    <span className="small muted">New NCERT</span>
                   </div>
                   <h3 style={{ margin: 0, fontSize: '1.12rem', fontWeight: 800 }}>
                     Class {selectedGrade} {selectedSubject} visual lessons are in production
@@ -942,7 +945,7 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                   >
                     <span className="muted">
                       {lesson.chapters_json.length > 0
-                        ? `${lesson.chapters_json.length} timestamps`
+                        ? `${lesson.chapters_json.length} key concepts`
                         : 'Full chapter'}
                     </span>
                     <span style={{ color: 'var(--accent-primary)', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 4 }}>

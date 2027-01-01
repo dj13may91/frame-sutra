@@ -318,6 +318,15 @@ export function AccountPage() {
                   <span>Start Ch 01</span>
                 </Link>
               )}
+              <button
+                type="button"
+                className="btn btn-sm btn-ghost"
+                onClick={() => void resetDemoState()}
+                title="Clear all locally saved guest progress and notes from this browser"
+              >
+                <RotateCcw size={13} aria-hidden="true" />
+                <span>Clear local data</span>
+              </button>
             </div>
           </section>
         )}
@@ -568,6 +577,7 @@ export function AccountPage() {
                       maxHeight: 470,
                       overflowY: 'auto',
                       paddingRight: 4,
+                      paddingBottom: 20,
                     }}
                   >
                     {(() => {
