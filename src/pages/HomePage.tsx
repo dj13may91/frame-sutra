@@ -163,9 +163,9 @@ export function HomePage({ onOpenJump }: HomePageProps) {
   return (
     <main className="page">
       <div className="container" style={{ display: 'grid', gap: 28 }}>
-        {/* 1. Zero-Thumbnail, 3-Second Stranger Clarity Hero (Instant 0ms Load on 4G) */}
+        {/* 1. Zero-Thumbnail, 3-Second Stranger Clarity Hero + Subtle Monochrome Graphic Zine SVG */}
         <section
-          className="surface-card"
+          className="surface-card hero-zine-shell"
           aria-label="Welcome to Frame Sutra"
           style={{
             padding: '28px 30px',
@@ -173,7 +173,59 @@ export function HomePage({ onOpenJump }: HomePageProps) {
             gap: 22,
           }}
         >
-          <div style={{ display: 'grid', gap: 12, maxWidth: 780 }}>
+          {/* Minimal Monochrome Graphic Zine Line-Art (currentColor — adapts to Day, Paper & Night, 0 KB network cost) */}
+          <svg
+            className="hero-zine-art"
+            viewBox="0 0 320 210"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            {/* Subtle coordinate grid */}
+            <g stroke="currentColor" strokeWidth="0.75" strokeDasharray="3 4" opacity="0.55">
+              <line x1="40" y1="20" x2="40" y2="190" />
+              <line x1="90" y1="20" x2="90" y2="190" />
+              <line x1="140" y1="20" x2="140" y2="190" />
+              <line x1="190" y1="20" x2="190" y2="190" />
+              <line x1="240" y1="20" x2="240" y2="190" />
+              <line x1="290" y1="20" x2="290" y2="190" />
+              <line x1="20" y1="45" x2="305" y2="45" />
+              <line x1="20" y1="95" x2="305" y2="95" />
+              <line x1="20" y1="145" x2="305" y2="145" />
+            </g>
+            {/* Main Cartesian Axes */}
+            <g stroke="currentColor" strokeWidth="1.4" strokeLinecap="round">
+              <line x1="24" y1="145" x2="302" y2="145" />
+              <path d="M296 140 L303 145 L296 150" />
+              <line x1="90" y1="192" x2="90" y2="20" />
+              <path d="M85 26 L90 19 L95 26" />
+            </g>
+            {/* Linear & Quadratic Zine Curves + Compass Arc */}
+            <path
+              d="M42 178 L272 36"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
+            <path
+              d="M112 172 Q195 22 288 128"
+              stroke="currentColor"
+              strokeWidth="1.3"
+              strokeDasharray="6 4"
+              strokeLinecap="round"
+            />
+            <circle cx="190" cy="86" r="34" stroke="currentColor" strokeWidth="1.1" strokeDasharray="4 4" />
+            <circle cx="190" cy="86" r="4" fill="currentColor" />
+            <circle cx="140" cy="117" r="3.5" fill="currentColor" />
+            <circle cx="240" cy="56" r="3.5" fill="currentColor" />
+            {/* Editorial Zine labels */}
+            <text x="292" y="160" fill="currentColor" fontSize="11" fontFamily="monospace">x</text>
+            <text x="76" y="28" fill="currentColor" fontSize="11" fontFamily="monospace">y</text>
+            <text x="198" y="82" fill="currentColor" fontSize="10" fontFamily="monospace">P(x, y)</text>
+            <text x="206" y="42" fill="currentColor" fontSize="10" fontFamily="monospace">y = ax + b</text>
+          </svg>
+
+          <div style={{ display: 'grid', gap: 12, maxWidth: 740, position: 'relative', zIndex: 1 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
               <span className="pill pill-accent" style={{ fontWeight: 700, fontSize: '0.75rem' }}>
                 Class 9 &amp; 10 CBSE · NCERT 2026
@@ -196,7 +248,7 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                 : 'Master Class 9 Maths. Zero Ratta.'}
             </h1>
 
-            <p className="muted" style={{ margin: 0, fontSize: '1.02rem', lineHeight: 1.55, maxWidth: '64ch' }}>
+            <p className="muted" style={{ margin: 0, fontSize: '1.02rem', lineHeight: 1.55, maxWidth: '62ch' }}>
               Stop hunting through messy YouTube playlists. Watch crisp ~10-minute Hinglish lessons
               aligned chapter-by-chapter with NCERT 2026, test weak spots, and download free chapter PDFs.
             </p>
@@ -227,89 +279,103 @@ export function HomePage({ onOpenJump }: HomePageProps) {
             </div>
           </div>
 
-          {/* 3-Second Stranger Clarity Strip: How Frame Sutra Works */}
+          {/* Clickable 3-Step Interactive Sample Strip (Zero extra pages — direct live deep-links) */}
           <div
             className="grid-3"
             style={{
               paddingTop: 18,
               borderTop: '1px solid var(--border-hairline)',
-              gap: 14,
+              gap: 12,
+              position: 'relative',
+              zIndex: 1,
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
-              <span
-                className="mono"
-                style={{
-                  width: 26,
-                  height: 26,
-                  borderRadius: 8,
-                  background: 'var(--accent-primary-soft)',
-                  color: 'var(--accent-primary-ink)',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontWeight: 700,
-                  fontSize: '0.78rem',
-                  flexShrink: 0,
-                }}
-              >
-                1
-              </span>
-              <div>
-                <div style={{ fontWeight: 700, fontSize: '0.9rem' }}>10-Min Topic Lessons</div>
-                <div className="small muted">One NCERT concept per video with clickable exercise timestamps.</div>
+            <Link to={`/watch/${firstLiveLesson.slug}?autoplay=1`} className="hero-step-link">
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
+                <span
+                  className="mono"
+                  style={{
+                    width: 26,
+                    height: 26,
+                    borderRadius: 8,
+                    background: 'var(--accent-primary-soft)',
+                    color: 'var(--accent-primary-ink)',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontWeight: 700,
+                    fontSize: '0.78rem',
+                    flexShrink: 0,
+                  }}
+                >
+                  1
+                </span>
+                <div>
+                  <div style={{ fontWeight: 700, fontSize: '0.9rem' }}>10-Min Topic Lessons</div>
+                  <div className="small muted">Try Lesson 1 live with clickable NCERT timestamps.</div>
+                </div>
               </div>
-            </div>
+              <ArrowRight size={15} className="hero-step-arrow" aria-hidden="true" />
+            </Link>
 
-            <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
-              <span
-                className="mono"
-                style={{
-                  width: 26,
-                  height: 26,
-                  borderRadius: 8,
-                  background: 'var(--express-amber-soft)',
-                  color: 'var(--express-amber)',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontWeight: 700,
-                  fontSize: '0.78rem',
-                  flexShrink: 0,
-                }}
-              >
-                2
-              </span>
-              <div>
-                <div style={{ fontWeight: 700, fontSize: '0.9rem' }}>Targeted Revision</div>
-                <div className="small muted">5-min checks jump you straight to the exact video second you missed.</div>
+            <Link to="/test/ch01-coordinates-pack" className="hero-step-link">
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
+                <span
+                  className="mono"
+                  style={{
+                    width: 26,
+                    height: 26,
+                    borderRadius: 8,
+                    background: 'var(--express-amber-soft)',
+                    color: 'var(--express-amber)',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontWeight: 700,
+                    fontSize: '0.78rem',
+                    flexShrink: 0,
+                  }}
+                >
+                  2
+                </span>
+                <div>
+                  <div style={{ fontWeight: 700, fontSize: '0.9rem' }}>Targeted Revision</div>
+                  <div className="small muted">Try a 5-min check &amp; jump to exact missed seconds.</div>
+                </div>
               </div>
-            </div>
+              <ArrowRight size={15} className="hero-step-arrow" aria-hidden="true" />
+            </Link>
 
-            <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
-              <span
-                className="mono"
-                style={{
-                  width: 26,
-                  height: 26,
-                  borderRadius: 8,
-                  background: 'var(--express-purple-soft)',
-                  color: 'var(--express-purple)',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontWeight: 700,
-                  fontSize: '0.78rem',
-                  flexShrink: 0,
-                }}
-              >
-                3
-              </span>
-              <div>
-                <div style={{ fontWeight: 700, fontSize: '0.9rem' }}>Mind Maps &amp; Free PDFs</div>
-                <div className="small muted">Interactive formula recall maps and printable chapter worksheets.</div>
+            <Link
+              to="/chapter/orienting-yourself-the-use-of-coordinates?tab=mindmap"
+              className="hero-step-link"
+            >
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
+                <span
+                  className="mono"
+                  style={{
+                    width: 26,
+                    height: 26,
+                    borderRadius: 8,
+                    background: 'var(--express-purple-soft)',
+                    color: 'var(--express-purple)',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontWeight: 700,
+                    fontSize: '0.78rem',
+                    flexShrink: 0,
+                  }}
+                >
+                  3
+                </span>
+                <div>
+                  <div style={{ fontWeight: 700, fontSize: '0.9rem' }}>Mind Maps &amp; Free PDFs</div>
+                  <div className="small muted">Open Chapter 1’s interactive recall map &amp; study kit.</div>
+                </div>
               </div>
-            </div>
+              <ArrowRight size={15} className="hero-step-arrow" aria-hidden="true" />
+            </Link>
           </div>
         </section>
 

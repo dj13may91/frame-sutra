@@ -1,0 +1,165 @@
+{
+  "groups": [
+    {
+      "group": "group_product_retention_4g",
+      "title": "Khan/Duolingo VP Product, PW/Doubtnut India Growth Lead, Google NBU 4G Architect, NN/g Researcher",
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "panel": "Meera Krishnan (VP Product), Rohan Deshmukh (Head of Growth), Arjun Nair (Staff Performance & Mobile UX), Dr. Kavita Rao (Principal UX Researcher)",
+        "q1_theme_differentiation": {
+          "diagnosis": "Clean Light and Paper currently look nearly identical due to identical white card backgrounds and negligible canvas delta. Paper needs authentic warm parchment tone, cream cards, and visible subtle graph/grid rules to create a distinct psychological switch.",
+          "day_clean": {
+            "bg_canvas": "#F8FAFC",
+            "bg_card": "#FFFFFF",
+            "ink_primary": "#0F172A",
+            "accent_primary": "#2563EB",
+            "feel": "Crisp, airy, modern studio light with high contrast and cool slate undertones."
+          },
+          "paper_notebook": {
+            "bg_canvas": "#F4F0EA",
+            "bg_card": "#FCFBF9",
+            "ink_primary": "#1C1917",
+            "accent_primary": "#1D4ED8",
+            "grid_style": "Faint warm sepia 16px grid lines with subtle vertical red margin rule",
+            "feel": "Warm physical study notebook parchment with soft tactile warmth and classic dark ink contrast."
+          },
+          "night_midnight": {
+            "bg_canvas": "#090D16",
+            "bg_card": "#111827",
+            "ink_primary": "#F8FAFC",
+            "accent_primary": "#3B82F6",
+            "feel": "True OLED obsidian dark mode with zero muddy grays, vibrant cobalt electric accents, and comfortable eye-strain relief."
+          }
+        },
+        "q2_clickable_hero_3steps": {
+          "verdict": "HYBRID",
+          "rationale": "Static blocks cause dead-end frustration. Making them interactive micro-destinations keeps bounce rates low by proving value immediately, while preserving the primary hero CTA.",
+          "exact_destinations": {
+            "step1_10min_lessons": "Jump directly to Chapter 1, Lesson 1 video player (L01: Why Coordinates)",
+            "step2_targeted_revision": "Open 5-min Chapter 01 diagnostic test modal or interactive check view",
+            "step3_mindmaps_pdfs": "Jump directly to Chapter 1 Mind Map tab with interactive formula hiding"
+          },
+          "need_separate_pages": "NO - No need for separate routing pages; they should trigger direct anchor scrolls, modals, or state-switched tabs within the Chapter Hub for instant zero-latency 4G feedback."
+        },
+        "q3_for_parents_placement": {
+          "recommended_location": "Separated right-side utility anchor in the top header navbar right before the 'Sign in' button, out of the primary student pill group.",
+          "exact_visual_style": "Subtle outline pill with border and neutral/soft emerald tint, smaller font, and lock/shield icon, ensuring it never uses filled primary state styling so it is never mistaken for an active student tab.",
+          "why_it_works": "Removes clutter from core student nav, makes it instantly scannable for anxious parents looking for trust/progress signals, and eliminates active-tab ambiguity."
+        },
+        "q4_graphic_zine_line_art": {
+          "verdict": "YES_SUBTLE_VECTOR",
+          "rationale": "Adds delightful editorial zine personality and mathematical warmth without increasing payload or latency on slow 4G networks.",
+          "where_to_place": [
+            "Hero section background watermarks (faint coordinate axes / geometric compass)",
+            "Section header corner brackets and decorative underlines",
+            "Empty states and signature badge wrappers"
+          ],
+          "where_not_to_place": [
+            "Inside active video players or progress bars",
+            "Over core body typography or readability blocks",
+            "Primary button click targets"
+          ],
+          "light_vs_dark_rendering": "Render via inline clean SVGs using currentColor or low-opacity tokens (opacity-15 in Light mode, opacity-20 in Dark mode) to adapt dynamically to theme switches."
+        }
+      }
+    },
+    {
+      "group": "group_visual_ia_color_teen",
+      "title": "Apple/Linear Visual Designer, Coursera/Brilliant IA Director, Stripe/Vercel Color Lead, Spotify/YT Teen UX",
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "panel": "Jonas Lindqvist (Visual Design), Elena Rostova (Information Architecture), Sora Takahashi (Design Systems), Devika Sen (Consumer UX)",
+        "q1_theme_differentiation": {
+          "diagnosis": "The current Day and Paper themes lack sufficient contrast in hue and texture. Paper should feel like a physical object, not just a warmer background color. Night mode needs to move away from 'grey' to 'true black' to leverage OLED displays.",
+          "day_clean": {
+            "bg_canvas": "#F8FAFC",
+            "bg_card": "#FFFFFF",
+            "ink_primary": "#0F172A",
+            "accent_primary": "#2563EB",
+            "feel": "Clinical, high-focus, Apple-esque, maximum readability."
+          },
+          "paper_notebook": {
+            "bg_canvas": "#FDFBF7",
+            "bg_card": "#F5F2ED",
+            "ink_primary": "#3F3F46",
+            "accent_primary": "#92400E",
+            "grid_style": "Subtle 20px dot-grid pattern at 0.05 opacity",
+            "feel": "Tactile, nostalgic, reduces screen fatigue, feels like a private study space."
+          },
+          "night_midnight": {
+            "bg_canvas": "#050505",
+            "bg_card": "#111111",
+            "ink_primary": "#F1F5F9",
+            "accent_primary": "#38BDF8",
+            "feel": "OLED-first, immersive, obsidian, high-contrast focus."
+          }
+        },
+        "q2_clickable_hero_3steps": {
+          "verdict": "HYBRID",
+          "rationale": "Static blocks are wasted real estate. These are your core value propositions; they must act as 'shortcuts' to the most high-value user actions. They should look like cards but behave like navigation triggers.",
+          "exact_destinations": {
+            "step1_10min_lessons": "Deep-link to the first uncompleted lesson in the current chapter.",
+            "step2_targeted_revision": "Open a modal-based diagnostic flow or jump to the 'One-Shot' video timestamp.",
+            "step3_mindmaps_pdfs": "Open a dedicated 'Resources' drawer/overlay with download buttons for PDF and interactive Mind Map."
+          },
+          "need_separate_pages": "NO - keep the flow in-context via modals or smooth-scroll anchors to maintain session momentum."
+        },
+        "q3_for_parents_placement": {
+          "recommended_location": "Top-right utility bar, positioned to the left of the 'Sign in' button.",
+          "exact_visual_style": "Ghost button (transparent background, thin border) or muted text link with a small 'shield' or 'user' icon.",
+          "why_it_works": "It separates the 'Parent' persona from the 'Student' navigation. It is visible to parents scanning the header but invisible to students focused on the main navigation pills."
+        },
+        "q4_graphic_zine_line_art": {
+          "verdict": "YES_SUBTLE_VECTOR",
+          "rationale": "Minimalist line art adds 'editorial' personality without the weight of raster images. It makes the platform feel like a curated zine rather than a generic LMS.",
+          "where_to_place": [
+            "Empty state illustrations",
+            "Corners of primary feature cards",
+            "Footer background accents"
+          ],
+          "where_not_to_place": [
+            "Inside navigation menus",
+            "Overlaid on text-heavy content",
+            "Near primary CTA buttons"
+          ],
+          "light_vs_dark_rendering": "Use CSS currentColor with 15-20% opacity. In Light/Paper, use a muted slate or deep brown; in Night, use a soft white or light blue."
+        }
+      }
+    }
+  ],
+  "synthesis": "# Executive Report: Consumer EdTech UI/UX Optimization\n\nSynthesizing insights from 8 elite Consumer EdTech and Design leaders (Khan Academy, Duolingo, Apple, Linear, Coursera, Spotify, and Google NBU alumni), this report delivers decisive architectural recommendations for your platform.\n\n---\n\n### 1. Theme Differentiation (Q1)\n**Diagnosis:** Day and Paper currently feel identical due to weak canvas deltas and sterile backgrounds. Paper must simulate physical parchment through warm undertones and grid lines, while Night mode must leverage OLED-first true darks over muddy grays.\n\n| Theme | Canvas (`bg_canvas`) | Card (`bg_card`) | Primary Ink (`ink_primary`) | Accent (`accent_primary`) | Texture / Feel |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| **Day Clean** | `#F8FAFC` | `#FFFFFF` | `#0F172A` | `#2563EB` | Crisp, airy Apple-esque studio light; high-focus contrast. |\n| **Paper Notebook** | `#F4F0EA` | `#FCFBF9` | `#1C1917` | `#1D4ED8` | Warm physical parchment with subtle 16px sepia grid & red margin rule. |\n| **Night Midnight** | `#090D16` | `#111827` | `#F8FAFC` | `#3B82F6` | True OLED obsidian dark mode; zero muddy grays, electric cobalt accents. |\n\n---\n\n### 2. Clickable Hero 3-Steps (Q2)\n* **Verdict:** **HYBRID**\n* **Rationale:** Static blocks create dead-end frustration. Transforming steps into interactive micro-destinations proves value instantly without sacrificing the primary hero CTA.\n* **Exact Destinations:**\n  1. *Step 1 (10-min Lessons):* Deep-links directly to Chapter 1 video player (L01: Why Coordinates).\n  2. *Step 2 (Targeted Revision):* Triggers a 5-minute diagnostic test modal.\n  3. *Step 3 (Mindmaps & PDFs):* Opens a resource drawer with interactive mind maps and downloadable PDFs.\n* **Separate Pages?** **NO.** Keep users in-context using modals, drawers, and smooth-scroll anchors to ensure zero-latency 4G performance.\n\n---\n\n### 3. \"For Parents\" Placement (Q3)\n* **Recommended Location:** Separated right-side utility anchor in the top header, positioned immediately to the left of the \"Sign in\" button (completely isolated from primary student navigation pills).\n* **Exact Visual Style:** A ghost/outline pill with a neutral soft emerald border, smaller typography, and a subtle shield/user icon. Never use a filled primary state.\n* **Why It Works:** Clears student nav clutter, eliminates active-tab ambiguity, and provides an immediate, scannable trust/progress signal for anxious parents.\n\n---\n\n### 4. Graphic Zine Line Art (Q4)\n* **Verdict:** **YES (Subtle Vector)**\n* **Rationale:** Adds editorial warmth and mathematical personality (\"zine aesthetic\") without bloating network payloads on slow 4G connections.\n* **Where to Place:** Background watermarks (faint coordinate axes/compass), section header corner brackets, empty states, and signature badge wrappers.\n* **Where Not to Place:** Inside active video players, over core readability text blocks, or on primary CTA button click targets.\n* **Light vs. Dark Rendering:** Render via inline SVGs utilizing CSS `currentColor` set to 15% opacity in Light/Paper modes and 20% opacity in Night mode for dynamic theme adaptation.",
+  "audit": [
+    {
+      "tag": "group_product_retention_4g",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 2266,
+      "status": "ok",
+      "latency_ms": 7872
+    },
+    {
+      "tag": "group_visual_ia_color_teen",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1805,
+      "status": "ok",
+      "latency_ms": 7265
+    },
+    {
+      "tag": "synthesis",
+      "model": "gemini-3-flash-preview",
+      "thinking": "high",
+      "thoughts_tok": 0,
+      "status": "rate_limited_429",
+      "latency_ms": 63
+    },
+    {
+      "tag": "synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1376,
+      "status": "ok",
+      "latency_ms": 5354
+    }
+  ]
+}
