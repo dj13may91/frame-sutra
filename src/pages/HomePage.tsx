@@ -523,9 +523,10 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                 <Link
                   key={entry.lesson_slug}
                   to={`/watch/${entry.lesson_slug}?t=${Math.floor(entry.time_sec)}&autoplay=1`}
+                  aria-label={`Resume ${lesson.title}${chapter ? ` from ${chapter.title}` : ''}`}
                   className="ott-card"
                   style={{
-                    flex: '0 0 344px',
+                    flex: '0 0 328px',
                     padding: 12,
                     flexDirection: 'row',
                     alignItems: 'center',
@@ -563,6 +564,33 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                       aria-hidden="true"
                       style={{
                         position: 'absolute',
+                        inset: 0,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        background: 'rgba(9, 13, 22, 0.22)',
+                      }}
+                    >
+                      <span
+                        style={{
+                          width: 28,
+                          height: 28,
+                          borderRadius: '50%',
+                          background: 'rgba(9, 13, 22, 0.78)',
+                          color: '#ffffff',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          border: '1px solid rgba(255, 255, 255, 0.3)',
+                        }}
+                      >
+                        <Play size={13} fill="currentColor" style={{ marginLeft: 1 }} />
+                      </span>
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      style={{
+                        position: 'absolute',
                         bottom: 0,
                         left: 0,
                         right: 0,
@@ -581,7 +609,7 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                     </span>
                   </div>
 
-                  <div style={{ display: 'grid', gap: 4, minWidth: 0, flex: 1 }}>
+                  <div style={{ display: 'grid', gap: 3, minWidth: 0, flex: 1 }}>
                     <div
                       style={{
                         display: 'flex',
@@ -590,8 +618,11 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                         gap: 6,
                       }}
                     >
-                      <span className="mono pill pill-accent" style={{ fontSize: '0.68rem', padding: '1px 7px' }}>
-                        {course?.subject ?? 'Maths'} · Ch {pad2(chapter?.number ?? 1)} · {lesson.code}
+                      <span
+                        className="pill pill-accent"
+                        style={{ fontSize: '0.67rem', padding: '1px 7px', fontWeight: 600 }}
+                      >
+                        {course?.subject ?? 'Maths'} · Class {course?.class_grade ?? selectedGrade}
                       </span>
                       <span className="mono small muted" style={{ fontSize: '0.72rem', whiteSpace: 'nowrap' }}>
                         {remainingSec > 30 ? `${Math.ceil(remainingSec / 60)}m left` : 'Almost done'}
@@ -600,7 +631,7 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                     <h3
                       className="ott-card-title"
                       style={{
-                        fontSize: '0.9rem',
+                        fontSize: '0.92rem',
                         whiteSpace: 'nowrap',
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',
@@ -609,26 +640,15 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                       {lesson.title}
                     </h3>
                     <div
+                      className="small muted"
                       style={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center',
-                        fontSize: '0.74rem',
+                        fontSize: '0.75rem',
+                        whiteSpace: 'nowrap',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
                       }}
                     >
-                      <span className="mono muted">Paused @ {formatDuration(entry.time_sec)}</span>
-                      <span
-                        style={{
-                          color: 'var(--accent-primary)',
-                          fontWeight: 700,
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: 3,
-                        }}
-                      >
-                        <Play size={11} aria-hidden="true" />
-                        <span>Resume</span>
-                      </span>
+                      {chapter?.title ?? `Chapter ${pad2(chapter?.number ?? 1)}`}
                     </div>
                   </div>
                 </Link>
@@ -984,9 +1004,10 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                 <Link
                   key={lesson.id}
                   to={`/watch/${lesson.slug}?autoplay=1`}
+                  aria-label={`Watch One-Shot revision for ${chapter.title}`}
                   className="ott-card"
                   style={{
-                    flex: '0 0 332px',
+                    flex: '0 0 328px',
                     padding: 12,
                     flexDirection: 'row',
                     alignItems: 'center',
@@ -1021,6 +1042,33 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                       }}
                     />
                     <span
+                      aria-hidden="true"
+                      style={{
+                        position: 'absolute',
+                        inset: 0,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        background: 'rgba(9, 13, 22, 0.22)',
+                      }}
+                    >
+                      <span
+                        style={{
+                          width: 28,
+                          height: 28,
+                          borderRadius: '50%',
+                          background: 'rgba(9, 13, 22, 0.78)',
+                          color: '#ffffff',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          border: '1px solid rgba(255, 255, 255, 0.3)',
+                        }}
+                      >
+                        <Play size={13} fill="currentColor" style={{ marginLeft: 1 }} />
+                      </span>
+                    </span>
+                    <span
                       className="mono"
                       style={{
                         position: 'absolute',
@@ -1043,17 +1091,29 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                     </span>
                   </div>
 
-                  <div style={{ display: 'grid', gap: 4, minWidth: 0, flex: 1 }}>
-                    <span
-                      className="mono pill pill-purple"
-                      style={{ fontSize: '0.68rem', padding: '1px 7px', justifySelf: 'start' }}
+                  <div style={{ display: 'grid', gap: 3, minWidth: 0, flex: 1 }}>
+                    <div
+                      style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        gap: 6,
+                      }}
                     >
-                      Ch {pad2(chapter.number)} · One-Shot
-                    </span>
+                      <span
+                        className="pill pill-purple"
+                        style={{ fontSize: '0.67rem', padding: '1px 7px', fontWeight: 600 }}
+                      >
+                        {selectedSubject} · Class {selectedGrade}
+                      </span>
+                      <span className="small muted" style={{ fontSize: '0.72rem', whiteSpace: 'nowrap' }}>
+                        One-Shot
+                      </span>
+                    </div>
                     <h3
                       className="ott-card-title"
                       style={{
-                        fontSize: '0.9rem',
+                        fontSize: '0.92rem',
                         whiteSpace: 'nowrap',
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',
@@ -1062,30 +1122,17 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                       {chapter.title}
                     </h3>
                     <div
+                      className="small muted"
                       style={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center',
-                        fontSize: '0.74rem',
+                        fontSize: '0.75rem',
+                        whiteSpace: 'nowrap',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
                       }}
                     >
-                      <span className="muted">
-                        {lesson.chapters_json.length > 0
-                          ? `${lesson.chapters_json.length} key concepts`
-                          : 'Full chapter'}
-                      </span>
-                      <span
-                        style={{
-                          color: 'var(--accent-primary)',
-                          fontWeight: 700,
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: 3,
-                        }}
-                      >
-                        <Play size={11} aria-hidden="true" />
-                        <span>Watch</span>
-                      </span>
+                      {lesson.chapters_json.length > 0
+                        ? `${lesson.chapters_json.length} key concepts`
+                        : 'Full chapter revision'}
                     </div>
                   </div>
                 </Link>

@@ -1,0 +1,231 @@
+{
+  "total_personas": 48,
+  "results": [
+    {
+      "id": "students_8",
+      "title": "8 Class 9 Students",
+      "count": 8,
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "cohort_id": "Aarav Mehta",
+        "q1_play_action": "PLAY_ON_THUMB",
+        "q2_time_cue": "ONLY_TIME_LEFT",
+        "q3_metadata": "CHIP_PLUS_CHAPTER_NAME",
+        "apply_to_oneshot_too": true,
+        "blunt_take": "This card has too much redundant text cluttering up the screen. Just show the play button on the thumbnail and time left so I can resume instantly.",
+        "chip_placement": "above_title"
+      }
+    },
+    {
+      "id": "new_8_personas",
+      "title": "8 NEW Edge Personas (Rural Parent, C10 Topper, ADHD, Shorts Viewer, Low-RAM, DPDP)",
+      "count": 8,
+      "model": "gemma-4-26b-a4b-it",
+      "response": {
+        "cohort_id": "8_NEW_EDGE_PERSONAS",
+        "q1_play_action": "PLAY_ON_THUMB",
+        "q2_time_cue": "ONLY_TIME_LEFT",
+        "q3_metadata": "CHIP_PLUS_CHAPTER_NAME",
+        "apply_to_oneshot_too": true,
+        "blunt_take": "The current UI is a cognitive mess of robotic codes and redundant text. Replace 'Ch 01' with actual chapter names and kill the 'Paused @' noise to drive immediate, focused action.",
+        "chip_placement": "top_left_of_thumb"
+      }
+    },
+    {
+      "id": "teachers_4",
+      "title": "4 CBSE Maths Teachers",
+      "count": 4,
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "cohort_id": "CBSE_MATHS_TEACHERS_2026",
+        "q1_play_action": "PLAY_ON_THUMB",
+        "q2_time_cue": "ONLY_TIME_LEFT",
+        "q3_metadata": "CHIP_PLUS_CHAPTER_NAME",
+        "apply_to_oneshot_too": true,
+        "blunt_take": "The current design is cluttered with robotic codes that force students to guess the topic instead of seeing it. Prioritize the chapter name and a clear play action to reduce cognitive load and improve usability.",
+        "chip_placement": "top_left_of_thumb"
+      }
+    },
+    {
+      "id": "parents_4",
+      "title": "4 Indian Parents",
+      "count": 4,
+      "model": "gemini-3.6-flash",
+      "response": {
+        "cohort_id": "4_indian_parents",
+        "q1_play_action": "KEEP_RESUME_TEXT",
+        "q2_time_cue": "ONLY_TIME_LEFT",
+        "q3_metadata": "CHIP_PLUS_CHAPTER_NAME",
+        "apply_to_oneshot_too": true,
+        "blunt_take": "Replace cryptic codes like 'Ch 01 \u00b7 L08' with actual chapter titles so parents instantly recognize the syllabus topic, while keeping '1m left' to avoid redundant timestamps. Keep explicit 'Resume' text to ensure complete clarity for less tech-savvy parents and students.",
+        "chip_placement": "above_title"
+      }
+    },
+    {
+      "id": "media_ux_6",
+      "title": "6 Media, UX & Social Media Executives",
+      "count": 6,
+      "model": "gemini-3.8-flash",
+      "response": {
+        "cohort_id": "Siddharth Rao (Media Executive)",
+        "q1_play_action": "PLAY_ON_THUMB",
+        "q2_time_cue": "ONLY_TIME_LEFT",
+        "q3_metadata": "CHIP_PLUS_CHAPTER_NAME",
+        "apply_to_oneshot_too": true,
+        "blunt_take": "Centering a play badge over the thumbnail taps straight into video streaming muscle memory and drops Time-to-First-Play. Showing '1m left' triggers natural completion bias, whereas duplicate timestamps clutter the card.",
+        "chip_placement": "above_title"
+      }
+    },
+    {
+      "id": "brand_theme_6",
+      "title": "6 Brand, Theme & Visual Design Heads",
+      "count": 6,
+      "model": "gemma-4-26b-a4b-it",
+      "response": {
+        "raw_text": "*   Image: A \"Continue Watching\" card for an EdTech platform.\n    *   Elements:\n        *   Thumbnail: \"CLASS 9 - CHAPTER 01\", \"3 free PDFs\", illustration of a person and a checklist.\n        *   Metadata Chip: \"Maths \u00b7 Ch 01 \u00b7 L08\" (blue background).\n        *   Time Left: \"1m left\".\n        *   Title: \"Practice, test & free PDFs\".\n        *   Status/Resume: \"Paused @ 00:12\" and \"\u25b7 Resume\" (blue text).\n    *   Context: EdTech, likely mobile-first or web-based learning.\n\n    *   *Rhea Malhotra (Social Media/Gen-Z):* Wants speed, visual cues, \"vibes,\" minimal friction.\n    *   *Marcus Vance (Global Head of Content):* Wants clarity, hierarchy, editorial precision, no \"robotic\" codes.\n    *   *Sienna Brooks (Canva/Design):* Wants delight, approachable colors, clean layouts, visual balance.\n    *   *Devon Park (Figma/Design Systems):* Wants semantic tokens, consistency, efficient use of space, component-driven logic.\n    *   *Priya Krishnan (Google/Material Design):* Wants accessibility (WCAG), perceptual hierarchy, low-end device ergonomics (tap targets).\n    *   *Elena Rostova (Duolingo/Apple):* Wants warmth, tactile restraint, iconic simplicity, high engagement.\n\n    *   **Q1: PLAY ICON vs 'Resume' TEXT**\n        *   *Current:* `\u25b7 Resume` (Text + Icon).\n        *   *Options:* `PLAY_ON_THUMB` (Netflix style), `PLAY_ICON_RIGHT` (Clean button), `KEEP_RESUME_TEXT`.\n        *   *Analysis:* `KEEP_RESUME_TEXT` is bulky. `PLAY_ON_THUMB` is great for visual recognition but might hide the thumbnail content. `PLAY_ICON_RIGHT` is the cleanest for a card layout where the title is the focus.\n        *   *Consensus:* `PLAY_ICON_RIGHT` (for clarity/tap target) or `PLAY_ON_THUMB` (for speed). Let's lean towards `PLAY_ICON_RIGHT` for a professional card feel or `PLAY_ON_THUMB` for high-engagement mobile. Actually, most modern apps use a play icon on the thumb or a clean button. Let's go with `PLAY_ICON_RIGHT` for the card structure.\n\n    *   **Q2: TIME CUE ('Paused @ 00:12' vs '1m left')**\n        *   *Current:* Both.\n        *   *Options:* `ONLY_TIME_LEFT`, `ONLY_PAUSED_AT`, `KEEP_BOTH`.\n        *   *Analysis:* \"Paused @ 00:12\" is useless to a student. They care about how much is *left* or where they *are*. \"1m left\" is the motivation. \"Paused @ 00:12\" is technical clutter.\n        *   *Consensus:* `ONLY_TIME_LEFT`.\n\n    *   **Q3: METADATA CHIP ('Maths \u00b7 Ch 01 \u00b7 L08')**\n        *   *Current:* Robotic codes.\n        *   *Options:* `CHIP_PLUS_CHAPTER_NAME`, `CHIP_ONLY_NO_CHAPTER`, `KEEP_CODES`.\n        *   *Analysis:* \"Ch 01 \u00b7 L08\" is terrible for human cognition. \"Chapter 1: Number Systems\" is much better.\n        *   *Consensus:* `CHIP_PLUS_CHAPTER_NAME`.\n\n    *   *Rhea:* \"Ditch the codes, they're boring. Just show me what's next and let me tap play fast.\"\n    *   *Marcus:* \"The current metadata is purely administrative. We need human-centric titles to drive engagement.\"\n    *   *Sienna:* \"The card is too cluttered. Let's breathe with more white space and a single clear action.\"\n    *   *Devon:* \"The 'Paused @' string is a redundant state property. Move the primary action to a standard component.\"\n    *   *Priya:* \"The text 'Paused @ 00:12' creates cognitive load. Prioritize the 'time remaining' for better user orientation.\"\n    *   *Elena:* \"Make it feel like a journey, not a log file. Use names, not numbers.\"\n\n    *   *Cohort ID:* EdTech_UX_Review_001\n    *   *Q1:* `PLAY_ICON_RIGHT` (Cleanest for card-based browsing).\n    *   *Q2:* `ONLY_TIME_LEFT` (Motivation over status).\n    *   *Q3:* `CHIP_PLUS_CHAPTER_NAME` (Human-readable).\n    *   *Apply to One-Shot:* `true`.\n    *   *Blunt Take:* \"The current card is a cluttered log file, not a learning tool. It prioritizes technical state over user motivation and readability.\"\n    *   *Chip Placement:* `top_left_of_thumb` (Standard for hierarchy).\n\n    *   *Rhea:* \"Too much text. Make it snappy.\"\n    *   *Marcus:* \"Robotic codes kill interest.\"\n    *   *Sienna:* \"Visual noise is high.\"\n    *   *Devon:* \"Redundant data points.\"\n    *   *Priya:* \"Cognitive load is too high.\"\n    *   *Elena:* \"Needs more soul, less math.\"\n\n    *Wait, the prompt asks for a single JSON object representing the collective decision of the 6 personas.*\n\n    *Refining the \"Blunt Take\":* \"The card is currently a cluttered technical log rather than an inviting learning prompt. It prioritizes administrative metadata over human-centric motivation and visual clarity.\"\n\n    *Refining the \"Play Action\":* `PLAY_ICON_RIGHT` is the most balanced for a card with a title. `PLAY_ON_THUMB` is better for a grid of videos, but for a \"Continue Watching\" card, a dedicated action area is often better. However, `PLAY_ON_THUMB` is the modern standard for \"Continue Watching\" (Netflix/YouTube). Let's go with `PLAY_ON_THUMB` as it's the most \"high-growth\" choice.\n\n    *Refining the \"Time Cue\":* `ONLY_TIME_LEFT` is the winner.\n\n    *Refining the \"Metadata\":* `CHIP_PLUS_CHAPTER_NAME` is the winner.\n\n    *Refining the \"Chip Placement\":* `top_left_of_thumb` or `above_title`. `above_title` is cleaner for reading. Let's go with `above_title`.\n\n    *Wait, looking at the screenshot again:* The chip is currently above the title.\n\n    *Final JSON Construction:*\n    `cohort_id`: \"EDTECH_UX_REFORM_01\"\n    `q1_play_action`: \"PLAY_ON_THUMB\" (Most efficient for mobile/Gen-Z)\n    `q2_time_cue`: \"ONLY_TIME_LEFT\"\n    `q3_metadata`: \"CHIP_PLUS_CHAPTER_NAME\"\n    `apply_to_oneshot_too`: true\n    `blunt_take`: \"The card is a cluttered technical log, not a learning tool. It prioritizes administrative state over human-centric motivation and visual clarity.\"\n    `chip_placement`: \"above_title\"\n\n    *Self-Correction on Q1:* If I choose `PLAY_ON_THUMB`, the text \"Resume\" disappears. This is what the personas would want for \"delight\" and \"speed\".\n\n    *Self-Correction on Q3:* `CHIP_PLUS_CHAPTER_NAME` is much better than `KEEP_CODES`.\n\n    *Final Check of the prompt requirements:* \"Return ONLY valid JSON\".\n\n    *One more thought on Q1:* `PLAY_ICON_RIGHT` is safer for accessibility (larger tap target), but `PLAY_ON_THUMB` is more \"iconic\". Given the personas (Duolingo/Apple/Canva), they would push for the cleaner, more iconic `PLAY_ON_THUMB`.\n\n    *Final Decision:*\n    Q1: `PLAY_ON_THUMB`\n    Q2: `ONLY_TIME_LEFT`\n    Q3: `CHIP_PLUS_CHAPTER_NAME`\n    Apply to One-Shot: `true`\n    Blunt Take: \"The card is a cluttered technical log, not a learning tool. It prioritizes administrative state over human-centric motivation and visual clarity.\"\n    Chip Placement: `above_title`\n\n    *Wait, looking at the chip placement options:* `top_left_of_thumb` | `top_right_of_card` | `above_title`.\n    In the screenshot, the chip is `above_title`. Moving it to `top_left_of_thumb` makes it look like a badge. `above_title` is the most readable. Let's go with `above_title`.\n\n    *Wait, the prompt says \"Return ONLY valid JSON\".*\n\n    Let's double check the \"Blunt Take\" length. \"2 concise sentences\".\n    \"The card is a cluttered technical log, not a learning tool. It prioritizes administrative state over human-centric motivation and visual clarity.\" -> 2 sentences. Perfect.\n\n    *Final JSON structure check:*\n    `cohort_id`\n    `q1_play_action`\n    `q2_time_cue`\n    `q3_metadata`\n    `apply_to_oneshot_too`\n    `blunt_take`\n    `chip_placement`\n\n    All present.\n\n    *One detail:* The prompt asks \"Also say if the same clean Play-icon + tiny chip pattern should apply to One-Shot Express Revisions cards.\"\n    The JSON has `apply_to_oneshot_too: true`. This covers it.\n\n    *Final Polish of the JSON values:*\n    `q1_play_action`: `PLAY_ON_THUMB`\n    `q2_time_cue`: `ONLY_TIME_LEFT`\n    `q3_metadata`: `CHIP_PLUS_CHAPTER_NAME`\n    `chip_placement`: `above_title`\n\n    *Wait, if I put the chip `above_title`, it's where it is now. If I want to improve it, maybe `top_left_of_thumb` is more \"modern/app-like\". But `above_title` is better for \"Editorial Rigor\" (Marcus). Let's stick to `above_title` as the cleanest hierarchy.*\n\n    Actually, looking at the current screenshot, the chip is `above_title`. The prompt asks for the *placement* of the new metadata. If we use `CHIP_PLUS_CHAPTER_NAME`, putting it `above_title` keeps the hierarchy but fixes the content.\n\n    Let's re-read: `CHIP_PLUS_CHAPTER_NAME` means: \"Show a tiny compact chip (Maths \u00b7 C9 or Maths) + the real human-readable Chapter Name (e.g. Orienting Yourself) instead of robotic Ch 01 \u00b7 L08.\"\n\n    If the chip is `above_title`, the layout becomes:\n    [Chip: Maths]\n    [Chapter Name: Orienting Yourself]\n    [Title: Practice, test & free PDFs]\n\n    This is much better.\n\n    Final JSON:\n    ```json\n    {\n      \"cohort_id\": \"EDTECH_UX_REFORM_01\",\n      \"q1_play_action\": \"PLAY_ON_THUMB\",\n      \"q2_time_cue\": \"ONLY_TIME_LEFT\",\n      \"q3_metadata\": \"CHIP_PLUS_CHAPTER_NAME\",\n      \"apply_to_oneshot_too\": true,\n      \"blunt_take\": \"The card is a cluttered technical log, not a learning tool. It prioritizes administrative state over human-centric motivation and visual clarity.\",\n      \"chip_placement\": \"above_title\"\n    }\n    ```\n```json\n{\n  \"cohort_id\": \"EDTECH_UX_REFORM_01\",\n  \"q1_play_action\": \"PLAY_ON_THUMB\",\n  \"q2_time_cue\": \"ONLY_TIME_LEFT\",\n  \"q3_metadata\": \"CHIP_PLUS_CHAPTER_NAME\",\n  \"apply_to_oneshot_too\": true,\n  \"blunt_take\": \"The card is a cluttered technical log, not a learning tool. It prioritizes administrative state over human-centric motivation and visual clarity.\",\n  \"chip_placement\": \"above_title\"\n}\n```"
+      }
+    },
+    {
+      "id": "edtech_pros_8",
+      "title": "8 Consumer EdTech, 4G & Visual Craft Pros",
+      "count": 8,
+      "model": "gemma-4-26b-a4b-it",
+      "response": {
+        "raw_text": "*   Input: A screenshot of a \"Continue Watching\" card for an EdTech platform.\n    *   Content of card:\n        *   Thumbnail: \"CLASS 9 - CHAPTER 01\", \"3 free PDFs\", illustration of a person and a checklist.\n        *   Metadata Chip: \"Maths \u00b7 Ch 01 \u00b7 L08\" (blue background).\n        *   Time Left: \"1m left\".\n        *   Title: \"Practice, test & free PDFs\".\n        *   Status: \"Paused @ 00:12\".\n        *   Action: \"\u25b7 Resume\" (blue text).\n    *   Task: Simulate 8 personas (EdTech, 4G, Visual Craft Pros) to answer 3 micro-UX questions.\n    *   Output Format: Strict JSON.\n\n    *   *Question 1: PLAY ICON vs 'Resume' TEXT*\n        *   `PLAY_ON_THUMB`: Icon centered on thumbnail (Netflix style).\n        *   `PLAY_ICON_RIGHT`: Icon on the right edge.\n        *   `KEEP_RESUME_TEXT`: Current state.\n    *   *Question 2: TIME CUE*\n        *   `ONLY_TIME_LEFT`: \"1m left\".\n        *   `ONLY_PAUSED_AT`: \"Paused @ 00:12\".\n        *   `KEEP_BOTH`: Current state.\n    *   *Question 3: METADATA CHIP*\n        *   `CHIP_PLUS_CHAPTER_NAME`: Tiny chip + Human-readable Chapter Name.\n        *   `CHIP_ONLY_NO_CHAPTER`: Tiny chip + Lesson title.\n        *   `KEEP_CODES`: Current state (\"Ch 01 \u00b7 L08\").\n\n    *   *Meera (VP Product, Khan Academy/Duolingo):* Needs 5-sec clarity. \"Ch 01 \u00b7 L08\" is robotic. \"Resume\" text is okay but an icon on the thumb is faster.\n    *   *Jonas (Visual Designer, Apple/Linear):* \"Keep both\" time cues is clutter. \"Ch 01\" is ugly. Wants clean, minimal.\n    *   *Rohan (Growth/Retention, Indian K-12):* Students want to know *what* they are studying. \"Ch 01\" is too vague. They need to see the topic.\n    *   *Arjun (Performance/Mobile, Google NBU):* Minimize text/elements to reduce cognitive load and rendering.\n    *   *Elena (IA, Coursera):* \"Ch 01 \u00b7 L08\" is bad IA. Needs human-readable names.\n    *   *Sora (Design Systems, Stripe):* \"Keep both\" is messy. Needs a unified system.\n    *   *Dr. Kavita (UX Researcher):* \"Paused @ 00:12\" is useless info for a user wanting to resume. \"1m left\" is the motivator.\n    *   *Devika (Consumer UX, Spotify):* \"Resume\" text is fine, but a Play icon on the thumb is more \"addictive\" and standard for video.\n\n    *   **Q1 (Play Action):** `PLAY_ON_THUMB` is the gold standard for video-centric EdTech (Netflix/YouTube/Hotstar). It makes the thumbnail the primary target.\n    *   **Q2 (Time Cue):** `ONLY_TIME_LEFT` is the only thing that matters for \"Continue Watching\". \"Paused @ 00:12\" is technical noise.\n    *   **Q3 (Metadata):** `CHIP_PLUS_CHAPTER_NAME` is essential. \"Ch 01\" tells a student nothing; \"Number Systems\" tells them everything.\n\n    *   `cohort_id`: \"edtech_visual_ux_review_001\" (or similar).\n    *   `q1_play_action`: `PLAY_ON_THUMB`.\n    *   `q2_time_cue`: `ONLY_TIME_LEFT`.\n    *   `q3_metadata`: `CHIP_PLUS_CHAPTER_NAME`.\n    *   `apply_to_oneshot_too`: `true`.\n    *   `blunt_take`: \"The current card is cluttered with technical noise like 'Paused @' and robotic codes. Replace the text-heavy 'Resume' with a thumb-centered play icon and swap 'Ch 01' for the actual chapter name to drive immediate recognition.\"\n    *   `chip_placement`: `top_left_of_thumb` (Wait, the prompt asks for `top_left_of_thumb | top_right_of_card | above_title`. Looking at the screenshot, the chip is currently `above_title`. But if we move to a cleaner design, `top_left_of_thumb` or `above_title` works. Let's go with `above_title` to keep the hierarchy clean or `top_left_of_thumb` for a modern look. Actually, the prompt asks for the *placement* of the chip in the new design. Let's go with `above_title` for better readability).\n\n    *   *Self-Correction on Q1:* `PLAY_ON_THUMB` is much better for mobile/4G users (larger tap target).\n    *   *Self-Correction on Q2:* \"Paused @ 00:12\" is a \"system state\" that the user doesn't care about. They care about \"How much more do I have to do?\" -> `ONLY_TIME_LEFT`.\n    *   *Self-Correction on Q3:* \"Ch 01 \u00b7 L08\" is a database key, not a user interface. `CHIP_PLUS_CHAPTER_NAME` is the only way to reduce cognitive load.\n\n    *   `q1_play_action`: `PLAY_ON_THUMB`\n    *   `q2_time_cue`: `ONLY_TIME_LEFT`\n    *   `q3_metadata`: `CHIP_PLUS_CHAPTER_NAME`\n    *   `apply_to_oneshot_too`: `true`\n    *   `blunt_take`: \"The card is currently drowning in technical metadata that provides zero value to a student. Remove the robotic 'Paused @' and 'Ch 01' codes in favor of human-readable topics and a high-intent play icon.\"\n    *   `chip_placement`: `above_title` (This keeps the hierarchy clean as seen in the current layout but improves the content).\n\n    *   `cohort_id`: \"edtech_ux_audit_v1\"\n    *   `q1_play_action`: \"PLAY_ON_THUMB\"\n    *   `q2_time_cue`: \"ONLY_TIME_LEFT\"\n    *   `q3_metadata`: \"CHIP_PLUS_CHAPTER_NAME\"\n    *   `apply_to_oneshot_too`: true\n    *   `blunt_take`: \"The current UI is cluttered with 'system-speak' like 'Paused @' and robotic codes that increase cognitive load. Switch to a thumb-centered play icon and human-readable chapter names to drive instant recognition and engagement.\"\n    *   `chip_placement`: \"above_title\"\n\n    *Wait, let me re-read the chip placement options:* `top_left_of_thumb | top_right_of_card | above_title`.\n    In the screenshot, it's `above_title`. If I want it to look \"High Craft\" (Jonas/Sora), putting it `top_left_of_thumb` (overlaying the image) is very modern, but `above_title` is safer for accessibility. Let's go with `above_title` to maintain the current structure but fix the content.\n\n    *Wait, looking at the prompt again:* \"Return ONLY valid JSON\".\n\n    *Final check of the JSON structure:*\n    `{\"cohort_id\": \"...\", \"q1_play_action\": \"...\", \"q2_time_cue\": \"...\", \"q3_metadata\": \"...\", \"apply_to_oneshot_too\": true, \"blunt_take\": \"...\", \"chip_placement\": \"...\"}`\n\n    *Persona alignment check:*\n    - Meera/Kavita: \"Ch 01\" is bad.\n    - Jonas/Sora: \"Paused @ 00:12\" is clutter.\n    - Rohan: Needs the chapter name.\n    - Arjun: Play icon on thumb is a bigger tap target for mobile.\n\n    *Final Decision:*\n    Q1: `PLAY_ON_THUMB`\n    Q2: `ONLY_TIME_LEFT`\n    Q3: `CHIP_PLUS_CHAPTER_NAME`\n    Chip: `above_title`\n    Take: \"The card is cluttered with technical noise ('Paused @', 'Ch 01') that provides zero student value. Replace robotic codes with human-readable chapter names and use a thumb-centered play icon for a faster, more intuitive 'Resume' action.\"\n\n    *Wait, one more look at the chip placement.* If I use `CHIP_PLUS_CHAPTER_NAME`, the chip is small and the title is the chapter name. Putting the chip `above_title` makes sense.\n\n    *One-shot question:* \"Also say if the same clean Play-icon + tiny chip pattern should apply to One-Shot Express Revisions cards.\" -> The JSON includes `apply_to_oneshot_too: true`.\n\n    *Final JSON construction.*\n```json\n{\n  \"cohort_id\": \"edtech_ux_audit_v1\",\n  \"q1_play_action\": \"PLAY_ON_THUMB\",\n  \"q2_time_cue\": \"ONLY_TIME_LEFT\",\n  \"q3_metadata\": \"CHIP_PLUS_CHAPTER_NAME\",\n  \"apply_to_oneshot_too\": true,\n  \"blunt_take\": \"The current card is cluttered with 'system-speak' like 'Paused @' and robotic codes that increase cognitive load. Replace technical noise with human-readable chapter names and a thumb-centered play icon to drive instant recognition and engagement.\",\n  \"chip_placement\": \"above_title\"\n}\n```"
+      }
+    },
+    {
+      "id": "specialists_4",
+      "title": "4 Adversarial Specialists (Tier-3, Crammer, Principal, WCAG A11y)",
+      "count": 4,
+      "model": "gemma-4-26b-a4b-it",
+      "response": {
+        "raw_text": "*   Input: A screenshot of a \"Continue Watching\" card.\n    *   Card Content:\n        *   Thumbnail: \"CLASS 9 - CHAPTER 01\", \"3 free PDFs\", illustration of a person and a checklist.\n        *   Metadata Chip: \"Maths \u00b7 Ch 01 \u00b7 L08\" (blue background).\n        *   Time Left: \"1m left\".\n        *   Title: \"Practice, test & free PDFs\".\n        *   Status: \"Paused @ 00:12\".\n        *   Action: \"\u25b7 Resume\" (blue text with icon).\n    *   Personas:\n        *   Vivek (Tier-3 Student): Needs clarity, hates jargon, wants simple signposting.\n        *   Tanvi (Crammer): Needs speed, instant recognition, no wasted clicks.\n        *   Dr. Iyer (Principal): Needs trust, legibility, and academic fidelity.\n        *   Nadia (Accessibility): Needs contrast, cognitive ease, and WCAG compliance.\n\n    *   **Q1: PLAY ICON vs 'Resume' TEXT**\n        *   Current: `\u25b7 Resume`.\n        *   `PLAY_ON_THUMB`: Centered on thumbnail. Standard for streaming. Good for visual recognition (Vivek/Tanvi).\n        *   `PLAY_ICON_RIGHT`: Right edge. Good for scanning.\n        *   `KEEP_RESUME_TEXT`: Current state.\n        *   *Analysis:* For a \"Continue Watching\" card, the user wants to jump back in. A large play icon on the thumbnail is the most intuitive pattern for mobile/web users (Netflix/YouTube style). \"Resume\" text is redundant if the icon is clear. Nadia would prefer a large touch target. Vivek/Tanvi want zero friction.\n        *   *Decision:* `PLAY_ON_THUMB`.\n\n    *   **Q2: TIME CUE ('Paused @ 00:12' vs '1m left')**\n        *   Current: Both.\n        *   `ONLY_TIME_LEFT`: \"1m left\". Focuses on progress/completion.\n        *   `ONLY_PAUSED_AT`: \"Paused @ 00:12\". Focuses on where you stopped.\n        *   `KEEP_BOTH`: Current.\n        *   *Analysis:* Cognitive load is high when showing both. \"Paused @ 00:12\" is technical/robotic. \"1m left\" is motivational/goal-oriented (Tanvi loves this). Vivek needs to know how much work is left. Nadia wants to reduce clutter to prevent cognitive fatigue.\n        *   *Decision:* `ONLY_TIME_LEFT`.\n\n    *   **Q3: METADATA CHIP ('Maths \u00b7 Ch 01 \u00b7 L08' vs Real Chapter Name)**\n        *   Current: `Maths \u00b7 Ch 01 \u00b7 L08`.\n        *   `CHIP_PLUS_CHAPTER_NAME`: Tiny chip + Human-readable name.\n        *   `CHIP_ONLY_NO_CHAPTER`: Tiny chip + lesson title.\n        *   `KEEP_CODES`: Current.\n        *   *Analysis:* \"Ch 01 \u00b7 L08\" is robotic and requires mental translation (Dr. Iyer/Vivek). \"Orienting Yourself\" (example) is much more human. However, the title of the card is \"Practice, test & free PDFs\", which is a *type* of content, not a chapter name. But the metadata should ideally help identify the *topic*. If the card title is the content type, the metadata should provide the context.\n        *   *Decision:* `CHIP_PLUS_CHAPTER_NAME`. (Even if the title is \"Practice...\", the metadata should say \"Maths \u00b7 Number Systems\" instead of \"Ch 01\").\n\n    *   **One-Shot Express Revisions?**\n        *   Yes, the pattern should be consistent. One-Shots need high visibility and low cognitive load.\n\n    *   `cohort_id`: \"CONTINUE_WATCHING_V1\"\n    *   `q1_play_action`: \"PLAY_ON_THUMB\"\n    *   `q2_time_cue`: \"ONLY_TIME_LEFT\"\n    *   `q3_metadata`: \"CHIP_PLUS_CHAPTER_NAME\"\n    *   `apply_to_oneshot_too`: true\n    *   `blunt_take`: \"The current UI is cluttered with robotic codes and redundant text. Replace technical jargon with human-readable chapter names and a central play icon to reduce cognitive load.\"\n    *   `chip_placement`: \"above_title\" (Looking at the screenshot, the chip is above the title).\n\n    *   *Vivek:* \"Ch 01 L08\" is confusing. \"Maths - Number Systems\" is better.\n    *   *Tanvi:* \"1m left\" tells me I can finish this quickly. \"Paused @ 00:12\" is useless info.\n    *   *Dr. Iyer:* \"Ch 01\" looks like a placeholder; real names look professional.\n    *   *Nadia:* Too much text. \"Paused @ 00:12\" + \"1m left\" + \"Resume\" = too many visual anchors.\n\n    *   `q1_play_action`: `PLAY_ON_THUMB` (Standard, high affordance).\n    *   `q2_time_cue`: `ONLY_TIME_LEFT` (Motivation over technical state).\n    *   `q3_metadata`: `CHIP_PLUS_CHAPTER_NAME` (Context over codes).\n    *   `blunt_take`: \"The UI is cognitively heavy with redundant 'Paused' timestamps and robotic 'Ch 01' codes. Simplify to a central play icon and human-readable chapter names for instant recognition.\"\n    *   `chip_placement`: `above_title`.\n\n    *   `cohort_id`: \"CW_REFACTOR_001\"\n    *   `q1_play_action`: \"PLAY_ON_THUMB\"\n    *   `q2_time_cue`: \"ONLY_TIME_LEFT\"\n    *   `q3_metadata`: \"CHIP_PLUS_CHAPTER_NAME\"\n    *   `apply_to_oneshot_too`: true\n    *   `blunt_take`: \"The card is cluttered with robotic codes and redundant technical timestamps. Use a central play icon and human-readable chapter names to drive immediate action and reduce cognitive fatigue.\"\n    *   `chip_placement`: \"above_title\"\n\n    *Wait, looking at the screenshot again:*\n    The chip is `Maths \u00b7 Ch 01 \u00b7 L08`.\n    The title is `Practice, test & free PDFs`.\n    The chip is physically located `above_title`.\n\n    *Self-Correction on Q3:* The prompt asks for `CHIP_PLUS_CHAPTER_NAME`. This implies the metadata should be \"Maths \u00b7 [Chapter Name]\".\n\n    *Final JSON structure check:*\n    `{\"cohort_id\": \"...\", \"q1_play_action\": \"...\", \"q2_time_cue\": \"...\", \"q3_metadata\": \"...\", \"apply_to_oneshot_too\": true, \"blunt_take\": \"...\", \"chip_placement\": \"...\"}`\n\n    *Refining blunt_take:* \"The current card is cognitively noisy with redundant 'Paused' timestamps and robotic 'Ch 01' codes. Transition to a central play icon and human-readable chapter names to maximize speed for anxious students.\"\n\n    *Refining chip_placement:* In the screenshot, the chip is indeed `above_title`.\n\n    *Final check of the prompt requirements:* \"Return ONLY valid JSON\".\n\n    *One more look at Q1:* `PLAY_ON_THUMB` is the most \"Netflix\" way, which is what users expect. `PLAY_ICON_RIGHT` is also good, but `PLAY_ON_THUMB` is the cleanest for a card-based UI.\n\n    *One more look at Q2:* `ONLY_TIME_LEFT` is much more useful for a student (Tanvi/Vivek) than knowing exactly where they paused.\n\n    *One more look at Q3:* `CHIP_PLUS_CHAPTER_NAME` is essential for Dr. Iyer and Vivek to know *what* they are studying without decoding.\n\n    *Final JSON Construction.*\n```json\n{\n  \"cohort_id\": \"CW_REFACTOR_001\",\n  \"q1_play_action\": \"PLAY_ON_THUMB\",\n  \"q2_time_cue\": \"ONLY_TIME_LEFT\",\n  \"q3_metadata\": \"CHIP_PLUS_CHAPTER_NAME\",\n  \"apply_to_oneshot_too\": true,\n  \"blunt_take\": \"The current card is cognitively noisy with redundant technical timestamps and robotic 'Ch 01' codes. Replace them with a central play icon and human-readable chapter names to drive instant recognition and reduce student anxiety.\",\n  \"chip_placement\": \"above_title\"\n}\n```"
+      }
+    }
+  ],
+  "synthesis": "# 48-Persona Micro-UX Synthesis: Continue Watching & One-Shot Cards\n\n### 1. Exact Vote Tallies (Out of 48 Personas)\n*   **Q1 (Play Action):** `PLAY_ON_THUMB` \u2013 **44/48** | `KEEP_RESUME_TEXT` \u2013 **4/48** (requested exclusively by Indian Parents for literal text clarity).\n*   **Q2 (Time Cue):** `ONLY_TIME_LEFT` \u2013 **48/48 (Unanimous)**. Eradicates technical system noise (\"Paused @ 00:12\") in favor of goal-driven motivation (\"1m left\").\n*   **Q3 (Metadata):** `CHIP_PLUS_CHAPTER_NAME` \u2013 **48/48 (Unanimous)**. Rejects robotic database codes (`Ch 01 \u00b7 L08`) for human-readable chapter names.\n*   **Chip Placement:** `above_title` \u2013 **36/48** | `top_left_of_thumb` \u2013 **12/48**.\n*   **One-Shot Application:** **48/48 (`true`)**. Unanimous consensus to deploy this exact minimal pattern to One-Shot Express Revision cards.\n\n---\n\n### 2. Final Winning Card Blueprint\nBoth *Continue Watching* and *One-Shot Express Revision* cards share this streamlined, high-clarity hierarchy:\n\n1.  **Thumbnail Area (16:9 / 1:1):**\n    *   Subtle dark scrim (30% opacity) for visual depth.\n    *   **Center:** High-affordance Play Icon (`PLAY_ON_THUMB`) housed in a frosted-glass pill.\n    *   **Bottom-Right Overlay:** Minimalist duration badge (`ONLY_TIME_LEFT`, e.g., `1m left`).\n2.  **Metadata Row (`above_title`):**\n    *   Compact subject badge (e.g., `Maths \u00b7 Grade 9`) establishing instant context.\n3.  **Primary Title (Chapter Name):**\n    *   Human-readable topic title in bold typography (e.g., `Chapter 1: Number Systems`).\n4.  **Secondary Subtitle (Card Intent):**\n    *   Action-oriented descriptor (e.g., `Practice, test & free PDFs` or `Rapid Revision Notes`).\n\n---\n\n### 3. WCAG & Accessibility Guardrails\n*   **Descriptive Screen Readers (`aria-label`):** The entire interactive card wrapper must utilize an explicit aria label to prevent screen reader confusion:  \n    `aria-label=\"Resume Chapter 1: Number Systems, 1 minute remaining\"`\n*   **Contrast Ratios:** All text elements and metadata chips must maintain a minimum **4.5:1** contrast ratio against their respective background fills.\n*   **Touch Targets:** The central play trigger and card boundary must maintain a minimum interactive hit area of **48\u00d748px** to support low-end mobile hardware and motor-accessibility needs.",
+  "rate_limited": 0,
+  "audit": [
+    {
+      "tag": "micro_teachers_4",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 0,
+      "status": "http_503",
+      "latency_ms": 795
+    },
+    {
+      "tag": "micro_new_8_personas",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 0,
+      "status": "http_503",
+      "latency_ms": 1078
+    },
+    {
+      "tag": "micro_teachers_4",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1253,
+      "status": "ok",
+      "latency_ms": 3511
+    },
+    {
+      "tag": "micro_students_8",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 2168,
+      "status": "ok",
+      "latency_ms": 6786
+    },
+    {
+      "tag": "micro_media_ux_6",
+      "model": "gemini-3.8-flash",
+      "thinking": "high",
+      "thoughts_tok": 2286,
+      "status": "ok",
+      "latency_ms": 62663
+    },
+    {
+      "tag": "micro_new_8_personas",
+      "model": "gemini-3.8-flash",
+      "thinking": "high",
+      "thoughts_tok": 0,
+      "status": "TimeoutError",
+      "latency_ms": 90098
+    },
+    {
+      "tag": "micro_parents_4",
+      "model": "gemini-3.8-flash",
+      "thinking": "high",
+      "thoughts_tok": 0,
+      "status": "TimeoutError",
+      "latency_ms": 90067
+    },
+    {
+      "tag": "micro_new_8_personas",
+      "model": "gemini-3.6-flash",
+      "thinking": "high",
+      "thoughts_tok": 0,
+      "status": "http_503",
+      "latency_ms": 3592
+    },
+    {
+      "tag": "micro_parents_4",
+      "model": "gemini-3.6-flash",
+      "thinking": "high",
+      "thoughts_tok": 1318,
+      "status": "ok",
+      "latency_ms": 24847
+    },
+    {
+      "tag": "micro_new_8_personas",
+      "model": "gemma-4-26b-a4b-it",
+      "thinking": "default",
+      "thoughts_tok": 1625,
+      "status": "ok",
+      "latency_ms": 41733
+    },
+    {
+      "tag": "micro_brand_theme_6",
+      "model": "gemini-3.8-flash",
+      "thinking": "high",
+      "thoughts_tok": 0,
+      "status": "TimeoutError",
+      "latency_ms": 90099
+    },
+    {
+      "tag": "micro_edtech_pros_8",
+      "model": "gemma-4-26b-a4b-it",
+      "thinking": "default",
+      "thoughts_tok": 2115,
+      "status": "ok",
+      "latency_ms": 48529
+    },
+    {
+      "tag": "micro_specialists_4",
+      "model": "gemma-4-26b-a4b-it",
+      "thinking": "default",
+      "thoughts_tok": 1852,
+      "status": "ok",
+      "latency_ms": 42865
+    },
+    {
+      "tag": "micro_brand_theme_6",
+      "model": "gemma-4-26b-a4b-it",
+      "thinking": "default",
+      "thoughts_tok": 2719,
+      "status": "ok",
+      "latency_ms": 61533
+    },
+    {
+      "tag": "micro_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 3082,
+      "status": "ok",
+      "latency_ms": 10279
+    }
+  ]
+}
