@@ -158,7 +158,7 @@ export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>
       title,
       startSec = 0,
       autoplay = false,
-      defaultPlaybackRate = 1.25,
+      defaultPlaybackRate = 1,
       defaultVideoQuality = 'auto',
       onReady,
       onEnded,

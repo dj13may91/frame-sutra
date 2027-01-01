@@ -644,11 +644,20 @@ export function LessonPlayerPage() {
                     <div
                       role="dialog"
                       aria-label="Add timestamp note in fullscreen"
+                      onKeyDown={(e) => {
+                        if (e.key === 'Escape') {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          setFsNoteOpen(false);
+                        }
+                      }}
                       style={{
                         position: 'absolute',
-                        top: 64,
-                        right: 16,
-                        width: 'min(360px, calc(100vw - 32px))',
+                        top: 60,
+                        right: 12,
+                        width: 'min(360px, calc(100vw - 24px))',
+                        maxHeight: 'calc(100% - 76px)',
+                        overflowY: 'auto',
                         zIndex: 130,
                         padding: 16,
                         borderRadius: 'var(--radius-md)',
@@ -664,7 +673,7 @@ export function LessonPlayerPage() {
                         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                           <StickyNote size={15} color="var(--accent-primary)" aria-hidden="true" />
                           <strong style={{ fontSize: '0.9rem' }}>Quick Note</strong>
-                          <span className="mono pill pill-accent" style={{ fontSize: '0.72rem' }}>
+                          <span className="mono pill pill-accent" style={{ fontSize: '0.75rem' }}>
                             @ {formatDuration(fsNoteSec)}
                           </span>
                         </div>
@@ -683,6 +692,12 @@ export function LessonPlayerPage() {
                         rows={3}
                         value={fsNoteText}
                         onChange={(e) => setFsNoteText(e.target.value)}
+                        onKeyDown={(e) => {
+                          if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && fsNoteText.trim()) {
+                            e.preventDefault();
+                            handleSaveFsNote();
+                          }
+                        }}
                         placeholder="Jot down a formula, theorem, or doubt without leaving fullscreen…"
                         autoFocus
                         style={{
@@ -699,7 +714,7 @@ export function LessonPlayerPage() {
 
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
                         <span className="small muted" style={{ fontSize: '0.75rem' }}>
-                          {fsNoteSavedMsg ? 'Saved to My Notes ✓' : 'Saved locally & synced'}
+                          {fsNoteSavedMsg ? 'Saved to My Notes ✓' : 'Saved on this device · Esc closes note'}
                         </span>
                         <button
                           type="button"

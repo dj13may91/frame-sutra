@@ -127,7 +127,7 @@ describe('CatalogPage', () => {
 
     expect(screen.getByText('Published C9 Chapter')).not.toBeNull();
     expect(screen.getByText('Upcoming C9 Chapter')).not.toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'Notify me' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Bookmark' }));
     expect(mockState.toggleNotifyChapter).toHaveBeenCalledWith('ch-c9-2');
 
     // Class 10 has no published chapters -> shows Coming soon
