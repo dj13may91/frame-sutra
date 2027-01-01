@@ -142,7 +142,7 @@ const BASE_CHAPTERS: Chapter[] = [
     diagram_note:
       'Pattern-tile sequences, growth/decay tables, and linear machine diagrams verified for sign consistency.',
     worked_solution_note:
-      'Lessons L01, L03, L04, and L05 are live on @motionpadhai; remaining lessons are in review.',
+      `Lessons L01, L03, L04, and L05 are live on ${CHANNEL_META.handle}; remaining lessons are in review.`,
     is_published: true,
   },
   {
@@ -168,7 +168,7 @@ const BASE_CHAPTERS: Chapter[] = [
       'Visual proofs for (a+b)², (a−b)², (a+b+c)², a²−b², algebra tiles, splitting the middle term, cubes, and rational expressions.',
     edition_tag: 'NCERT Ganita Manjari · Part 1 (Coming Soon)',
     diagram_note: 'Area models, algebra tiles, and 3D cube visuals prepared for public release.',
-    worked_solution_note: '13 lessons uploaded on @motionpadhai — scheduled for public release.',
+    worked_solution_note: `13 lessons uploaded on ${CHANNEL_META.handle} — scheduled for public release.`,
     is_published: false,
   },
   {
@@ -181,7 +181,7 @@ const BASE_CHAPTERS: Chapter[] = [
       'Chords, circumcircles, equal chords & central angles, perpendicular bisectors, angle at centre theorem, same segment, and cyclic quadrilaterals.',
     edition_tag: 'NCERT Ganita Manjari · Part 1 (Coming Soon)',
     diagram_note: 'Interactive circle proofs and chord-distance diagrams prepared for public release.',
-    worked_solution_note: '14 lessons uploaded on @motionpadhai — scheduled for public release.',
+    worked_solution_note: `14 lessons uploaded on ${CHANNEL_META.handle} — scheduled for public release.`,
     is_published: false,
   },
   // ==================== CLASS 9 SCIENCE / SST / ENGLISH (COMING SOON PREVIEWS) ====================
@@ -262,7 +262,7 @@ const BASE_CHAPTERS: Chapter[] = [
 export const CHAPTERS: Chapter[] = mergeSyncedChapters(BASE_CHAPTERS);
 
 const BASE_LESSONS: Lesson[] = [
-  // ==================== CHAPTER 1 (REAL @motionpadhai) ====================
+  // ==================== CHAPTER 1 (REAL @framesutrastudy) ====================
   {
     id: 'ch01-l01',
     chapter_id: 'ch-01',
@@ -483,7 +483,7 @@ const BASE_LESSONS: Lesson[] = [
     ],
   },
 
-  // ==================== CHAPTER 2 (REAL @motionpadhai) ====================
+  // ==================== CHAPTER 2 (REAL @framesutrastudy) ====================
   {
     id: 'ch02-l01',
     chapter_id: 'ch-02',
@@ -498,7 +498,7 @@ const BASE_LESSONS: Lesson[] = [
     concepts: ['terms', 'coefficients', 'polynomial', 'degree'],
     summary:
       'Parts of an algebraic expression (terms, variables, coefficients, constants), single-variable polynomials, and naming by degree.',
-    verified_by_note: 'Live on @motionpadhai · Timestamps synced from YouTube.',
+    verified_by_note: `Live on ${CHANNEL_META.handle} · Timestamps synced from YouTube.`,
     chapters_json: [
       { time_sec: 0, label: 'Count without knowing? (Introduction)' },
       { time_sec: 10, label: 'Three core ideas of algebraic expressions' },
@@ -548,7 +548,7 @@ const BASE_LESSONS: Lesson[] = [
     concepts: ['linear pattern', 'nth term', 'constant difference'],
     summary:
       'Spotting constant-difference sequences and writing the nth-term rule by pairing step size with n and fixing the starting value.',
-    verified_by_note: 'Live on @motionpadhai · Timestamps synced from YouTube.',
+    verified_by_note: `Live on ${CHANNEL_META.handle} · Timestamps synced from YouTube.`,
     chapters_json: [
       { time_sec: 0, label: 'Stage 26, no drawing?' },
       { time_sec: 13, label: 'Lesson 2: linear polynomial' },
@@ -581,7 +581,7 @@ const BASE_LESSONS: Lesson[] = [
     concepts: ['linear growth', 'linear decay', 'constant rate'],
     summary:
       'Same step + same change gives linear growth; same step − same change gives linear decay (e.g., ₹10,000 − 800t).',
-    verified_by_note: 'Live on @motionpadhai · Timestamps synced from YouTube.',
+    verified_by_note: `Live on ${CHANNEL_META.handle} · Timestamps synced from YouTube.`,
     chapters_json: [
       { time_sec: 0, label: 'Up a step, down a step' },
       { time_sec: 10, label: 'Patterns and machines' },
@@ -614,7 +614,7 @@ const BASE_LESSONS: Lesson[] = [
     concepts: ['y = ax + b', 'rate', 'fixed part', 'substitution'],
     summary:
       'In y = ax + b, identify rate a and fixed part b from two value pairs by forming two equations and solving by substitution.',
-    verified_by_note: 'Live on @motionpadhai · Timestamps synced from YouTube.',
+    verified_by_note: `Live on ${CHANNEL_META.handle} · Timestamps synced from YouTube.`,
     chapters_json: [
       { time_sec: 0, label: 'Two bills, one rule?' },
       { time_sec: 97, label: 'No rule given?' },
@@ -646,11 +646,11 @@ const BASE_LESSONS: Lesson[] = [
     station_color_var: 'var(--station-6)',
     concepts: ['slope', 'graph', 'intercept'],
     summary: 'Upcoming Express lesson: plotting y = ax + b on the coordinate plane and reading slope sign.',
-    verified_by_note: 'Scheduled next on @motionpadhai.',
+    verified_by_note: `Scheduled next on ${CHANNEL_META.handle}.`,
     chapters_json: [{ time_sec: 0, label: 'Upcoming Express station' }],
   },
 
-  // ==================== CHAPTER 4 (COMING SOON · PRIVATE ON @motionpadhai) ====================
+  // ==================== CHAPTER 4 (COMING SOON · PRIVATE ON @framesutrastudy) ====================
   {
     id: 'ch04-l01',
     chapter_id: 'ch-04',
@@ -664,7 +664,7 @@ const BASE_LESSONS: Lesson[] = [
     station_color_var: 'var(--station-1)',
     concepts: [],
     summary: "Notice a surprising pattern in squares, then see why (a + b)^2 = a^2 + 2ab + b^2 with an area model and the distributive property.",
-    verified_by_note: 'Uploaded on @motionpadhai (scheduled for public release). Timestamps synced from YouTube.',
+    verified_by_note: `Uploaded on ${CHANNEL_META.handle} (scheduled for public release). Timestamps synced from YouTube.`,
     chapters_json: [
       { time_sec: 0, label: "Always 2?" },
       { time_sec: 51, label: "Try 9, 16, 25" },
@@ -696,7 +696,7 @@ const BASE_LESSONS: Lesson[] = [
     station_color_var: 'var(--station-2)',
     concepts: [],
     summary: "Tell an identity from an equation, compare (a + b)^2 with a^2 + b^2, and use the identity to expand binomials and square numbers.",
-    verified_by_note: 'Uploaded on @motionpadhai (scheduled for public release). Timestamps synced from YouTube.',
+    verified_by_note: `Uploaded on ${CHANNEL_META.handle} (scheduled for public release). Timestamps synced from YouTube.`,
     chapters_json: [
       { time_sec: 0, label: "Equal or not?" },
       { time_sec: 11, label: "Lesson 1" },
@@ -728,7 +728,7 @@ const BASE_LESSONS: Lesson[] = [
     station_color_var: 'var(--station-3)',
     concepts: [],
     summary: "Read the identity from right to left to factor perfect square expressions.",
-    verified_by_note: 'Uploaded on @motionpadhai (scheduled for public release). Timestamps synced from YouTube.',
+    verified_by_note: `Uploaded on ${CHANNEL_META.handle} (scheduled for public release). Timestamps synced from YouTube.`,
     chapters_json: [
       { time_sec: 0, label: "A hidden square" },
       { time_sec: 13, label: "Lesson 1" },
@@ -760,7 +760,7 @@ const BASE_LESSONS: Lesson[] = [
     station_color_var: 'var(--station-4)',
     concepts: [],
     summary: "Get (a - b)^2 from (a + b)^2, see it as an area, use it for squares of numbers, and prove the pattern of three consecutive squares.",
-    verified_by_note: 'Uploaded on @motionpadhai (scheduled for public release). Timestamps synced from YouTube.',
+    verified_by_note: `Uploaded on ${CHANNEL_META.handle} (scheduled for public release). Timestamps synced from YouTube.`,
     chapters_json: [
       { time_sec: 0, label: "Why always 2?" },
       { time_sec: 11, label: "Lesson 1" },
@@ -792,7 +792,7 @@ const BASE_LESSONS: Lesson[] = [
     station_color_var: 'var(--station-5)',
     concepts: [],
     summary: "Expand (a + b + c)^2 from (a + d)^2, see it in a square, and use a^2 - b^2 = (a + b)(a - b) for quick squares and products.",
-    verified_by_note: 'Uploaded on @motionpadhai (scheduled for public release). Timestamps synced from YouTube.',
+    verified_by_note: `Uploaded on ${CHANNEL_META.handle} (scheduled for public release). Timestamps synced from YouTube.`,
     chapters_json: [
       { time_sec: 0, label: "Squares in seconds?" },
       { time_sec: 11, label: "Lesson 1" },
@@ -824,7 +824,7 @@ const BASE_LESSONS: Lesson[] = [
     station_color_var: 'var(--station-6)',
     concepts: [],
     summary: "Use algebra tiles to multiply two linear expressions and to see the factors of a quadratic, then write the general rule.",
-    verified_by_note: 'Uploaded on @motionpadhai (scheduled for public release). Timestamps synced from YouTube.',
+    verified_by_note: `Uploaded on ${CHANNEL_META.handle} (scheduled for public release). Timestamps synced from YouTube.`,
     chapters_json: [
       { time_sec: 0, label: "Multiply with tiles?" },
       { time_sec: 12, label: "Distributive property" },
@@ -856,7 +856,7 @@ const BASE_LESSONS: Lesson[] = [
     station_color_var: 'var(--station-7)',
     concepts: [],
     summary: "Factor x^2 + px + q by finding two numbers with sum p and product q, and handle negative signs.",
-    verified_by_note: 'Uploaded on @motionpadhai (scheduled for public release). Timestamps synced from YouTube.',
+    verified_by_note: `Uploaded on ${CHANNEL_META.handle} (scheduled for public release). Timestamps synced from YouTube.`,
     chapters_json: [
       { time_sec: 0, label: "Find the factors" },
       { time_sec: 10, label: "Lesson 6" },
@@ -888,7 +888,7 @@ const BASE_LESSONS: Lesson[] = [
     station_color_var: 'var(--station-8)',
     concepts: [],
     summary: "Build (a + b)^3 by multiplying, see it as a cube split into pieces, get (a - b)^3, and use both to find the side of a cube.",
-    verified_by_note: 'Uploaded on @motionpadhai (scheduled for public release). Timestamps synced from YouTube.',
+    verified_by_note: `Uploaded on ${CHANNEL_META.handle} (scheduled for public release). Timestamps synced from YouTube.`,
     chapters_json: [
       { time_sec: 0, label: "A cube of edge a + b" },
       { time_sec: 12, label: "Lesson 1: (a + b)²" },
@@ -920,7 +920,7 @@ const BASE_LESSONS: Lesson[] = [
     station_color_var: 'var(--station-1)',
     concepts: [],
     summary: "Multiply to discover the factors of x^3 - y^3 and x^3 + y^3, then the identity for x^3 + y^3 + z^3 - 3xyz, and use it to find values.",
-    verified_by_note: 'Uploaded on @motionpadhai (scheduled for public release). Timestamps synced from YouTube.',
+    verified_by_note: `Uploaded on ${CHANNEL_META.handle} (scheduled for public release). Timestamps synced from YouTube.`,
     chapters_json: [
       { time_sec: 0, label: "Where do terms vanish?" },
       { time_sec: 14, label: "Lesson 1: distributive" },
@@ -952,7 +952,7 @@ const BASE_LESSONS: Lesson[] = [
     station_color_var: 'var(--station-2)',
     concepts: [],
     summary: "Factor the numerator and the denominator to cancel common factors, and factor areas to find lengths.",
-    verified_by_note: 'Uploaded on @motionpadhai (scheduled for public release). Timestamps synced from YouTube.',
+    verified_by_note: `Uploaded on ${CHANNEL_META.handle} (scheduled for public release). Timestamps synced from YouTube.`,
     chapters_json: [
       { time_sec: 0, label: "Fractions and pools" },
       { time_sec: 12, label: "Lessons 6 and 7" },
@@ -984,7 +984,7 @@ const BASE_LESSONS: Lesson[] = [
     station_color_var: 'var(--station-3)',
     concepts: [],
     summary: "Recall every identity of the chapter, how each is seen and proved, and how each is used.",
-    verified_by_note: 'Uploaded on @motionpadhai (scheduled for public release). Timestamps synced from YouTube.',
+    verified_by_note: `Uploaded on ${CHANNEL_META.handle} (scheduled for public release). Timestamps synced from YouTube.`,
     chapters_json: [
       { time_sec: 0, label: "One idea for all?" },
       { time_sec: 10, label: "The squares branch" },
@@ -1016,7 +1016,7 @@ const BASE_LESSONS: Lesson[] = [
     station_color_var: 'var(--station-4)',
     concepts: [],
     summary: "Work through book exercises on every identity: expand, factor, compute and simplify.",
-    verified_by_note: 'Uploaded on @motionpadhai (scheduled for public release). Timestamps synced from YouTube.',
+    verified_by_note: `Uploaded on ${CHANNEL_META.handle} (scheduled for public release). Timestamps synced from YouTube.`,
     chapters_json: [
       { time_sec: 0, label: "101 cubed in your head?" },
       { time_sec: 31, label: "Exercise 4.1, Q1 (ii)" },
@@ -1048,7 +1048,7 @@ const BASE_LESSONS: Lesson[] = [
     station_color_var: 'var(--station-5)',
     concepts: [],
     summary: "The free worksheet, the chapter test and the chapter mind map: what each is for and the order to use them in.",
-    verified_by_note: 'Uploaded on @motionpadhai (scheduled for public release). Timestamps synced from YouTube.',
+    verified_by_note: `Uploaded on ${CHANNEL_META.handle} (scheduled for public release). Timestamps synced from YouTube.`,
     chapters_json: [
       { time_sec: 0, label: "3 free PDFs" },
       { time_sec: 14, label: "Worksheet" },
@@ -1057,7 +1057,7 @@ const BASE_LESSONS: Lesson[] = [
     ],
   },
 
-  // ==================== CHAPTER 5 (COMING SOON · PRIVATE ON @motionpadhai) ====================
+  // ==================== CHAPTER 5 (COMING SOON · PRIVATE ON @framesutrastudy) ====================
   {
     id: 'ch05-l01',
     chapter_id: 'ch-05',
@@ -1071,7 +1071,7 @@ const BASE_LESSONS: Lesson[] = [
     station_color_var: 'var(--station-1)',
     concepts: [],
     summary: "Define a circle as the points at one distance from a centre, name its chords and diameters, and see its symmetries.",
-    verified_by_note: 'Uploaded on @motionpadhai (scheduled for public release). Timestamps synced from YouTube.',
+    verified_by_note: `Uploaded on ${CHANNEL_META.handle} (scheduled for public release). Timestamps synced from YouTube.`,
     chapters_json: [
       { time_sec: 0, label: "Why is a circle perfect?" },
       { time_sec: 32, label: "Circles all around" },
@@ -1103,7 +1103,7 @@ const BASE_LESSONS: Lesson[] = [
     station_color_var: 'var(--station-2)',
     concepts: [],
     summary: "See that the points equidistant from A and B form the perpendicular bisector of AB, so infinitely many circles pass through A and B.",
-    verified_by_note: 'Uploaded on @motionpadhai (scheduled for public release). Timestamps synced from YouTube.',
+    verified_by_note: `Uploaded on ${CHANNEL_META.handle} (scheduled for public release). Timestamps synced from YouTube.`,
     chapters_json: [
       { time_sec: 0, label: "Circles through A and B" },
       { time_sec: 11, label: "Lesson 1" },
@@ -1135,7 +1135,7 @@ const BASE_LESSONS: Lesson[] = [
     station_color_var: 'var(--station-3)',
     concepts: [],
     summary: "Prove that exactly one circle passes through three non-collinear points and construct it as the circumcircle of a triangle.",
-    verified_by_note: 'Uploaded on @motionpadhai (scheduled for public release). Timestamps synced from YouTube.',
+    verified_by_note: `Uploaded on ${CHANNEL_META.handle} (scheduled for public release). Timestamps synced from YouTube.`,
     chapters_json: [
       { time_sec: 0, label: "Add a third point" },
       { time_sec: 11, label: "Lesson 2: the locus" },
@@ -1167,7 +1167,7 @@ const BASE_LESSONS: Lesson[] = [
     station_color_var: 'var(--station-4)',
     concepts: [],
     summary: "Prove that equal chords subtend equal angles at the centre (Theorem 2) and that chords with equal central angles are equal (Theorem 3).",
-    verified_by_note: 'Uploaded on @motionpadhai (scheduled for public release). Timestamps synced from YouTube.',
+    verified_by_note: `Uploaded on ${CHANNEL_META.handle} (scheduled for public release). Timestamps synced from YouTube.`,
     chapters_json: [
       { time_sec: 0, label: "Same thread, same angle?" },
       { time_sec: 51, label: "SSS, SAS, RHS" },
@@ -1199,7 +1199,7 @@ const BASE_LESSONS: Lesson[] = [
     station_color_var: 'var(--station-5)',
     concepts: [],
     summary: "Prove that the line from the centre to the midpoint of a chord is perpendicular to it (Theorem 4) and that the perpendicular from the centre bisects the chord…",
-    verified_by_note: 'Uploaded on @motionpadhai (scheduled for public release). Timestamps synced from YouTube.',
+    verified_by_note: `Uploaded on ${CHANNEL_META.handle} (scheduled for public release). Timestamps synced from YouTube.`,
     chapters_json: [
       { time_sec: 0, label: "Centre to the middle" },
       { time_sec: 12, label: "Chord and diameter" },
@@ -1231,7 +1231,7 @@ const BASE_LESSONS: Lesson[] = [
     station_color_var: 'var(--station-6)',
     concepts: [],
     summary: "Show by folding and then by proof that equal chords are at the same distance from the centre (Theorem 6), and the converse (Theorem 7).",
-    verified_by_note: 'Uploaded on @motionpadhai (scheduled for public release). Timestamps synced from YouTube.',
+    verified_by_note: `Uploaded on ${CHANNEL_META.handle} (scheduled for public release). Timestamps synced from YouTube.`,
     chapters_json: [
       { time_sec: 0, label: "Same length, same gap?" },
       { time_sec: 10, label: "Lesson 1: symmetry" },
@@ -1263,7 +1263,7 @@ const BASE_LESSONS: Lesson[] = [
     station_color_var: 'var(--station-7)',
     concepts: [],
     summary: "Find from a table and then prove with the Baudhāyana–Pythagoras theorem that a longer chord is closer to the centre (Theorem 8).",
-    verified_by_note: 'Uploaded on @motionpadhai (scheduled for public release). Timestamps synced from YouTube.',
+    verified_by_note: `Uploaded on ${CHANNEL_META.handle} (scheduled for public release). Timestamps synced from YouTube.`,
     chapters_json: [
       { time_sec: 0, label: "Which chord is closer?" },
       { time_sec: 12, label: "Lesson 1" },
@@ -1295,7 +1295,7 @@ const BASE_LESSONS: Lesson[] = [
     station_color_var: 'var(--station-8)',
     concepts: [],
     summary: "Define arcs and the angles they subtend, then prove that the angle at the centre is double the angle at any point on the circle outside the arc (Theorem 9).",
-    verified_by_note: 'Uploaded on @motionpadhai (scheduled for public release). Timestamps synced from YouTube.',
+    verified_by_note: `Uploaded on ${CHANNEL_META.handle} (scheduled for public release). Timestamps synced from YouTube.`,
     chapters_json: [
       { time_sec: 0, label: "Two ways round" },
       { time_sec: 13, label: "Lesson 1" },
@@ -1327,7 +1327,7 @@ const BASE_LESSONS: Lesson[] = [
     station_color_var: 'var(--station-1)',
     concepts: [],
     summary: "See that every point of the circle outside an arc sees it at the same angle, and that a diameter subtends 90° at the circle.",
-    verified_by_note: 'Uploaded on @motionpadhai (scheduled for public release). Timestamps synced from YouTube.',
+    verified_by_note: `Uploaded on ${CHANNEL_META.handle} (scheduled for public release). Timestamps synced from YouTube.`,
     chapters_json: [
       { time_sec: 0, label: "Same angle everywhere?" },
       { time_sec: 27, label: "The centre angle" },
@@ -1359,7 +1359,7 @@ const BASE_LESSONS: Lesson[] = [
     station_color_var: 'var(--station-2)',
     concepts: [],
     summary: "Prove that if AB subtends equal angles at C and D on the same side, the four points are concyclic (Theorem 10).",
-    verified_by_note: 'Uploaded on @motionpadhai (scheduled for public release). Timestamps synced from YouTube.',
+    verified_by_note: `Uploaded on ${CHANNEL_META.handle} (scheduled for public release). Timestamps synced from YouTube.`,
     chapters_json: [
       { time_sec: 0, label: "Four points, one circle?" },
       { time_sec: 30, label: "Lesson 3: one circle" },
@@ -1391,7 +1391,7 @@ const BASE_LESSONS: Lesson[] = [
     station_color_var: 'var(--station-3)',
     concepts: [],
     summary: "Prove that opposite angles of a cyclic quadrilateral add to 180° (Theorem 11) and that a quadrilateral with this property is cyclic (Theorem 12).",
-    verified_by_note: 'Uploaded on @motionpadhai (scheduled for public release). Timestamps synced from YouTube.',
+    verified_by_note: `Uploaded on ${CHANNEL_META.handle} (scheduled for public release). Timestamps synced from YouTube.`,
     chapters_json: [
       { time_sec: 0, label: "Four points, one answer" },
       { time_sec: 14, label: "Lesson 10" },
@@ -1423,7 +1423,7 @@ const BASE_LESSONS: Lesson[] = [
     station_color_var: 'var(--station-4)',
     concepts: [],
     summary: "Recall every idea of the chapter and how they connect.",
-    verified_by_note: 'Uploaded on @motionpadhai (scheduled for public release). Timestamps synced from YouTube.',
+    verified_by_note: `Uploaded on ${CHANNEL_META.handle} (scheduled for public release). Timestamps synced from YouTube.`,
     chapters_json: [
       { time_sec: 0, label: "One chain?" },
       { time_sec: 11, label: "The chapter on one map" },
@@ -1455,7 +1455,7 @@ const BASE_LESSONS: Lesson[] = [
     station_color_var: 'var(--station-5)',
     concepts: [],
     summary: "Work through book exercises and new problems on every idea of the chapter.",
-    verified_by_note: 'Uploaded on @motionpadhai (scheduled for public release). Timestamps synced from YouTube.',
+    verified_by_note: `Uploaded on ${CHANNEL_META.handle} (scheduled for public release). Timestamps synced from YouTube.`,
     chapters_json: [
       { time_sec: 0, label: "Practice: circles" },
       { time_sec: 77, label: "Problem 2" },
@@ -1487,7 +1487,7 @@ const BASE_LESSONS: Lesson[] = [
     station_color_var: 'var(--station-6)',
     concepts: [],
     summary: "The free worksheet, the chapter test and the chapter mind map: what each is for and the order to use them in.",
-    verified_by_note: 'Uploaded on @motionpadhai (scheduled for public release). Timestamps synced from YouTube.',
+    verified_by_note: `Uploaded on ${CHANNEL_META.handle} (scheduled for public release). Timestamps synced from YouTube.`,
     chapters_json: [
       { time_sec: 0, label: "3 free PDFs" },
       { time_sec: 14, label: "Worksheet" },
