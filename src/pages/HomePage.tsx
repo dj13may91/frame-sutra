@@ -104,7 +104,9 @@ export function HomePage({ onOpenJump }: HomePageProps) {
     setNotifyToast(
       alreadySaved
         ? `Removed bookmark for ${label}.`
-        : `Bookmarked ✓ — saved on this device for ${label}.`
+        : user
+          ? `Bookmarked ✓ — saved to your account for ${label}.`
+          : `Bookmarked ✓ — saved on this device for ${label}.`
     );
     if (notifyTimerRef.current !== null) {
       window.clearTimeout(notifyTimerRef.current);
@@ -878,7 +880,9 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                       )}
                       <span>
                         {notifyChapterIds.includes(activeCourse.id)
-                          ? 'Bookmarked on this device ✓'
+                          ? user
+                            ? 'Bookmarked to account ✓'
+                            : 'Bookmarked on this device ✓'
                           : `Bookmark Class ${selectedGrade} ${selectedSubject}`}
                       </span>
                     </button>

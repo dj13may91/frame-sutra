@@ -396,7 +396,7 @@ export function LessonPlayerPage() {
               type="button"
               className="player-theme-btn"
               onClick={toggleTheme}
-              aria-label={resolvedTheme === 'dark' ? 'Switch to Bento Day theme' : 'Switch to Slate Night theme'}
+              aria-label={resolvedTheme === 'dark' ? 'Switch to Day theme' : 'Switch to Night theme'}
             >
               {resolvedTheme === 'dark' ? <Sun size={14} aria-hidden="true" /> : <Moon size={14} aria-hidden="true" />}
               <span>{resolvedTheme === 'dark' ? 'Day' : 'Night'}</span>
@@ -714,7 +714,11 @@ export function LessonPlayerPage() {
 
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
                         <span className="small muted" style={{ fontSize: '0.75rem' }}>
-                          {fsNoteSavedMsg ? 'Saved to My Notes ✓' : 'Saved on this device · Esc closes note'}
+                          {fsNoteSavedMsg
+                            ? 'Saved to My Notes ✓'
+                            : user
+                              ? 'Synced to your account'
+                              : 'Saved on this device'}
                         </span>
                         <button
                           type="button"

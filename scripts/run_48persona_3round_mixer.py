@@ -94,6 +94,9 @@ class FreeModelPool:
                     cand_parts = body["candidates"][0]["content"]["parts"]
                     raw = "\n".join(p.get("text", "") for p in cand_parts if "text" in p).strip()
                     thoughts = body.get("usageMetadata", {}).get("thoughtsTokenCount", 0)
+                    parsed = self._parse_json(raw) if want_json else raw
+                    if want_json and isinstance(parsed, list) and parsed and isinstance(parsed[0], dict):
+                        parsed = parsed[0]
                     with self.lock:
                         self.audit.append(
                             {
@@ -104,9 +107,6 @@ class FreeModelPool:
                                 "latency_ms": dt,
                             }
                         )
-                    parsed = self._parse_json(raw) if want_json else raw
-                    if want_json and isinstance(parsed, list) and parsed and isinstance(parsed[0], dict):
-                        parsed = parsed[0]
                     return parsed, model
                 except urllib.error.HTTPError as e:
                     dt = int((time.time() - t0) * 1000)
@@ -144,7 +144,7 @@ class FreeModelPool:
                     return json.loads(t[s : e + 1])
                 except Exception:
                     pass
-            return {"raw_text": raw}
+            raise ValueError(f"Malformed JSON response (len={len(raw)})")
 
 
 def load_all_48_personas() -> list[dict[str, str]]:

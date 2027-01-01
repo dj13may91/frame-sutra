@@ -183,6 +183,11 @@ export function CommandJump({ open, onClose }: CommandJumpProps) {
         <input
           ref={inputRef}
           type="search"
+          role="combobox"
+          aria-expanded={filtered.length > 0}
+          aria-controls="command-jump-listbox"
+          aria-autocomplete="list"
+          aria-activedescendant={filtered[activeIndex] ? `jump-opt-${filtered[activeIndex].id}` : undefined}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={handleInputKeyDown}
@@ -213,17 +218,26 @@ export function CommandJump({ open, onClose }: CommandJumpProps) {
             No matching lesson, exercise, or PDF for “{query}”.
           </div>
         ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+          <div
+            id="command-jump-listbox"
+            role="listbox"
+            aria-label="Search results"
+            style={{ display: 'flex', flexDirection: 'column', gap: 4 }}
+          >
             {filtered.map((item, idx) => (
               <button
                 key={item.id}
+                id={`jump-opt-${item.id}`}
                 ref={(el) => {
                   itemRefs.current[idx] = el;
                 }}
                 type="button"
+                role="option"
                 aria-selected={idx === activeIndex}
                 onClick={() => handleSelect(item)}
-                onMouseEnter={() => setActiveIndex(idx)}
+                onMouseMove={() => {
+                  if (activeIndex !== idx) setActiveIndex(idx);
+                }}
                 style={{
                   display: 'flex',
                   alignItems: 'center',
