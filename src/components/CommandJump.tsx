@@ -85,6 +85,8 @@ export function CommandJump({ open, onClose }: CommandJumpProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState('');
+  const [activeIndex, setActiveIndex] = useState(0);
+  const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const navigate = useNavigate();
 
   const filtered = useMemo(() => {
@@ -94,11 +96,20 @@ export function CommandJump({ open, onClose }: CommandJumpProps) {
   }, [query]);
 
   useEffect(() => {
+    setActiveIndex(0);
+  }, [query, open]);
+
+  useEffect(() => {
+    itemRefs.current[activeIndex]?.scrollIntoView?.({ block: 'nearest' });
+  }, [activeIndex]);
+
+  useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
     if (open) {
       if (!dialog.open) dialog.showModal();
       setQuery('');
+      setActiveIndex(0);
       setTimeout(() => inputRef.current?.focus(), 20);
     } else if (dialog.open) {
       dialog.close();
@@ -142,6 +153,21 @@ export function CommandJump({ open, onClose }: CommandJumpProps) {
     }
   };
 
+  const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (filtered.length === 0) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setActiveIndex((prev) => (prev + 1) % filtered.length);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setActiveIndex((prev) => (prev - 1 + filtered.length) % filtered.length);
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      const target = filtered[activeIndex] ?? filtered[0];
+      if (target) handleSelect(target);
+    }
+  };
+
   return (
     <dialog
       ref={dialogRef}
@@ -157,9 +183,15 @@ export function CommandJump({ open, onClose }: CommandJumpProps) {
         <input
           ref={inputRef}
           type="search"
+          role="combobox"
+          aria-expanded={filtered.length > 0}
+          aria-controls="command-jump-listbox"
+          aria-autocomplete="list"
+          aria-activedescendant={filtered[activeIndex] ? `jump-opt-${filtered[activeIndex].id}` : undefined}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Jump to L04, 1.2 Q3, quadrants, Ganita Manjari, Mind Map…"
+          onKeyDown={handleInputKeyDown}
+          placeholder="Search lessons, exercises, chapters, or PDFs…"
           aria-label="Search lessons, codes, exercises, concepts, and PDFs"
           style={{
             flex: 1,
@@ -183,15 +215,29 @@ export function CommandJump({ open, onClose }: CommandJumpProps) {
       <div style={{ padding: '10px 12px 14px', maxHeight: 400, overflowY: 'auto' }}>
         {filtered.length === 0 ? (
           <div style={{ padding: '28px 12px', textAlign: 'center', color: 'var(--ink-muted)', fontSize: '0.9rem' }}>
-            No matching station, exercise, or PDF for “{query}”.
+            No matching lesson, exercise, or PDF for “{query}”.
           </div>
         ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            {filtered.map((item) => (
+          <div
+            id="command-jump-listbox"
+            role="listbox"
+            aria-label="Search results"
+            style={{ display: 'flex', flexDirection: 'column', gap: 4 }}
+          >
+            {filtered.map((item, idx) => (
               <button
                 key={item.id}
+                id={`jump-opt-${item.id}`}
+                ref={(el) => {
+                  itemRefs.current[idx] = el;
+                }}
                 type="button"
+                role="option"
+                aria-selected={idx === activeIndex}
                 onClick={() => handleSelect(item)}
+                onMouseMove={() => {
+                  if (activeIndex !== idx) setActiveIndex(idx);
+                }}
                 style={{
                   display: 'flex',
                   alignItems: 'center',
@@ -201,14 +247,8 @@ export function CommandJump({ open, onClose }: CommandJumpProps) {
                   textAlign: 'left',
                   padding: '10px 12px',
                   borderRadius: 10,
-                  border: '1px solid transparent',
-                  background: 'transparent',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = 'var(--bg-subtle)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = 'transparent';
+                  border: idx === activeIndex ? '1px solid var(--border-strong)' : '1px solid transparent',
+                  background: idx === activeIndex ? 'var(--bg-subtle)' : 'transparent',
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>

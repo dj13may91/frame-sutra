@@ -145,7 +145,7 @@ export function CatalogPage({ onOpenJump: _onOpenJump }: CatalogPageProps) {
                         aria-pressed={isNotified}
                       >
                         {isNotified ? <BellRing size={14} aria-hidden="true" /> : <Bell size={14} aria-hidden="true" />}
-                        <span>{isNotified ? 'Notified ✓' : 'Notify me'}</span>
+                        <span>{isNotified ? 'Bookmarked ✓' : 'Bookmark'}</span>
                       </button>
                     </div>
                   );
@@ -284,7 +284,7 @@ export function CatalogPage({ onOpenJump: _onOpenJump }: CatalogPageProps) {
                           ) : (
                             <Bell size={14} aria-hidden="true" />
                           )}
-                          <span>{isNotified ? 'Notified ✓' : 'Notify me'}</span>
+                          <span>{isNotified ? 'Bookmarked ✓' : 'Bookmark'}</span>
                         </button>
                       </div>
                     );

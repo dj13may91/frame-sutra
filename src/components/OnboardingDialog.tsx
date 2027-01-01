@@ -16,7 +16,7 @@ const THEME_PRESETS: {
 }[] = [
   {
     value: 'light',
-    label: 'Bento Daylight',
+    label: 'Day',
     tagline: 'Warm cream (Default)',
     bg: '#f5f2eb',
     card: '#ffffff',
@@ -25,7 +25,7 @@ const THEME_PRESETS: {
   },
   {
     value: 'dark',
-    label: 'Midnight Slate',
+    label: 'Night',
     tagline: 'Easy on eyes at night',
     bg: '#15181e',
     card: '#1e232c',
@@ -34,7 +34,7 @@ const THEME_PRESETS: {
   },
   {
     value: 'paper',
-    label: 'Graph Notebook',
+    label: 'Paper',
     tagline: 'Crisp study paper grid',
     bg: '#faf9f5',
     card: '#ffffff',

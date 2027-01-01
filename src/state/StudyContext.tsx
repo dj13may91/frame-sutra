@@ -394,7 +394,7 @@ function readStoredPlaybackRate(): PlaybackRatePref {
   } catch {
     // ignore storage restrictions
   }
-  return 1.25;
+  return 1;
 }
 
 function readStoredVideoQuality(): VideoQualityPref {

@@ -15,10 +15,12 @@ import {
   Share2,
   ShieldCheck,
   Target,
+  X,
   Zap,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { getSearchShortcutLabel } from '../components/Header';
 import { OttRail } from '../components/OttRail';
 import { PdfViewerDialog } from '../components/PdfViewerDialog';
 import {
@@ -65,6 +67,7 @@ export function HomePage({ onOpenJump }: HomePageProps) {
   const [copiedChapterId, setCopiedChapterId] = useState<string | null>(null);
   const [notifyToast, setNotifyToast] = useState<string | null>(null);
   const [freeInfoOpen, setFreeInfoOpen] = useState(false);
+  const freeInfoRef = useRef<HTMLDivElement>(null);
   const notifyTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -75,13 +78,35 @@ export function HomePage({ onOpenJump }: HomePageProps) {
     };
   }, []);
 
+  useEffect(() => {
+    if (!freeInfoOpen) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (freeInfoRef.current && !freeInfoRef.current.contains(e.target as Node)) {
+        setFreeInfoOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setFreeInfoOpen(false);
+      }
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [freeInfoOpen]);
+
   const handleToggleNotify = (id: string, label: string) => {
     const alreadySaved = notifyChapterIds.includes(id);
     toggleNotifyChapter(id);
     setNotifyToast(
       alreadySaved
-        ? `Removed launch alert for ${label}.`
-        : `Subscribed ✓ — launch alert saved for ${label}.`
+        ? `Removed bookmark for ${label}.`
+        : user
+          ? `Bookmarked ✓ — saved to your account for ${label}.`
+          : `Bookmarked ✓ — saved on this device for ${label}.`
     );
     if (notifyTimerRef.current !== null) {
       window.clearTimeout(notifyTimerRef.current);
@@ -298,7 +323,7 @@ export function HomePage({ onOpenJump }: HomePageProps) {
           </svg>
 
           <div style={{ display: 'grid', gap: 12, maxWidth: 740, position: 'relative', zIndex: 1 }}>
-            <div style={{ display: 'grid', gap: 8 }}>
+            <div ref={freeInfoRef} style={{ display: 'grid', gap: 8 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                 <button
                   type="button"
@@ -352,32 +377,48 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                     justifyContent: 'space-between',
                     flexWrap: 'wrap',
                     gap: 10,
-                    maxWidth: 540,
+                    maxWidth: 560,
                     fontSize: '0.8rem',
                   }}
                 >
                   <span className="muted">
                     All lessons &amp; PDFs work without login. Progress is saved locally on this device.
                   </span>
-                  {!user && (
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                    {!user && (
+                      <button
+                        type="button"
+                        className="btn btn-sm btn-ghost"
+                        onClick={() => void signIn()}
+                        style={{ padding: '2px 8px', fontSize: '0.76rem', fontWeight: 700 }}
+                      >
+                        Sign in to sync →
+                      </button>
+                    )}
                     <button
                       type="button"
                       className="btn btn-sm btn-ghost"
-                      onClick={() => void signIn()}
-                      style={{ padding: '2px 8px', fontSize: '0.76rem', fontWeight: 700 }}
+                      onClick={() => setFreeInfoOpen(false)}
+                      aria-label="Close free info note"
+                      style={{ padding: 4 }}
                     >
-                      Sign in to sync →
+                      <X size={14} aria-hidden="true" />
                     </button>
-                  )}
+                  </div>
                 </div>
               )}
             </div>
 
-            <h1 className="hero-display" style={{ margin: 0 }}>
-              {firstName
-                ? `Welcome back, ${firstName}. Don’t mug it. Frame it.`
-                : 'Don’t mug it. Frame it.'}
-            </h1>
+            <div style={{ display: 'grid', gap: 4 }}>
+              {firstName && (
+                <div className="eyebrow" style={{ fontSize: '0.82rem', color: 'var(--ink-secondary)' }}>
+                  Welcome back, {firstName}
+                </div>
+              )}
+              <h1 className="hero-display" style={{ margin: 0 }}>
+                Don’t mug it. Frame it.
+              </h1>
+            </div>
 
             <p className="muted" style={{ margin: 0, fontSize: '1.02rem', lineHeight: 1.55, maxWidth: '62ch' }}>
               Visual animated Class {selectedGrade} CBSE lessons in Hinglish — built from scratch on
@@ -419,8 +460,8 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                     )}
                     <span>
                       {notifyChapterIds.includes(`course-c${selectedGrade}-maths`)
-                        ? `Class ${selectedGrade} Launch Alert Saved ✓`
-                        : `Notify Me When Class ${selectedGrade} Launches`}
+                        ? `Class ${selectedGrade} Bookmarked ✓`
+                        : `Bookmark Class ${selectedGrade} Launch`}
                     </span>
                   </button>
                   <button
@@ -441,8 +482,8 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                 >
                   <Search size={14} aria-hidden="true" />
                   <span>Search topic…</span>
-                  <kbd className="mono" style={{ fontSize: '0.72rem', opacity: 0.7 }}>
-                    ⌘K
+                  <kbd className="mono header-jump-kbd" style={{ fontSize: '0.72rem', opacity: 0.7 }}>
+                    {getSearchShortcutLabel()}
                   </kbd>
                 </button>
               )}
@@ -573,7 +614,7 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                   style={{
                     position: 'relative',
                     overflow: 'hidden',
-                    flex: '0 0 356px',
+                    flex: '0 0 min(356px, 84vw)',
                     padding: '14px 14px 17px',
                     flexDirection: 'row',
                     alignItems: 'center',
@@ -647,7 +688,7 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                     >
                       <span
                         className="pill pill-accent"
-                        style={{ fontSize: '0.67rem', padding: '1px 7px', fontWeight: 600 }}
+                        style={{ fontSize: '0.75rem', padding: '2px 7px', fontWeight: 600 }}
                       >
                         {course?.subject ?? 'Maths'} · Ch {pad2(chapter?.number ?? 1)}
                       </span>
@@ -785,7 +826,7 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                         style={{ width: '100%' }}
                       >
                         {notified ? <BellRing size={13} aria-hidden="true" /> : <Bell size={13} aria-hidden="true" />}
-                        <span>{notified ? 'Notified ✓' : 'Notify me on launch'}</span>
+                        <span>{notified ? 'Bookmarked ✓' : 'Bookmark chapter'}</span>
                       </button>
                     </article>
                   );
@@ -839,8 +880,10 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                       )}
                       <span>
                         {notifyChapterIds.includes(activeCourse.id)
-                          ? 'Launch Alert Saved ✓'
-                          : `Notify me for Class ${selectedGrade} ${selectedSubject}`}
+                          ? user
+                            ? 'Bookmarked to account ✓'
+                            : 'Bookmarked on this device ✓'
+                          : `Bookmark Class ${selectedGrade} ${selectedSubject}`}
                       </span>
                     </button>
                   )}
@@ -1041,7 +1084,7 @@ export function HomePage({ onOpenJump }: HomePageProps) {
             <div className="ott-section-head">
               <div>
                 <h2 className="ott-section-title">One-Shot Express Revisions</h2>
-                <span className="small muted">Full NCERT chapter revision in one ~12-min video — lightweight lazy thumbnails</span>
+                <span className="small muted">Full NCERT chapter revision in one ~12-min video</span>
               </div>
               <Link
                 to={`/class-${selectedGrade}/${selectedSubject.toLowerCase()}`}
@@ -1060,7 +1103,7 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                   aria-label={`Watch One-Shot revision for ${chapter.title}`}
                   className="ott-card"
                   style={{
-                    flex: '0 0 328px',
+                    flex: '0 0 min(328px, 82vw)',
                     padding: 12,
                     flexDirection: 'row',
                     alignItems: 'center',
@@ -1131,7 +1174,7 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                         borderRadius: 4,
                         background: 'rgba(9, 13, 22, 0.82)',
                         color: '#f8fafc',
-                        fontSize: '0.66rem',
+                        fontSize: '0.75rem',
                         fontWeight: 600,
                         lineHeight: 1.35,
                         display: 'inline-flex',
@@ -1155,7 +1198,7 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                     >
                       <span
                         className="pill pill-purple"
-                        style={{ fontSize: '0.67rem', padding: '1px 7px', fontWeight: 600 }}
+                        style={{ fontSize: '0.75rem', padding: '2px 7px', fontWeight: 600 }}
                       >
                         {selectedSubject} · Class {selectedGrade}
                       </span>

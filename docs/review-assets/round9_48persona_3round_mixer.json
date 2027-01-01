@@ -1,0 +1,2440 @@
+{
+  "title": "Frame Sutra \u2014 Round 9: 48-Persona 3-Round Randomized Mixer Review",
+  "total_personas": 48,
+  "rounds_count": 3,
+  "groups_per_round": 8,
+  "personas_per_group": 6,
+  "total_group_debates": 24,
+  "total_persona_turns": 144,
+  "seeds": [
+    901,
+    902,
+    903
+  ],
+  "models_used": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemma-4-26b-a4b-it"
+  ],
+  "http_429s": 1,
+  "audit": [
+    {
+      "tag": "R1-G4",
+      "model": "gemini-3.1-flash-lite",
+      "thoughts_tok": 556,
+      "status": "ok",
+      "latency_ms": 3631
+    },
+    {
+      "tag": "R1-G2",
+      "model": "gemini-3.1-flash-lite",
+      "thoughts_tok": 839,
+      "status": "ok",
+      "latency_ms": 3984
+    },
+    {
+      "tag": "R1-G3",
+      "model": "gemini-3.5-flash-lite",
+      "thoughts_tok": 749,
+      "status": "ok",
+      "latency_ms": 6217
+    },
+    {
+      "tag": "R1-G1",
+      "model": "gemini-3.5-flash-lite",
+      "thoughts_tok": 1870,
+      "status": "ok",
+      "latency_ms": 7037
+    },
+    {
+      "tag": "R1-G6",
+      "model": "gemini-3.1-flash-lite",
+      "thoughts_tok": 577,
+      "status": "ok",
+      "latency_ms": 3727
+    },
+    {
+      "tag": "R1-G5",
+      "model": "gemini-3.5-flash-lite",
+      "thoughts_tok": 837,
+      "status": "ok",
+      "latency_ms": 4448
+    },
+    {
+      "tag": "R1-G8",
+      "model": "gemini-3.1-flash-lite",
+      "thoughts_tok": 584,
+      "status": "ok",
+      "latency_ms": 3615
+    },
+    {
+      "tag": "R1-G7",
+      "model": "gemini-3.5-flash-lite",
+      "thoughts_tok": 998,
+      "status": "ok",
+      "latency_ms": 6206
+    },
+    {
+      "tag": "R1_merge",
+      "model": "gemini-3.5-flash-lite",
+      "thoughts_tok": 989,
+      "status": "ok",
+      "latency_ms": 4231
+    },
+    {
+      "tag": "R2-G3",
+      "model": "gemini-3.1-flash-lite",
+      "thoughts_tok": 401,
+      "status": "ok",
+      "latency_ms": 2892
+    },
+    {
+      "tag": "R2-G1",
+      "model": "gemini-3.1-flash-lite",
+      "thoughts_tok": 790,
+      "status": "ok",
+      "latency_ms": 3466
+    },
+    {
+      "tag": "R2-G2",
+      "model": "gemini-3.5-flash-lite",
+      "thoughts_tok": 1012,
+      "status": "ok",
+      "latency_ms": 5312
+    },
+    {
+      "tag": "R2-G4",
+      "model": "gemini-3.5-flash-lite",
+      "thoughts_tok": 1601,
+      "status": "ok",
+      "latency_ms": 5487
+    },
+    {
+      "tag": "R2-G5",
+      "model": "gemini-3.1-flash-lite",
+      "thoughts_tok": 834,
+      "status": "ok",
+      "latency_ms": 3565
+    },
+    {
+      "tag": "R2-G6",
+      "model": "gemini-3.5-flash-lite",
+      "thoughts_tok": 929,
+      "status": "ok",
+      "latency_ms": 3679
+    },
+    {
+      "tag": "R2-G7",
+      "model": "gemini-3.1-flash-lite",
+      "thoughts_tok": 849,
+      "status": "ok",
+      "latency_ms": 4021
+    },
+    {
+      "tag": "R2-G8",
+      "model": "gemini-3.5-flash-lite",
+      "thoughts_tok": 1208,
+      "status": "ok",
+      "latency_ms": 4056
+    },
+    {
+      "tag": "R2_merge",
+      "model": "gemini-3.1-flash-lite",
+      "thoughts_tok": 706,
+      "status": "ok",
+      "latency_ms": 3464
+    },
+    {
+      "tag": "R3-G4",
+      "model": "gemini-3.1-flash-lite",
+      "status": "http_503",
+      "latency_ms": 1032
+    },
+    {
+      "tag": "R3-G1",
+      "model": "gemini-3.5-flash-lite",
+      "thoughts_tok": 346,
+      "status": "ok",
+      "latency_ms": 2405
+    },
+    {
+      "tag": "R3-G2",
+      "model": "gemini-3.1-flash-lite",
+      "thoughts_tok": 516,
+      "status": "ok",
+      "latency_ms": 2842
+    },
+    {
+      "tag": "R3-G3",
+      "model": "gemini-3.5-flash-lite",
+      "thoughts_tok": 1185,
+      "status": "ok",
+      "latency_ms": 4523
+    },
+    {
+      "tag": "R3-G4",
+      "model": "gemini-3.5-flash-lite",
+      "thoughts_tok": 1099,
+      "status": "ok",
+      "latency_ms": 5361
+    },
+    {
+      "tag": "R3-G8",
+      "model": "gemini-3.5-flash-lite",
+      "status": "rate_limited_429",
+      "latency_ms": 51
+    },
+    {
+      "tag": "R3-G6",
+      "model": "gemini-3.5-flash-lite",
+      "thoughts_tok": 1447,
+      "status": "ok",
+      "latency_ms": 4390
+    },
+    {
+      "tag": "R3-G5",
+      "model": "gemini-3.5-flash-lite",
+      "thoughts_tok": 1595,
+      "status": "ok",
+      "latency_ms": 5039
+    },
+    {
+      "tag": "R3-G7",
+      "model": "gemini-3.5-flash-lite",
+      "thoughts_tok": 1010,
+      "status": "ok",
+      "latency_ms": 3648
+    },
+    {
+      "tag": "R3-G8",
+      "model": "gemini-3.8-flash",
+      "status": "TimeoutError",
+      "latency_ms": 60067
+    },
+    {
+      "tag": "R3-G8",
+      "model": "gemma-4-26b-a4b-it",
+      "thoughts_tok": 1790,
+      "status": "ok",
+      "latency_ms": 53091
+    },
+    {
+      "tag": "R3_merge",
+      "model": "gemini-3.5-flash-lite",
+      "thoughts_tok": 1237,
+      "status": "ok",
+      "latency_ms": 4862
+    },
+    {
+      "tag": "final_synthesis",
+      "model": "gemini-3.1-flash-lite",
+      "thoughts_tok": 544,
+      "status": "ok",
+      "latency_ms": 5303
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "seed": 901,
+      "groups": [
+        {
+          "group_id": "R1-G1",
+          "model": "gemini-3.5-flash-lite",
+          "members": [
+            {
+              "id": "stu-c10-cram-1",
+              "name": "Tanvi Kulkarni",
+              "role": "Exam-Anxious Class 10 Crammer (20 Days to Pre-Boards)"
+            },
+            {
+              "id": "theme-soc-mgr",
+              "name": "Rhea Malhotra",
+              "role": "Social Media Manager"
+            },
+            {
+              "id": "new-science-curious",
+              "name": "Nikhil Joshi",
+              "role": "Multi-Subject Curious Class 9 Student"
+            },
+            {
+              "id": "pro-nbu-4g",
+              "name": "Arjun Nair",
+              "role": "Staff Performance & Mobile UX Architect (Google Next Billion Users India)"
+            },
+            {
+              "id": "stu-boy-adv-2",
+              "name": "Kabir Sharma",
+              "role": "Class 9 Student (Intelligent Boy)"
+            },
+            {
+              "id": "tch-coach-1",
+              "name": "Vikramaditya Singh",
+              "role": "Teacher (Coaching / Tuition Teacher)"
+            }
+          ],
+          "response": {
+            "raw_text": "{\n  \"group_id\": \"R1-G1\",\n  \"heated_debate\": \"Tanvi slams the developer jargon ('lazy thumbnails') and fake local-storage alerts when her pre-boards are 20 days away, while Arjun yells about 360px mobile overflow and macOS \u2318K shortcuts showing up on Android phones. Vikramaditya and Rhea argue over whether default 1.25x speed helps revision or alienates weak NCERT learners, while Kabir demands clean theme naming across the entire app.\",\n  \"proposals\": [\n    {\n      \"id\": \"nav_label_sync\",\n      \"area\": \"Header\",\n      \"title\": \"Sync desktop top bar and mobile bottom nav to Chapters\",\n      \"priority\": \"P1\",\n      \"stance\": \"FIX\",\n      \"reason\": \"Eliminates confusing terminology mismatch between desktop and mobile users.\"\n    },\n    {\n      \"id\": \"os_shortcut_key\",\n      \"area\": \"Header\",\n      \"title\": \"Detect OS to switch search shortcut badge between \u2318K and Ctrl+K\",\n      \"priority\": \"P1\",\n      \"stance\": \"FIX\",\n      \"reason\": \"Android and Windows users don't have a Command key, reducing unnecessary UI friction.\"\n    },\n    {\n      \"id\": \"remove_dev_jargon\",\n      \"area\": \"Home\",\n      \"title\": \"Strip lightweight lazy thumbnails from student-facing copy\",\n      \"priority\": \"P0\",\n      \"stance\": \"FIX\",\n      \"reason\": \"Students under exam stress like Tanvi should see crisp benefits, not internal dev terms.\"\n    },\n    {\n      \"id\": \"fix_overflow_cards\",\n      \"area\": \"Mobile\",\n      \"title\": \"Fix horizontal card overflow on 360px mobile screens\",\n      \"priority\": \"P0\",\n      \"stance\": \"FIX\",\n      \"reason\": \"Hardcoded flex widths break container padding on budget Android screens.\"\n    },\n    {\n      \"id\": \"bump_micro_text\",\n      \"area\": \"Mobile\",\n      \"title\": \"Enforce minimum 12px font size for pills and duration badges\",\n      \"priority\": \"P1\",\n      \"stance\": \"FIX\",\n      \"reason\": \"Sub-11px inline styles violate readability standards on mobile devices.\"\n    },\n    {\n      \"id\": \"fix_info_popover\",\n      \"area\": \"Home\",\n      \"title\": \"Add close button, Escape key handler, and click-outside dismissal to free info popover\",\n      \"priority\": \"P1\",\n      \"stance\": \"FIX\",\n      \"reason\": \"Prevents trapped state for users interacting with the free info modal.\"\n    },\n    {\n      \"id\": \"compact_hero_greeting\",\n      \"area\": \"Home\",\n      \"title\": \"Truncate or wrap signed-in hero greeting line on mobile\",\n      \"priority\": \"P2\",\n      \"stance\": \"FIX\",\n      \"reason\": \"Prevents long personalized strings from breaking the mobile layout.\"\n    },\n    {\n      \"id\": \"enhance_search_jump\",\n      \"area\": \"Search\",\n      \"title\":"
+          }
+        },
+        {
+          "group_id": "R1-G2",
+          "model": "gemini-3.1-flash-lite",
+          "members": [
+            {
+              "id": "tch-school-1",
+              "name": "Sunita Deshmukh",
+              "role": "Teacher (CBSE School Teacher)"
+            },
+            {
+              "id": "theme-google-ux",
+              "name": "Priya Krishnan",
+              "role": "Principal UX Architect (Google / Material Design)"
+            },
+            {
+              "id": "stu-girl-adv-2",
+              "name": "Meera Nair",
+              "role": "Class 9 Student (Intelligent Girl)"
+            },
+            {
+              "id": "theme-content-head",
+              "name": "Marcus Vance",
+              "role": "Global Head of Content"
+            },
+            {
+              "id": "stu-boy-str-1",
+              "name": "Rohan Verma",
+              "role": "Class 9 Student (Little Struggling Boy)"
+            },
+            {
+              "id": "pro-stripe-color",
+              "name": "Sora Takahashi",
+              "role": "Design Systems & Color Lead (Stripe / Vercel)"
+            }
+          ],
+          "response": {
+            "group_id": "R1-G2",
+            "heated_debate": "Priya and Sora are livid over the 'lazy' mobile overflow and inconsistent theme naming, while Sunita and Marcus clash over whether 'One-Shot' jargon alienates students or aids engagement. Rohan is completely lost by the '\u2318K' keyboard shortcuts, demanding we stop building for power users and start building for his budget phone.",
+            "proposals": [
+              {
+                "id": "nav_sync",
+                "area": "Header",
+                "title": "Unify Nav Labels",
+                "priority": "P0",
+                "stance": "FIX",
+                "reason": "Inconsistent labeling between desktop and mobile confuses students and hurts brand trust."
+              },
+              {
+                "id": "search_ux",
+                "area": "Search",
+                "title": "Remove \u2318K and add Keyboard Nav",
+                "priority": "P0",
+                "stance": "FIX",
+                "reason": "Keyboard shortcuts are inaccessible to 90% of our mobile/budget-device user base."
+              },
+              {
+                "id": "mobile_overflow",
+                "area": "Mobile",
+                "title": "Fix Horizontal Overflow",
+                "priority": "P0",
+                "stance": "FIX",
+                "reason": "Hardcoded flex values are breaking the layout on standard 360px budget Android screens."
+              },
+              {
+                "id": "copy_simplify",
+                "area": "Home",
+                "title": "Humanize Technical Copy",
+                "priority": "P1",
+                "stance": "FIX",
+                "reason": "Terms like 'lazy thumbnails' and 'One-Shot' are developer-centric and alienate students like Rohan."
+              },
+              {
+                "id": "theme_naming",
+                "area": "Settings",
+                "title": "Standardize Theme Names",
+                "priority": "P1",
+                "stance": "FIX",
+                "reason": "Having four different names for the same three themes is a sign of poor design system maturity."
+              },
+              {
+                "id": "player_escape",
+                "area": "Player",
+                "title": "Add Escape Key Dismissal",
+                "priority": "P1",
+                "stance": "FIX",
+                "reason": "The note drawer currently traps the user, causing them to accidentally exit the fullscreen player."
+              },
+              {
+                "id": "playback_default",
+                "area": "Player",
+                "title": "Reset Default Speed to 1.0x",
+                "priority": "P2",
+                "stance": "FIX",
+                "reason": "First-time learners need standard pacing; 1.25x is too aggressive for foundational NCERT concepts."
+              },
+              {
+                "id": "notify_copy",
+                "area": "Trust",
+                "title": "Clarify Notify Me Scope",
+                "priority": "P1",
+                "stance": "FIX",
+                "reason": "Misleading users into thinking they are subscribed to email/push alerts when it is only local storage is a dark pattern."
+              }
+            ],
+            "warnings_against_bad_ideas": [
+              "Do not add gamification, leaderboards, or AI chat features until the core navigation and mobile responsiveness are flawless.",
+              "Avoid over-engineering the 'Notify Me' feature; if it is just a local bookmark, do not imply it is a push-notification service."
+            ]
+          }
+        },
+        {
+          "group_id": "R1-G3",
+          "model": "gemini-3.5-flash-lite",
+          "members": [
+            {
+              "id": "par-budget-1",
+              "name": "Ramesh Agarwal",
+              "role": "Parent (Budget-Conscious / Busy Parent)"
+            },
+            {
+              "id": "pro-a11y-1",
+              "name": "Nadia Al-Mansoor",
+              "role": "WCAG Accessibility & Cognitive Fatigue Architect"
+            },
+            {
+              "id": "stu-girl-str-1",
+              "name": "Priya Yadav",
+              "role": "Class 9 Student (Little Struggling Girl)"
+            },
+            {
+              "id": "med-exec-1",
+              "name": "Siddharth Rao",
+              "role": "Media Executive"
+            },
+            {
+              "id": "new-shorts-viewer",
+              "name": "Tanvi Kapoor",
+              "role": "YouTube Shorts-to-Web Funnel Viewer"
+            },
+            {
+              "id": "theme-canva-head",
+              "name": "Sienna Brooks",
+              "role": "Head of Design (Canva)"
+            }
+          ],
+          "response": {
+            "group_id": "R1-G3",
+            "heated_debate": "Siddharth screams that every millisecond of Time-to-First-Play ruins retention, while Nadia cuts him off pointing out that budget Android users with 10.5px micro-text and broken popovers can't even read the UI. Ramesh interjects demanding to know if this is genuinely free or a subscription trap, and Priya admits the macOS '\u2318K' shortcut makes her feel stupid since she's on a cheap phone.",
+            "proposals": [
+              {
+                "id": "fix_mobile_overflow",
+                "area": "Mobile",
+                "title": "Remove hardcoded 356px inline widths causing horizontal overflow on 360px budget Android screens",
+                "priority": "P0",
+                "stance": "FIX",
+                "reason": "Prevents broken horizontal scrolling layouts on common budget student devices."
+              },
+              {
+                "id": "fix_os_shortcut",
+                "area": "Header",
+                "title": "Replace hardcoded macOS \u2318K search badge with dynamic OS-aware shortcut hint",
+                "priority": "P1",
+                "stance": "FIX",
+                "reason": "Windows and Android users do not use Command keys and get confused by desktop jargon."
+              },
+              {
+                "id": "fix_nav_labels",
+                "area": "Header",
+                "title": "Align navigation labels so desktop 'Chapters' and mobile 'Classes' use a consistent term",
+                "priority": "P1",
+                "stance": "FIX",
+                "reason": "Eliminates cognitive friction when switching between mobile and desktop views."
+              },
+              {
+                "id": "fix_micro_text",
+                "area": "Home",
+                "title": "Bump sub-11px pill labels and duration badges to meet minimum legible font sizes",
+                "priority": "P1",
+                "stance": "FIX",
+                "reason": "Ensures WCAG readability compliance for low-vision and budget mobile users."
+              },
+              {
+                "id": "fix_free_popover",
+                "area": "Home",
+                "title": "Add click-outside, Escape key, and close button handlers to the free info popover",
+                "priority": "P1",
+                "stance": "FIX",
+                "reason": "Fixes a trapped modal UX dead-end that frustrates parents checking terms."
+              },
+              {
+                "id": "keep_zine_cards",
+                "area": "Home",
+                "title": "Keep the monochrome Graphic Zine SVG and winning Continue Watching card styling",
+                "priority": "P2",
+                "stance": "KEEP",
+                "reason": "Preserves the emotional warmth and visual identity that won previous rounds."
+              },
+              {
+                "id": "drop_bloat_features",
+                "area": "Trust",
+                "title": "Reject AI chat bots, leaderboards, and XP shops for this release cycle",
+                "priority": "P0",
+                "stance": "DROP",
+                "reason": "Prevents feature bloat and keeps the app laser-focused on fast NCERT visual learning."
+              }
+            ],
+            "warnings_against_bad_ideas": [
+              "Do not introduce heavy AI chatbot features or gamified shops before fixing basic mobile layout overflows and unescaped popovers.",
+              "Do not assume desktop keyboard shortcuts or jargon apply to mobile-first Hinglish students and budget parents."
+            ]
+          }
+        },
+        {
+          "group_id": "R1-G4",
+          "model": "gemini-3.1-flash-lite",
+          "members": [
+            {
+              "id": "par-budget-2",
+              "name": "Shobha Devi",
+              "role": "Parent (Non-Tech Parent)"
+            },
+            {
+              "id": "theme-creative-dir",
+              "name": "Elena Rostova",
+              "role": "Creative Director (Duolingo / Apple HIG Specialist)"
+            },
+            {
+              "id": "par-urban-2",
+              "name": "Kavita Menon",
+              "role": "Parent (Involved Urban Parent)"
+            },
+            {
+              "id": "stu-boy-adv-1",
+              "name": "Aarav Mehta",
+              "role": "Class 9 Student (Intelligent Boy)"
+            },
+            {
+              "id": "new-adhd-student",
+              "name": "Siddharth Roy",
+              "role": "Neurodivergent / ADHD Class 9 Student"
+            },
+            {
+              "id": "pro-teen-ux",
+              "name": "Devika Sen",
+              "role": "Senior Consumer UX Lead (Spotify / YouTube Learning)"
+            }
+          ],
+          "response": {
+            "group_id": "R1-G4",
+            "heated_debate": "Elena and Devika are clashing over brand naming consistency versus functional clarity, while Aarav and Siddharth are furious that basic keyboard navigation and accessibility are being ignored in favor of 'marketing' features. Kavita and Shobha are united in their frustration that the app is physically unusable on low-end mobile devices due to horizontal overflow and confusing, non-dismissible popovers.",
+            "proposals": [
+              {
+                "id": "nav_sync",
+                "area": "Header",
+                "title": "Unify Nav Labels",
+                "priority": "P0",
+                "stance": "FIX",
+                "reason": "Standardize 'Chapters' across all platforms to prevent user confusion."
+              },
+              {
+                "id": "kbd_shortcut",
+                "area": "Search",
+                "title": "Platform-Aware Shortcuts",
+                "priority": "P0",
+                "stance": "FIX",
+                "reason": "Replace '\u2318K' with 'Ctrl/Cmd + K' and add arrow-key navigation for accessibility."
+              },
+              {
+                "id": "mobile_overflow",
+                "area": "Mobile",
+                "title": "Fix Horizontal Scroll",
+                "priority": "P0",
+                "stance": "FIX",
+                "reason": "Remove hardcoded flex widths to prevent layout breakage on sub-375px screens."
+              },
+              {
+                "id": "font_size",
+                "area": "Mobile",
+                "title": "Enforce Minimum 14px",
+                "priority": "P1",
+                "stance": "FIX",
+                "reason": "Micro-text below 11px is unreadable for students and violates basic accessibility standards."
+              },
+              {
+                "id": "popover_dismiss",
+                "area": "Trust",
+                "title": "Click-Outside Dismissal",
+                "priority": "P0",
+                "stance": "FIX",
+                "reason": "All popovers must close on Escape key or background click to prevent UI trapping."
+              },
+              {
+                "id": "theme_names",
+                "area": "Settings",
+                "title": "Standardize Theme Naming",
+                "priority": "P2",
+                "stance": "FIX",
+                "reason": "Use simple, consistent names like 'Light', 'Dark', and 'Paper' instead of conflicting marketing jargon."
+              },
+              {
+                "id": "note_ux",
+                "area": "Player",
+                "title": "Note Drawer UX",
+                "priority": "P1",
+                "stance": "FIX",
+                "reason": "Add Escape key support and a clear 'Resume' cue after saving notes."
+              },
+              {
+                "id": "default_speed",
+                "area": "Player",
+                "title": "Default Playback 1.0x",
+                "priority": "P1",
+                "stance": "FIX",
+                "reason": "Defaulting to 1.25x alienates first-time learners who need to grasp concepts at normal speed."
+              },
+              {
+                "id": "notify_clarity",
+                "area": "Trust",
+                "title": "Clarify Subscription Scope",
+                "priority": "P1",
+                "stance": "FIX",
+                "reason": "Update toast copy to clarify that 'Notify Me' is local-only to avoid misleading parents."
+              }
+            ],
+            "warnings_against_bad_ideas": [
+              "Do not add gamification like leaderboards or XP shops until the core navigation and accessibility issues are resolved.",
+              "Avoid using internal developer jargon like 'lazy thumbnails' in user-facing copy; it destroys brand trust with parents."
+            ]
+          }
+        },
+        {
+          "group_id": "R1-G5",
+          "model": "gemini-3.5-flash-lite",
+          "members": [
+            {
+              "id": "ux-arch-2",
+              "name": "Tanvi Kulkarni",
+              "role": "UI/UX Architect"
+            },
+            {
+              "id": "tch-coach-2",
+              "name": "Neha Kapoor",
+              "role": "Teacher (Online Educator)"
+            },
+            {
+              "id": "stu-tier3-1",
+              "name": "Vivek Yadav",
+              "role": "Tier-3 City Class 9 Student (Hindi-to-Hinglish Transition)"
+            },
+            {
+              "id": "stu-boy-str-2",
+              "name": "Devansh Patel",
+              "role": "Class 9 Student (Little Struggling Boy)"
+            },
+            {
+              "id": "soc-head-2",
+              "name": "Ishita Banerjee",
+              "role": "Social Media Head"
+            },
+            {
+              "id": "par-urban-1",
+              "name": "Deepak Joshi",
+              "role": "Parent (Tech-Savvy Urban Parent)"
+            }
+          ],
+          "response": {
+            "group_id": "R1-G5",
+            "heated_debate": "Neha insists default playback speed must drop to 1.0x because 1.25x terrifies struggling Class 9 learners like Vivek, while Deepak slams the 'Notify Me' local-storage toast as misleading since parents expect real push alerts. Tanvi aggressively calls out the scattered theme naming and 10px micro-text breaking budget Android screens.",
+            "proposals": [
+              {
+                "id": "fix_overflow_microtext",
+                "area": "Mobile",
+                "title": "Fix 360px horizontal overflow & 10px micro-text",
+                "priority": "P0",
+                "stance": "FIX",
+                "reason": "Hardcoded card widths overflow budget Redmi screens and sub-11px font sizes violate basic mobile readability standards."
+              },
+              {
+                "id": "adaptive_shortcut_ui",
+                "area": "Search",
+                "title": "Replace hardcoded \u2318K with platform-aware shortcut UI",
+                "priority": "P1",
+                "stance": "FIX",
+                "reason": "Windows and Android students do not use \u2318; the search hint must dynamically show Ctrl+K or tap."
+              },
+              {
+                "id": "default_speed_1x",
+                "area": "Player",
+                "title": "Change default playback speed from 1.25x to 1.0x",
+                "priority": "P0",
+                "stance": "FIX",
+                "reason": "First-time NCERT learners need normal conversational speed before jumping to revision pacing."
+              },
+              {
+                "id": "clean_dev_jargon",
+                "area": "Home",
+                "title": "Remove 'lazy thumbnails' developer jargon from UI copy",
+                "priority": "P1",
+                "stance": "FIX",
+                "reason": "Students and parents are alienated by internal engineering terms leaking into public-facing subtitles."
+              },
+              {
+                "id": "clarify_notify_me",
+                "area": "Trust",
+                "title": "Clarify 'Notify Me' saves locally on device",
+                "priority": "P1",
+                "stance": "FIX",
+                "reason": "Toast currently implies a global push/email alert, misleading parents when it's only localStorage."
+              },
+              {
+                "id": "popover_dismissal",
+                "area": "Header",
+                "title": "Add click-outside and Escape key handling to free (i) popover",
+                "priority": "P1",
+                "stance": "FIX",
+                "reason": "Modal accessibility fails basic usability tests without intuitive dismissal mechanisms."
+              },
+              {
+                "id": "keep_zine_svg",
+                "area": "Home",
+                "title": "Keep monochrome Graphic Zine SVG and card bottom blue bar",
+                "priority": "P2",
+                "stance": "KEEP",
+                "reason": "Preserves the distinct visual identity and high-converting polish that won the previous design round."
+              }
+            ],
+            "warnings_against_bad_ideas": [
+              "Do NOT add heavy AI chat bots or gamified XP shops right now; fix core mobile layout bugs and accessibility first.",
+              "Do NOT use inconsistent theme terminology across Header, Settings, and Player\u2014unify them under one clean naming convention immediately."
+            ]
+          }
+        },
+        {
+          "group_id": "R1-G6",
+          "model": "gemini-3.1-flash-lite",
+          "members": [
+            {
+              "id": "pro-nng-research",
+              "name": "Dr. Kavita Rao",
+              "role": "Principal UX Researcher (Nielsen Norman Group)"
+            },
+            {
+              "id": "pro-ia-coursera",
+              "name": "Elena Rostova",
+              "role": "Director of Information Architecture (Coursera / Brilliant.org)"
+            },
+            {
+              "id": "new-dpdp-privacy",
+              "name": "Adv. Kavita Menon",
+              "role": "Child Privacy & DPDP Act India Advocate"
+            },
+            {
+              "id": "stu-girl-adv-1",
+              "name": "Ananya Iyer",
+              "role": "Class 9 Student (Intelligent Girl)"
+            },
+            {
+              "id": "new-tuition-teacher",
+              "name": "Manoj Tiwari",
+              "role": "Hybrid Coaching / Tuition Teacher"
+            },
+            {
+              "id": "new-rural-parent",
+              "name": "Ramesh Kumar Yadav",
+              "role": "Rural Hindi-Primary Parent"
+            }
+          ],
+          "response": {
+            "group_id": "R1-G6",
+            "heated_debate": "Adv. Menon is livid about the 'Notify Me' feature misleading parents into thinking they have email alerts, while Elena and Dr. Rao are locked in a standoff over whether to prioritize fixing the 'Classes vs. Chapters' nav mismatch or the accessibility-breaking 'lazy thumbnail' copy. Manoj is pleading for the team to stop adding 'gamified' bloat and just fix the PDF download reliability, which Ramesh echoes as his only priority for trusting the platform.",
+            "proposals": [
+              {
+                "id": "nav_sync",
+                "area": "Header",
+                "title": "Standardize 'Classes' label",
+                "priority": "P0",
+                "stance": "FIX",
+                "reason": "Navigational inconsistency creates cognitive friction for students and parents alike."
+              },
+              {
+                "id": "mobile_overflow",
+                "area": "Mobile",
+                "title": "Fluid card sizing",
+                "priority": "P0",
+                "stance": "FIX",
+                "reason": "Hardcoded pixel widths are breaking the layout on standard budget Android devices."
+              },
+              {
+                "id": "privacy_notify",
+                "area": "Trust",
+                "title": "Clarify 'Notify Me' as local-only",
+                "priority": "P0",
+                "stance": "FIX",
+                "reason": "Misleading users with 'Subscribed' toast for local-only storage is a dark pattern under DPDP guidelines."
+              },
+              {
+                "id": "search_ux",
+                "area": "Search",
+                "title": "Remove \u2318K and add keyboard nav",
+                "priority": "P1",
+                "stance": "FIX",
+                "reason": "Platform-specific jargon and lack of arrow-key support alienates 90% of the target user base."
+              },
+              {
+                "id": "popover_dismiss",
+                "area": "Trust",
+                "title": "Add click-outside/Escape dismissal",
+                "priority": "P0",
+                "stance": "FIX",
+                "reason": "The current info popover is a trap for users without a visible close button."
+              },
+              {
+                "id": "copy_clean",
+                "area": "Home",
+                "title": "Remove developer jargon",
+                "priority": "P1",
+                "stance": "FIX",
+                "reason": "Terms like 'lazy thumbnails' and 'Don't mug it' confuse non-technical parents and students."
+              },
+              {
+                "id": "font_size",
+                "area": "Mobile",
+                "title": "Enforce 14px minimum font",
+                "priority": "P1",
+                "stance": "FIX",
+                "reason": "Micro-text below 11px is illegible on low-resolution budget screens."
+              },
+              {
+                "id": "player_escape",
+                "area": "Player",
+                "title": "Map Escape to note-drawer close",
+                "priority": "P1",
+                "stance": "FIX",
+                "reason": "Current implementation forces users to exit fullscreen just to close a note."
+              },
+              {
+                "id": "playback_default",
+                "area": "Settings",
+                "title": "Set default speed to 1.0x",
+                "priority": "P2",
+                "stance": "FIX",
+                "reason": "First-time learners need standard pacing, not revision-speed defaults."
+              },
+              {
+                "id": "theme_sync",
+                "area": "Settings",
+                "title": "Unify theme naming",
+                "priority": "P2",
+                "stance": "FIX",
+                "reason": "Inconsistent naming across the app confuses users attempting to customize their view."
+              }
+            ],
+            "warnings_against_bad_ideas": [
+              "Do not add leaderboards, XP shops, or AI chat; they add zero pedagogical value and will bloat the load time for rural Jio 4G users.",
+              "Do not over-engineer the 'Notify Me' feature with fake backend promises; keep it as a simple local bookmark if the email infrastructure isn't ready."
+            ]
+          }
+        },
+        {
+          "group_id": "R1-G7",
+          "model": "gemini-3.5-flash-lite",
+          "members": [
+            {
+              "id": "pro-apple-linear",
+              "name": "Jonas Lindqvist",
+              "role": "Principal Visual Designer (Apple Education / Linear)"
+            },
+            {
+              "id": "pro-khan-duolingo",
+              "name": "Meera Krishnan",
+              "role": "VP of Product, Global EdTech (Khan Academy / Duolingo)"
+            },
+            {
+              "id": "soc-head-1",
+              "name": "Karan Kapoor",
+              "role": "Social Media Head"
+            },
+            {
+              "id": "med-exec-2",
+              "name": "Aditi Chatterjee",
+              "role": "Media Executive"
+            },
+            {
+              "id": "new-lowram-commuter",
+              "name": "Imran Sheikh",
+              "role": "Low-RAM Budget Android Student"
+            },
+            {
+              "id": "tch-principal-1",
+              "name": "Dr. Rameshwar Iyer",
+              "role": "CBSE School Principal & Academic Director"
+            }
+          ],
+          "response": {
+            "group_id": "R1-G7",
+            "heated_debate": "Imran screams about horizontal overflow breaking his 2GB Android screen while Jonas slams the chaotic theme naming across components. Meera and Karan tear into developer jargon like 'lazy thumbnails' and '\u2318K' for mobile teens, while Dr. Iyer warns that fake localStorage notification toasts will destroy parent trust.",
+            "proposals": [
+              {
+                "id": "fix_nav_labels",
+                "area": "Header",
+                "title": "Align Nav Labels to Chapters",
+                "priority": "P1",
+                "stance": "FIX",
+                "reason": "Consistency between desktop top bar and mobile bottom nav is basic UX hygiene."
+              },
+              {
+                "id": "context_shortcuts",
+                "area": "Header",
+                "title": "Contextualize Search Shortcut",
+                "priority": "P1",
+                "stance": "FIX",
+                "reason": "Display Ctrl+K on Windows/Android and \u2318K on macOS instead of hardcoding Apple jargon."
+              },
+              {
+                "id": "remove_dev_jargon",
+                "area": "Home",
+                "title": "Remove Developer Jargon from Subtitles",
+                "priority": "P1",
+                "stance": "FIX",
+                "reason": "Students and parents don't care about lazy thumbnails; explain the 12-min revision value plainly."
+              },
+              {
+                "id": "fix_mobile_overflow",
+                "area": "Mobile",
+                "title": "Fix Mobile Horizontal Card Overflows",
+                "priority": "P0",
+                "stance": "FIX",
+                "reason": "Hardcoded 356px/328px card widths violently clip screens on 360px budget Android devices."
+              },
+              {
+                "id": "fix_micro_text",
+                "area": "Mobile",
+                "title": "Bump Micro-Text Above 11px",
+                "priority": "P1",
+                "stance": "FIX",
+                "reason": "Inline font sizes under 11px break readability on mobile and violate global accessibility rules."
+              },
+              {
+                "id": "popover_dismissal",
+                "area": "Home",
+                "title": "Add Dismissal to Free Info Popover",
+                "priority": "P1",
+                "stance": "FIX",
+                "reason": "The free info popover lacks click-outside, Escape key, or close button handling."
+              },
+              {
+                "id": "command_jump_upgrade",
+                "area": "Search",
+                "title": "Upgrade Command Jump Keyboard & Filters",
+                "priority": "P1",
+                "stance": "FIX",
+                "reason": "Add arrow key navigation and class badges to prevent chaotic mixing of Class 9 and 10 results."
+              },
+              {
+                "id": "standardize_themes",
+                "area": "Settings",
+                "title": "Standardize Theme Naming Across App",
+                "priority": "P2",
+                "stance": "FIX",
+                "reason": "Unified naming across Header, Account, and Player avoids baffling users with multiple terms."
+              },
+              {
+                "id": "clarify_notify_toast",
+                "area": "Trust",
+                "title": "Clarify Local Storage Notification Toast",
+                "priority": "P1",
+                "stance": "FIX",
+                "reason": "Update copy to show alerts are saved locally, avoiding false expectations of email/push notifications."
+              },
+              {
+                "id": "reject_feature_bloat",
+                "area": "Home",
+                "title": "Reject Feature Bloat",
+                "priority": "P2",
+                "stance": "KEEP",
+                "reason": "Stay relentlessly focused on core NCERT clarity rather than bolting on AI chat or gamified XP shops."
+              }
+            ],
+            "warnings_against_bad_ideas": [
+              "Do not add AI chat, leaderboards, or gamified XP shops right now; fix core mobile layout and text clarity first.",
+              "Do not hardcode macOS keyboard shortcuts for Windows and Android users."
+            ]
+          }
+        },
+        {
+          "group_id": "R1-G8",
+          "model": "gemini-3.1-flash-lite",
+          "members": [
+            {
+              "id": "tch-school-2",
+              "name": "Rajesh Kulkarni",
+              "role": "Teacher (Tech-Savvy School Teacher)"
+            },
+            {
+              "id": "theme-figma-head",
+              "name": "Devon Park",
+              "role": "Head of Design Systems (Figma)"
+            },
+            {
+              "id": "stu-girl-str-2",
+              "name": "Sanya Gupta",
+              "role": "Class 9 Student (Little Struggling Girl)"
+            },
+            {
+              "id": "ux-arch-1",
+              "name": "Rohan Malhotra",
+              "role": "UI/UX Architect"
+            },
+            {
+              "id": "pro-india-edtech",
+              "name": "Rohan Deshmukh",
+              "role": "Head of Growth & Retention, Indian K-12 EdTech (Physics Wallah / Doubtnut)"
+            },
+            {
+              "id": "new-c10-topper",
+              "name": "Ishita Deshmukh",
+              "role": "Class 10 Board Topper (Girl)"
+            }
+          ],
+          "response": {
+            "group_id": "R1-G8",
+            "heated_debate": "Devon is furious about the 'design debt' of inconsistent theme naming and micro-text, while Rohan D and Sanya are clashing over whether to prioritize new engagement features or fix the broken mobile navigation that causes immediate bounce. Rajesh is fed up with the search jargon, demanding that the tool work for a classroom environment instead of a developer's playground.",
+            "proposals": [
+              {
+                "id": "nav_sync",
+                "area": "Header",
+                "title": "Standardize 'Classes' vs 'Chapters' label",
+                "priority": "P0",
+                "stance": "FIX",
+                "reason": "Confusing terminology leads to navigation friction for students across different devices."
+              },
+              {
+                "id": "kbd_shortcut",
+                "area": "Search",
+                "title": "Use 'Ctrl+K' / 'Cmd+K' and add keyboard nav",
+                "priority": "P0",
+                "stance": "FIX",
+                "reason": "The current search is inaccessible to non-Mac users and lacks essential keyboard navigation for power users."
+              },
+              {
+                "id": "mob_overflow",
+                "area": "Mobile",
+                "title": "Replace hardcoded flex widths with responsive containers",
+                "priority": "P0",
+                "stance": "FIX",
+                "reason": "Horizontal overflow on 360px devices breaks the UI and looks unprofessional to students."
+              },
+              {
+                "id": "theme_naming",
+                "area": "Settings",
+                "title": "Unify theme tokens to 'Day', 'Slate', 'Paper'",
+                "priority": "P1",
+                "stance": "FIX",
+                "reason": "Inconsistent naming across the app creates a disjointed brand experience and confuses the design system."
+              },
+              {
+                "id": "player_ux",
+                "area": "Player",
+                "title": "Add Escape key support and auto-resume for notes",
+                "priority": "P1",
+                "stance": "FIX",
+                "reason": "The current note-taking flow disrupts the learning experience by forcing manual video resumption."
+              },
+              {
+                "id": "notify_copy",
+                "area": "Trust",
+                "title": "Clarify 'Notify Me' as local-only alert",
+                "priority": "P1",
+                "stance": "FIX",
+                "reason": "Misleading users about subscription status damages trust when they realize no email/push notification will arrive."
+              },
+              {
+                "id": "search_filters",
+                "area": "Search",
+                "title": "Add category filter chips to CommandJump",
+                "priority": "P1",
+                "stance": "FIX",
+                "reason": "Students need to filter by 'Lessons' or 'Exercises' to avoid irrelevant results during exam prep."
+              },
+              {
+                "id": "font_accessibility",
+                "area": "Mobile",
+                "title": "Enforce minimum 12px font size for all labels",
+                "priority": "P0",
+                "stance": "FIX",
+                "reason": "Micro-text below 11px is unreadable and fails basic accessibility standards for mobile learners."
+              },
+              {
+                "id": "popover_close",
+                "area": "Trust",
+                "title": "Add click-outside and Escape key to popovers",
+                "priority": "P1",
+                "stance": "FIX",
+                "reason": "Trapping users in a popover without a close mechanism is a major UX failure."
+              },
+              {
+                "id": "copy_simplify",
+                "area": "Home",
+                "title": "Remove dev jargon from student-facing copy",
+                "priority": "P2",
+                "stance": "FIX",
+                "reason": "Terms like 'lazy thumbnails' mean nothing to a Class 9 student and distract from the value proposition."
+              }
+            ],
+            "warnings_against_bad_ideas": [
+              "Do not add gamification or AI chat features until the core navigation and search reliability are flawless.",
+              "Do not over-engineer the 'Notify Me' feature with backend infrastructure until the current local-storage implementation is clearly labeled to prevent user frustration."
+            ]
+          }
+        }
+      ],
+      "merged_ledger": "### ROUND 1 LEDGER: MERGED GROUP CONSENSUS\n\n#### 1. Repeated Proposals & Support Count\n*   **Fix 360px Mobile Horizontal Overflow:** Remove hardcoded pixel widths breaking budget Android screens. *(8/8 groups)*\n*   **OS-Aware Search Shortcut:** Replace hardcoded macOS `\u2318K` with dynamic `Ctrl+K` or platform-aware badge. *(8/8 groups)*\n*   **Popover Dismissal Fixes:** Add Escape key handlers, click-outside triggers, and close buttons to info popovers. *(8/8 groups)*\n*   **Remove Developer Jargon:** Strip internal terms like \"lazy thumbnails\" from student/parent-facing copy. *(7/8 groups)*\n*   **Bump Micro-Text:** Enforce minimum 12px font size for pills, badges, and metadata to meet WCAG standards. *(7/8 groups)*\n*   **Unify Navigation Labels:** Standardize desktop \"Chapters\" and mobile \"Classes\" terminology. *(6/8 groups)*\n*   **Clarify \"Notify Me\" Scope:** Update toast copy to explicitly state bookmarks are saved locally (`localStorage`) to avoid misleading parents. *(6/8 groups)*\n*   **Standardize Theme Tokens:** Unify conflicting theme naming conventions across components (e.g., Day, Slate, Paper). *(5/8 groups)*\n*   **Reset Default Playback Speed:** Change default video speed from 1.25x to 1.0x for foundational NCERT learners. *(4/8 groups)*\n*   **Note-Taking & Player UX:** Map Escape key to close the note drawer and ensure seamless video resumption. *(4/8 groups)*\n\n---\n\n#### 2. Sharp Disagreements & Split Opinions\n*   **Pacing vs. Foundation (Playback Speed):** Coaching/online educators and foundational student personas insist default speed must be 1.0x to avoid intimidating struggling learners. Conversely, exam-crammers and revision-focused personas favor faster pacing (1.25x) to maximize study efficiency.\n*   **Feature Scope vs. Core Polish:** Growth/marketing personas pushed for quick engagement hooks, clashing heavily with UX/accessibility specialists who demanded absolute zero new features until core layout overflows and unescaped popovers are resolved.\n\n---\n\n#### 3. Flagged Bad Ideas & Bloat (To Reject)\n*   **Gamification & AI Chatbots:** Universal rejection across 7 groups of adding leaderboards, XP shops, or AI chat bots for this cycle. Core stability and mobile readability take absolute priority over feature bloat.\n*   **Over-Engineering \"Notify Me\":** Strongly warned against building complex email/push backend integrations prematurely; keep it as a simple, transparent local bookmark.\n*   **Internal Terminology Leakage:** Leaving developer-centric copy (\"lazy thumbnails\", platform shorthand) exposed in production UI, which destroys brand trust among non-technical parents and students.",
+      "merge_model": "gemini-3.5-flash-lite"
+    },
+    {
+      "round": 2,
+      "seed": 902,
+      "groups": [
+        {
+          "group_id": "R2-G1",
+          "model": "gemini-3.1-flash-lite",
+          "members": [
+            {
+              "id": "soc-head-1",
+              "name": "Karan Kapoor",
+              "role": "Social Media Head"
+            },
+            {
+              "id": "par-budget-1",
+              "name": "Ramesh Agarwal",
+              "role": "Parent (Budget-Conscious / Busy Parent)"
+            },
+            {
+              "id": "stu-boy-str-2",
+              "name": "Devansh Patel",
+              "role": "Class 9 Student (Little Struggling Boy)"
+            },
+            {
+              "id": "new-adhd-student",
+              "name": "Siddharth Roy",
+              "role": "Neurodivergent / ADHD Class 9 Student"
+            },
+            {
+              "id": "par-budget-2",
+              "name": "Shobha Devi",
+              "role": "Parent (Non-Tech Parent)"
+            },
+            {
+              "id": "new-c10-topper",
+              "name": "Ishita Deshmukh",
+              "role": "Class 10 Board Topper (Girl)"
+            }
+          ],
+          "response": {
+            "group_id": "R2-G1",
+            "heated_debate": "Karan pushed for a 'Share to WhatsApp' button to drive growth, but Shobha and Siddharth shut him down, arguing that the site is currently unusable on budget phones due to horizontal overflow and confusing jargon. Ishita joined the fray, calling the 'Notify Me' feature a 'deceptive bookmark' that wastes her time if it doesn't actually alert her.",
+            "challenge_or_refine": [
+              {
+                "proposal": "Notify Me -> Bookmark",
+                "verdict": "STRENGTHEN",
+                "priority": "P0",
+                "note": "Rename to 'Bookmark Chapter' to stop misleading students into thinking they will receive push notifications."
+              },
+              {
+                "proposal": "Playback Speed Default",
+                "verdict": "SIMPLIFY",
+                "priority": "P1",
+                "note": "Default to 1.0x; 1.25x is too fast for struggling learners and creates a barrier to entry."
+              },
+              {
+                "proposal": "Search UX",
+                "verdict": "STRENGTHEN",
+                "priority": "P0",
+                "note": "Add category chips (Lessons/PDFs) to declutter results for ADHD students and improve findability."
+              },
+              {
+                "proposal": "Theme Consistency",
+                "verdict": "SIMPLIFY",
+                "priority": "P1",
+                "note": "Standardize naming to 'Day, Slate, Paper' across all components to prevent user confusion."
+              },
+              {
+                "proposal": "Quick Note Drawer",
+                "verdict": "STRENGTHEN",
+                "priority": "P1",
+                "note": "Prevent auto-close on save so students can take multiple notes without re-opening the drawer."
+              }
+            ],
+            "blind_spots_caught": [
+              "The 'Free' value proposition is buried; parents like Ramesh need a clear '100% Free NCERT' badge above the fold to build immediate trust.",
+              "The 'Add Note' button lacks a 'Resume Video' keyboard shortcut, forcing users to reach for the mouse and breaking the study flow."
+            ]
+          }
+        },
+        {
+          "group_id": "R2-G2",
+          "model": "gemini-3.5-flash-lite",
+          "members": [
+            {
+              "id": "pro-teen-ux",
+              "name": "Devika Sen",
+              "role": "Senior Consumer UX Lead (Spotify / YouTube Learning)"
+            },
+            {
+              "id": "pro-india-edtech",
+              "name": "Rohan Deshmukh",
+              "role": "Head of Growth & Retention, Indian K-12 EdTech (Physics Wallah / Doubtnut)"
+            },
+            {
+              "id": "tch-principal-1",
+              "name": "Dr. Rameshwar Iyer",
+              "role": "CBSE School Principal & Academic Director"
+            },
+            {
+              "id": "tch-coach-2",
+              "name": "Neha Kapoor",
+              "role": "Teacher (Online Educator)"
+            },
+            {
+              "id": "stu-boy-str-1",
+              "name": "Rohan Verma",
+              "role": "Class 9 Student (Little Struggling Boy)"
+            },
+            {
+              "id": "pro-nng-research",
+              "name": "Dr. Kavita Rao",
+              "role": "Principal UX Researcher (Nielsen Norman Group)"
+            }
+          ],
+          "response": {
+            "group_id": "R2-G2",
+            "heated_debate": "Rohan Deshmukh clashed with Dr. Kavita Rao over rushing growth hooks versus fixing catastrophic layout overflows on budget Android screens. Meanwhile, student representative Rohan Verma slammed the persistent Mac shortcut jargon and developer text, arguing they instantly alienate students who are already struggling with math.",
+            "challenge_or_refine": [
+              {
+                "proposal": "Fix 360px Mobile Horizontal Overflow",
+                "verdict": "STRENGTHEN",
+                "priority": "P0",
+                "note": "Absolute P0 requirement to stop Continue Watching cards from clipping off budget Android screens."
+              },
+              {
+                "proposal": "OS-Aware Search Shortcut",
+                "verdict": "STRENGTHEN",
+                "priority": "P0",
+                "note": "Nuke hardcoded \u2318K immediately; non-Mac users are completely locked out of intuitive search discovery."
+              },
+              {
+                "proposal": "Reset Default Playback Speed to 1.0x",
+                "verdict": "STRENGTHEN",
+                "priority": "P1",
+                "note": "Forcing 1.25x default speed penalizes foundational learners scoring 55-65%; keep 1.0x as baseline."
+              },
+              {
+                "proposal": "Clarify 'Notify Me' Scope",
+                "verdict": "SIMPLIFY",
+                "priority": "P1",
+                "note": "Update toast to explicitly mention local device storage to preserve school and parent trust."
+              },
+              {
+                "proposal": "Gamification & AI Chat",
+                "verdict": "REJECT",
+                "priority": "P2",
+                "note": "Zero feature bloat this cycle; lock down mobile readability and zero-clutter stability first."
+              }
+            ],
+            "blind_spots_caught": [
+              "CommandJump search lacks basic keyboard navigation (ArrowUp/Down/Enter) and class-based filtering, breaking fast lookup.",
+              "Fragmented theme naming across components ('Day/Slate/Paper' vs 'Bento/Notebook') creates unnecessary cognitive friction for parents checking settings."
+            ]
+          }
+        },
+        {
+          "group_id": "R2-G3",
+          "model": "gemini-3.1-flash-lite",
+          "members": [
+            {
+              "id": "stu-girl-str-2",
+              "name": "Sanya Gupta",
+              "role": "Class 9 Student (Little Struggling Girl)"
+            },
+            {
+              "id": "stu-boy-adv-1",
+              "name": "Aarav Mehta",
+              "role": "Class 9 Student (Intelligent Boy)"
+            },
+            {
+              "id": "ux-arch-1",
+              "name": "Rohan Malhotra",
+              "role": "UI/UX Architect"
+            },
+            {
+              "id": "stu-boy-adv-2",
+              "name": "Kabir Sharma",
+              "role": "Class 9 Student (Intelligent Boy)"
+            },
+            {
+              "id": "new-lowram-commuter",
+              "name": "Imran Sheikh",
+              "role": "Low-RAM Budget Android Student"
+            },
+            {
+              "id": "stu-c10-cram-1",
+              "name": "Tanvi Kulkarni",
+              "role": "Exam-Anxious Class 10 Crammer (20 Days to Pre-Boards)"
+            }
+          ],
+          "response": {
+            "group_id": "R2-G3",
+            "heated_debate": "Rohan and Kabir tore into the 'Notify Me' feature, calling it a 'deceptive dark pattern' because it promises alerts that don't exist. Meanwhile, Sanya and Imran slammed the 1.25x playback default as an elitist assumption that ignores struggling students who need to hear the basics at 1.0x speed.",
+            "challenge_or_refine": [
+              {
+                "proposal": "Fix 360px Mobile Overflow",
+                "verdict": "STRENGTHEN",
+                "priority": "P0",
+                "note": "Abandon hardcoded pixel widths entirely; use CSS flex-wrap or grid-template-columns with relative units to ensure zero horizontal scroll on budget devices."
+              },
+              {
+                "proposal": "Notify Me Scope",
+                "verdict": "SIMPLIFY",
+                "priority": "P0",
+                "note": "Rename the button to 'Bookmark' and change the toast to 'Saved to this device' to stop lying to students about non-existent push notifications."
+              },
+              {
+                "proposal": "Search Keyboard Nav",
+                "verdict": "ADD_NEW",
+                "priority": "P1",
+                "note": "Implement ArrowUp/ArrowDown and Enter key support immediately; a search bar without keyboard navigation is just a fancy text box for power users."
+              },
+              {
+                "proposal": "Theme Naming",
+                "verdict": "SIMPLIFY",
+                "priority": "P2",
+                "note": "Standardize all UI tokens to 'Light', 'Dark', and 'Paper' to eliminate the current confusing mess of Bento/Slate/Midnight terminology."
+              },
+              {
+                "proposal": "Default Playback Speed",
+                "verdict": "STRENGTHEN",
+                "priority": "P1",
+                "note": "Reset to 1.0x; forcing 1.25x on first-time learners is a pedagogical failure that prioritizes 'efficiency' over actual comprehension."
+              }
+            ],
+            "blind_spots_caught": [
+              "The 'Quick Note' drawer is a UX trap that forces users out of fullscreen mode; it needs a non-modal overlay or a persistent side-panel that doesn't trigger a full-screen exit.",
+              "The Search component lacks a clear 'Clear' button or 'Escape' key listener, trapping users in a results list they cannot easily dismiss without clicking away."
+            ]
+          }
+        },
+        {
+          "group_id": "R2-G4",
+          "model": "gemini-3.5-flash-lite",
+          "members": [
+            {
+              "id": "stu-tier3-1",
+              "name": "Vivek Yadav",
+              "role": "Tier-3 City Class 9 Student (Hindi-to-Hinglish Transition)"
+            },
+            {
+              "id": "stu-girl-str-1",
+              "name": "Priya Yadav",
+              "role": "Class 9 Student (Little Struggling Girl)"
+            },
+            {
+              "id": "tch-coach-1",
+              "name": "Vikramaditya Singh",
+              "role": "Teacher (Coaching / Tuition Teacher)"
+            },
+            {
+              "id": "pro-nbu-4g",
+              "name": "Arjun Nair",
+              "role": "Staff Performance & Mobile UX Architect (Google Next Billion Users India)"
+            },
+            {
+              "id": "par-urban-2",
+              "name": "Kavita Menon",
+              "role": "Parent (Involved Urban Parent)"
+            },
+            {
+              "id": "theme-content-head",
+              "name": "Marcus Vance",
+              "role": "Global Head of Content"
+            }
+          ],
+          "response": {
+            "group_id": "R2-G4",
+            "heated_debate": "Arjun Nair hammered the team for overlooking the hardcoded 356px card widths that instantly break budget 360px Android viewports, while Kavita and Marcus argued over whether fixing theme naming discrepancies should take precedence over basic keyboard accessibility.",
+            "challenge_or_refine": [
+              {
+                "proposal": "Fix 360px Mobile Horizontal Overflow",
+                "verdict": "STRENGTHEN",
+                "priority": "P0",
+                "note": "Hardcoded flex-basis pixels on Continue Watching cards must be replaced with fluid widths to stop brutal clipping on budget phones."
+              },
+              {
+                "proposal": "OS-Aware Search Shortcut",
+                "verdict": "SIMPLIFY",
+                "priority": "P1",
+                "note": "Detect operating system or dynamically render Ctrl/Cmd instead of hardcoding Apple's \u2318 for Windows/Android users."
+              },
+              {
+                "proposal": "Reset Default Playback Speed",
+                "verdict": "STRENGTHEN",
+                "priority": "P0",
+                "note": "Defaulting to 1.25x intimidates struggling learners like Priya; foundational NCERT study demands starting at 1.0x."
+              },
+              {
+                "proposal": "Theme Naming Unification",
+                "verdict": "SIMPLIFY",
+                "priority": "P2",
+                "note": "Confusing theme tokens are annoying but purely cosmetic; prioritize functional bugs like popover escapes first."
+              },
+              {
+                "proposal": "Gamification & AI Chatbots",
+                "verdict": "REJECT",
+                "priority": "P0",
+                "note": "Absolute hard stop against adding feature bloat while basic responsive layouts and keyboard handlers are broken."
+              }
+            ],
+            "blind_spots_caught": [
+              "Micro-text elements under 11px render illegibly on low-PPI budget displays, failing basic WCAG readability standards.",
+              "CommandJump lacks arrow-key keyboard navigation and ARIA attributes, failing core accessibility compliance."
+            ]
+          }
+        },
+        {
+          "group_id": "R2-G5",
+          "model": "gemini-3.1-flash-lite",
+          "members": [
+            {
+              "id": "theme-google-ux",
+              "name": "Priya Krishnan",
+              "role": "Principal UX Architect (Google / Material Design)"
+            },
+            {
+              "id": "new-rural-parent",
+              "name": "Ramesh Kumar Yadav",
+              "role": "Rural Hindi-Primary Parent"
+            },
+            {
+              "id": "stu-girl-adv-2",
+              "name": "Meera Nair",
+              "role": "Class 9 Student (Intelligent Girl)"
+            },
+            {
+              "id": "theme-creative-dir",
+              "name": "Elena Rostova",
+              "role": "Creative Director (Duolingo / Apple HIG Specialist)"
+            },
+            {
+              "id": "med-exec-1",
+              "name": "Siddharth Rao",
+              "role": "Media Executive"
+            },
+            {
+              "id": "pro-ia-coursera",
+              "name": "Elena Rostova",
+              "role": "Director of Information Architecture (Coursera / Brilliant.org)"
+            }
+          ],
+          "response": {
+            "group_id": "R2-G5",
+            "heated_debate": "Siddharth pushed for engagement-first features, but Priya and the parent/student contingent shut him down, arguing that a broken 360px layout and inaccessible popovers make retention impossible. The room agreed that adding gamification or AI while the UI is literally overflowing is brand-suicide.",
+            "challenge_or_refine": [
+              {
+                "proposal": "Mobile Overflow Fix",
+                "verdict": "STRENGTHEN",
+                "priority": "P0",
+                "note": "Replace hardcoded pixel widths with fluid flex/grid containers to stop breaking 360px budget devices."
+              },
+              {
+                "proposal": "OS-Aware Search Shortcut",
+                "verdict": "SIMPLIFY",
+                "priority": "P0",
+                "note": "Implement platform-detection logic to toggle between 'Ctrl' and 'Cmd' labels; stop forcing macOS jargon on Android users."
+              },
+              {
+                "proposal": "Theme Naming Unification",
+                "verdict": "SIMPLIFY",
+                "priority": "P1",
+                "note": "Standardize all theme tokens to 'Day', 'Night', and 'Paper' across the entire codebase to resolve developer-side confusion."
+              },
+              {
+                "proposal": "Playback Speed Default",
+                "verdict": "SIMPLIFY",
+                "priority": "P1",
+                "note": "Default to 1.0x for foundational NCERT learners; 1.25x is a revision tool, not a starting point."
+              },
+              {
+                "proposal": "Notify Me Transparency",
+                "verdict": "SIMPLIFY",
+                "priority": "P1",
+                "note": "Change toast copy to 'Saved to your device' to prevent parents from expecting non-existent email/push notifications."
+              },
+              {
+                "proposal": "Popover Interaction",
+                "verdict": "STRENGTHEN",
+                "priority": "P0",
+                "note": "Mandate Escape key and click-outside dismissal for all popovers to meet basic accessibility standards."
+              }
+            ],
+            "blind_spots_caught": [
+              "The 900ms 'Save Note' delay creates a 'dead zone' where the user is unsure if their action succeeded, causing potential double-clicks.",
+              "The 'Welcome' greeting length on mobile is a visual clutter issue that pushes critical lesson content below the fold."
+            ]
+          }
+        },
+        {
+          "group_id": "R2-G6",
+          "model": "gemini-3.5-flash-lite",
+          "members": [
+            {
+              "id": "tch-school-1",
+              "name": "Sunita Deshmukh",
+              "role": "Teacher (CBSE School Teacher)"
+            },
+            {
+              "id": "new-tuition-teacher",
+              "name": "Manoj Tiwari",
+              "role": "Hybrid Coaching / Tuition Teacher"
+            },
+            {
+              "id": "soc-head-2",
+              "name": "Ishita Banerjee",
+              "role": "Social Media Head"
+            },
+            {
+              "id": "ux-arch-2",
+              "name": "Tanvi Kulkarni",
+              "role": "UI/UX Architect"
+            },
+            {
+              "id": "new-dpdp-privacy",
+              "name": "Adv. Kavita Menon",
+              "role": "Child Privacy & DPDP Act India Advocate"
+            },
+            {
+              "id": "pro-stripe-color",
+              "name": "Sora Takahashi",
+              "role": "Design Systems & Color Lead (Stripe / Vercel)"
+            }
+          ],
+          "response": {
+            "group_id": "R2-G6",
+            "heated_debate": "Tanvi and Ishita slammed the room for debating playback speeds while hardcoded pixel widths continue to break layout on 360px budget Android phones. Sunita forcefully defended 1.0x default speed, arguing that 1.25x terrifies struggling ninth-graders, while Kavita insisted that 'Notify Me' local storage toasts must explicitly state data stays on-device to maintain trust.",
+            "challenge_or_refine": [
+              {
+                "proposal": "Fix 360px Mobile Horizontal Overflow",
+                "verdict": "STRENGTHEN",
+                "priority": "P0",
+                "note": "Absolute P0; strip hardcoded flex widths immediately before any other polish."
+              },
+              {
+                "proposal": "Reset Default Playback Speed",
+                "verdict": "STRENGTHEN",
+                "priority": "P1",
+                "note": "Lock default speed to 1.0x; 1.25x alienates foundational learners on first view."
+              },
+              {
+                "proposal": "Clarify 'Notify Me' Scope",
+                "verdict": "STRENGTHEN",
+                "priority": "P1",
+                "note": "Toast must explicitly read 'Saved locally on this device' to avoid violating user expectations."
+              },
+              {
+                "proposal": "Standardize Theme Tokens",
+                "verdict": "STRENGTHEN",
+                "priority": "P1",
+                "note": "Resolve the naming chaos between Bento, Slate, Paper, and Day across components."
+              },
+              {
+                "proposal": "Gamification & AI Chatbots",
+                "verdict": "REJECT",
+                "priority": "P2",
+                "note": "Zero feature bloat; absolute freeze on new features until core navigation is stable."
+              }
+            ],
+            "blind_spots_caught": [
+              "CommandJump keyboard navigation (ArrowUp/ArrowDown/Enter) was completely missed in Round 1 despite being broken.",
+              "Screen reader aria-labels for theme toggles and custom video controls lack consistency across mobile viewports."
+            ]
+          }
+        },
+        {
+          "group_id": "R2-G7",
+          "model": "gemini-3.1-flash-lite",
+          "members": [
+            {
+              "id": "new-science-curious",
+              "name": "Nikhil Joshi",
+              "role": "Multi-Subject Curious Class 9 Student"
+            },
+            {
+              "id": "par-urban-1",
+              "name": "Deepak Joshi",
+              "role": "Parent (Tech-Savvy Urban Parent)"
+            },
+            {
+              "id": "theme-canva-head",
+              "name": "Sienna Brooks",
+              "role": "Head of Design (Canva)"
+            },
+            {
+              "id": "theme-soc-mgr",
+              "name": "Rhea Malhotra",
+              "role": "Social Media Manager"
+            },
+            {
+              "id": "tch-school-2",
+              "name": "Rajesh Kulkarni",
+              "role": "Teacher (Tech-Savvy School Teacher)"
+            },
+            {
+              "id": "theme-figma-head",
+              "name": "Devon Park",
+              "role": "Head of Design Systems (Figma)"
+            }
+          ],
+          "response": {
+            "group_id": "R2-G7",
+            "heated_debate": "Rajesh and Devon tore into the search bar's lack of keyboard navigation, calling it a 'classroom killer' that renders the tool useless for teachers. Meanwhile, Rhea and Sienna clashed with the engineering team over the 'lazy thumbnails' jargon, labeling it a brand-trust disaster that makes the app look like a sloppy internal prototype.",
+            "challenge_or_refine": [
+              {
+                "proposal": "Mobile Overflow",
+                "verdict": "STRENGTHEN",
+                "priority": "P0",
+                "note": "Replace hardcoded flex pixel widths with fluid container queries to ensure the UI doesn't break on budget Android devices."
+              },
+              {
+                "proposal": "Search UX",
+                "verdict": "STRENGTHEN",
+                "priority": "P0",
+                "note": "Implement arrow-key navigation and class-based filtering immediately; a search bar without keyboard support is useless for classroom smartboards."
+              },
+              {
+                "proposal": "Theme Tokens",
+                "verdict": "SIMPLIFY",
+                "priority": "P1",
+                "note": "Consolidate all theme naming to a single source of truth (Day, Night, Paper) to stop the current documentation and UI mismatch."
+              },
+              {
+                "proposal": "Notify Me",
+                "verdict": "SIMPLIFY",
+                "priority": "P1",
+                "note": "Update toast copy to 'Saved to this device' to be transparent with parents about local storage limitations."
+              },
+              {
+                "proposal": "Copy Polish",
+                "verdict": "SIMPLIFY",
+                "priority": "P0",
+                "note": "Purge all developer-centric jargon like 'lazy thumbnails' from the student-facing UI."
+              },
+              {
+                "proposal": "Playback Speed",
+                "verdict": "SIMPLIFY",
+                "priority": "P1",
+                "note": "Default to 1.0x playback speed to prioritize foundational understanding over revision-cramming."
+              }
+            ],
+            "blind_spots_caught": [
+              "The search bar mixes Class 9 and 10 results without prioritization, forcing students to manually filter content.",
+              "The 'Quick Note' drawer lacks a focus-trap, which is a major accessibility failure for keyboard-only users and causes navigation confusion."
+            ]
+          }
+        },
+        {
+          "group_id": "R2-G8",
+          "model": "gemini-3.5-flash-lite",
+          "members": [
+            {
+              "id": "stu-girl-adv-1",
+              "name": "Ananya Iyer",
+              "role": "Class 9 Student (Intelligent Girl)"
+            },
+            {
+              "id": "new-shorts-viewer",
+              "name": "Tanvi Kapoor",
+              "role": "YouTube Shorts-to-Web Funnel Viewer"
+            },
+            {
+              "id": "pro-a11y-1",
+              "name": "Nadia Al-Mansoor",
+              "role": "WCAG Accessibility & Cognitive Fatigue Architect"
+            },
+            {
+              "id": "pro-khan-duolingo",
+              "name": "Meera Krishnan",
+              "role": "VP of Product, Global EdTech (Khan Academy / Duolingo)"
+            },
+            {
+              "id": "pro-apple-linear",
+              "name": "Jonas Lindqvist",
+              "role": "Principal Visual Designer (Apple Education / Linear)"
+            },
+            {
+              "id": "med-exec-2",
+              "name": "Aditi Chatterjee",
+              "role": "Media Executive"
+            }
+          ],
+          "response": {
+            "group_id": "R2-G8",
+            "heated_debate": "Nadia and Meera heavily criticized Round 1 for dragging its feet on critical WCAG and mobile overflow fixes, while Tanvi demanded that first-time YouTube visitors aren't greeted with developer jargon or broken 360px layouts. Jonas and Aditi agreed to freeze all new feature bloat to enforce unified theme tokens and OS-aware keyboard shortcuts.",
+            "challenge_or_refine": [
+              {
+                "proposal": "Fix 360px Mobile Horizontal Overflow",
+                "verdict": "STRENGTHEN",
+                "priority": "P0",
+                "note": "Replace hardcoded inline flex widths with responsive CSS grid to stop budget Android screen clipping."
+              },
+              {
+                "proposal": "Default Playback Speed (1.0x)",
+                "verdict": "STRENGTHEN",
+                "priority": "P1",
+                "note": "Enforce 1.0x default speed; 1.25x alienates struggling first-time NCERT learners."
+              },
+              {
+                "proposal": "Gamification & AI Chatbots",
+                "verdict": "REJECT",
+                "priority": "P0",
+                "note": "Zero new feature bloat until core UI overflows and unescaped popovers are fully resolved."
+              },
+              {
+                "proposal": "Notify Me Local Storage Clarification",
+                "verdict": "STRENGTHEN",
+                "priority": "P2",
+                "note": "Update toast copy to explicitly state bookmarks live in localStorage to protect brand trust."
+              }
+            ],
+            "blind_spots_caught": [
+              "CommandJump search lacks essential keyboard navigation (Arrow keys/Enter) and class-based result segregation.",
+              "Severe theme token naming fragmentation across Header, Account Settings, and Onboarding dialogs."
+            ]
+          }
+        }
+      ],
+      "merged_ledger": "### ROUND 2 LEDGER: MERGED GROUP CONSENSUS\n\n#### 1. Repeated Proposals & Support Count\n*   **Fix 360px Mobile Horizontal Overflow:** Replace hardcoded pixel widths with fluid flex/grid containers to stop clipping on budget Android devices. *(8/8 groups)*\n*   **Reset Default Playback Speed to 1.0x:** Foundational learners require 1.0x; 1.25x is deemed a barrier to entry for struggling students. *(8/8 groups)*\n*   **Clarify \"Notify Me\" Scope:** Rename to \"Bookmark\" and update toast copy to \"Saved to this device\" to stop misleading users about non-existent push notifications. *(8/8 groups)*\n*   **Standardize Theme Tokens:** Consolidate naming (e.g., Day, Night, Paper) across all components to resolve documentation and UI mismatches. *(7/8 groups)*\n*   **Search Keyboard Navigation:** Implement ArrowUp/Down and Enter support; current search is unusable for classroom smartboards/keyboard-only users. *(6/8 groups)*\n*   **OS-Aware Search Shortcut:** Dynamically toggle between `Ctrl` and `Cmd` labels; stop forcing macOS jargon on Windows/Android users. *(5/8 groups)*\n*   **Remove Developer Jargon:** Purge terms like \"lazy thumbnails\" from student-facing UI to maintain brand trust. *(5/8 groups)*\n*   **Popover Accessibility:** Mandate Escape key and click-outside dismissal for all popovers/drawers. *(4/8 groups)*\n\n---\n\n#### 2. Sharp Disagreements & Split Opinions\n*   **Growth vs. Stability:** A strong divide exists between growth-focused personas (pushing for WhatsApp sharing and engagement hooks) and UX/accessibility leads. The latter group successfully argued that adding *any* new feature while the UI is broken on 360px screens is \"brand suicide.\"\n*   **Playback Speed:** While crammers/exam-focused personas initially favored 1.25x for efficiency, the overwhelming consensus from teachers and struggling student personas is that 1.0x must be the default to ensure comprehension for foundational NCERT learners.\n\n---\n\n#### 3. Flagged Bad Ideas & Bloat (To Reject)\n*   **Gamification & AI Chatbots:** Universal rejection (8/8). All groups agreed to a hard freeze on these features until core responsive layouts and accessibility (WCAG) issues are resolved.\n*   **Deceptive UI Labels:** The \"Notify Me\" label is officially rejected as a dark pattern; it must be renamed to reflect its actual function (local bookmarking).\n*   **Developer-Centric Copy:** Terms like \"lazy thumbnails\" are flagged as \"sloppy\" and \"internal-only.\" These must be stripped to prevent the platform from appearing like an unpolished prototype.\n*   **Fullscreen-Exit Modals:** The \"Quick Note\" drawer is flagged as a UX trap; it must be refactored to a non-modal overlay to prevent forcing users out of full-screen video mode.",
+      "merge_model": "gemini-3.1-flash-lite"
+    },
+    {
+      "round": 3,
+      "seed": 903,
+      "groups": [
+        {
+          "group_id": "R3-G1",
+          "model": "gemini-3.5-flash-lite",
+          "members": [
+            {
+              "id": "tch-coach-1",
+              "name": "Vikramaditya Singh",
+              "role": "Teacher (Coaching / Tuition Teacher)"
+            },
+            {
+              "id": "stu-girl-str-2",
+              "name": "Sanya Gupta",
+              "role": "Class 9 Student (Little Struggling Girl)"
+            },
+            {
+              "id": "stu-girl-adv-1",
+              "name": "Ananya Iyer",
+              "role": "Class 9 Student (Intelligent Girl)"
+            },
+            {
+              "id": "stu-boy-adv-1",
+              "name": "Aarav Mehta",
+              "role": "Class 9 Student (Intelligent Boy)"
+            },
+            {
+              "id": "pro-india-edtech",
+              "name": "Rohan Deshmukh",
+              "role": "Head of Growth & Retention, Indian K-12 EdTech (Physics Wallah / Doubtnut)"
+            },
+            {
+              "id": "new-c10-topper",
+              "name": "Ishita Deshmukh",
+              "role": "Class 10 Board Topper (Girl)"
+            }
+          ],
+          "response": {
+            "group_id": "R3-G1",
+            "final_debate": "The room unanimously agreed to halt all growth bloat and focus entirely on fixing the 360px mobile overflow, resetting playback speed to 1.0x, and cleaning up deceptive local bookmark copy. Dissent arose only from aggressive growth members wanting quick viral loops, but teacher and accessibility advocates heavily overrode them.",
+            "votes": [
+              {
+                "topic": "Fix 360px Mobile Horizontal Overflow",
+                "vote": "SHIP",
+                "votes_for_6": 6,
+                "nuance": "Non-negotiable fix for budget Android devices used by struggling students."
+              },
+              {
+                "topic": "Reset Default Playback Speed to 1.0x",
+                "vote": "SHIP",
+                "votes_for_6": 5,
+                "nuance": "Foundational learners need 1.0x; crammers can manually bump it up."
+              },
+              {
+                "topic": "Clarify 'Notify Me' Scope to Local Bookmark",
+                "vote": "SHIP",
+                "votes_for_6": 6,
+                "nuance": "Stops deceptive dark patterns since it only saves to localStorage currently."
+              },
+              {
+                "topic": "Standardize Theme Tokens and Remove Jargon",
+                "vote": "SHIP",
+                "votes_for_6": 6,
+                "nuance": "Cleans up developer text like 'lazy thumbnails' and unifies theme naming."
+              },
+              {
+                "topic": "Search Keyboard Nav & OS-Aware Shortcuts",
+                "vote": "SHIP",
+                "votes_for_6": 5,
+                "nuance": "Vital for smartboards and keyboard users; drop forcing \u2318 on Windows/Android."
+              },
+              {
+                "topic": "Popover Accessibility (Escape & Click-Outside)",
+                "vote": "SHIP",
+                "votes_for_6": 6,
+                "nuance": "Fixes trapped focus and missing close buttons on info modals."
+              },
+              {
+                "topic": "Gamification, Leaderboards & AI Chatbots",
+                "vote": "REJECT",
+                "votes_for_6": 6,
+                "nuance": "Pure bloat until core responsive layouts and basic accessibility are rock solid."
+              }
+            ],
+            "red_lines": [
+              "Never ship any feature or component that breaks horizontal layout on 360px budget Android screens."
+            ]
+          }
+        },
+        {
+          "group_id": "R3-G2",
+          "model": "gemini-3.1-flash-lite",
+          "members": [
+            {
+              "id": "par-budget-1",
+              "name": "Ramesh Agarwal",
+              "role": "Parent (Budget-Conscious / Busy Parent)"
+            },
+            {
+              "id": "tch-principal-1",
+              "name": "Dr. Rameshwar Iyer",
+              "role": "CBSE School Principal & Academic Director"
+            },
+            {
+              "id": "stu-tier3-1",
+              "name": "Vivek Yadav",
+              "role": "Tier-3 City Class 9 Student (Hindi-to-Hinglish Transition)"
+            },
+            {
+              "id": "stu-girl-str-1",
+              "name": "Priya Yadav",
+              "role": "Class 9 Student (Little Struggling Girl)"
+            },
+            {
+              "id": "par-urban-2",
+              "name": "Kavita Menon",
+              "role": "Parent (Involved Urban Parent)"
+            },
+            {
+              "id": "med-exec-2",
+              "name": "Aditi Chatterjee",
+              "role": "Media Executive"
+            }
+          ],
+          "response": {
+            "group_id": "R3-G2",
+            "final_debate": "The room reached a unanimous consensus to halt all feature expansion and prioritize foundational stability; every persona agreed that a broken 360px experience is a brand-killer. Dissent was non-existent as even the growth-focused stakeholders accepted that trust must be earned through a bug-free, accessible interface before adding engagement hooks.",
+            "votes": [
+              {
+                "topic": "Responsive Layout (360px Mobile Overflow)",
+                "vote": "SHIP",
+                "votes_for_6": 6,
+                "nuance": "Critical fix; hardcoded pixel widths are currently breaking the app on budget devices."
+              },
+              {
+                "topic": "Default Playback Speed (1.0x)",
+                "vote": "SHIP",
+                "votes_for_6": 6,
+                "nuance": "Standardizing to 1.0x prevents confusion for struggling learners."
+              },
+              {
+                "topic": "Search UX (Keyboard Nav + OS Labels)",
+                "vote": "SHIP",
+                "votes_for_6": 6,
+                "nuance": "Necessary for smartboard classroom use and non-macOS users."
+              },
+              {
+                "topic": "Notify Me Labeling",
+                "vote": "SHIP",
+                "votes_for_6": 6,
+                "nuance": "Renaming to 'Bookmark' to stop misleading users about push alerts."
+              },
+              {
+                "topic": "Theme Consistency & Jargon Purge",
+                "vote": "SHIP",
+                "votes_for_6": 6,
+                "nuance": "Standardizing terminology to remove developer-centric confusion."
+              },
+              {
+                "topic": "Popover/Drawer Accessibility",
+                "vote": "SHIP",
+                "votes_for_6": 6,
+                "nuance": "Mandatory Escape key and click-outside dismissal for all overlays."
+              },
+              {
+                "topic": "New Features (AI/Gamification/WhatsApp Bot)",
+                "vote": "REJECT",
+                "votes_for_6": 6,
+                "nuance": "Hard freeze on all new features until core responsive and accessibility debt is cleared."
+              }
+            ],
+            "red_lines": [
+              "No new functionality or UI features shall be merged until the 360px responsive overflow and accessibility (Escape key) bugs are fully resolved."
+            ]
+          }
+        },
+        {
+          "group_id": "R3-G3",
+          "model": "gemini-3.5-flash-lite",
+          "members": [
+            {
+              "id": "soc-head-2",
+              "name": "Ishita Banerjee",
+              "role": "Social Media Head"
+            },
+            {
+              "id": "new-shorts-viewer",
+              "name": "Tanvi Kapoor",
+              "role": "YouTube Shorts-to-Web Funnel Viewer"
+            },
+            {
+              "id": "pro-nng-research",
+              "name": "Dr. Kavita Rao",
+              "role": "Principal UX Researcher (Nielsen Norman Group)"
+            },
+            {
+              "id": "ux-arch-2",
+              "name": "Tanvi Kulkarni",
+              "role": "UI/UX Architect"
+            },
+            {
+              "id": "new-science-curious",
+              "name": "Nikhil Joshi",
+              "role": "Multi-Subject Curious Class 9 Student"
+            },
+            {
+              "id": "pro-khan-duolingo",
+              "name": "Meera Krishnan",
+              "role": "VP of Product, Global EdTech (Khan Academy / Duolingo)"
+            }
+          ],
+          "response": {
+            "group_id": "R3-G3",
+            "final_debate": "Room consensus locks in zero bloat, prioritizing 360px layout fixes, 1.0x default speed, and honest 'Bookmark' labels over deceptive push notifications. Minor dissent from growth came when AI chat and leaderboards were definitively rejected as toxic distractions.",
+            "votes": [
+              {
+                "topic": "Fix 360px Mobile Horizontal Overflow",
+                "vote": "SHIP",
+                "votes_for_6": 6,
+                "nuance": "Critical for budget Android devices; clipping breaks first impressions."
+              },
+              {
+                "topic": "Reset Default Playback Speed to 1.0x",
+                "vote": "SHIP",
+                "votes_for_6": 6,
+                "nuance": "1.25x is a barrier for struggling learners; comprehension comes first."
+              },
+              {
+                "topic": "Clarify 'Notify Me' Scope to Local Bookmark",
+                "vote": "SHIP",
+                "votes_for_6": 6,
+                "nuance": "Local storage alert cannot masquerade as push notifications; eliminates deceptive dark patterns."
+              },
+              {
+                "topic": "Standardize Theme Tokens",
+                "vote": "SHIP",
+                "votes_for_6": 5,
+                "nuance": "Consolidate Day/Night/Paper naming across Header, Account, and Player."
+              },
+              {
+                "topic": "Search Keyboard Navigation & OS Shortcuts",
+                "vote": "SHIP",
+                "votes_for_6": 5,
+                "nuance": "Dynamic Ctrl/Cmd labels and arrow keys fix smartboard and desktop utility."
+              },
+              {
+                "topic": "Remove Developer Jargon",
+                "vote": "SHIP",
+                "votes_for_6": 6,
+                "nuance": "Purge 'lazy thumbnails' and internal terms immediately to preserve trust."
+              },
+              {
+                "topic": "Popover & Quick Note Accessibility (Escape/Click-outside)",
+                "vote": "SHIP",
+                "votes_for_6": 5,
+                "nuance": "Stops trapping users in drawers and breaking fullscreen video."
+              },
+              {
+                "topic": "Gamification, AI Chatbots & Leaderboards",
+                "vote": "REJECT",
+                "votes_for_6": 0,
+                "nuance": "Pure bloat until core responsive layout and playback reliability are locked down."
+              }
+            ],
+            "red_lines": [
+              "Zero new features or engagement hooks until 360px horizontal overflow and mobile viewport stability are completely resolved."
+            ]
+          }
+        },
+        {
+          "group_id": "R3-G4",
+          "model": "gemini-3.5-flash-lite",
+          "members": [
+            {
+              "id": "new-rural-parent",
+              "name": "Ramesh Kumar Yadav",
+              "role": "Rural Hindi-Primary Parent"
+            },
+            {
+              "id": "theme-google-ux",
+              "name": "Priya Krishnan",
+              "role": "Principal UX Architect (Google / Material Design)"
+            },
+            {
+              "id": "soc-head-1",
+              "name": "Karan Kapoor",
+              "role": "Social Media Head"
+            },
+            {
+              "id": "new-dpdp-privacy",
+              "name": "Adv. Kavita Menon",
+              "role": "Child Privacy & DPDP Act India Advocate"
+            },
+            {
+              "id": "tch-school-1",
+              "name": "Sunita Deshmukh",
+              "role": "Teacher (CBSE School Teacher)"
+            },
+            {
+              "id": "stu-boy-adv-2",
+              "name": "Kabir Sharma",
+              "role": "Class 9 Student (Intelligent Boy)"
+            }
+          ],
+          "response": {
+            "group_id": "R3-G4",
+            "final_debate": "The room locked down on zero bloat, agreeing unanimously to fix 360px overflows and default to 1.0x speed, while aggressively booting all AI chat and gamification until layout stability is achieved.",
+            "votes": [
+              {
+                "topic": "Fix 360px Mobile Horizontal Overflow",
+                "vote": "SHIP",
+                "votes_for_6": 6,
+                "nuance": "Critical for budget Android devices; Priya and Ramesh refuse to let the app break on 360px screens."
+              },
+              {
+                "topic": "Reset Default Playback Speed to 1.0x",
+                "vote": "SHIP",
+                "votes_for_6": 6,
+                "nuance": "Sunita and Kabir insist 1.25x alienates struggling foundational learners."
+              },
+              {
+                "topic": "Clarify Notify Me Scope to Local Bookmark",
+                "vote": "SHIP",
+                "votes_for_6": 6,
+                "nuance": "Kavita flags misleading push toast as a dark pattern; must be transparently local."
+              },
+              {
+                "topic": "Standardize Theme Tokens and Fix OS Search Shortcuts",
+                "vote": "SHIP",
+                "votes_for_6": 6,
+                "nuance": "Priya and Kabir demand consistent naming and Ctrl/Cmd dynamic toggling."
+              },
+              {
+                "topic": "Remove Developer Jargon and Nav Mismatches",
+                "vote": "SHIP",
+                "votes_for_6": 6,
+                "nuance": "Ramesh and Karan agree text like lazy thumbnails destroys brand trust instantly."
+              },
+              {
+                "topic": "Add Gamification, AI Chatbot, and WhatsApp Bots",
+                "vote": "REJECT",
+                "votes_for_6": 0,
+                "nuance": "Hard freeze on bloat until core responsive layouts and WCAG contrast are flawless."
+              }
+            ],
+            "red_lines": [
+              "Never ship any feature that breaks 360px mobile viewports or misleads users about data storage and notifications."
+            ]
+          }
+        },
+        {
+          "group_id": "R3-G5",
+          "model": "gemini-3.5-flash-lite",
+          "members": [
+            {
+              "id": "theme-canva-head",
+              "name": "Sienna Brooks",
+              "role": "Head of Design (Canva)"
+            },
+            {
+              "id": "tch-school-2",
+              "name": "Rajesh Kulkarni",
+              "role": "Teacher (Tech-Savvy School Teacher)"
+            },
+            {
+              "id": "theme-soc-mgr",
+              "name": "Rhea Malhotra",
+              "role": "Social Media Manager"
+            },
+            {
+              "id": "new-lowram-commuter",
+              "name": "Imran Sheikh",
+              "role": "Low-RAM Budget Android Student"
+            },
+            {
+              "id": "pro-stripe-color",
+              "name": "Sora Takahashi",
+              "role": "Design Systems & Color Lead (Stripe / Vercel)"
+            },
+            {
+              "id": "pro-teen-ux",
+              "name": "Devika Sen",
+              "role": "Senior Consumer UX Lead (Spotify / YouTube Learning)"
+            }
+          ],
+          "response": {
+            "group_id": "R3-G5",
+            "final_debate": "The room fiercely agreed that 360px mobile fixes, 1.0x default playback speed, and renaming the deceptive 'Notify Me' button are absolute non-negotiables before launch. Minor dissent came from growth leads wanting flashy social features, but budget-device and accessibility purists decisively shut them down.",
+            "votes": [
+              {
+                "topic": "Fix 360px Mobile Horizontal Overflow",
+                "vote": "SHIP",
+                "votes_for_6": 6,
+                "nuance": "Imran and Sora scream emergency fix; hardcoded inline widths on budget phones are fatal."
+              },
+              {
+                "topic": "Reset Default Playback Speed to 1.0x",
+                "vote": "SHIP",
+                "votes_for_6": 6,
+                "nuance": "Rajesh and Devika confirm 1.25x alienates struggling NCERT learners; keep it accessible."
+              },
+              {
+                "topic": "Clarify 'Notify Me' to Local Bookmark",
+                "vote": "SHIP",
+                "votes_for_6": 6,
+                "nuance": "Stop dark patterns; update toast and label to reflect local storage usage honestly."
+              },
+              {
+                "topic": "Standardize Theme Tokens",
+                "vote": "SHIP",
+                "votes_for_6": 5,
+                "nuance": "Sienna and Sora demand unified naming across components to stop codebase chaos."
+              },
+              {
+                "topic": "Search Keyboard Navigation & OS-Aware Shortcuts",
+                "vote": "SHIP",
+                "votes_for_6": 5,
+                "nuance": "Rajesh needs arrow keys for smartboards; stop showing \u2318 to Windows/Android users."
+              },
+              {
+                "topic": "Remove Developer Jargon ('lazy thumbnails')",
+                "vote": "SHIP",
+                "votes_for_6": 5,
+                "nuance": "Devika insists student-facing UI must project professionalism, not raw internal code notes."
+              },
+              {
+                "topic": "Popover and Quick Note Accessibility (Escape/Dismissal)",
+                "vote": "SHIP",
+                "votes_for_6": 5,
+                "nuance": "Fix trapping modals and fullscreen-exit traps immediately."
+              },
+              {
+                "topic": "Gamification, AI Chatbots, & New Bloat Features",
+                "vote": "REJECT",
+                "votes_for_6": 6,
+                "nuance": "Absolute freeze on new features until core layout, speed, and accessibility bugs are eradicated."
+              }
+            ],
+            "red_lines": [
+              "Do not ship any code that causes horizontal overflow on 360px budget Android screens or deploys deceptive local bookmarking labels."
+            ]
+          }
+        },
+        {
+          "group_id": "R3-G6",
+          "model": "gemini-3.5-flash-lite",
+          "members": [
+            {
+              "id": "stu-boy-str-2",
+              "name": "Devansh Patel",
+              "role": "Class 9 Student (Little Struggling Boy)"
+            },
+            {
+              "id": "stu-c10-cram-1",
+              "name": "Tanvi Kulkarni",
+              "role": "Exam-Anxious Class 10 Crammer (20 Days to Pre-Boards)"
+            },
+            {
+              "id": "new-tuition-teacher",
+              "name": "Manoj Tiwari",
+              "role": "Hybrid Coaching / Tuition Teacher"
+            },
+            {
+              "id": "med-exec-1",
+              "name": "Siddharth Rao",
+              "role": "Media Executive"
+            },
+            {
+              "id": "par-budget-2",
+              "name": "Shobha Devi",
+              "role": "Parent (Non-Tech Parent)"
+            },
+            {
+              "id": "pro-ia-coursera",
+              "name": "Elena Rostova",
+              "role": "Director of Information Architecture (Coursera / Brilliant.org)"
+            }
+          ],
+          "response": {
+            "group_id": "R3-G6",
+            "final_debate": "The room universally aligns on fixing layout overflows, resetting speed to 1.0x, and cleaning up deceptive 'Notify Me' copy. Growth pushed for retention hacks, but accessibility and parent trust advocates successfully blocked all bloat.",
+            "votes": [
+              {
+                "topic": "Fix 360px Mobile Horizontal Overflow",
+                "vote": "SHIP",
+                "votes_for_6": 6,
+                "nuance": "Essential for budget Android phones used by struggling students."
+              },
+              {
+                "topic": "Reset Default Playback Speed to 1.0x",
+                "vote": "SHIP",
+                "votes_for_6": 6,
+                "nuance": "1.25x default alienates foundational NCERT learners."
+              },
+              {
+                "topic": "Clarify 'Notify Me' to Local Bookmark",
+                "vote": "SHIP",
+                "votes_for_6": 5,
+                "nuance": "Stops lying to parents about non-existent push notifications."
+              },
+              {
+                "topic": "OS-Aware Search Shortcut (Ctrl vs Cmd)",
+                "vote": "SHIP",
+                "votes_for_6": 6,
+                "nuance": "Stop showing \u2318K to Windows and Android users."
+              },
+              {
+                "topic": "Remove Developer Jargon ('lazy thumbnails')",
+                "vote": "SHIP",
+                "votes_for_6": 5,
+                "nuance": "Purges amateur internal copy from student view."
+              },
+              {
+                "topic": "Popover & Quick Note Escape Key / Dismissal",
+                "vote": "SHIP",
+                "votes_for_6": 6,
+                "nuance": "Prevents trap states and accidental fullscreen exits."
+              },
+              {
+                "topic": "AI Chatbots & Gamification",
+                "vote": "REJECT",
+                "votes_for_6": 0,
+                "nuance": "Pure bloat; zero tolerance while responsive bugs remain."
+              }
+            ],
+            "red_lines": [
+              "Never ship features that misrepresent local storage as push alerts or break 360px layouts."
+            ]
+          }
+        },
+        {
+          "group_id": "R3-G7",
+          "model": "gemini-3.5-flash-lite",
+          "members": [
+            {
+              "id": "theme-figma-head",
+              "name": "Devon Park",
+              "role": "Head of Design Systems (Figma)"
+            },
+            {
+              "id": "pro-a11y-1",
+              "name": "Nadia Al-Mansoor",
+              "role": "WCAG Accessibility & Cognitive Fatigue Architect"
+            },
+            {
+              "id": "theme-creative-dir",
+              "name": "Elena Rostova",
+              "role": "Creative Director (Duolingo / Apple HIG Specialist)"
+            },
+            {
+              "id": "par-urban-1",
+              "name": "Deepak Joshi",
+              "role": "Parent (Tech-Savvy Urban Parent)"
+            },
+            {
+              "id": "theme-content-head",
+              "name": "Marcus Vance",
+              "role": "Global Head of Content"
+            },
+            {
+              "id": "tch-coach-2",
+              "name": "Neha Kapoor",
+              "role": "Teacher (Online Educator)"
+            }
+          ],
+          "response": {
+            "group_id": "R3-G7",
+            "final_debate": "The room locked down on immediate mobile bug fixes and UX safety, unanimously rejecting feature bloat like AI chat and gamification while enforcing 1.0x default playback and 360px overflow fixes.",
+            "votes": [
+              {
+                "topic": "Fix 360px Mobile Horizontal Overflow",
+                "vote": "SHIP",
+                "votes_for_6": 6,
+                "nuance": "Critical for budget Android devices; non-negotiable before any growth features."
+              },
+              {
+                "topic": "Reset Default Playback Speed to 1.0x",
+                "vote": "SHIP",
+                "votes_for_6": 5,
+                "nuance": "Essential for foundational NCERT learners; 1.25x alienates struggling students."
+              },
+              {
+                "topic": "Clarify 'Notify Me' to Local Bookmark",
+                "vote": "SHIP",
+                "votes_for_6": 6,
+                "nuance": "Eliminates misleading user expectations since storage is purely local localStorage right now."
+              },
+              {
+                "topic": "Standardize Theme Tokens",
+                "vote": "SHIP",
+                "votes_for_6": 5,
+                "nuance": "Fixes disjointed naming across components for a unified design system."
+              },
+              {
+                "topic": "Search Keyboard Nav & OS-Aware Shortcut",
+                "vote": "SHIP",
+                "votes_for_6": 5,
+                "nuance": "Stops forcing \u2318K on Windows/Android and enables basic accessibility for keyboard users."
+              },
+              {
+                "topic": "Remove Developer Jargon",
+                "vote": "SHIP",
+                "votes_for_6": 6,
+                "nuance": "Purging internal terms like 'lazy thumbnails' protects brand trust with parents and students."
+              },
+              {
+                "topic": "Popover Escape & Click-Outside Dismissal",
+                "vote": "SHIP",
+                "votes_for_6": 6,
+                "nuance": "Basic WCAG requirement to prevent trapping users inside info popovers and note drawers."
+              },
+              {
+                "topic": "Add Gamification and AI Chatbots",
+                "vote": "REJECT",
+                "votes_for_6": 0,
+                "nuance": "Total freeze on bloat until core responsive layouts and accessibility are fully stable."
+              }
+            ],
+            "red_lines": [
+              "Never ship features that break budget mobile viewports (360px) or use misleading copy like fake push alerts."
+            ]
+          }
+        },
+        {
+          "group_id": "R3-G8",
+          "model": "gemma-4-26b-a4b-it",
+          "members": [
+            {
+              "id": "new-adhd-student",
+              "name": "Siddharth Roy",
+              "role": "Neurodivergent / ADHD Class 9 Student"
+            },
+            {
+              "id": "ux-arch-1",
+              "name": "Rohan Malhotra",
+              "role": "UI/UX Architect"
+            },
+            {
+              "id": "stu-girl-adv-2",
+              "name": "Meera Nair",
+              "role": "Class 9 Student (Intelligent Girl)"
+            },
+            {
+              "id": "pro-apple-linear",
+              "name": "Jonas Lindqvist",
+              "role": "Principal Visual Designer (Apple Education / Linear)"
+            },
+            {
+              "id": "pro-nbu-4g",
+              "name": "Arjun Nair",
+              "role": "Staff Performance & Mobile UX Architect (Google Next Billion Users India)"
+            },
+            {
+              "id": "stu-boy-str-1",
+              "name": "Rohan Verma",
+              "role": "Class 9 Student (Little Struggling Boy)"
+            }
+          ],
+          "response": {
+            "group_id": "R3-G8",
+            "final_debate": "The room is in total alignment: stop building new features and fix the broken mobile experience immediately. While there's minor debate on whether theme naming or search navigation is the higher priority, everyone agrees that developer jargon and 360px layout breaks are brand-killers.",
+            "votes": [
+              {
+                "topic": "Fix 360px Mobile Horizontal Overflow",
+                "vote": "SHIP",
+                "votes_for_6": 6,
+                "nuance": "Arjun and Rohan M. insist this is a 'broken' state for budget Androids; non-negotiable."
+              },
+              {
+                "topic": "Reset Default Playback Speed to 1.0x",
+                "vote": "SHIP",
+                "votes_for_6": 6,
+                "nuance": "Rohan V. and Siddharth need comprehension time; 1.25x is a barrier for struggling learners."
+              },
+              {
+                "topic": "Purge Developer Jargon & Fix OS Shortcuts (\u2318K/lazy thumbnails)",
+                "vote": "SHIP",
+                "votes_for_6": 6,
+                "nuance": "Jonas and Meera argue 'lazy thumbnails' makes the app look like an unpolished prototype."
+              },
+              {
+                "topic": "Fix Popover/Quick Note Accessibility (Escape/Click-outside)",
+                "vote": "SHIP",
+                "votes_for_6": 6,
+                "nuance": "Rohan M. and Siddharth refuse to ship a UI that 'traps' users in a modal."
+              },
+              {
+                "topic": "Standardize Theme Naming Tokens",
+                "vote": "SHIP",
+                "votes_for_6": 4,
+                "nuance": "Jonas demands it, but others say prioritize layout/speed over nomenclature polish."
+              },
+              {
+                "topic": "Refactor CommandJump (Keyboard Nav & Filters)",
+                "vote": "SHIP",
+                "votes_for_6": 5,
+                "nuance": "Essential for speed, but must fix the '\u2318' jargon first to avoid confusion."
+              },
+              {
+                "topic": "Add AI Chat, Gamification, or WhatsApp Bots",
+                "vote": "REJECT",
+                "votes_for_6": 6,
+                "nuance": "Universal consensus: the foundation is leaking; do not build a penthouse on a cracked slab."
+              },
+              {
+                "topic": "Fix Micro-text (<11px) & Hero Headline Length",
+                "vote": "SHIP",
+                "votes_for_6": 5,
+                "nuance": "Siddharth and Rohan V. cannot read the current pill labels on small screens."
+              }
+            ],
+            "red_lines": [
+              "Zero hardcoded pixel widths (e.g., 356px) in mobile components; all containers must be fluid or use relative units to prevent 360px clipping."
+            ]
+          }
+        }
+      ],
+      "merged_ledger": "### ROUND 3 LEDGER: FINAL MERGED CONSENSUS\n\n#### 1. Repeated Proposals & Support Count\n*   **Fix 360px Mobile Horizontal Overflow:** Replace hardcoded inline widths with fluid containers to prevent layout clipping on budget Android devices. *(8/8 groups)*\n*   **Reset Default Playback Speed to 1.0x:** Foundational and struggling learners require 1.0x comprehension speed by default; 1.25x acts as an entry barrier. *(8/8 groups)*\n*   **Clarify \"Notify Me\" Scope:** Rename to \"Bookmark\" and update toast copy to \"Saved to this device\" to eliminate misleading push-alert dark patterns. *(8/8 groups)*\n*   **Remove Developer Jargon:** Purge terms like \"lazy thumbnails\" from student-facing UI to preserve institutional trust. *(8/8 groups)*\n*   **Popover & Drawer Accessibility:** Mandate Escape key support, click-outside dismissal, and eliminate fullscreen-exit traps for all overlays. *(8/8 groups)*\n*   **OS-Aware Search Shortcuts & Keyboard Nav:** Dynamically toggle between `Ctrl` and `Cmd` labels and add ArrowUp/Down and Enter support for smartboard/keyboard-only users. *(7/8 groups)*\n*   **Standardize Theme Tokens:** Consolidate Day, Night, and Paper nomenclature across all UI components to fix documentation mismatches. *(7/8 groups)*\n\n---\n\n#### 2. Sharp Disagreements & Split Opinions\n*   **Prioritization Friction (Polish vs. Foundation):** While unanimous consensus was reached on fixing layout and speed, minor debates surfaced regarding design token standardization. A subset of groups argued that unifying theme nomenclature is secondary polish that should not dilute focus from urgent 360px mobile fixes.\n*   **Growth vs. Stability:** Growth-focused personas made weak attempts to reintroduce engagement hooks, but were aggressively overruled by accessibility and budget-device advocates demanding a zero-defect core experience.\n\n---\n\n#### 3. Flagged Bad Ideas & Bloat (To Reject)\n*   **AI Chatbots, Gamification & Leaderboards:** Universal rejection (8/8). Enforced a strict, non-negotiable freeze on all gamification and AI features until core responsive layouts and WCAG accessibility debts are completely cleared.\n*   **Deceptive Notification Copy:** The \"Notify Me\" label is permanently rejected as a dark pattern; local storage actions must never masquerade as push alerts.\n*   **Internal Code Jargon:** Displaying raw engineering notes (e.g., \"lazy thumbnails\") to students and parents is flagged as an amateur, brand-damaging practice.\n*   **Trapping Modals:** Quick Note drawers that force users out of full-screen video mode are rejected as severe UX traps.",
+      "merge_model": "gemini-3.5-flash-lite"
+    }
+  ],
+  "final_synthesis_markdown": "## 1. Executive Verdict\n\nThe verdict is unanimous and absolute: **Stability is our only feature.** \n\nAfter three rounds of rigorous debate across 48 personas, it is clear that the platform is currently suffering from \"developer-first\" myopia. We have been prioritizing feature velocity over the fundamental reality of our user base: students on budget Android devices with 360px screens. \n\nWe are officially declaring a **Feature Freeze** on all growth-oriented initiatives (AI, gamification, social bots). We will not build a \"penthouse\" on a cracked foundation. The current UI is leaking trust through deceptive labels (\"Notify Me\"), broken mobile layouts, and inaccessible interaction patterns. We will spend this cycle exclusively on hardening the core experience. If it doesn't make the app faster, more accessible, or more honest, it does not get merged.\n\n---\n\n## 2. SHIP NOW \u2014 What Really Makes Sense\n\n| Feature / File | Priority | Consensus | Implementation Note |\n| :--- | :--- | :--- | :--- |\n| **360px Mobile Overflow** (`HomePage.tsx`, `LessonPlayerPage.tsx`) | **P0** | 8/8 | Remove all hardcoded pixel widths. Switch to `flex`/`grid` with `max-width: 100%`. |\n| **Default Playback Speed** (`LessonPlayerPage.tsx`) | **P0** | 8/8 | Hard-set `playbackRate` to `1.0`. Do not default to 1.25x. |\n| **\"Notify Me\" Rename** (`Header.tsx`, `AccountPage.tsx`) | **P0** | 8/8 | Rename to \"Bookmark.\" Update toast copy to \"Saved to this device.\" |\n| **Popover Accessibility** (`CommandJump.tsx`, `OnboardingDialog.tsx`) | **P1** | 8/8 | Implement `onKeyDown` (Escape) and `onClickOutside` for all drawers/modals. |\n| **OS-Aware Search** (`CommandJump.tsx`) | **P1** | 7/8 | Detect `navigator.platform`; show `Ctrl` for Windows/Android, `Cmd` for macOS. |\n| **Jargon Purge** (Global) | **P2** | 8/8 | Search codebase for \"lazy thumbnails\" and \"internal\" strings; replace with user-friendly copy. |\n| **Theme Token Sync** (Global) | **P2** | 7/8 | Consolidate Day/Night/Paper naming across all CSS modules. |\n\n---\n\n## 3. REJECTED / DEFERRED \u2014 What Did NOT Make Sense\n\n*   **Gamification & AI Chatbots:** **REJECTED.** These were identified as \"toxic distractions.\" We are not adding XP shops or AI assistants while our basic layout is broken on a standard budget phone. \n*   **Deceptive \"Notify Me\" Logic:** **REJECTED.** Using \"Notify Me\" for a local bookmarking feature is a dark pattern that destroys parent trust. It is now permanently rebranded as \"Bookmark.\"\n*   **Fullscreen-Exit Modals:** **REJECTED.** Any \"Quick Note\" drawer that forces a user out of full-screen video mode is a UX failure. These must be refactored into non-modal overlays.\n*   **Developer-Centric Copy:** **REJECTED.** Terms like \"lazy thumbnails\" are amateurish. If a user sees an internal engineering note, we have failed. All such strings are to be purged.\n\n---\n\n## 4. Most Interesting Disagreements & Compromises\n\nThe most intense friction occurred between **Growth-focused personas** and **Accessibility/Budget-device advocates.** \n\n*   **The Playback Speed Compromise:** The \"Exam-Crammer\" personas fought hard for 1.25x default speed, arguing it respects the user's time. However, the \"Foundational Learner\" and \"Teacher\" personas successfully argued that 1.25x creates an immediate barrier to comprehension for struggling students. We compromised by keeping 1.25x as an *option* in the settings, but mandating 1.0x as the *default*.\n*   **The \"Polish\" Debate:** A subset of groups argued that standardizing theme tokens was \"unnecessary polish\" compared to fixing mobile overflows. The consensus reached was that \"polish\" is actually \"professionalism.\" We agreed to prioritize the 360px fix first, but keep the token standardization as a mandatory cleanup task to prevent future technical debt.\n\n---\n\n## 5. Non-Negotiable Implementation Guardrails\n\n1.  **The 360px Rule:** No PR will be approved if it introduces hardcoded pixel widths that cause horizontal scrolling on a 360px viewport. This is the \"kill switch\" for any feature.\n2.  **No Deceptive Copy:** Any UI label that implies server-side action (like \"Notify Me\") when the action is purely client-side (`localStorage`) is a violation of our brand integrity.\n3.  **Accessibility First:** Every new or updated modal/drawer *must* support the Escape key for dismissal. If a user feels \"trapped\" in a UI element, the code is rejected.\n4.  **No Bloat:** The engineering team is explicitly authorized to reject any feature request that includes \"AI,\" \"Gamification,\" or \"Viral Loops\" until the current WCAG and responsive layout debt is fully resolved. \n\n**Signed,**\n*The Executive Review Committee*"
+}

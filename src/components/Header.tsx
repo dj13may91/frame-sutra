@@ -34,6 +34,16 @@ function getUserInitials(displayName?: string | null, email?: string | null): st
   return source.slice(0, 2).toUpperCase();
 }
 
+export function getSearchShortcutLabel(): string {
+  if (typeof navigator === 'undefined') return 'Ctrl K';
+  const platform =
+    (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData?.platform ||
+    navigator.platform ||
+    navigator.userAgent ||
+    '';
+  return /mac|iphone|ipad|ipod/i.test(platform) ? '⌘K' : 'Ctrl K';
+}
+
 export function Header({ onOpenJump }: HeaderProps) {
   const {
     user,
@@ -319,7 +329,7 @@ export function Header({ onOpenJump }: HeaderProps) {
                       }}
                     >
                       <Search size={13} aria-hidden="true" />
-                      <span>⌘K</span>
+                      <span>{getSearchShortcutLabel()}</span>
                     </button>
                   </div>
                 </div>
@@ -383,7 +393,7 @@ export function Header({ onOpenJump }: HeaderProps) {
                   border: '1px solid var(--border-hairline)',
                 }}
               >
-                ⌘K
+                {getSearchShortcutLabel()}
               </kbd>
             </button>
 
@@ -483,7 +493,7 @@ export function Header({ onOpenJump }: HeaderProps) {
                       {(
                         [
                           { v: 'light' as ColorSchemePref, label: 'Day', icon: Sun },
-                          { v: 'dark' as ColorSchemePref, label: 'Slate', icon: Moon },
+                          { v: 'dark' as ColorSchemePref, label: 'Night', icon: Moon },
                           { v: 'paper' as ColorSchemePref, label: 'Paper', icon: Notebook },
                         ] as const
                       ).map(({ v, label, icon: Icon }) => {
@@ -606,7 +616,7 @@ export function Header({ onOpenJump }: HeaderProps) {
         </NavLink>
         <NavLink to="/classes" className={({ isActive }) => (isActive ? 'active' : '')}>
           <BookOpen size={18} aria-hidden="true" />
-          <span>Classes</span>
+          <span>Chapters</span>
         </NavLink>
         <NavLink to="/tests" className={({ isActive }) => (isActive ? 'active' : '')}>
           <Layers size={18} aria-hidden="true" />

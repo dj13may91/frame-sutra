@@ -1507,15 +1507,15 @@ export function AccountPage() {
                   <div>
                     <div style={{ fontWeight: 700, fontSize: '0.96rem' }}>Appearance</div>
                     <div className="small muted" style={{ marginTop: 4 }}>
-                      Choose Bento (Day), Slate (Night), Notebook (paper grid), or follow your System setting.
+                      Choose Day, Night, Paper (grid), or follow your System setting.
                     </div>
                   </div>
-                  <div className="segmented" role="group" aria-label="Appearance theme">
+                  <div className="segmented" role="group" aria-label="Appearance theme" style={{ flexWrap: 'wrap', maxWidth: '100%' }}>
                     {(
                       [
-                        ['light', 'Bento'],
-                        ['dark', 'Slate'],
-                        ['paper', 'Notebook'],
+                        ['light', 'Day'],
+                        ['dark', 'Night'],
+                        ['paper', 'Paper'],
                         ['light dark', 'System'],
                       ] as [ColorSchemePref, string][]
                     ).map(([val, label]) => (
@@ -1557,7 +1557,7 @@ export function AccountPage() {
                     }}
                   >
                     <span className="small" style={{ fontWeight: 600 }}>Default speed</span>
-                    <div className="segmented" role="group" aria-label="Default playback speed">
+                    <div className="segmented" role="group" aria-label="Default playback speed" style={{ flexWrap: 'wrap', maxWidth: '100%' }}>
                       {([0.75, 1, 1.25, 1.5, 1.75, 2] as const).map((rate) => (
                         <button
                           key={rate}
@@ -1581,7 +1581,7 @@ export function AccountPage() {
                     }}
                   >
                     <span className="small" style={{ fontWeight: 600 }}>Preferred quality</span>
-                    <div className="segmented" role="group" aria-label="Preferred video quality">
+                    <div className="segmented" role="group" aria-label="Preferred video quality" style={{ flexWrap: 'wrap', maxWidth: '100%' }}>
                       {(
                         [
                           ['auto', 'Auto'],
