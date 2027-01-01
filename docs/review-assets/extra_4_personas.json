@@ -1,0 +1,40 @@
+{
+  "version": "1.0",
+  "project": "Frame Sutra",
+  "created_at": "2027-01-01",
+  "description": "4 additional adversarial & specialist personas expanding the 24-persona review panel to 28 personas.",
+  "personas": [
+    {
+      "id": "stu-tier3-1",
+      "group": "Tier-3 City Class 9 Student (Hindi-to-Hinglish Transition)",
+      "name": "Vivek Yadav",
+      "city": "Varanasi",
+      "device": "Budget Redmi Android on 4G",
+      "profile": "First in his family to study in an English-medium CBSE school. Strong intuition in Hindi, gets intimidated by heavy English UI jargon or cluttered menus. Needs ultra-clear Hinglish signposting, fast 4G load, and zero login fear."
+    },
+    {
+      "id": "stu-c10-cram-1",
+      "group": "Exam-Anxious Class 10 Crammer (20 Days to Pre-Boards)",
+      "name": "Tanvi Kulkarni",
+      "city": "Nashik",
+      "device": "Android Phone + Shared Laptop",
+      "profile": "Under heavy exam pressure. Wants instant One-Shot revisions, 5-minute diagnostic weak-spot checks, and clear honesty about what Class 10 content is live vs coming soon without wasting clicks."
+    },
+    {
+      "id": "tch-principal-1",
+      "group": "CBSE School Principal & Academic Director",
+      "name": "Dr. Rameshwar Iyer",
+      "city": "Indore",
+      "device": "School Smartboard + Desktop",
+      "profile": "Heads a 1,800-student CBSE school. Evaluates whether Frame Sutra is trustworthy enough to recommend in a parent circular — checks NCERT 2026 fidelity, zero-ad safety, printable PDF kits, and clean smartboard legibility."
+    },
+    {
+      "id": "pro-a11y-1",
+      "group": "WCAG Accessibility & Cognitive Fatigue Architect",
+      "name": "Nadia Al-Mansoor",
+      "city": "London / Global",
+      "device": "Desktop + High-DPI + Low-Contrast Display Simulation",
+      "profile": "Staff Accessibility & Ergonomics Lead. Audits WCAG AA/AAA contrast ratios across Day, Paper (including graph-grid interference with text), and Night modes, focus states, color-blind safety, and 90-minute reading fatigue."
+    }
+  ]
+}

@@ -357,7 +357,9 @@ export function Header({ onOpenJump }: HeaderProps) {
               className={({ isActive }) => `nav-parents-utility ${isActive ? 'active' : ''}`}
             >
               <ShieldCheck size={13} aria-hidden="true" />
-              <span>For Parents</span>
+              <span>
+                <span className="nav-parents-prefix">For </span>Parents
+              </span>
             </NavLink>
 
             <button
@@ -437,7 +439,7 @@ export function Header({ onOpenJump }: HeaderProps) {
                   </button>
                   <button
                     type="button"
-                    className="btn btn-sm btn-primary header-signin-btn"
+                    className="btn btn-sm header-signin-btn"
                     onClick={() => void signIn()}
                   >
                     Sign in

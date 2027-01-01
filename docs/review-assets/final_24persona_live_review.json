@@ -1,0 +1,232 @@
+{
+  "panels": [
+    {
+      "panel": "pros_product_4g",
+      "title": "4 EdTech Product, Growth & 4G Performance Pros (Khan/Duolingo, PW/Doubtnut, Google NBU, NN/g)",
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "panel": "Khan/Duolingo, PW/Doubtnut, Google NBU & NN/g Joint Panel",
+        "verdict": "SHIP_READY",
+        "summary": "Frame Sutra v3 delivers a world-class K-12 learning experience combining zero-friction onboarding, brilliant thematic modes (including a math-inspired paper grid), and exceptional structural clarity for both students and parents. Performance is lightning-fast across mobile and desktop with zero intrusive upsells.",
+        "scores_10": {
+          "first_time_clarity": 9.8,
+          "themes_and_visual_craft": 9.7,
+          "navigation_and_for_parents": 9.5,
+          "chapter_page_utility": 9.6,
+          "stay_and_retention": 9.5
+        },
+        "biggest_wins": [
+          "Frictionless zero-login onboarding with immediate 1-click access to Chapter 1 video lessons.",
+          "Brilliant paper grid theme and high-contrast night mode optimized for late-night study sessions.",
+          "Comprehensive Chapter Hub combining structured syllabus, interactive mind maps, and one-shot express recaps.",
+          "Dedicated 'For Parents' section that directly builds trust with zero sales calls and transparent weekly snapshots."
+        ],
+        "remaining_gaps": [
+          {
+            "severity": "P2",
+            "issue": "The 'For Parents' hairline pill in the header could have a slightly more distinct active state badge when viewing the parent page.",
+            "suggested_fix": "Add a subtle background tint or border highlight when currently on the Parents view."
+          },
+          {
+            "severity": "P2",
+            "issue": "Mobile bottom navigation bar may overlap with device bottom safe area margins on newer edge-to-edge screens.",
+            "suggested_fix": "Ensure env(safe-area-inset-bottom) padding is dynamically applied to the mobile sticky bottom navigation bar."
+          }
+        ]
+      }
+    },
+    {
+      "panel": "pros_visual_color_ia",
+      "title": "4 Visual Craft, Color & IA Pros (Apple/Linear, Coursera/Brilliant, Stripe/Vercel, Spotify/YT Teen)",
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "panel": "4 Visual Craft, Color & IA Pros (Apple/Linear, Coursera/Brilliant, Stripe/Vercel, Spotify/YT Teen)",
+        "verdict": "SHIP_READY",
+        "summary": "Frame Sutra v3 achieves a rare balance of academic rigor and modern, high-fidelity UI that feels like a professional tool rather than a generic LMS. The 'Paper' theme is a standout differentiator, and the information architecture effectively strips away the noise of traditional YouTube-based study to keep students focused.",
+        "scores_10": {
+          "first_time_clarity": 9,
+          "themes_and_visual_craft": 10,
+          "navigation_and_for_parents": 8,
+          "chapter_page_utility": 9,
+          "stay_and_retention": 9
+        },
+        "biggest_wins": [
+          "The 'Paper' theme with subtle graph grid\u2014contextual design that feels native to math.",
+          "Vertical syllabus layout in Chapter Hub\u2014removes cognitive load compared to standard playlist views.",
+          "Zero Ratta/10-min lesson framing\u2014perfectly aligned with student attention spans."
+        ],
+        "remaining_gaps": [
+          {
+            "severity": "P1",
+            "issue": "The 'For Parents' pill is slightly understated in the global header, risking low discovery from the primary user (the student).",
+            "suggested_fix": "Add a subtle hover state or a 1px border accent to the pill to increase its visual weight without breaking the minimalist aesthetic."
+          },
+          {
+            "severity": "P2",
+            "issue": "The 'Sign in' button is currently the highest contrast element on the page, potentially distracting from the primary 'Start Chapter 1' CTA.",
+            "suggested_fix": "Consider de-emphasizing the 'Sign in' button to a secondary style (e.g., ghost button) to ensure the 'Start' action remains the clear primary conversion path."
+          }
+        ]
+      }
+    },
+    {
+      "panel": "students_8",
+      "title": "8 Class 9 Students (Boys & Girls, Toppers & Struggling)",
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "panel": "Class 9 Student Panel (Aarav, Kabir, Rohan, Devansh, Ananya, Meera, Priya, Sanya)",
+        "verdict": "SHIP_READY",
+        "summary": "Frame Sutra v3 achieves a masterclass in student-centric design with instant clarity, zero login friction, and gorgeous thematic options like the Paper graph grid and Deep Night OLED. The vertical chapter hubs and dedicated parent reassurance pages strike the perfect balance for both toppers and struggling learners.",
+        "scores_10": {
+          "first_time_clarity": 9.8,
+          "themes_and_visual_craft": 9.9,
+          "navigation_and_for_parents": 9.7,
+          "chapter_page_utility": 9.8,
+          "stay_and_retention": 9.6
+        },
+        "biggest_wins": [
+          "Punchy, zero-fluff value proposition ('Master Class 9 Maths. Zero Ratta.') paired with '100% Free - No Login Required' instantly eliminates bounce rates.",
+          "Breathtaking paper theme with authentic graph grid lines creates an immersive mathematical notebook aesthetic that resonates instantly with students.",
+          "Vertical Chapter Hub expertly structures sequential lessons, clickable NCERT timestamps, One-Shot Express, and interactive mind maps without cognitive overload.",
+          "Clean top-nav 'For Parents' pill and transparent weekly progress snapshot successfully address parental anxiety without sales calls or subscription traps."
+        ],
+        "remaining_gaps": [
+          {
+            "severity": "P2",
+            "issue": "Science, SST, and English subject tabs display 'Soon' badges which could cause slight disappointment for multi-subject seekers.",
+            "suggested_fix": "Incorporate a subtle notify-me interaction on click for upcoming subject tabs to capture student intent."
+          }
+        ]
+      }
+    },
+    {
+      "panel": "teachers_4",
+      "title": "4 CBSE Maths Teachers",
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "panel": "Sunita Deshmukh, Rajesh Kulkarni, Vikramaditya Singh & Neha Kapoor (CBSE Maths Teachers Panel)",
+        "verdict": "SHIP_READY",
+        "summary": "Frame Sutra v3 is an absolute triumph of pedagogical design and clean engineering, perfectly calibrated for CBSE students and teachers alike. The addition of the warm paper theme with graph grid, zero-login friction, and robust NCERT 2026 Ganita Manjari alignment makes it instantly ready for classroom deployment. Parents and tutors will deeply appreciate the transparent 'For Parents' trust layer and free study kits.",
+        "scores_10": {
+          "first_time_clarity": 9.5,
+          "themes_and_visual_craft": 9.8,
+          "navigation_and_for_parents": 9.5,
+          "chapter_page_utility": 9.7,
+          "stay_and_retention": 9.6
+        },
+        "biggest_wins": [
+          "Instant 3-second clarity with 'Zero Ratta' messaging and clear NCERT 2026 Ganita Manjari alignment.",
+          "Gorgeous theme switcher supporting Day Clean, Paper Notebook with graph grid, and Deep Midnight OLED.",
+          "Frictionless chapter hub layout with explicit lesson durations, clickable timestamps, and integrated study kit downloads.",
+          "Dedicated 'For Parents' trust page addressing ads, tuition replacement, and progress tracking without forcing signups."
+        ],
+        "remaining_gaps": [
+          {
+            "severity": "P2",
+            "issue": "Mobile bottom navigation bar can occasionally feel dense alongside multi-class switcher pills.",
+            "suggested_fix": "Add subtle backdrop blur to mobile sticky navigation to separate it cleanly from scrolling content."
+          },
+          {
+            "severity": "P2",
+            "issue": "Science, SST, and English subject tabs display 'Soon' badges which may prompt repeated curiosity clicks from students.",
+            "suggested_fix": "Keep the 'Soon' tag or add a gentle email notify popup for non-math subject launches."
+          }
+        ]
+      }
+    },
+    {
+      "panel": "parents_4",
+      "title": "4 Indian Parents",
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "panel": "The Indian Parents Panel (Deepak, Kavita, Ramesh, Shobha)",
+        "verdict": "SHIP_READY",
+        "summary": "The panel is unanimous: this is the cleanest, most trustworthy edtech interface we have seen. The 'Zero Ratta' messaging and 'No Login' barrier removal are perfect for the Indian context, and the 'For Parents' page successfully alleviates all anxiety regarding hidden costs or distractions.",
+        "scores_10": {
+          "first_time_clarity": 10,
+          "themes_and_visual_craft": 9,
+          "navigation_and_for_parents": 10,
+          "chapter_page_utility": 9,
+          "stay_and_retention": 9
+        },
+        "biggest_wins": [
+          "The 'No Login Required' and 'Zero Ads' badges are the ultimate trust signals for parents.",
+          "The 'Paper' theme is a brilliant, thoughtful differentiator that signals 'serious study' rather than 'entertainment'.",
+          "The 'For Parents' page is perfectly written\u2014it answers the 'is this a trap?' question in under 30 seconds.",
+          "Mobile layout is exceptionally clean; it feels like a native app rather than a clunky web page."
+        ],
+        "remaining_gaps": [
+          {
+            "severity": "P2",
+            "issue": "The 'For Parents' pill in the header might be missed by non-tech parents on smaller screens.",
+            "suggested_fix": "Add a subtle pulse animation or a slightly higher contrast border to the 'For Parents' pill to draw the eye."
+          },
+          {
+            "severity": "P2",
+            "issue": "On mobile, the 'Start Chapter 1' button takes up significant vertical space.",
+            "suggested_fix": "Ensure the 'Browse All Chapters' button remains visible in the initial viewport on standard 390px devices."
+          }
+        ]
+      }
+    }
+  ],
+  "synthesis": "# Executive Review: Frame Sutra v3 (Final 24-Persona Panel)\n\n**To:** Core Product & Engineering Teams  \n**From:** Principal Product & Design Reviewer  \n**Date:** Final Live 24-Persona Review (EdTech Pros, Visual Craft/IA Experts, Class 9 Students, CBSE Teachers, Indian Parents)  \n\n---\n\n### 1. Overall Launch Verdict & Scorecard\n\n**Unanimous Verdict: SHIP_READY**  \nAll 24 personas across 5 panels have cleared Frame Sutra v3 for production deployment. The product successfully bridges the gap between rigorous academic alignment (NCERT 2026 Ganita Manjari) and modern, frictionless consumer tech UX.\n\n| Evaluation Criteria | Average Score (/10) |\n| :--- | :---: |\n| **First-Time Clarity & Onboarding** | 9.6 / 10 |\n| **Themes & Visual Craft** | 9.7 / 10 |\n| **Navigation & Parent Trust** | 9.3 / 10 |\n| **Chapter Page Utility** | 9.4 / 10 |\n| **Stay & Retention (Engagement)** | 9.5 / 10 |\n\n---\n\n### 2. What Truly Works Now (Across All 24 Personas)\n*   **Frictionless Entry:** Zero-login onboarding with immediate 1-click access to Chapter 1 video lessons entirely eliminates bounce rates for students and impatient parents.\n*   **The Paper Grid Aesthetic:** The authentic math-notebook paper theme with graph grid lines is universally praised as a masterstroke that signals \"serious study\" over entertainment distractions.\n*   **Structured Chapter Hubs:** Replacing messy YouTube playlists with a clean vertical layout containing explicit durations, clickable timestamps, One-Shot Express recaps, and mind maps.\n*   **The Trust Layer (\"For Parents\"):** Direct, transparent messaging addressing ads, tuition replacement, and progress tracking without forcing signups or triggering sales call anxiety.\n\n---\n\n### 3. Honest Remaining Gaps & Polish Opportunities\n*   **P0 Severity:** **Zero (0).** No blockers, crashes, or severe usability flaws identified by any panel.\n\n*   **P1 Severity (High-Priority Polish):**\n    *   *Global Header Weight:* The 'Sign in' button currently holds higher visual contrast than the primary \"Start Chapter 1\" CTA, and the 'For Parents' pill risks low discovery. *(Fix: De-emphasize Sign-In to a ghost button; add a 1px border accent or hover state to the Parents pill).*\n\n*   **P2 Severity (Fast-Follow Enhancements):**\n    *   *Mobile Edge-to-Edge Safety:* Ensure `env(safe-area-inset-bottom)` padding is dynamically applied to the mobile bottom navigation bar.\n    *   *Subject Tabs Curiosity:* Add subtle email/notify interactions for upcoming subjects (Science, SST, English) currently marked with 'Soon' badges.\n    *   *Viewport Real Estate:* Ensure the \"Browse All Chapters\" CTA remains above the fold on compact 390px mobile viewports.\n\n---\n\n### 4. One-Line Group Verdicts\n*   **EdTech Product & Growth Pros:** \"World-class K-12 onboarding and structured utility with zero-friction engagement.\"\n*   **Visual Craft, Color & IA Pros:** \"A rare fusion of academic precision and high-fidelity UI that strips away playlist noise.\"\n*   **Class 9 Students:** \"Instant access, zero login hurdles, and the paper graph grid make studying actually enjoyable.\"\n*   **CBSE Maths Teachers:** \"Exceptional CBSE alignment wrapped in an intuitive design that respects classroom pedagogy.\"\n*   **Indian Parents:** \"The ultimate trust signal\u2014completely ad-free, no hidden traps, and transparent progress tracking.\"",
+  "audit": [
+    {
+      "tag": "pros_product_4g",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1784,
+      "status": "ok",
+      "latency_ms": 10850
+    },
+    {
+      "tag": "pros_visual_color_ia",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1578,
+      "status": "ok",
+      "latency_ms": 5284
+    },
+    {
+      "tag": "students_8",
+      "model": "gemini-3-flash-preview",
+      "thinking": "high",
+      "thoughts_tok": 0,
+      "status": "rate_limited_429",
+      "latency_ms": 97
+    },
+    {
+      "tag": "students_8",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1600,
+      "status": "ok",
+      "latency_ms": 5996
+    },
+    {
+      "tag": "teachers_4",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1241,
+      "status": "ok",
+      "latency_ms": 6137
+    },
+    {
+      "tag": "parents_4",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1140,
+      "status": "ok",
+      "latency_ms": 5033
+    },
+    {
+      "tag": "final_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1324,
+      "status": "ok",
+      "latency_ms": 6142
+    }
+  ]
+}
