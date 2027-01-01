@@ -259,7 +259,10 @@ export function HomePage({ onOpenJump }: HomePageProps) {
 
   return (
     <main className="page">
-      <div className="container" style={{ display: 'grid', gap: 28 }}>
+      <div
+        className="container"
+        style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', minWidth: 0, gap: 28 }}
+      >
         {/* 1. Zero-Thumbnail, 3-Second Stranger Clarity Hero + Clear Class Selector + Graphic Zine SVG */}
         <section
           className="surface-card hero-zine-shell"
@@ -598,7 +601,10 @@ export function HomePage({ onOpenJump }: HomePageProps) {
 
         {/* 2. Compact OTT Continue Watching Rail (112x63 lazy mqdefault.jpg ~12 KB, zero CLS) */}
         {continueItems.length > 0 && (
-          <section aria-label="Continue watching" style={{ display: 'grid', gap: 12 }}>
+          <section
+            aria-label="Continue watching"
+            style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', minWidth: 0, gap: 12 }}
+          >
             <div className="ott-section-head">
               <h2 className="ott-section-title">Continue Watching</h2>
               <span className="small muted">Scroll left or right to resume any lesson</span>
@@ -769,7 +775,10 @@ export function HomePage({ onOpenJump }: HomePageProps) {
         )}
 
         {/* 3. Pick Your Chapter — Instant-Loading Typographic Chapter Cards (Zero Thumbnail Wall) */}
-        <section aria-label="Pick your chapter" style={{ display: 'grid', gap: 14 }}>
+        <section
+          aria-label="Pick your chapter"
+          style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', minWidth: 0, gap: 14 }}
+        >
           <div className="ott-section-head">
             <div className="fs-subject-rail" role="tablist" aria-label="Subjects">
               {ALL_SUBJECTS.map((sub) => {
@@ -1055,7 +1064,7 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                     key={w.id}
                     to={`/watch/${w.lesson_slug}?t=${Math.floor(w.time_sec)}&autoplay=1`}
                     className="ott-card"
-                    style={{ flex: '0 0 272px', padding: 14, gap: 8 }}
+                    style={{ flex: '0 0 min(272px, 78vw)', padding: 14, gap: 8 }}
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
                       <span className="pill pill-amber mono" style={{ fontSize: '0.72rem' }}>
@@ -1097,7 +1106,10 @@ export function HomePage({ onOpenJump }: HomePageProps) {
 
         {/* 5. One-Shot Express Revisions — Compact OTT Thumbnail Rail (112x63 lazy mqdefault.jpg, zero CLS) */}
         {oneShotItems.length > 0 && (
-          <section aria-label="One-shot express revisions" style={{ display: 'grid', gap: 12 }}>
+          <section
+            aria-label="One-shot express revisions"
+            style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', minWidth: 0, gap: 12 }}
+          >
             <div className="ott-section-head">
               <div>
                 <h2 className="ott-section-title">One-Shot Express Revisions</h2>
