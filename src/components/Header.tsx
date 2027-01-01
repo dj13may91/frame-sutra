@@ -11,6 +11,7 @@ import {
   Notebook,
   Search,
   Settings,
+  ShieldCheck,
   SlidersHorizontal,
   Sun,
   User,
@@ -343,12 +344,6 @@ export function Header({ onOpenJump }: HeaderProps) {
               Tests
             </NavLink>
             <NavLink
-              to="/parents"
-              className={({ isActive }) => `nav-pill-link ${isActive ? 'active' : ''}`}
-            >
-              For Parents
-            </NavLink>
-            <NavLink
               to="/about"
               className={() => `nav-pill-link ${isAboutRoute ? 'active' : ''}`}
             >
@@ -357,6 +352,14 @@ export function Header({ onOpenJump }: HeaderProps) {
           </nav>
 
           <div className="header-actions">
+            <NavLink
+              to="/parents"
+              className={({ isActive }) => `nav-parents-utility ${isActive ? 'active' : ''}`}
+            >
+              <ShieldCheck size={13} aria-hidden="true" />
+              <span>For Parents</span>
+            </NavLink>
+
             <button
               type="button"
               className="btn btn-sm header-jump-btn"
