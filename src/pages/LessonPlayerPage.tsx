@@ -173,11 +173,23 @@ export function LessonPlayerPage() {
       setIsStudyFullscreen(active);
       if (!active) {
         setFsNoteOpen(false);
+        setNoteBtnPos(null);
+        setNoteDrawerPos(null);
+      }
+    };
+    const onResize = () => {
+      if (isStudyFullscreen) {
+        setNoteBtnPos(null);
+        setNoteDrawerPos(null);
       }
     };
     document.addEventListener('fullscreenchange', onFsChange);
-    return () => document.removeEventListener('fullscreenchange', onFsChange);
-  }, []);
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => {
+      document.removeEventListener('fullscreenchange', onFsChange);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [isStudyFullscreen]);
 
   const handleToggleStudyFullscreen = async () => {
     const shell = playerShellRef.current;
