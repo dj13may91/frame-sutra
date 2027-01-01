@@ -617,63 +617,84 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                     flex: '0 0 min(356px, 84vw)',
                     padding: '14px 14px 17px',
                     flexDirection: 'row',
-                    alignItems: 'center',
+                    alignItems: 'flex-start',
                     gap: 13,
                   }}
                 >
                   <div
                     style={{
-                      position: 'relative',
-                      width: 112,
-                      height: 63,
-                      borderRadius: 6,
-                      overflow: 'hidden',
+                      display: 'grid',
+                      gap: 7,
                       flexShrink: 0,
-                      border: '1px solid var(--border-hairline)',
-                      background:
-                        'linear-gradient(135deg, var(--bg-subtle) 0%, var(--bg-inset) 100%)',
+                      width: 112,
+                      justifyItems: 'start',
                     }}
                   >
-                    <img
-                      src={`https://i.ytimg.com/vi/${lesson.youtube_video_id}/mqdefault.jpg`}
-                      alt=""
-                      width={112}
-                      height={63}
-                      loading="lazy"
-                      decoding="async"
+                    <div
                       style={{
-                        width: '100%',
-                        height: '100%',
-                        objectFit: 'cover',
-                        display: 'block',
-                      }}
-                    />
-                    <span
-                      aria-hidden="true"
-                      style={{
-                        position: 'absolute',
-                        inset: 0,
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        background: 'rgba(9, 13, 22, 0.22)',
+                        position: 'relative',
+                        width: 112,
+                        height: 63,
+                        borderRadius: 6,
+                        overflow: 'hidden',
+                        border: '1px solid var(--border-hairline)',
+                        background:
+                          'linear-gradient(135deg, var(--bg-subtle) 0%, var(--bg-inset) 100%)',
                       }}
                     >
-                      <span
+                      <img
+                        src={`https://i.ytimg.com/vi/${lesson.youtube_video_id}/mqdefault.jpg`}
+                        alt=""
+                        width={112}
+                        height={63}
+                        loading="lazy"
+                        decoding="async"
                         style={{
-                          width: 28,
-                          height: 28,
-                          borderRadius: '50%',
-                          background: 'rgba(9, 13, 22, 0.78)',
-                          color: '#ffffff',
-                          display: 'inline-flex',
+                          width: '100%',
+                          height: '100%',
+                          objectFit: 'cover',
+                          display: 'block',
+                        }}
+                      />
+                      <span
+                        aria-hidden="true"
+                        style={{
+                          position: 'absolute',
+                          inset: 0,
+                          display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          border: '1px solid rgba(255, 255, 255, 0.3)',
+                          background: 'rgba(9, 13, 22, 0.22)',
                         }}
                       >
-                        <Play size={13} fill="currentColor" style={{ marginLeft: 1 }} />
+                        <span
+                          style={{
+                            width: 28,
+                            height: 28,
+                            borderRadius: '50%',
+                            background: 'rgba(9, 13, 22, 0.78)',
+                            color: '#ffffff',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            border: '1px solid rgba(255, 255, 255, 0.3)',
+                          }}
+                        >
+                          <Play size={13} fill="currentColor" style={{ marginLeft: 1 }} />
+                        </span>
                       </span>
+                    </div>
+
+                    <span
+                      className="pill pill-accent"
+                      style={{
+                        fontSize: '0.75rem',
+                        padding: '2px 7px',
+                        fontWeight: 600,
+                        whiteSpace: 'nowrap',
+                      }}
+                    >
+                      {course?.subject ?? 'Maths'} · Ch {pad2(chapter?.number ?? 1)}
                     </span>
                   </div>
 
@@ -681,26 +702,20 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                     <div
                       style={{
                         display: 'flex',
-                        justifyContent: 'space-between',
+                        justifyContent: 'flex-end',
                         alignItems: 'center',
-                        gap: 6,
                       }}
                     >
-                      <span
-                        className="pill pill-accent"
-                        style={{ fontSize: '0.75rem', padding: '2px 7px', fontWeight: 600 }}
-                      >
-                        {course?.subject ?? 'Maths'} · Ch {pad2(chapter?.number ?? 1)}
-                      </span>
-                      <span className="mono small muted" style={{ fontSize: '0.72rem', whiteSpace: 'nowrap' }}>
+                      <span className="mono small muted" style={{ fontSize: '0.75rem', whiteSpace: 'nowrap' }}>
                         {remainingSec > 30 ? `${Math.ceil(remainingSec / 60)}m left` : 'Almost done'}
                       </span>
                     </div>
                     <h3
                       className="ott-card-title"
                       style={{
-                        fontSize: '0.91rem',
+                        fontSize: '0.92rem',
                         lineHeight: 1.28,
+                        textWrap: 'wrap',
                         display: '-webkit-box',
                         WebkitLineClamp: 2,
                         WebkitBoxOrient: 'vertical',
@@ -712,7 +727,7 @@ export function HomePage({ onOpenJump }: HomePageProps) {
                     <div
                       className="small muted"
                       style={{
-                        fontSize: '0.76rem',
+                        fontSize: '0.78rem',
                         lineHeight: 1.32,
                         display: '-webkit-box',
                         WebkitLineClamp: 2,

@@ -144,6 +144,7 @@ export function AccountPage() {
   const [avatarFailed, setAvatarFailed] = useState(false);
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
+  const [confirmDeleteNoteId, setConfirmDeleteNoteId] = useState<string | null>(null);
   const [deletingData, setDeletingData] = useState(false);
   const [chapterFilter, setChapterFilter] = useState<'all' | 'started'>('all');
 
@@ -827,16 +828,48 @@ export function AccountPage() {
                               </div>
                             </div>
 
-                            <button
-                              type="button"
-                              className="btn btn-sm btn-ghost"
-                              onClick={() => deleteLessonNote(n.id)}
-                              aria-label={`Delete note from ${n.lesson_code} at ${formatDuration(n.time_sec)}`}
-                              title="Delete note"
-                              style={{ color: 'var(--danger)', padding: '4px 6px', flexShrink: 0 }}
-                            >
-                              <Trash2 size={14} aria-hidden="true" />
-                            </button>
+                            {confirmDeleteNoteId === n.id ? (
+                              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
+                                <button
+                                  type="button"
+                                  className="btn btn-sm"
+                                  onClick={() => {
+                                    deleteLessonNote(n.id);
+                                    setConfirmDeleteNoteId(null);
+                                  }}
+                                  aria-label={`Confirm delete note from ${n.lesson_code} at ${formatDuration(n.time_sec)}`}
+                                  style={{
+                                    padding: '4px 8px',
+                                    fontSize: '0.75rem',
+                                    fontWeight: 700,
+                                    color: '#ffffff',
+                                    background: 'var(--danger)',
+                                    borderColor: 'var(--danger)',
+                                  }}
+                                >
+                                  Delete
+                                </button>
+                                <button
+                                  type="button"
+                                  className="btn btn-sm btn-ghost"
+                                  onClick={() => setConfirmDeleteNoteId(null)}
+                                  style={{ padding: '4px 8px', fontSize: '0.75rem' }}
+                                >
+                                  Cancel
+                                </button>
+                              </div>
+                            ) : (
+                              <button
+                                type="button"
+                                className="btn btn-sm btn-ghost"
+                                onClick={() => setConfirmDeleteNoteId(n.id)}
+                                aria-label={`Delete note from ${n.lesson_code} at ${formatDuration(n.time_sec)}`}
+                                title="Delete note"
+                                style={{ color: 'var(--danger)', padding: '4px 6px', flexShrink: 0 }}
+                              >
+                                <Trash2 size={14} aria-hidden="true" />
+                              </button>
+                            )}
                           </article>
                         ))}
                       </div>

@@ -1,0 +1,193 @@
+{
+  "tallies": {
+    "q1_fullscreen": {
+      "STUDY_FS_DEFAULT_FS0": 48
+    },
+    "q2_highlight_controls": {
+      "HIGHLIGHT_CONTROLS": 48
+    },
+    "q3_delete_confirm": {
+      "INLINE_CONFIRM": 48
+    },
+    "q4_card_layout": {
+      "UNBALANCE_AND_PILL_BELOW_THUMB": 48
+    }
+  },
+  "cohorts": [
+    {
+      "id": "students_8",
+      "title": "8 Class 9 Students",
+      "count": 8,
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "cohort_id": "class_9_students_8_mix",
+        "q1_fullscreen": "STUDY_FS_DEFAULT_FS0",
+        "q2_highlight_controls": "HIGHLIGHT_CONTROLS",
+        "q3_delete_confirm": "INLINE_CONFIRM",
+        "q4_card_layout": "UNBALANCE_AND_PILL_BELOW_THUMB",
+        "reasoning": "Students preferred seamless fullscreen notes and highlighted controls for quick access during fast-paced study sessions. Inline deletion and optimized card layout reduce visual clutter, making it easier to resume coordinate geometry lessons without distraction."
+      }
+    },
+    {
+      "id": "new_8_personas",
+      "title": "8 Edge Personas (Rural Parent, C10 Topper, ADHD, Shorts Viewer, Low-RAM, DPDP)",
+      "count": 8,
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "cohort_id": "8_edge_personas",
+        "q1_fullscreen": "STUDY_FS_DEFAULT_FS0",
+        "q2_highlight_controls": "HIGHLIGHT_CONTROLS",
+        "q3_delete_confirm": "INLINE_CONFIRM",
+        "q4_card_layout": "UNBALANCE_AND_PILL_BELOW_THUMB",
+        "reasoning": "Enforcing STUDY_FS_DEFAULT_FS0 and highlighting toolbar controls ensures distraction-free study loops for ADHD and low-RAM students. Fixing the card title wrap and placing the pill below the thumbnail optimizes vertical space and readability across all edge personas."
+      }
+    },
+    {
+      "id": "teachers_4",
+      "title": "4 CBSE Maths Teachers",
+      "count": 4,
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "cohort_id": "cbse_math_teachers_4",
+        "q1_fullscreen": "STUDY_FS_DEFAULT_FS0",
+        "q2_highlight_controls": "HIGHLIGHT_CONTROLS",
+        "q3_delete_confirm": "INLINE_CONFIRM",
+        "q4_card_layout": "UNBALANCE_AND_PILL_BELOW_THUMB",
+        "reasoning": "We prefer keeping our synchronized notes visible alongside the video for effective lesson delivery and doubt-solving. The corrected text wrapping and cleaner thumbnail alignment improve readability for students reviewing homework on mobile screens."
+      }
+    },
+    {
+      "id": "parents_4",
+      "title": "4 Indian Parents",
+      "count": 4,
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "cohort_id": "Deepak Joshi",
+        "q1_fullscreen": "STUDY_FS_DEFAULT_FS0",
+        "q2_highlight_controls": "HIGHLIGHT_CONTROLS",
+        "q3_delete_confirm": "INLINE_CONFIRM",
+        "q4_card_layout": "UNBALANCE_AND_PILL_BELOW_THUMB",
+        "reasoning": "I prefer the Study Fullscreen mode to keep my son focused on the notes rather than YouTube distractions. The inline confirm is much faster for managing study progress without unnecessary pop-ups."
+      }
+    },
+    {
+      "id": "media_ux_6",
+      "title": "6 Media, UX & Social Media Executives",
+      "count": 6,
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "cohort_id": "media_ux_executives_v1",
+        "q1_fullscreen": "STUDY_FS_DEFAULT_FS0",
+        "q2_highlight_controls": "HIGHLIGHT_CONTROLS",
+        "q3_delete_confirm": "INLINE_CONFIRM",
+        "q4_card_layout": "UNBALANCE_AND_PILL_BELOW_THUMB",
+        "reasoning": "Our executive cohort prioritized eliminating layout awkwardness and enhancing study focus by switching to inline confirms, unbalancing text-wrap for natural line breaks, and defaulting to Study Fullscreen with notes. Highlighting key player controls ensures students quickly discover essential learning tools without friction."
+      }
+    },
+    {
+      "id": "brand_theme_6",
+      "title": "6 Brand, Theme & Visual Design Heads",
+      "count": 6,
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "cohort_id": "UX_DESIGN_CONSENSUS_001",
+        "q1_fullscreen": "STUDY_FS_DEFAULT_FS0",
+        "q2_highlight_controls": "HIGHLIGHT_CONTROLS",
+        "q3_delete_confirm": "INLINE_CONFIRM",
+        "q4_card_layout": "UNBALANCE_AND_PILL_BELOW_THUMB",
+        "reasoning": "The team prioritizes a focused, distraction-free study environment by ensuring the Notes overlay remains accessible over native fullscreen. We also selected inline interactions and optimized card typography to maximize readability and space efficiency."
+      }
+    },
+    {
+      "id": "edtech_pros_8",
+      "title": "8 Consumer EdTech, 4G & Visual Craft Pros",
+      "count": 8,
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "cohort_id": "8 Consumer EdTech, 4G & Visual Craft Pros",
+        "q1_fullscreen": "STUDY_FS_DEFAULT_FS0",
+        "q2_highlight_controls": "HIGHLIGHT_CONTROLS",
+        "q3_delete_confirm": "INLINE_CONFIRM",
+        "q4_card_layout": "UNBALANCE_AND_PILL_BELOW_THUMB",
+        "reasoning": "We prioritized forced Study Fullscreen with highlighted controls to keep 14-year-old learners deeply engaged without YouTube distractions. Fixing the card typography and thumbnail alignment eliminates awkward line wraps and dead space for a polished mobile experience."
+      }
+    },
+    {
+      "id": "specialists_4",
+      "title": "4 Adversarial Specialists (Tier-3, Crammer, Principal, WCAG A11y)",
+      "count": 4,
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "cohort_id": "adversarial-specialists-tier3-crammer-principal-a11y",
+        "q1_fullscreen": "STUDY_FS_DEFAULT_FS0",
+        "q2_highlight_controls": "HIGHLIGHT_CONTROLS",
+        "q3_delete_confirm": "INLINE_CONFIRM",
+        "q4_card_layout": "UNBALANCE_AND_PILL_BELOW_THUMB",
+        "reasoning": "Enforcing STUDY_FS_DEFAULT_FS0 and highlighting key controls ensures students never lose the crucial Notes overlay during intense revision. Unbalancing the title wrap and moving the pill below the thumbnail maximizes readability and eliminates dead vertical space on mobile and smartboards."
+      }
+    }
+  ],
+  "audit": [
+    {
+      "tag": "r10_teachers_4",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latency_ms": 3341
+    },
+    {
+      "tag": "r10_parents_4",
+      "model": "gemini-3.1-flash-lite",
+      "status": "ok",
+      "latency_ms": 3525
+    },
+    {
+      "tag": "r10_students_8",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latency_ms": 4692
+    },
+    {
+      "tag": "r10_new_8_personas",
+      "model": "gemini-3.1-flash-lite",
+      "status": "ValueError",
+      "latency_ms": 5002
+    },
+    {
+      "tag": "r10_brand_theme_6",
+      "model": "gemini-3.1-flash-lite",
+      "status": "ok",
+      "latency_ms": 2151
+    },
+    {
+      "tag": "r10_media_ux_6",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latency_ms": 2440
+    },
+    {
+      "tag": "r10_specialists_4",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latency_ms": 3732
+    },
+    {
+      "tag": "r10_new_8_personas",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latency_ms": 4541
+    },
+    {
+      "tag": "r10_edtech_pros_8",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latency_ms": 5194
+    },
+    {
+      "tag": "r10_synth",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latency_ms": 5738
+    }
+  ],
+  "synthesis": "# 48-Persona UX Consensus Summary\n\nAcross all 8 diverse cohorts (48 total personas including students, teachers, parents, edtech pros, and edge cases), voting achieved a **100% unanimous consensus (48/48)** across all decisions:\n\n* **Q1 (Fullscreen):** `STUDY_FS_DEFAULT_FS0` (48/48)\n* **Q2 (Controls):** `HIGHLIGHT_CONTROLS` (48/48)\n* **Q3 (Deletion):** `INLINE_CONFIRM` (48/48)\n* **Q4 (Card Layout):** `UNBALANCE_AND_PILL_BELOW_THUMB` (48/48)\n\n### Key Nuances\n* **YouTube `fs=0` Tradeoff:** Overriding native video fullscreen (`fs=0`) ensures synchronized study notes remain visible. This intentional friction blocks YouTube-induced distractions, aids ADHD focus, and preserves dual-screen teacher workflows.\n* **Mobile Landscape & Layout:** Placing category pills below thumbnails and unbalancing title text-wraps optimizes vertical space on constrained mobile viewports and smartboards, eliminating dead-zone awkwardness.\n\n### Final Build Spec\n1. **Fullscreen Mode:** Enforce `STUDY_FS_DEFAULT_FS0` to keep the notes overlay anchored during playback.\n2. **Control Discovery:** Apply `HIGHLIGHT_CONTROLS` to primary learning actions for low-friction onboarding.\n3. **Action Flow:** Implement `INLINE_CONFIRM` for swift, zero-popup progress management.\n4. **Card UI:** Deploy `UNBALANCE_AND_PILL_BELOW_THUMB` to maximize readability and vertical efficiency on mobile."
+}
