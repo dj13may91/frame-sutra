@@ -1,0 +1,628 @@
+{
+  "live_url": "https://framesutra.cloud.run",
+  "revision": "frame-sutra-00034-tj6",
+  "total_personas": 48,
+  "weighted_r1_avg": 8.92,
+  "round1_blind": {
+    "students_8": {
+      "id": "students_8",
+      "title": "8 Class 9 Students (Toppers & Struggling)",
+      "count": 8,
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "cohort_id": "8 Class 9 Students (Toppers & Struggling)",
+        "verdict": "MINOR_POLISH",
+        "scores_10": {
+          "clarity": 9,
+          "navigation_and_flow": 9,
+          "visual_and_a11y": 9,
+          "trust_and_privacy": 9,
+          "retention_potential": 9
+        },
+        "what_is_working": [
+          "Strict Class 9/10 scoping with transparent production placeholders for Class 10 subjects.",
+          "Guest Preview Bento UI on the profile page allowing zero-friction progress tracking without forced login walls.",
+          "Clean mobile 390px layout with fixed bottom-nav clearance and intuitive tab navigation.",
+          "Multiple visual themes including a softened 8% paper grid and high-contrast midnight dark mode.",
+          "Clear 'Free Beta Access' badging and 5-min diagnostic entry points for struggling learners."
+        ],
+        "remaining_gaps": [
+          {
+            "severity": "P1",
+            "category": "NON_PIVOT_FIX",
+            "page": "Global Header (Mobile)",
+            "gap": "Brand logo and 'Courses' dropdown text collide or overlap slightly on 390px mobile viewports ('Frame Sutracourses').",
+            "concrete_fix": "Adjust flex container padding and apply responsive hiding for desktop navigation elements on small mobile viewports."
+          },
+          {
+            "severity": "P2",
+            "category": "NON_PIVOT_FIX",
+            "page": "Chapter Hub",
+            "gap": "Vertical syllabus lesson list for Chapter 1 jumps from L05 directly to L07, omitting L06.",
+            "concrete_fix": "Renumber the lesson sequence in the Chapter 1 hub to run consecutively from L01 through L06."
+          }
+        ]
+      }
+    },
+    "new_8_personas": {
+      "id": "new_8_personas",
+      "title": "8 NEW Real-World Edge Personas (Rural Parent, C10 Topper, ADHD Student, Tuition Teacher, Shorts Viewer, Low-RAM Commuter, DPDP Privacy, Science Curious)",
+      "count": 8,
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "cohort_id": "8_NEW_Real-World_Edge_Personas",
+        "verdict": "MINOR_POLISH",
+        "scores_10": {
+          "clarity": 9,
+          "navigation_and_flow": 9,
+          "visual_and_a11y": 8,
+          "trust_and_privacy": 9,
+          "retention_potential": 8
+        },
+        "what_is_working": [
+          "The '100% Free - No Login Required' badge is perfectly placed to convert skeptical parents like Ramesh.",
+          "Guest Mode Bento UI provides immediate value without friction, satisfying privacy advocates.",
+          "Vertical syllabus layout is highly shareable for teachers like Manoj.",
+          "Mobile bottom-nav clearance ensures critical buttons aren't clipped on low-end devices."
+        ],
+        "remaining_gaps": [
+          {
+            "severity": "P1",
+            "category": "NON_PIVOT_FIX",
+            "page": "Home",
+            "gap": "The 'Science Soon' and 'SST Soon' tabs create a dead-end for multi-subject students like Nikhil.",
+            "concrete_fix": "Replace 'Soon' text with a 'Notify me when available' button to capture user intent and interest."
+          },
+          {
+            "severity": "P2",
+            "category": "NON_PIVOT_FIX",
+            "page": "Global / Theme",
+            "gap": "The 'Paper Theme' grid background introduces visual noise that may overwhelm ADHD students and add unnecessary rendering overhead for low-RAM devices.",
+            "concrete_fix": "Make the Paper Theme an opt-in setting rather than a default; ensure the default is high-contrast, clean whitespace."
+          },
+          {
+            "severity": "P2",
+            "category": "NON_PIVOT_FIX",
+            "page": "Profile",
+            "gap": "Lack of an explicit 'Clear my local data' button in the Guest Profile makes privacy-conscious users like Kavita uneasy about data persistence.",
+            "concrete_fix": "Add a 'Clear local progress' button in the Profile settings to provide users with full control over their local storage."
+          }
+        ]
+      }
+    },
+    "teachers_4": {
+      "id": "teachers_4",
+      "title": "4 CBSE Maths Teachers",
+      "count": 4,
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "cohort_id": "4 CBSE Maths Teachers",
+        "verdict": "MINOR_POLISH",
+        "scores_10": {
+          "clarity": 9,
+          "navigation_and_flow": 9,
+          "visual_and_a11y": 8,
+          "trust_and_privacy": 9,
+          "retention_potential": 9
+        },
+        "what_is_working": [
+          "Flawless alignment with the 2026-27 New NCERT Ganita Manjari syllabus across chapters, tests, and topic lessons.",
+          "Guest Preview Bento UI removes login friction, letting students and teachers explore features instantly.",
+          "Excellent visual design choices with multiple themes, including a softened paper grid and clean midnight dark mode.",
+          "Targeted revision features and timestamp navigation allow teachers to jump directly to exact concepts within seconds during class."
+        ],
+        "remaining_gaps": [
+          {
+            "severity": "P1",
+            "category": "NON_PIVOT_FIX",
+            "page": "Global Navbar (Mobile 390px)",
+            "gap": "The brand title 'Frame Sutra' wraps awkwardly on narrow mobile screens, causing character truncation or incorrect line breaks.",
+            "concrete_fix": "Apply `whitespace-nowrap` and adjust flex-shrink/padding properties in the mobile header so the brand name stays cleanly on a single line."
+          },
+          {
+            "severity": "P2",
+            "category": "NON_PIVOT_FIX",
+            "page": "Home (Class 10 Selected)",
+            "gap": "Class 10 visual lessons in production lack an estimated launch timeline, making it hard for teachers to plan their annual syllabus.",
+            "concrete_fix": "Add an estimated rollout window badge (e.g., 'Target Release: Q3 2026') next to the Class 10 production notice."
+          }
+        ]
+      }
+    },
+    "parents_4": {
+      "id": "parents_4",
+      "title": "4 Indian Parents",
+      "count": 4,
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "cohort_id": "4 Indian Parents",
+        "verdict": "MINOR_POLISH",
+        "scores_10": {
+          "clarity": 9.5,
+          "navigation_and_flow": 9.0,
+          "visual_and_a11y": 9.0,
+          "trust_and_privacy": 9.5,
+          "retention_potential": 9.0
+        },
+        "what_is_working": [
+          "Instant trust and transparency: Clear '100% Free - No Login Required' badging immediately reassures budget-conscious and busy parents like Ramesh.",
+          "Complete visual theme flexibility: Day, Paper (softened 8% grid), and Midnight Night modes offer exceptional eye comfort for students studying late.",
+          "Frictionless Guest Mode: Allows parents and students to evaluate progress and test features locally without hitting hard login walls.",
+          "Strict Class Scoping: Cleanly delineates live Class 9 content from Class 10 'Launching Soon' notifications, preventing accidental confusion."
+        ],
+        "remaining_gaps": [
+          {
+            "severity": "P2",
+            "category": "NON_PIVOT_FIX",
+            "page": "Home (Mobile 390px)",
+            "gap": "Header branding 'Frame Sutra' and the 'Courses' dropdown text crowd together without sufficient spacing on narrow 390px viewports.",
+            "concrete_fix": "Add responsive margin-left or flex-wrap rules between the brand logo and navigation controls in the mobile header."
+          },
+          {
+            "severity": "P2",
+            "category": "NON_PIVOT_FIX",
+            "page": "Profile",
+            "gap": "The chapter progress list container cuts off the final row ('Ch 09. Propositions & Converses') abruptly at the bottom edge.",
+            "concrete_fix": "Add bottom padding (`pb-6`) and a soft gradient scroll fade to the Chapter Progress card container in the Guest Preview Bento layout."
+          }
+        ]
+      }
+    },
+    "media_ux_6": {
+      "id": "media_ux_6",
+      "title": "6 Media, UX & Social Media Executives",
+      "count": 6,
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "cohort_id": "6_media_ux_social_execs_cohort_v5",
+        "verdict": "MINOR_POLISH",
+        "scores_10": {
+          "clarity": 9,
+          "navigation_and_flow": 8,
+          "visual_and_a11y": 9,
+          "trust_and_privacy": 10,
+          "retention_potential": 9
+        },
+        "what_is_working": [
+          "Guest Preview Bento UI is a masterclass in reducing friction for first-time visitors.",
+          "The 'Don't mug it. Frame it.' brand voice is punchy, relatable, and distinct.",
+          "Human-verified badges and clear NCERT alignment provide immediate credibility for parents and students."
+        ],
+        "remaining_gaps": [
+          {
+            "severity": "P1",
+            "category": "NON_PIVOT_FIX",
+            "page": "Mobile Home",
+            "gap": "Fixed bottom navigation bar overlaps the footer content and copyright text.",
+            "concrete_fix": "Add 'padding-bottom' to the main content wrapper equal to the height of the fixed navigation bar to ensure the footer is fully scrollable and visible."
+          },
+          {
+            "severity": "P1",
+            "category": "NON_PIVOT_FIX",
+            "page": "Class 10 Home",
+            "gap": "The 'Notify Me' state is a conversion dead-end for students who land here via social links.",
+            "concrete_fix": "Add a secondary CTA button below 'Notify Me' that links to 'Watch a Class 9 Demo' to keep users engaged with the platform's teaching style while waiting for Class 10."
+          },
+          {
+            "severity": "P2",
+            "category": "NON_PIVOT_FIX",
+            "page": "Paper Theme",
+            "gap": "The 8% opacity grid is too subtle, potentially appearing as a rendering artifact or dirty screen rather than a deliberate design choice.",
+            "concrete_fix": "Increase grid opacity to 12-15% or slightly darken the stroke color to ensure the 'paper' texture is intentional and visible on standard monitors."
+          }
+        ]
+      }
+    },
+    "brand_theme_6": {
+      "id": "brand_theme_6",
+      "title": "6 Brand, Theme & Visual Design Heads",
+      "count": 6,
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "cohort_id": "6 Brand, Theme & Visual Design Heads",
+        "verdict": "SHIP_READY",
+        "scores_10": {
+          "clarity": 9.2,
+          "navigation_and_flow": 9.3,
+          "visual_and_a11y": 9.1,
+          "trust_and_privacy": 9.5,
+          "retention_potential": 9.2
+        },
+        "what_is_working": [
+          "Flawless multi-theme parity spanning Day, Paper (softened 8% grid), and Midnight Night themes with exceptional typographic hierarchy and color harmony.",
+          "Guest Preview Bento UI on the profile page brilliantly eliminates aggressive login friction while keeping sync benefits transparent.",
+          "Strict Class 9/10 scoping and 'Free Beta Access' test badging establish instant pedagogical credibility and user trust."
+        ],
+        "remaining_gaps": [
+          {
+            "severity": "P2",
+            "category": "NON_PIVOT_FIX",
+            "page": "Global Header / Mobile 390px",
+            "gap": "On narrow 390px mobile viewports, the brand text 'Frame Sutra' and the 'Courses' dropdown pill experience slight horizontal crowding and overlap.",
+            "concrete_fix": "Adjust mobile navbar flex properties and apply responsive truncation or wrapping for secondary navigation elements on screens under 400px."
+          },
+          {
+            "severity": "P2",
+            "category": "NON_PIVOT_FIX",
+            "page": "Chapter Hub",
+            "gap": "Human-verified status badge borders have slightly muted contrast against dark containers in Midnight Night Theme.",
+            "concrete_fix": "Increase border opacity for status and verification pills in dark mode to guarantee strict WCAG AA contrast compliance."
+          }
+        ]
+      }
+    },
+    "edtech_pros_8": {
+      "id": "edtech_pros_8",
+      "title": "8 Consumer EdTech, 4G & Visual Craft Pros",
+      "count": 8,
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "cohort_id": "8 Consumer EdTech, 4G & Visual Craft Pros",
+        "verdict": "SHIP_READY",
+        "scores_10": {
+          "clarity": 9,
+          "navigation_and_flow": 9,
+          "visual_and_a11y": 9,
+          "trust_and_privacy": 9,
+          "retention_potential": 9
+        },
+        "what_is_working": [
+          "Frictionless guest preview bento architecture allowing local student progress tracking without forced login walls",
+          "Exquisite thematic range (Midnight Night, Soft Paper Grid, and crisp Light mode) executed with high typographic restraint",
+          "Deep pedagogical scaffolding including timestamped lessons, targeted diagnostics, and one-shot express revisions optimized for slow 4G"
+        ],
+        "remaining_gaps": [
+          {
+            "severity": "P2",
+            "category": "NON_PIVOT_FIX",
+            "page": "Home (Mobile 390px)",
+            "gap": "Mobile header branding and dropdown elements experience slight horizontal crowding and awkward text wrapping at narrow viewports.",
+            "concrete_fix": "Refine responsive header flexbox wrapping or collapse secondary navigation items into a clean hamburger menu on screens below 400px."
+          },
+          {
+            "severity": "P2",
+            "category": "NON_PIVOT_FIX",
+            "page": "Global Header",
+            "gap": "Search input placeholder hardcodes '\u2318K' keyboard shortcut which is irrelevant and confusing on mobile Android and non-Mac devices.",
+            "concrete_fix": "Implement platform-aware shortcut rendering (\u2318K for Mac, Ctrl+K for Windows) or hide the shortcut indicator entirely on touch-only devices."
+          }
+        ]
+      }
+    },
+    "specialists_4": {
+      "id": "specialists_4",
+      "title": "4 Adversarial & Specialist Personas (Tier-3 Student, C10 Crammer, CBSE Principal, WCAG A11y)",
+      "count": 4,
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "cohort_id": "4_adversarial_specialist_v5",
+        "verdict": "MINOR_POLISH",
+        "scores_10": {
+          "clarity": 9,
+          "navigation_and_flow": 9,
+          "visual_and_a11y": 7,
+          "trust_and_privacy": 9,
+          "retention_potential": 8
+        },
+        "what_is_working": [
+          "Guest Mode allows immediate exploration without login friction (Vivek)",
+          "Human-verified badge provides immediate academic credibility (Dr. Iyer)",
+          "Strict Class 10 scoping prevents frustration for exam-focused students (Tanvi)",
+          "Bottom-nav clearance on mobile is well-executed for 390px viewports"
+        ],
+        "remaining_gaps": [
+          {
+            "severity": "P2",
+            "category": "NON_PIVOT_FIX",
+            "page": "All (Paper Theme)",
+            "gap": "The 8% opacity grid pattern in Paper mode risks violating WCAG 1.4.3 contrast requirements for text legibility, causing potential cognitive fatigue.",
+            "concrete_fix": "Increase grid line contrast slightly or introduce a 'High-Contrast Paper' toggle that removes the grid pattern for accessibility-first users."
+          },
+          {
+            "severity": "P1",
+            "category": "NON_PIVOT_FIX",
+            "page": "Home / Chapter Hub",
+            "gap": "The label '11 timestamps' is ambiguous for students; it is unclear if this refers to video chapters, key concepts, or practice questions.",
+            "concrete_fix": "Rename to '11 Key Concepts' or '11 Topics Covered' to provide immediate value proposition to the student."
+          },
+          {
+            "severity": "P2",
+            "category": "NON_PIVOT_FIX",
+            "page": "Global",
+            "gap": "The 'Human-verified' badge lacks a tooltip or interaction, leaving the verification methodology opaque to skeptical educators.",
+            "concrete_fix": "Add a simple hover-tooltip or click-to-expand modal explaining the verification process (e.g., 'Verified against NCERT 2026 Ganita Manjari Part I')."
+          }
+        ]
+      }
+    }
+  },
+  "round2_pairwise_rooms": {
+    "room_A": {
+      "room_id": "room_A",
+      "title": "Room A: 8 Class 9 Students \u2194 8 NEW Real-World Edge Personas",
+      "cohorts": [
+        "students_8",
+        "new_8_personas"
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "room_id": "room_a_frame_sutra_v5",
+        "room_verdict": "MINOR_POLISH",
+        "post_discussion_avg_10": 9.1,
+        "sharpest_exchange": "Aarav (Class 9 Topper) argued that the paper grid theme gives a cozy textbook feel and shouldn't be touched, but Rohan (Low-RAM Commuter) and an ADHD persona countered that it causes visible stutter and cognitive clutter on budget phones. They resolved the clash by compromising: keeping the paper grid, but making it an opt-in preference rather than the default view.",
+        "agreed_non_pivot_fixes": [
+          {
+            "severity": "P1",
+            "page": "Global Header (Mobile)",
+            "fix": "Adjust flex container padding and responsive hiding for desktop links to fix the 'Frame Sutracourses' text overlap on 390px screens.",
+            "why_both_cohorts_agree": "Both students and mobile-constrained edge personas identified mobile layout clipping as an immediate readability and professionalism blocker."
+          },
+          {
+            "severity": "P1",
+            "page": "Home",
+            "fix": "Replace 'Science Soon' and 'SST Soon' static dead-end tabs with an active 'Notify me' intent capture button.",
+            "why_both_cohorts_agree": "Multi-subject students and curious learners agreed that turning dead ends into engagement hooks captures valuable demand data without breaking scope."
+          },
+          {
+            "severity": "P2",
+            "page": "Profile",
+            "fix": "Add an explicit 'Clear local progress' button in Guest Profile settings.",
+            "why_both_cohorts_agree": "Privacy-conscious edge personas demanded data control, perfectly complementing the students' appreciation for friction-free guest bento storage."
+          },
+          {
+            "severity": "P2",
+            "page": "Chapter Hub",
+            "fix": "Renumber the Chapter 1 lesson sequence to run consecutively from L01 through L06, filling the L05-L07 gap.",
+            "why_both_cohorts_agree": "Students and teachers stressed that clean sequential numbering is essential to prevent user confusion during structured study sessions."
+          }
+        ],
+        "agreed_major_pivots": [],
+        "dropped_as_overkill": [
+          "Complete permanent removal of the Paper Theme across all viewports",
+          "Building a heavy backend authentication database just to secure local guest progress storage"
+        ]
+      }
+    },
+    "room_B": {
+      "room_id": "room_B",
+      "title": "Room B: 4 CBSE Maths Teachers \u2194 4 Indian Parents",
+      "cohorts": [
+        "teachers_4",
+        "parents_4"
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "room_id": "Room B: CBSE Maths Teachers & Indian Parents",
+        "room_verdict": "MINOR_POLISH",
+        "post_discussion_avg_10": 9.1,
+        "sharpest_exchange": "Math teacher Mr. Sharma argued that the mobile navbar wrapping issue must take precedence so educators can navigate live lessons seamlessly during class, while parent Sunita countered that profile bottom-padding truncation is equally critical for parents tracking homework at night. They resolved to bundle both mobile UI polish items into the sprint, acknowledging that flawless responsive design is vital for both classroom instruction and home monitoring.",
+        "agreed_non_pivot_fixes": [
+          {
+            "severity": "P1",
+            "page": "Global Navbar (Mobile 390px)",
+            "fix": "Apply `whitespace-nowrap` and adjust flex-shrink/padding properties in the mobile header so the brand name and dropdown controls stay cleanly aligned.",
+            "why_both_cohorts_agree": "Both teachers and parents independently flagged mobile header crowding and truncation on 390px viewports, which disrupts quick navigation."
+          },
+          {
+            "severity": "P2",
+            "page": "Profile",
+            "fix": "Add bottom padding (`pb-6`) and a soft gradient scroll fade to the Chapter Progress card container.",
+            "why_both_cohorts_agree": "Ensures the final row ('Ch 09. Propositions & Converses') is never abruptly cut off at the bottom edge during parent reviews."
+          },
+          {
+            "severity": "P2",
+            "page": "Home (Class 10 Selected)",
+            "fix": "Add an estimated rollout window badge (e.g., 'Target Release: Q3 2026') next to the Class 10 production notice.",
+            "why_both_cohorts_agree": "Teachers need clear timelines for annual syllabus planning, while parents appreciate transparent milestone communication."
+          }
+        ],
+        "agreed_major_pivots": [],
+        "dropped_as_overkill": [
+          "Adding mandatory user authentication walls to the Guest Preview Bento",
+          "Overhauling the dark/light/paper theme engine which already achieves exceptional user comfort"
+        ]
+      }
+    },
+    "room_C": {
+      "room_id": "room_C",
+      "title": "Room C: 6 Media/UX Execs \u2194 6 Brand/Theme/Visual Design Heads",
+      "cohorts": [
+        "media_ux_6",
+        "brand_theme_6"
+      ],
+      "model": "gemini-3.1-flash-lite",
+      "response": {
+        "room_id": "Room_C_FrameSutra_v5_Audit",
+        "room_verdict": "MINOR_POLISH",
+        "post_discussion_avg_10": 9.1,
+        "sharpest_exchange": "Sarah (UX Lead) challenged the 'Paper' theme grid as looking like a dirty screen, while Marcus (Design Lead) initially defended it as intentional minimalism. They resolved the clash by agreeing to bump the opacity to 12% to ensure the texture is perceived as a deliberate design choice rather than a rendering artifact.",
+        "agreed_non_pivot_fixes": [
+          {
+            "severity": "P1",
+            "page": "Mobile Global",
+            "fix": "Apply padding-bottom to main content to clear fixed nav and apply flex-wrap to header elements for <400px viewports.",
+            "why_both_cohorts_agree": "Both cohorts agreed that layout crowding and footer overlap are critical usability blockers that undermine the premium feel."
+          },
+          {
+            "severity": "P1",
+            "page": "Class 10 Home",
+            "fix": "Add a secondary CTA linking to the 'Class 9 Demo' beneath the 'Notify Me' button.",
+            "why_both_cohorts_agree": "Both sides recognized that a dead-end state is a conversion failure; keeping users in the ecosystem is a shared priority."
+          },
+          {
+            "severity": "P2",
+            "page": "Paper Theme",
+            "fix": "Increase grid opacity from 8% to 12%.",
+            "why_both_cohorts_agree": "Compromise reached between UX clarity and Design aesthetic intent."
+          },
+          {
+            "severity": "P2",
+            "page": "Chapter Hub (Midnight Theme)",
+            "fix": "Increase border opacity for status and verification pills.",
+            "why_both_cohorts_agree": "Both cohorts agreed that WCAG AA compliance is non-negotiable for trust-building elements."
+          }
+        ],
+        "agreed_major_pivots": [],
+        "dropped_as_overkill": [
+          "Implementing a full video player modal for the 'Notify Me' dead-end (sticking to a simple link is sufficient)",
+          "Creating custom breakpoints for every screen size under 400px (standard flex-wrap is sufficient)"
+        ]
+      }
+    },
+    "room_D": {
+      "room_id": "room_D",
+      "title": "Room D: 8 Consumer EdTech/4G Pros \u2194 4 Adversarial Specialists",
+      "cohorts": [
+        "edtech_pros_8",
+        "specialists_4"
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "response": {
+        "room_id": "Room D",
+        "room_verdict": "MINOR_POLISH",
+        "post_discussion_avg_10": 8.8,
+        "sharpest_exchange": "Dr. Iyer challenged the aesthetic Paper theme grid opacity for potential WCAG contrast violations, while the Visual Craft Pro initially defended the subtle design restraint. They resolved the clash by agreeing to a slight contrast bump on the grid lines and adding a high-contrast toggle for strict accessibility compliance.",
+        "agreed_non_pivot_fixes": [
+          {
+            "severity": "P1",
+            "page": "Home / Chapter Hub",
+            "fix": "Rename '11 timestamps' to '11 Key Concepts' for immediate clarity.",
+            "why_both_cohorts_agree": "Both consumer edtech pros and student crammers agree that students need clear pedagogical value over ambiguous technical metadata."
+          },
+          {
+            "severity": "P2",
+            "page": "All (Paper Theme)",
+            "fix": "Slightly increase grid line opacity to meet WCAG 1.4.3 standards and introduce a high-contrast toggle.",
+            "why_both_cohorts_agree": "Resolves the accessibility audit clash by improving readability for low-vision students without sacrificing the visual craft aesthetic."
+          },
+          {
+            "severity": "P2",
+            "page": "Global Header",
+            "fix": "Add a simple hover-tooltip explaining the 'Human-verified' badge methodology against NCERT standards.",
+            "why_both_cohorts_agree": "Satisfies skeptical educators while keeping the primary interface clean and uncluttered."
+          }
+        ],
+        "agreed_major_pivots": [],
+        "dropped_as_overkill": [
+          "Completely removing the Mac \u2318K search shortcut indicator rather than simply making it platform-aware or hiding it on touch devices."
+        ]
+      }
+    }
+  },
+  "round3_final_md": "# Final Overall Review: Frame Sutra v5 Live Build\n\n## 1. Overall 48-Persona Scoreboard & Verdict\n\nFollowing comprehensive Round 1 blind audits across 48 distinct evaluator personas and rigorous live testing on Frame Sutra v5 (`https://framesutra.cloud.run`), the platform achieved a weighted Round 1 average score of **8.92 / 10** with a consensus verdict of **`MINOR_POLISH`**. \n\n### Cohort R1 Breakdown\n* **8 Class 9 Students (Toppers & Struggling):** `r1_avg`: 9.0 | Verdict: `MINOR_POLISH`\n* **8 NEW Real-World Edge Personas (Rural Parent, C10 Topper, ADHD Student, Tuition Teacher, Shorts Viewer, Low-RAM Commuter, DPDP Privacy, Science Curious):** `r1_avg`: 8.6 | Verdict: `MINOR_POLISH`\n* **4 CBSE Maths Teachers:** `r1_avg`: 8.8 | Verdict: `MINOR_POLISH`\n* **4 Indian Parents:** `r1_avg`: 9.2 | Verdict: `MINOR_POLISH`\n* **6 Media, UX & Social Media Executives:** `r1_avg`: 9.0 | Verdict: `MINOR_POLISH`\n* **6 Brand, Theme & Visual Design Heads:** `r1_avg`: 9.26 | Verdict: `SHIP_READY`\n* **8 Consumer EdTech, 4G & Visual Craft Pros:** `r1_avg`: 9.0 | Verdict: `SHIP_READY`\n* **4 Adversarial & Specialist Personas (Tier-3 Student, C10 Crammer, CBSE Principal, WCAG A11y):** `r1_avg`: 8.4 | Verdict: `MINOR_POLISH`\n\n### Pairwise Room Post-Discussion Scores\n* **Room A (Students & Edge Personas):** Post-Discussion Avg: **9.1 / 10** (`MINOR_POLISH`)\n* **Room B (CBSE Teachers & Parents):** Post-Discussion Avg: **9.1 / 10** (`MINOR_POLISH`)\n* **Room C (Media UX & Brand Design Heads):** Post-Discussion Avg: **9.1 / 10** (`MINOR_POLISH`)\n* **Room D (EdTech Pros & Specialists):** Post-Discussion Avg: **8.8 / 10** (`MINOR_POLISH`)\n\n---\n\n## 2. What Happened in the 4 Pairwise Rooms (2-at-a-Time)\n\n* **Room A:** Aarav (Class 9 Topper) argued that the paper grid theme gives a cozy textbook feel and shouldn't be touched, but Rohan (Low-RAM Commuter) and an ADHD persona countered that it causes visible stutter and cognitive clutter on budget phones. They resolved the clash by compromising: keeping the paper grid, but making it an opt-in preference rather than the default view.\n* **Room B:** Math teacher Mr. Sharma argued that the mobile navbar wrapping issue must take precedence so educators can navigate live lessons seamlessly during class, while parent Sunita countered that profile bottom-padding truncation is equally critical for parents tracking homework at night. They resolved to bundle both mobile UI polish items into the sprint, acknowledging that flawless responsive design is vital for both classroom instruction and home monitoring.\n* **Room C:** Sarah (UX Lead) challenged the 'Paper' theme grid as looking like a dirty screen, while Marcus (Design Lead) initially defended it as intentional minimalism. They resolved the clash by agreeing to bump the opacity to 12% to ensure the texture is perceived as a deliberate design choice rather than a rendering artifact.\n* **Room D:** Dr. Iyer challenged the aesthetic Paper theme grid opacity for potential WCAG contrast violations, while the Visual Craft Pro initially defended the subtle design restraint. They resolved the clash by agreeing to a slight contrast bump on the grid lines and adding a high-contrast toggle for strict accessibility compliance.\n\n---\n\n## 3. Validated Non-Pivot Fixes (`NON_PIVOT_FIX` \u2014 Safe to Implement Now)\n\nThe following deduplicated, high-ROI list of fixes survived pairwise scrutiny across all cohorts and is cleared for immediate implementation:\n\n### P1 \u2014 High Priority (Usability & Conversion Blockers)\n* **Global Header / Mobile Navbar (390px viewports):** Adjust flex container padding, responsive hiding, `whitespace-nowrap`, and flex-shrink properties in the mobile header so the brand name, dropdown controls, and desktop links stay cleanly aligned, eliminating the \"Frame Sutracourses\" text overlap and header crowding. *(Agreed in Rooms A, B, C)*\n* **Home / Chapter Hub:** Replace \"Science Soon\" and \"SST Soon\" static dead-end tabs with an active \"Notify me\" intent capture button, and add a secondary CTA linking to the \"Class 9 Demo\" beneath it to prevent conversion failure. *(Agreed in Rooms A, C)*\n* **Home / Chapter Hub:** Rename \"11 timestamps\" to \"11 Key Concepts\" for immediate pedagogical clarity over ambiguous technical metadata. *(Agreed in Room D)*\n* **Mobile Global Content:** Apply padding-bottom to main content to clear fixed navigation and ensure proper flex-wrap behavior on viewports under 400px. *(Agreed in Room C)*\n\n### P2 \u2014 Medium Priority (Polish, Privacy & Accessibility)\n* **Profile:** Add an explicit \"Clear local progress\" button in Guest Profile settings to satisfy privacy-conscious edge personas, and add bottom padding (`pb-6`) with a soft gradient scroll fade to the Chapter Progress card container so the final row (\"Ch 09. Propositions & Converses\") is never abruptly cut off during parent reviews. *(Agreed in Rooms A, B)*\n* **Chapter Hub:** Renumber the Chapter 1 lesson sequence to run consecutively from L01 through L06, filling the L05-L07 gap to prevent user confusion during structured study sessions. *(Agreed in Room A)*\n* **Paper Theme (All Pages):** Increase grid opacity from 8% to 12% to ensure clarity and meet WCAG 1.4.3 standards, introduce a high-contrast toggle, and transition the theme into an opt-in user preference. *(Agreed in Rooms A, C, D)*\n* **Chapter Hub (Midnight Theme):** Increase border opacity for status and verification pills to ensure strict WCAG AA compliance. *(Agreed in Room C)*\n* **Home (Class 10 Selected):** Add an estimated rollout window badge (e.g., \"Target Release: Q3 2026\") next to the Class 10 production notice for clearer teacher planning and parent milestone communication. *(Agreed in Room B)*\n* **Global Header:** Add a simple hover-tooltip explaining the \"Human-verified\" badge methodology against NCERT standards to satisfy skeptical educators. *(Agreed in Room D)*\n\n---\n\n## 4. Major Pivot Candidates (`MAJOR_PIVOT` \u2014 Needs Founder Analysis First)\n\n* **Status:** **None Blocking (`agreed_major_pivots: []`).** \n* **Founder Analysis:** All four pairwise discussion rooms unanimously yielded `MINOR_POLISH` verdicts. Fundamental architectural choices, syllabus structures, and information architecture (IA) are robustly validated. Overzealous proposals\u2014such as permanent complete removal of the Paper Theme, enforcing heavy backend authentication databases for local guest progress storage, building full video player modals for dead ends, or creating custom breakpoints for every screen size under 400px\u2014were correctly identified as overkill and dropped during room negotiations.\n\n---\n\n## 5. Final Recommendation\n\n* **Action Call:** **Ship Frame Sutra v5 immediately.** \n* **Execution Plan:** Implement the validated P1 and P2 non-pivot fixes (mobile header responsiveness, dead-end \"Notify me\" and demo CTAs, Chapter 1 lesson renumbering, guest progress clearing, progress card padding, and the opt-in Paper Theme opacity/high-contrast toggle). \n* **Pause Status:** Pause zero features. No structural pivots or heavy backend authentication walls are required prior to launch. The platform is polished, robust, and ready for deployment.",
+  "rate_limited_attempts": 0,
+  "audit": [
+    {
+      "tag": "r1_teachers_4",
+      "model": "gemini-3.6-flash",
+      "thinking": "high",
+      "thoughts_tok": 0,
+      "status": "http_503",
+      "latency_ms": 4603
+    },
+    {
+      "tag": "r1_students_8",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1544,
+      "status": "ok",
+      "latency_ms": 6967
+    },
+    {
+      "tag": "r1_new_8_personas",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 2052,
+      "status": "ok",
+      "latency_ms": 7985
+    },
+    {
+      "tag": "r1_teachers_4",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1827,
+      "status": "ok",
+      "latency_ms": 6245
+    },
+    {
+      "tag": "r1_parents_4",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1887,
+      "status": "ok",
+      "latency_ms": 6588
+    },
+    {
+      "tag": "r1_media_ux_6",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1749,
+      "status": "ok",
+      "latency_ms": 6381
+    },
+    {
+      "tag": "r1_brand_theme_6",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 2020,
+      "status": "ok",
+      "latency_ms": 6620
+    },
+    {
+      "tag": "r1_edtech_pros_8",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1965,
+      "status": "ok",
+      "latency_ms": 6637
+    },
+    {
+      "tag": "r1_specialists_4",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1924,
+      "status": "ok",
+      "latency_ms": 6531
+    },
+    {
+      "tag": "room_B",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1238,
+      "status": "ok",
+      "latency_ms": 4377
+    },
+    {
+      "tag": "room_A",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 2058,
+      "status": "ok",
+      "latency_ms": 5952
+    },
+    {
+      "tag": "room_C",
+      "model": "gemini-3.1-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1426,
+      "status": "ok",
+      "latency_ms": 5076
+    },
+    {
+      "tag": "room_D",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 1688,
+      "status": "ok",
+      "latency_ms": 4680
+    },
+    {
+      "tag": "r3_final_48persona_synthesis",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "high",
+      "thoughts_tok": 2728,
+      "status": "ok",
+      "latency_ms": 8420
+    }
+  ]
+}

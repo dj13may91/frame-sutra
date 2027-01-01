@@ -773,11 +773,25 @@ dialog.fs-dialog::backdrop {
 
 @media (max-width: 640px) {
   .header-inner {
-    gap: 10px;
+    gap: 8px;
   }
 
   .header-left {
-    gap: 10px;
+    gap: 8px;
+  }
+
+  /* Mobile already provides Classes in the bottom navigation bar */
+  .nav-dropdown {
+    display: none;
+  }
+
+  .brand-link {
+    font-size: 0.94rem;
+    gap: 8px;
+  }
+
+  .header-actions {
+    gap: 6px;
   }
 
   .header-jump-btn {
@@ -3013,6 +3027,10 @@ dialog.fs-dialog.fs-pdf-dialog[open] {
 
 :root[data-theme="paper"] .hero-step-link:hover {
   background: #ebe4d8;
+}
+
+:root[data-theme="dark"] .pill {
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .nav-parents-utility {

@@ -1,0 +1,72 @@
+{
+  "version": "1.0",
+  "project": "Frame Sutra",
+  "created_at": "2027-01-01",
+  "description": "8 new specialist & real-world edge-case personas expanding the Frame Sutra panel from 40 to 48 personas.",
+  "personas": [
+    {
+      "id": "new-rural-parent",
+      "group": "Rural Hindi-Primary Parent",
+      "name": "Ramesh Kumar Yadav",
+      "city": "Gaya, Bihar",
+      "device": "₹8,000 Android Phone on Jio 4G",
+      "profile": "Shopkeeper father with basic English literacy. Wants to check in 20 seconds if this free site is safe, genuine NCERT, and whether his son actually studied today—without getting tricked into paying."
+    },
+    {
+      "id": "new-c10-topper",
+      "group": "Class 10 Board Topper (Girl)",
+      "name": "Ishita Deshmukh",
+      "city": "Nagpur",
+      "device": "Laptop + Android Phone",
+      "profile": "Aiming for 98% in Class 10 CBSE Boards. Clicked Class 10 looking for Real Numbers & Quadratic Equations. Zero patience for dead-ends; wants honest launch dates or immediate value."
+    },
+    {
+      "id": "new-adhd-student",
+      "group": "Neurodivergent / ADHD Class 9 Student",
+      "name": "Siddharth Roy",
+      "city": "Kolkata",
+      "device": "Tablet + Phone",
+      "profile": "Gets visually overwhelmed by dense grids, competing badges, or busy backgrounds. Needs calm whitespace, unmistakable primary CTA, and bite-sized 10-minute focus loops."
+    },
+    {
+      "id": "new-tuition-teacher",
+      "group": "Hybrid Coaching / Tuition Teacher",
+      "name": "Manoj Tiwari",
+      "city": "Patna",
+      "device": "Android Phone + WhatsApp Broadcast",
+      "profile": "Teaches 60 Class 9–10 students in an evening batch. Shares chapter revision links and printable worksheet PDFs on WhatsApp daily. Cares deeply about 1-tap shareability and clean PDF previews."
+    },
+    {
+      "id": "new-shorts-viewer",
+      "group": "YouTube Shorts-to-Web Funnel Viewer",
+      "name": "Tanvi Kapoor",
+      "city": "Chandigarh",
+      "device": "Android Phone (in-app YouTube browser)",
+      "profile": "14-year-old who just watched a 45-second @framesutrastudy YouTube Short and tapped the bio link. Expects instant visual continuity (logo, 'Don't mug it. Frame it.') and 1-tap playback into that exact chapter."
+    },
+    {
+      "id": "new-lowram-commuter",
+      "group": "Low-RAM Budget Android Student",
+      "name": "Imran Sheikh",
+      "city": "Bhopal",
+      "device": "2 GB RAM Android Phone (Chrome Data Saver)",
+      "profile": "Studies on a bus/shared phone with frequent network drops. Hates layout shifts, heavy modals, or buttons clipped by mobile nav bars."
+    },
+    {
+      "id": "new-dpdp-privacy",
+      "group": "Child Privacy & DPDP Act India Advocate",
+      "name": "Adv. Kavita Menon",
+      "city": "Kochi",
+      "device": "Desktop + Mobile Audit",
+      "profile": "Audits Indian student platforms for DPDP Act child-data hygiene, honest Guest Mode, zero dark patterns, clear local vs cloud storage wording, and easy data deletion."
+    },
+    {
+      "id": "new-science-curious",
+      "group": "Multi-Subject Curious Class 9 Student",
+      "name": "Nikhil Joshi",
+      "city": "Indore",
+      "device": "Android Phone + Home Desktop",
+      "profile": "Came for Maths but immediately taps Science, SST, and English tabs to see if Frame Sutra can be his all-in-one CBSE study home. Sensitive to empty/coming-soon disappointment."
+    }
+  ]
+}
