@@ -19,75 +19,79 @@ interface JumpItem {
   externalUrl?: string;
 }
 
+function buildJumpCatalog(): JumpItem[] {
+  const items: JumpItem[] = [];
+  const courseById = new Map(COURSES.map((c) => [c.id, c]));
+  const chapterById = new Map(CHAPTERS.map((c) => [c.id, c]));
+
+  for (const ch of CHAPTERS) {
+    const course = courseById.get(ch.course_id);
+    items.push({
+      id: `ch-${ch.id}`,
+      kind: 'chapter',
+      badge: `CH${pad2(ch.number)}`,
+      title: ch.title,
+      subtitle: `${course?.board_edition ?? 'NCERT'} · ${ch.is_published ? 'Published' : 'Upcoming'}`,
+      searchText: `${ch.title} ${ch.summary} ${ch.edition_tag} ganita manjari chapter ${ch.number}`.toLowerCase(),
+      to: `/chapter/${ch.slug}`,
+    });
+  }
+
+  for (const l of LESSONS) {
+    const ch = chapterById.get(l.chapter_id);
+    items.push({
+      id: `les-${l.id}`,
+      kind: 'lesson',
+      badge: l.code,
+      title: l.title,
+      subtitle: `Ch ${ch?.number ?? 1} · ${formatDuration(l.duration_sec)} · ${l.concepts.slice(0, 3).join(', ')}`,
+      searchText: `${l.code} ${l.title} ${l.concepts.join(' ')} ${ch?.title ?? ''} ${ch?.edition_tag ?? ''}`.toLowerCase(),
+      to: `/watch/${l.slug}`,
+    });
+
+    for (const mark of l.chapters_json) {
+      if (mark.exercise_ref) {
+        items.push({
+          id: `ex-${l.id}-${mark.time_sec}`,
+          kind: 'exercise',
+          badge: mark.exercise_ref,
+          title: mark.label,
+          subtitle: `${l.code} · Jump to ${formatDuration(mark.time_sec)}`,
+          searchText: `${mark.exercise_ref} ${mark.label} ${l.code} ${l.title} exercise`.toLowerCase(),
+          to: `/watch/${l.slug}?t=${mark.time_sec}`,
+        });
+      }
+    }
+  }
+
+  for (const r of RESOURCES) {
+    items.push({
+      id: `pdf-${r.id}`,
+      kind: 'pdf',
+      badge: r.access_tier === 'free' ? 'FREE PDF' : 'PACK PDF',
+      title: r.title,
+      subtitle: `${r.subtitle} · ${r.pages_label}`,
+      searchText: `${r.title} ${r.subtitle} ${r.type} pdf mindmap worksheet test`.toLowerCase(),
+      externalUrl: r.url,
+    });
+  }
+
+  return items;
+}
+
+const STATIC_CATALOG: JumpItem[] = buildJumpCatalog();
+
 export function CommandJump({ open, onClose }: CommandJumpProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState('');
   const navigate = useNavigate();
 
-  const catalog = useMemo<JumpItem[]>(() => {
-    const items: JumpItem[] = [];
-
-    for (const ch of CHAPTERS) {
-      const course = COURSES.find((c) => c.id === ch.course_id);
-      items.push({
-        id: `ch-${ch.id}`,
-        kind: 'chapter',
-        badge: `CH${pad2(ch.number)}`,
-        title: ch.title,
-        subtitle: `${course?.board_edition ?? 'NCERT'} · ${ch.is_published ? 'Published' : 'Upcoming'}`,
-        searchText: `${ch.title} ${ch.summary} ${ch.edition_tag} ganita manjari chapter ${ch.number}`.toLowerCase(),
-        to: `/chapter/${ch.slug}`,
-      });
-    }
-
-    for (const l of LESSONS) {
-      const ch = CHAPTERS.find((c) => c.id === l.chapter_id);
-      items.push({
-        id: `les-${l.id}`,
-        kind: 'lesson',
-        badge: l.code,
-        title: l.title,
-        subtitle: `Ch ${ch?.number ?? 1} · ${formatDuration(l.duration_sec)} · ${l.concepts.slice(0, 3).join(', ')}`,
-        searchText: `${l.code} ${l.title} ${l.concepts.join(' ')} ${ch?.title ?? ''} ${ch?.edition_tag ?? ''}`.toLowerCase(),
-        to: `/watch/${l.slug}`,
-      });
-
-      for (const mark of l.chapters_json) {
-        if (mark.exercise_ref) {
-          items.push({
-            id: `ex-${l.id}-${mark.time_sec}`,
-            kind: 'exercise',
-            badge: mark.exercise_ref,
-            title: mark.label,
-            subtitle: `${l.code} · Jump to ${formatDuration(mark.time_sec)}`,
-            searchText: `${mark.exercise_ref} ${mark.label} ${l.code} ${l.title} exercise`.toLowerCase(),
-            to: `/watch/${l.slug}?t=${mark.time_sec}`,
-          });
-        }
-      }
-    }
-
-    for (const r of RESOURCES) {
-      items.push({
-        id: `pdf-${r.id}`,
-        kind: 'pdf',
-        badge: r.access_tier === 'free' ? 'FREE PDF' : 'PACK PDF',
-        title: r.title,
-        subtitle: `${r.subtitle} · ${r.pages_label}`,
-        searchText: `${r.title} ${r.subtitle} ${r.type} pdf mindmap worksheet test`.toLowerCase(),
-        externalUrl: r.url,
-      });
-    }
-
-    return items;
-  }, []);
-
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return catalog.slice(0, 10);
-    return catalog.filter((item) => item.searchText.includes(q)).slice(0, 12);
-  }, [catalog, query]);
+    if (!q) return STATIC_CATALOG.slice(0, 10);
+    return STATIC_CATALOG.filter((item) => item.searchText.includes(q)).slice(0, 12);
+  }, [query]);
 
   useEffect(() => {
     const dialog = dialogRef.current;

@@ -131,6 +131,10 @@ export function AccountPage() {
     deleteAccountData,
     colorScheme,
     setExplicitTheme,
+    defaultPlaybackRate,
+    setDefaultPlaybackRate,
+    defaultVideoQuality,
+    setDefaultVideoQuality,
   } = useStudy();
 
   const [searchParams, setSearchParams] = useSearchParams();
@@ -1524,6 +1528,79 @@ export function AccountPage() {
                         {label}
                       </button>
                     ))}
+                  </div>
+                </div>
+
+                {/* Video Playback Defaults (Speed & Quality) */}
+                <div
+                  className="surface-paper"
+                  style={{
+                    padding: 16,
+                    display: 'grid',
+                    gap: 14,
+                  }}
+                >
+                  <div>
+                    <div style={{ fontWeight: 700, fontSize: '0.96rem' }}>Video playback defaults</div>
+                    <div className="small muted" style={{ marginTop: 4 }}>
+                      Choose your default lesson speed and preferred video quality for 4G data saving.
+                    </div>
+                  </div>
+
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      flexWrap: 'wrap',
+                      gap: 10,
+                    }}
+                  >
+                    <span className="small" style={{ fontWeight: 600 }}>Default speed</span>
+                    <div className="segmented" role="group" aria-label="Default playback speed">
+                      {([0.75, 1, 1.25, 1.5, 1.75, 2] as const).map((rate) => (
+                        <button
+                          key={rate}
+                          type="button"
+                          aria-pressed={defaultPlaybackRate === rate}
+                          onClick={() => setDefaultPlaybackRate(rate)}
+                        >
+                          {rate}×
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      flexWrap: 'wrap',
+                      gap: 10,
+                    }}
+                  >
+                    <span className="small" style={{ fontWeight: 600 }}>Preferred quality</span>
+                    <div className="segmented" role="group" aria-label="Preferred video quality">
+                      {(
+                        [
+                          ['auto', 'Auto'],
+                          ['medium', '360p Saver'],
+                          ['large', '480p'],
+                          ['hd720', '720p HD'],
+                          ['hd1080', '1080p'],
+                        ] as const
+                      ).map(([val, label]) => (
+                        <button
+                          key={val}
+                          type="button"
+                          aria-pressed={defaultVideoQuality === val}
+                          onClick={() => setDefaultVideoQuality(val)}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </div>
 

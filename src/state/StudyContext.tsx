@@ -29,11 +29,15 @@ import type {
   StudyPlan,
   WeakTopic,
 } from '../types/schema';
+import type { VideoQualityPref } from '../components/YouTubePlayer';
 import { computeWeakTopics } from '../utils/learning';
 
-export type { LastStudied, StudyPlan };
+export type { LastStudied, StudyPlan, VideoQualityPref };
+export type PlaybackRatePref = 0.75 | 1 | 1.25 | 1.5 | 1.75 | 2;
 
 const THEME_KEY = 'fs-color-scheme';
+const PLAYBACK_RATE_KEY = 'fs-playback-rate';
+const VIDEO_QUALITY_KEY = 'fs-video-quality';
 const HISTORY_KEY = 'fs-watch-history';
 const COMPLETED_KEY = 'fs-completed-lessons';
 const PLAN_KEY = 'fs-study-plan';
@@ -373,9 +377,37 @@ interface StudyContextValue {
   resolvedTheme: 'light' | 'dark';
   toggleTheme: () => void;
   setExplicitTheme: (pref: ColorSchemePref) => void;
+  defaultPlaybackRate: PlaybackRatePref;
+  setDefaultPlaybackRate: (rate: PlaybackRatePref) => void;
+  defaultVideoQuality: VideoQualityPref;
+  setDefaultVideoQuality: (quality: VideoQualityPref) => void;
 }
 
 const StudyContext = createContext<StudyContextValue | null>(null);
+
+function readStoredPlaybackRate(): PlaybackRatePref {
+  try {
+    const raw = Number(localStorage.getItem(PLAYBACK_RATE_KEY));
+    if (raw === 0.75 || raw === 1 || raw === 1.25 || raw === 1.5 || raw === 1.75 || raw === 2) {
+      return raw;
+    }
+  } catch {
+    // ignore storage restrictions
+  }
+  return 1.25;
+}
+
+function readStoredVideoQuality(): VideoQualityPref {
+  try {
+    const raw = localStorage.getItem(VIDEO_QUALITY_KEY);
+    if (raw === 'auto' || raw === 'medium' || raw === 'large' || raw === 'hd720' || raw === 'hd1080') {
+      return raw;
+    }
+  } catch {
+    // ignore storage restrictions
+  }
+  return 'auto';
+}
 
 function getSystemTheme(): 'light' | 'dark' {
   if (typeof window === 'undefined') return 'light';
@@ -429,6 +461,28 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
 
   const [colorScheme, setColorScheme] = useState<ColorSchemePref>(readStoredScheme);
   const [systemTheme, setSystemTheme] = useState<'light' | 'dark'>(getSystemTheme);
+  const [defaultPlaybackRate, setDefaultPlaybackRateState] =
+    useState<PlaybackRatePref>(readStoredPlaybackRate);
+  const [defaultVideoQuality, setDefaultVideoQualityState] =
+    useState<VideoQualityPref>(readStoredVideoQuality);
+
+  const setDefaultPlaybackRate = (rate: PlaybackRatePref) => {
+    setDefaultPlaybackRateState(rate);
+    try {
+      localStorage.setItem(PLAYBACK_RATE_KEY, String(rate));
+    } catch {
+      // ignore storage restrictions
+    }
+  };
+
+  const setDefaultVideoQuality = (quality: VideoQualityPref) => {
+    setDefaultVideoQualityState(quality);
+    try {
+      localStorage.setItem(VIDEO_QUALITY_KEY, quality);
+    } catch {
+      // ignore storage restrictions
+    }
+  };
 
   const progressRef = useRef({
     completedLessonIds,
@@ -1201,6 +1255,10 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         resolvedTheme,
         toggleTheme,
         setExplicitTheme,
+        defaultPlaybackRate,
+        setDefaultPlaybackRate,
+        defaultVideoQuality,
+        setDefaultVideoQuality,
       }}
     >
       {children}

@@ -1,7 +1,10 @@
-import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
+
+export type VideoQualityPref = 'auto' | 'medium' | 'large' | 'hd720' | 'hd1080';
 
 export interface YouTubePlayerHandle {
   seekTo: (sec: number, autoplay?: boolean) => void;
+  pauseVideo: () => void;
   getCurrentTime: () => number | null;
   getDuration: () => number | null;
 }
@@ -12,6 +15,7 @@ interface YouTubePlayerProps {
   startSec?: number;
   autoplay?: boolean;
   defaultPlaybackRate?: number;
+  defaultVideoQuality?: VideoQualityPref;
   onReady?: () => void;
   onEnded?: () => void;
   onPause?: (currentTime: number, duration: number) => void;
@@ -23,11 +27,13 @@ interface YTPlayerInstance {
   destroy: () => void;
   seekTo: (seconds: number, allowSeekAhead?: boolean) => void;
   playVideo: () => void;
+  pauseVideo?: () => void;
   getCurrentTime: () => number;
   getDuration: () => number;
   getPlayerState: () => number;
   getAvailablePlaybackRates: () => number[];
   setPlaybackRate: (suggestedRate: number) => void;
+  setPlaybackQuality?: (suggestedQuality: string) => void;
 }
 
 interface YTNamespace {
@@ -127,6 +133,17 @@ function loadYouTubeIframeApi(): Promise<YTNamespace> {
   return promise;
 }
 
+/**
+ * Pre-warms the YouTube IFrame API script ahead of playback so clicking Play
+ * avoids the 2-3 second script-bootstrap waterfall.
+ */
+export function prewarmYouTubeApi(): void {
+  if (typeof window === 'undefined') return;
+  loadYouTubeIframeApi().catch(() => {
+    // Ignore background prewarm failures; playback will retry or fall back
+  });
+}
+
 // YT.PlayerState constants
 const YT_STATE_ENDED = 0;
 const YT_STATE_PLAYING = 1;
@@ -142,6 +159,7 @@ export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>
       startSec = 0,
       autoplay = false,
       defaultPlaybackRate = 1.25,
+      defaultVideoQuality = 'auto',
       onReady,
       onEnded,
       onPause,
@@ -152,15 +170,19 @@ export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>
   ) {
     const mountRef = useRef<HTMLDivElement | null>(null);
     const playerRef = useRef<YTPlayerInstance | null>(null);
+    const [playerReady, setPlayerReady] = useState(false);
     const initialStartRef = useRef(startSec);
     const initialAutoplayRef = useRef(autoplay);
     const defaultRateRef = useRef(defaultPlaybackRate);
+    const defaultQualityRef = useRef(defaultVideoQuality);
     const onReadyRef = useRef(onReady);
     const onEndedRef = useRef(onEnded);
     const onPauseRef = useRef(onPause);
     const onProgressRef = useRef(onProgress);
     const onErrorRef = useRef(onError);
 
+    defaultRateRef.current = defaultPlaybackRate;
+    defaultQualityRef.current = defaultVideoQuality;
     onReadyRef.current = onReady;
     onEndedRef.current = onEnded;
     onPauseRef.current = onPause;
@@ -174,6 +196,15 @@ export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>
         try {
           player.seekTo(Math.max(0, sec), true);
           if (shouldPlay) player.playVideo();
+        } catch {
+          // ignore if player is still initializing
+        }
+      },
+      pauseVideo() {
+        const player = playerRef.current;
+        if (!player) return;
+        try {
+          player.pauseVideo?.();
         } catch {
           // ignore if player is still initializing
         }
@@ -201,6 +232,7 @@ export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>
     }));
 
     useEffect(() => {
+      setPlayerReady(false);
       let cancelled = false;
       let isReady = false;
       let fallbackMounted = false;
@@ -240,7 +272,11 @@ export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>
         fallbackMounted = true;
         destroyActivePlayer();
         const iframe = document.createElement('iframe');
-        iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?start=${Math.max(0, Math.floor(initialStartRef.current))}&autoplay=${initialAutoplayRef.current ? 1 : 0}&rel=0&modestbranding=1&playsinline=1`;
+        const vqParam =
+          defaultQualityRef.current && defaultQualityRef.current !== 'auto'
+            ? `&vq=${encodeURIComponent(defaultQualityRef.current)}`
+            : '';
+        iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?start=${Math.max(0, Math.floor(initialStartRef.current))}&autoplay=${initialAutoplayRef.current ? 1 : 0}&rel=0&modestbranding=1&playsinline=1${vqParam}`;
         iframe.title = title;
         iframe.setAttribute(
           'allow',
@@ -249,6 +285,7 @@ export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>
         iframe.setAttribute('allowfullscreen', '');
         mountRef.current.innerHTML = '';
         mountRef.current.appendChild(iframe);
+        setPlayerReady(true);
       };
 
       const emitProgress = (player: YTPlayerInstance) => {
@@ -292,12 +329,16 @@ export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>
               rel: 0,
               modestbranding: 1,
               playsinline: 1,
+              ...(defaultQualityRef.current && defaultQualityRef.current !== 'auto'
+                ? { vq: defaultQualityRef.current }
+                : {}),
             },
             events: {
               onReady(event) {
                 if (cancelled || fallbackMounted) return;
                 isReady = true;
                 clearLoadTimer();
+                setPlayerReady(true);
                 try {
                   const available = event.target.getAvailablePlaybackRates?.() ?? [];
                   const desired = defaultRateRef.current;
@@ -308,6 +349,9 @@ export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>
                       Math.abs(curr - desired) < Math.abs(prev - desired) ? curr : prev
                     );
                     event.target.setPlaybackRate(closest);
+                  }
+                  if (defaultQualityRef.current && defaultQualityRef.current !== 'auto') {
+                    event.target.setPlaybackQuality?.(defaultQualityRef.current);
                   }
                   const iframe = container.querySelector('iframe');
                   if (iframe) {
@@ -326,11 +370,13 @@ export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>
               onError() {
                 if (cancelled) return;
                 clearLoadTimer();
+                setPlayerReady(true);
                 onErrorRef.current?.('error');
               },
               onStateChange(event) {
                 if (cancelled || fallbackMounted) return;
                 if (event.data === YT_STATE_PLAYING) {
+                  setPlayerReady(true);
                   stopPolling();
                   emitProgress(event.target);
                   pollTimer = window.setInterval(() => {
@@ -381,6 +427,57 @@ export const YouTubePlayer = forwardRef<YouTubePlayerHandle, YouTubePlayerProps>
       };
     }, [videoId, title]);
 
-    return <div ref={mountRef} style={{ width: '100%', height: '100%' }} />;
+    return (
+      <div style={{ position: 'relative', width: '100%', height: '100%', background: '#090d16' }}>
+        <div ref={mountRef} style={{ width: '100%', height: '100%' }} />
+        {!playerReady && (
+          <div
+            role="status"
+            aria-label="Loading video player"
+            style={{
+              position: 'absolute',
+              inset: 0,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 10,
+              background: '#090d16',
+              pointerEvents: 'none',
+            }}
+          >
+            <img
+              src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
+              alt=""
+              width={480}
+              height={360}
+              style={{
+                position: 'absolute',
+                inset: 0,
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                opacity: 0.42,
+              }}
+            />
+            <span
+              style={{
+                position: 'relative',
+                zIndex: 1,
+                padding: '7px 14px',
+                borderRadius: 999,
+                background: 'rgba(9, 13, 22, 0.85)',
+                border: '1px solid rgba(255, 255, 255, 0.2)',
+                color: '#f8fafc',
+                fontSize: '0.84rem',
+                fontWeight: 600,
+              }}
+            >
+              Starting video…
+            </span>
+          </div>
+        )}
+      </div>
+    );
   }
 );
