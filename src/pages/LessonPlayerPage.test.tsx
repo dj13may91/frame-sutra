@@ -12,6 +12,7 @@ const ytCallbacks = vi.hoisted(() => ({
 vi.mock('../components/YouTubePlayer', async () => {
   const React = await vi.importActual<typeof import('react')>('react');
   return {
+    prewarmYouTubeApi: vi.fn(),
     YouTubePlayer: React.forwardRef(function MockYouTubePlayer(
       props: { onReady?: () => void; onError?: (reason: 'error' | 'timeout') => void },
       _ref: React.Ref<unknown>
@@ -37,6 +38,8 @@ vi.mock('../state/StudyContext', () => ({
     lessonNotes: [],
     addLessonNote: vi.fn(),
     deleteLessonNote: vi.fn(),
+    defaultPlaybackRate: 1.25,
+    defaultVideoQuality: 'auto',
   }),
 }));
 

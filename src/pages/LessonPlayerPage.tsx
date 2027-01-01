@@ -8,17 +8,24 @@ import {
   Download,
   Eye,
   FileText,
+  Maximize2,
+  Minimize2,
   Moon,
   Play,
   ShieldCheck,
   StickyNote,
   Sun,
   Trash2,
+  X,
 } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { PdfViewerDialog, getDriveDownloadUrl } from '../components/PdfViewerDialog';
-import { YouTubePlayer, type YouTubePlayerHandle } from '../components/YouTubePlayer';
+import {
+  YouTubePlayer,
+  prewarmYouTubeApi,
+  type YouTubePlayerHandle,
+} from '../components/YouTubePlayer';
 import { DeskAvatar } from '../components/avatars/AvatarRegistry';
 import {
   CHAPTERS,
@@ -76,6 +83,11 @@ export function LessonPlayerPage() {
   const [noteTimeInput, setNoteTimeInput] = useState<string>(() => formatDuration(initialSec));
   const [noteText, setNoteText] = useState<string>('');
   const [noteError, setNoteError] = useState<string | null>(null);
+  const [isStudyFullscreen, setIsStudyFullscreen] = useState(false);
+  const [fsNoteOpen, setFsNoteOpen] = useState(false);
+  const [fsNoteText, setFsNoteText] = useState('');
+  const [fsNoteSec, setFsNoteSec] = useState(0);
+  const [fsNoteSavedMsg, setFsNoteSavedMsg] = useState(false);
 
   const baseId = useId();
   const noteTimeInputId = `${baseId}-note-time`;
@@ -87,6 +99,7 @@ export function LessonPlayerPage() {
     pdfs: null,
     verification: null,
   });
+  const playerShellRef = useRef<HTMLDivElement | null>(null);
   const ytPlayerRef = useRef<YouTubePlayerHandle | null>(null);
   const resumeAppliedForRef = useRef<string | null>(null);
   const lastRemoteSyncRef = useRef<number>(0);
@@ -108,6 +121,8 @@ export function LessonPlayerPage() {
     deleteLessonNote,
     resolvedTheme,
     toggleTheme,
+    defaultPlaybackRate,
+    defaultVideoQuality,
   } = useStudy();
   const watchHistoryRef = useRef(watchHistory);
   watchHistoryRef.current = watchHistory;
@@ -128,6 +143,68 @@ export function LessonPlayerPage() {
   const nextLesson =
     currentIdx >= 0 && currentIdx < chapterLessons.length - 1 ? chapterLessons[currentIdx + 1] : null;
   const hasLiveNext = Boolean(nextLesson && nextLesson.youtube_video_id);
+
+  // Pre-warm YouTube API immediately when entering any lesson page
+  useEffect(() => {
+    prewarmYouTubeApi();
+  }, []);
+
+  // Track browser fullscreen state for Study Fullscreen + Floating Notes overlay
+  useEffect(() => {
+    const onFsChange = () => {
+      const active = document.fullscreenElement === playerShellRef.current;
+      setIsStudyFullscreen(active);
+      if (!active) {
+        setFsNoteOpen(false);
+      }
+    };
+    document.addEventListener('fullscreenchange', onFsChange);
+    return () => document.removeEventListener('fullscreenchange', onFsChange);
+  }, []);
+
+  const handleToggleStudyFullscreen = async () => {
+    const shell = playerShellRef.current;
+    if (!shell) return;
+    try {
+      if (document.fullscreenElement === shell) {
+        await document.exitFullscreen();
+      } else {
+        setPlayerActive(true);
+        await shell.requestFullscreen();
+      }
+    } catch {
+      // Fallback for browsers (e.g. iOS Safari) where requestFullscreen is restricted
+      setIsStudyFullscreen((prev) => !prev);
+    }
+  };
+
+  const handleOpenFsNote = () => {
+    const liveSec = ytPlayerRef.current?.getCurrentTime();
+    const captured = liveSec !== null && liveSec !== undefined ? liveSec : (latestTimeRef.current ?? seekSec);
+    ytPlayerRef.current?.pauseVideo();
+    setFsNoteSec(Math.max(0, Math.floor(captured)));
+    setFsNoteSavedMsg(false);
+    setFsNoteOpen(true);
+  };
+
+  const handleSaveFsNote = () => {
+    const cleaned = fsNoteText.trim();
+    if (!cleaned) return;
+    addLessonNote({
+      lesson_slug: lesson.slug,
+      chapter_slug: chapter.slug,
+      lesson_code: lesson.code,
+      lesson_title: lesson.title,
+      time_sec: fsNoteSec,
+      text: cleaned,
+    });
+    setFsNoteText('');
+    setFsNoteSavedMsg(true);
+    window.setTimeout(() => {
+      setFsNoteSavedMsg(false);
+      setFsNoteOpen(false);
+    }, 900);
+  };
 
   // Reset autoplay, error, and facade whenever navigating to a different lesson
   useEffect(() => {
@@ -302,88 +379,126 @@ export function LessonPlayerPage() {
             </span>
           </Link>
 
-          <button
-            type="button"
-            className="player-theme-btn"
-            onClick={toggleTheme}
-            aria-label={resolvedTheme === 'dark' ? 'Switch to Bento Day theme' : 'Switch to Slate Night theme'}
-          >
-            {resolvedTheme === 'dark' ? <Sun size={14} aria-hidden="true" /> : <Moon size={14} aria-hidden="true" />}
-            <span>{resolvedTheme === 'dark' ? 'Day' : 'Night'}</span>
-          </button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            {lesson.youtube_video_id && (
+              <button
+                type="button"
+                className="player-theme-btn"
+                onClick={() => void handleToggleStudyFullscreen()}
+                aria-label="Enter Study Fullscreen with floating notes"
+                title="Watch fullscreen with 1-click timestamp notes"
+              >
+                <Maximize2 size={14} aria-hidden="true" />
+                <span>Fullscreen + Notes</span>
+              </button>
+            )}
+            <button
+              type="button"
+              className="player-theme-btn"
+              onClick={toggleTheme}
+              aria-label={resolvedTheme === 'dark' ? 'Switch to Bento Day theme' : 'Switch to Slate Night theme'}
+            >
+              {resolvedTheme === 'dark' ? <Sun size={14} aria-hidden="true" /> : <Moon size={14} aria-hidden="true" />}
+              <span>{resolvedTheme === 'dark' ? 'Day' : 'Night'}</span>
+            </button>
+          </div>
         </div>
 
         <div className="player-layout">
-          {/* Left: Click-to-play 16:9 YouTube Player + Tabs */}
+          {/* Left: Click-to-play 16:9 YouTube Player + Study Fullscreen Wrapper + Tabs */}
           <div>
-            <div className="video-frame">
-              {lesson.youtube_video_id ? (
-                playerActive ? (
-                  <YouTubePlayer
-                    key={lesson.youtube_video_id}
-                    ref={ytPlayerRef}
-                    videoId={lesson.youtube_video_id}
-                    title={`${lesson.code} — ${lesson.title}`}
-                    startSec={seekSec}
-                    autoplay={shouldAutoplay}
-                    defaultPlaybackRate={1.25}
-                    onReady={() => setPlayerError(null)}
-                    onError={(reason) => setPlayerError(reason)}
-                    onProgress={(currentTime, duration) => {
-                      latestTimeRef.current = currentTime;
-                      const now = Date.now();
-                      const shouldSyncRemote = now - lastRemoteSyncRef.current >= 60000;
-                      if (shouldSyncRemote) {
-                        lastRemoteSyncRef.current = now;
+            <div
+              ref={playerShellRef}
+              style={
+                isStudyFullscreen
+                  ? {
+                      position: 'fixed',
+                      inset: 0,
+                      zIndex: 100,
+                      background: '#090d16',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }
+                  : { position: 'relative' }
+              }
+            >
+              <div
+                className="video-frame"
+                style={
+                  isStudyFullscreen
+                    ? { width: '100%', height: '100%', aspectRatio: 'auto', borderRadius: 0 }
+                    : undefined
+                }
+              >
+                {lesson.youtube_video_id ? (
+                  playerActive ? (
+                    <YouTubePlayer
+                      key={lesson.youtube_video_id}
+                      ref={ytPlayerRef}
+                      videoId={lesson.youtube_video_id}
+                      title={`${lesson.code} — ${lesson.title}`}
+                      startSec={seekSec}
+                      autoplay={shouldAutoplay}
+                      defaultPlaybackRate={defaultPlaybackRate}
+                      defaultVideoQuality={defaultVideoQuality}
+                      onReady={() => setPlayerError(null)}
+                      onError={(reason) => setPlayerError(reason)}
+                      onProgress={(currentTime, duration) => {
+                        latestTimeRef.current = currentTime;
+                        const now = Date.now();
+                        const shouldSyncRemote = now - lastRemoteSyncRef.current >= 60000;
+                        if (shouldSyncRemote) {
+                          lastRemoteSyncRef.current = now;
+                          dirtyRemoteRef.current = false;
+                        } else {
+                          dirtyRemoteRef.current = true;
+                        }
+                        setLastStudied(
+                          {
+                            lesson_slug: lesson.slug,
+                            chapter_slug: chapter.slug,
+                            code: lesson.code,
+                            time_sec: currentTime,
+                          },
+                          { syncRemote: shouldSyncRemote }
+                        );
+                        const totalSec = duration > 0 ? duration : lesson.duration_sec;
+                        if (totalSec > 0 && currentTime / totalSec >= 0.9) {
+                          void markLessonComplete(lesson.id);
+                        }
+                      }}
+                      onPause={(currentTime) => {
+                        latestTimeRef.current = currentTime;
                         dirtyRemoteRef.current = false;
-                      } else {
-                        dirtyRemoteRef.current = true;
-                      }
-                      setLastStudied(
-                        {
-                          lesson_slug: lesson.slug,
-                          chapter_slug: chapter.slug,
-                          code: lesson.code,
-                          time_sec: currentTime,
-                        },
-                        { syncRemote: shouldSyncRemote }
-                      );
-                      const totalSec = duration > 0 ? duration : lesson.duration_sec;
-                      if (totalSec > 0 && currentTime / totalSec >= 0.9) {
+                        lastRemoteSyncRef.current = Date.now();
+                        setLastStudied(
+                          {
+                            lesson_slug: lesson.slug,
+                            chapter_slug: chapter.slug,
+                            code: lesson.code,
+                            time_sec: currentTime,
+                          },
+                          { syncRemote: true }
+                        );
+                      }}
+                      onEnded={() => {
+                        latestTimeRef.current = 0;
+                        dirtyRemoteRef.current = false;
+                        lastRemoteSyncRef.current = Date.now();
+                        setLastStudied(
+                          {
+                            lesson_slug: lesson.slug,
+                            chapter_slug: chapter.slug,
+                            code: lesson.code,
+                            time_sec: 0,
+                          },
+                          { syncRemote: true }
+                        );
                         void markLessonComplete(lesson.id);
-                      }
-                    }}
-                    onPause={(currentTime) => {
-                      latestTimeRef.current = currentTime;
-                      dirtyRemoteRef.current = false;
-                      lastRemoteSyncRef.current = Date.now();
-                      setLastStudied(
-                        {
-                          lesson_slug: lesson.slug,
-                          chapter_slug: chapter.slug,
-                          code: lesson.code,
-                          time_sec: currentTime,
-                        },
-                        { syncRemote: true }
-                      );
-                    }}
-                    onEnded={() => {
-                      latestTimeRef.current = 0;
-                      dirtyRemoteRef.current = false;
-                      lastRemoteSyncRef.current = Date.now();
-                      setLastStudied(
-                        {
-                          lesson_slug: lesson.slug,
-                          chapter_slug: chapter.slug,
-                          code: lesson.code,
-                          time_sec: 0,
-                        },
-                        { syncRemote: true }
-                      );
-                      void markLessonComplete(lesson.id);
-                    }}
-                  />
-                ) : (
+                      }}
+                    />
+                  ) : (
                   <button
                     type="button"
                     className="yt-facade"
@@ -480,6 +595,125 @@ export function LessonPlayerPage() {
                     <div style={{ marginTop: 8, fontWeight: 600 }}>{lesson.title}</div>
                   </div>
                 </div>
+              )}
+              </div>
+
+              {isStudyFullscreen && (
+                <>
+                  {/* Top-right floating Study Fullscreen toolbar */}
+                  <div
+                    style={{
+                      position: 'absolute',
+                      top: 16,
+                      right: 16,
+                      zIndex: 120,
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 8,
+                    }}
+                  >
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-primary"
+                      onClick={handleOpenFsNote}
+                      style={{
+                        boxShadow: '0 4px 16px rgba(0, 0, 0, 0.45)',
+                      }}
+                    >
+                      <StickyNote size={14} aria-hidden="true" />
+                      <span>Add Note</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      onClick={() => void handleToggleStudyFullscreen()}
+                      aria-label="Exit Study Fullscreen"
+                      style={{
+                        background: 'rgba(15, 23, 42, 0.86)',
+                        color: '#f8fafc',
+                        border: '1px solid rgba(255, 255, 255, 0.22)',
+                      }}
+                    >
+                      <Minimize2 size={14} aria-hidden="true" />
+                      <span>Exit</span>
+                    </button>
+                  </div>
+
+                  {/* Floating Quick-Note Drawer over fullscreen video */}
+                  {fsNoteOpen && (
+                    <div
+                      role="dialog"
+                      aria-label="Add timestamp note in fullscreen"
+                      style={{
+                        position: 'absolute',
+                        top: 64,
+                        right: 16,
+                        width: 'min(360px, calc(100vw - 32px))',
+                        zIndex: 130,
+                        padding: 16,
+                        borderRadius: 'var(--radius-md)',
+                        background: 'var(--bg-card)',
+                        color: 'var(--ink-primary)',
+                        border: '1px solid var(--border-strong)',
+                        boxShadow: '0 12px 32px rgba(0, 0, 0, 0.5)',
+                        display: 'grid',
+                        gap: 10,
+                      }}
+                    >
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                          <StickyNote size={15} color="var(--accent-primary)" aria-hidden="true" />
+                          <strong style={{ fontSize: '0.9rem' }}>Quick Note</strong>
+                          <span className="mono pill pill-accent" style={{ fontSize: '0.72rem' }}>
+                            @ {formatDuration(fsNoteSec)}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          className="btn btn-sm btn-ghost"
+                          onClick={() => setFsNoteOpen(false)}
+                          aria-label="Close quick note"
+                          style={{ padding: 4 }}
+                        >
+                          <X size={15} aria-hidden="true" />
+                        </button>
+                      </div>
+
+                      <textarea
+                        rows={3}
+                        value={fsNoteText}
+                        onChange={(e) => setFsNoteText(e.target.value)}
+                        placeholder="Jot down a formula, theorem, or doubt without leaving fullscreen…"
+                        autoFocus
+                        style={{
+                          width: '100%',
+                          padding: 10,
+                          borderRadius: 'var(--radius-sm)',
+                          border: '1px solid var(--border-strong)',
+                          background: 'var(--bg-paper)',
+                          color: 'var(--ink-primary)',
+                          fontSize: '0.88rem',
+                          resize: 'vertical',
+                        }}
+                      />
+
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                        <span className="small muted" style={{ fontSize: '0.75rem' }}>
+                          {fsNoteSavedMsg ? 'Saved to My Notes ✓' : 'Saved locally & synced'}
+                        </span>
+                        <button
+                          type="button"
+                          className="btn btn-sm btn-primary"
+                          onClick={handleSaveFsNote}
+                          disabled={!fsNoteText.trim()}
+                        >
+                          <Check size={14} aria-hidden="true" />
+                          <span>Save Note</span>
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </>
               )}
             </div>
 

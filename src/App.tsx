@@ -1,7 +1,9 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
+import { CommandJump } from './components/CommandJump';
 import { Header } from './components/Header';
 import { HumanVerifiedBadge } from './components/HumanVerifiedBadge';
+import { prewarmYouTubeApi } from './components/YouTubePlayer';
 import { BRAND } from './config/brand';
 import { StudyProvider } from './state/StudyContext';
 
@@ -15,7 +17,6 @@ const AttemptReportPage = lazy(() => import('./pages/AttemptReportPage').then((m
 const AccountPage = lazy(() => import('./pages/AccountPage').then((m) => ({ default: m.AccountPage })));
 const ParentsPage = lazy(() => import('./pages/ParentsPage').then((m) => ({ default: m.ParentsPage })));
 const TrustPage = lazy(() => import('./pages/TrustPage').then((m) => ({ default: m.TrustPage })));
-const CommandJump = lazy(() => import('./components/CommandJump').then((m) => ({ default: m.CommandJump })));
 const OnboardingDialog = lazy(() =>
   import('./components/OnboardingDialog').then((m) => ({ default: m.OnboardingDialog }))
 );
@@ -50,6 +51,14 @@ function RouteSkeleton() {
 
 function AppShell() {
   const [jumpOpen, setJumpOpen] = useState(false);
+
+  // Pre-warm YouTube IFrame API on idle so lesson playback starts immediately
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      prewarmYouTubeApi();
+    }, 1200);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   // Global / and Cmd+K (Ctrl+K) shortcut
   useEffect(() => {
@@ -139,8 +148,8 @@ function AppShell() {
         </div>
       </footer>
 
+      <CommandJump open={jumpOpen} onClose={() => setJumpOpen(false)} />
       <Suspense fallback={null}>
-        {jumpOpen && <CommandJump open={jumpOpen} onClose={() => setJumpOpen(false)} />}
         <OnboardingDialog />
       </Suspense>
     </div>
